@@ -1,11 +1,14 @@
 import { abilities } from '../../config/actorConfig.mjs';
 import { burden } from '../../config/generalConfig.mjs';
-import { fromUuids } from '../../helpers/utils.mjs';
+import { fromUuids, getFeaturesHTMLData } from '../../helpers/utils.mjs';
+import { RefreshType, socketEvent } from '../../systemRegistration/socket.mjs';
+import { ItemBrowser } from '../ui/itemBrowser.mjs';
 import { CharacterCreatorData } from './data.mjs';
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 export default class DhCharacterCreation extends HandlebarsApplicationMixin(ApplicationV2) {
+
     constructor(character) {
         super({});
 
@@ -16,7 +19,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
          * @type {import('./_types').LoadedCharacterCreatorData}
          */
         this.setup;
-
+        
         try {
             // Load from previous data. If there isn't any or the data errors, this gets handled separately
             this.setup = character.flags.daggerheart.characterSetup
@@ -25,7 +28,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         } catch (ex) {
             console.error(ex);
         }
-
         this.setup ??= new CharacterCreatorData({
             traits: Object.keys(this.character.system.traits).reduce((acc, key) => {
                 acc[key] = { value: null };
@@ -52,49 +54,105 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             visibility: 1
         });
 
-        this._dragDrop = this._createDragDropHandlers();
-    }
+        this.subclassGroups = [];
+        this.ancestryGroups = {};
+        this.communityGroups = {};
+        this.domainCardGroups = {
+            label: '',
+            items: []
+        };
 
+        this.equipmentGroups = {
+            primaryWeapon: {
+                label: '',
+                items: [],
+                columns: []
+            },
+            secondaryWeapon: {
+                label: '',
+                items: [],
+                columns: []
+            },
+            armor: {
+                label: '',
+                items: [],
+                columns: []
+            },
+            selectedTable: 'primaryWeapon'
+        }
+
+        this.selectedTable = {}
+
+        this.setupHooks = Hooks.on(socketEvent.Refresh, ({ refreshType }) => {
+            if (refreshType === RefreshType.CompendiumBrowser) {
+                if (this.rendered) {
+                    this.render();
+                    this.loadItems();
+                }
+            }
+        });
+    }
+    
     static DEFAULT_OPTIONS = {
+        id: 'character-creation-{id}',
         tag: 'form',
         classes: ['daggerheart', 'dialog', 'dh-style', 'character-creation'],
-        position: { width: 700, height: 'auto' },
+        position: { width: 'auto', height: 'auto' },
+        window: {
+            icon: 'fa-solid fa-wand-magic-sparkles',
+            positioned: false,
+            resizable: false,
+            minimizable: true
+        },
         actions: {
-            viewCompendium: this.viewCompendium,
-            viewItem: this.viewItem,
             useSuggestedTraits: this.#onUseSuggestedTraits,
             equipmentChoice: this.#onEquipmentChoice,
             setupGoNext: this.#onSetupGoNext,
-            finish: this.#onFinish
+            finish: this.#onFinish,
+            selectItem: this.#onSelectItem,
+            selectTable: this.#onSelectTable,
+            applySuggestedEquips: this.#onApplySuggestedEquips,
+            removeSelectedItem: this.#onRemoveSelectedItem,
+            mixedAncestryToggle: this.#onMixedAncestryToggle,
+            selectAncestryFeature: this.#onSelectAncestryFeature
         },
         form: {
             handler: this.updateForm,
             submitOnChange: true,
             closeOnSubmit: false
-        },
-        dragDrop: [
-            { dragSelector: null, dropSelector: '.ancestry-card' },
-            { dragSelector: null, dropSelector: '.community-card' },
-            { dragSelector: null, dropSelector: '.class-card' },
-            { dragSelector: null, dropSelector: '.subclass-card' },
-            { dragSelector: null, dropSelector: '.domain-card' },
-            { dragSelector: null, dropSelector: '.armor-card' },
-            { dragSelector: null, dropSelector: '.primary-weapon-card' },
-            { dragSelector: null, dropSelector: '.secondary-weapon-card' },
-            { dragSelector: '.suggestion-inner-container', dropSelector: '.selections-container' }
-        ]
+        }
     };
 
     static PARTS = {
         tabs: { template: 'systems/daggerheart/templates/characterCreation/tabs.hbs' },
-        class: { template: 'systems/daggerheart/templates/characterCreation/tabs/class.hbs' },
-        ancestry: { template: 'systems/daggerheart/templates/characterCreation/tabs/ancestry.hbs' },
-        community: { template: 'systems/daggerheart/templates/characterCreation/tabs/community.hbs' },
-        traits: { template: 'systems/daggerheart/templates/characterCreation/tabs/traits.hbs' },
-        experience: { template: 'systems/daggerheart/templates/characterCreation/tabs/experience.hbs' },
-        domainCards: { template: 'systems/daggerheart/templates/characterCreation/tabs/domainCards.hbs' },
-        equipment: { template: 'systems/daggerheart/templates/characterCreation/equipment.hbs' },
-        // story: { template: 'systems/daggerheart/templates/characterCreation/story.hbs' },
+        class: { 
+            template: 'systems/daggerheart/templates/characterCreation/tabs/class.hbs',
+            scrollable: ['.scroll-container']
+        },
+        ancestry: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/ancestry.hbs',
+            scrollable: ['.scroll-container']
+        },
+        community: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/community.hbs',
+            scrollable: ['.scroll-container']
+        },
+        traits: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/traits.hbs',
+            scrollable: ['.scroll-container']
+        },
+        experience: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/experience.hbs',
+            scrollable: ['.scroll-container']
+        },
+        domainCards: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/domainCards.hbs',
+            scrollable: ['.scroll-container']
+        },
+        equipment: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/equipment.hbs',
+            scrollable: ['.scroll-container']
+        },
         footer: { template: 'systems/daggerheart/templates/characterCreation/footer.hbs' }
     };
 
@@ -107,7 +165,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.class'
         },
         ancestry: {
-            active: true,
+            active: false,
             cssClass: '',
             group: 'setup',
             id: 'ancestry',
@@ -182,20 +240,10 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         return tabs;
     }
 
-    _attachPartListeners(partId, htmlElement, options) {
-        super._attachPartListeners(partId, htmlElement, options);
-
-        this._dragDrop.forEach(d => d.bind(htmlElement));
-
-        htmlElement.querySelectorAll('.mixed-ancestry-slider').forEach(element => {
-            element.addEventListener('input', this.mixedAncestryToggle.bind(this));
-            element.addEventListener('click', this.mixedAncestryToggle.bind(this));
-        });
-    }
-
     async _prepareContext(_options) {
         this.tabGroups.setup = this.tabGroups.setup ?? 'class';
         const context = await super._prepareContext(_options);
+        context.config = CONFIG.DH;
         await this.setup.initialize();
 
         context.tabs = this._getTabs(this.constructor.TABS);
@@ -226,7 +274,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                     ...trait,
                     key: traitKey,
                     name: game.i18n.localize(abilities[traitKey].label),
-                    options: options
+                    verbs: [...abilities[traitKey].verbs],
+                    options: options,
+                    description: game.i18n.localize(abilities[traitKey].description)
                 };
             })
         };
@@ -240,18 +290,40 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         };
 
         context.community = this.setup.community;
-        context.class = { ...this.setup.class, compendium: 'classes' };
-        context.subclass = { ...this.setup.subclass, compendium: 'subclasses' };
+        context.class = {
+            ...this.setup.class,
+            compendium: 'classes',
+            inventory: await this.setup.class?.system.fetchInventoryChoices(),
+            hopeFeatures: await getFeaturesHTMLData(this.setup.class?.system.hopeFeatures),
+            classFeatures: await getFeaturesHTMLData(this.setup.class?.system.classFeatures)
+        };
+        context.subclass = { 
+            ...this.setup.subclass,
+            compendium: 'subclasses',
+            foundationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.foundationFeatures),
+            specializationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.specializationFeatures),
+            masteryFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.masteryFeatures)
+        };
 
         const allDomainData = CONFIG.DH.DOMAIN.allDomains();
         context.classDomains = context.class.uuid
             ? context.class.system.domains.map(key => game.i18n.localize(allDomainData[key].label))
             : [];
         context.domainCards = this.setup.domainCards;
-        context.totalDomainCards = this.setup.totalDomainCards;
-        context.missingCards = this.setup.totalDomainCards - this.setup.domainCards.length;
+        context.totalDomainCards = this.setup.totalDomainCards; // support adding more
 
         context.visibility = this.setup.visibility;
+
+        context.subclassGroups = this.subclassGroups;
+        context.ancestryGroups = this.ancestryGroups;
+        context.communityGroups = this.communityGroups;
+        context.domainCardGroups = this.domainCardGroups;
+        context.equipmentGroups = this.equipmentGroups;
+        context.selectedTable = this.selectedTable;
+
+        context.mixedFeatures = this.setup.mixedFeatures;
+
+        context.formatLabel = this.formatLabel;
 
         return context;
     }
@@ -261,28 +333,45 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             case 'footer':
                 // todo: replace with a logic to check that the *current* tab is complete
                 context.isLastTab = this.tabGroups.setup === 'equipment';
-                context.nextDisabled = this.setup.visibility === this.TAB_INDICES[this.tabGroups.setup];
+                context.nextDisabled = this.setup.visibility === this.TAB_INDICES[this.tabGroups.setup]
                 break;
-            case 'ancestry':
+            case 'ancestry': {
                 context.mixedAncestry = Boolean(this.setup.mixedAncestry);
+                context.selectedAncestries =
+                    [this.setup.ancestry?.uuid, this.setup.mixedAncestry?.second?.uuid].filter(Boolean);
                 const prepareAncestryData = async ancestry => {
+                    const primaryFeature = await fromUuid(ancestry?.system?.primaryFeature);
+                    const secondaryFeature = await fromUuid(ancestry?.system?.secondaryFeature);
                     return {
                         ...(ancestry ?? {}),
-                        uuid: ancestry?.uuid,
                         compendium: 'ancestries',
-                        primaryFeature: await fromUuid(ancestry?.system?.primaryFeature),
-                        secondaryFeature: await fromUuid(ancestry?.system?.secondaryFeature)
-                    }
+                        primaryFeature,
+                        secondaryFeature
+                    };
+                }
+                context.primaryAncestry = await prepareAncestryData(this.setup.ancestry);
+                context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
+                if (context.primaryAncestry && context.secondaryAncestry) {
+                    context.selections = [context.primaryAncestry, context.secondaryAncestry].map((data, idx) => ({
+                        ancestry: data.ancestry,
+                        ancestryType: idx === 0 ? 'primary' : 'secondary',
+                        features: [data.primaryFeature, data.secondaryFeature].map((feature, idx) => ({
+                            feature,
+                            featureType: idx === 0 ? 'primary' : 'secondary',
+                            selected: this.setup.mixedAncestry?.selected.includes(feature?.uuid)
+                        }))
+                    }));
                 }
                 context.primaryAncestry = await prepareAncestryData(this.setup.ancestry);
                 context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
                 context.ancestryName = this.setup.ancestryName || this.setup.defaultAncestryName;
                 break;
+            }
+            case 'domainCards':
+                context.selectedDomainCards = this.setup.domainCards.map(d => d.uuid);
+                break;
             case 'equipment':
-                const suggestions = await this.getEquipmentSuggestions(
-                    this.equipment.inventory.choiceA,
-                    this.equipment.inventory.choiceB
-                );
+                const suggestions = await this.getEquipmentSuggestions();
                 context.armor = {
                     ...this.equipment.armor,
                     suggestion: {
@@ -327,23 +416,17 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         return context;
     }
 
+    /** 
+     * Calculates what tab we should be allowed to view.
+     * Replace to only requiring class to proceed to traits and on. However we will need an end step check to support that
+     */
     #calculateUpdateVisibility() {
-        switch (this.setup.visibility) {
-            case 7:
-                return 7;
-            case 6:
-                return this.setup.domainCards.length >= this.setup.totalDomainCards ? 7 : 6;
-            case 5:
-                return Object.values(this.setup.experiences).every(x => x.name) ? 6 : 5;
-            case 4:
-                return this.getNrSelectedTrait() === 6 ? 5 : 4;
-            case 3:
-                return this.setup.community?.uuid ? 4 : 3;
-            case 2:
-                return this.setup.ancestry?.uuid ? 3 : 2;
-            case 1:
-                return this.setup.class?.uuid && this.setup.subclass?.uuid ? 2 : 1;
-        }
+        if (Object.values(this.setup.domainCards).every(x => x)) return 7;
+        if (this.getNrSelectedTrait() === 6) return 6; // Experiences are allowed to be blank
+        if (this.setup.community) return 4;
+        if (this.setup.ancestry) return 3;
+        if (this.setup.class && this.setup.subclass) return 2;
+        return 1;
     }
 
     getNrSelectedTrait() {
@@ -360,19 +443,20 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         }, 0);
     }
 
-    async getEquipmentSuggestions(choiceA, choiceB) {
+    async getEquipmentSuggestions() {
         if (!this.setup.class) return { inventory: { take: [] } };
 
+        const { choiceA, choiceB } = this.setup.equipment.inventory;
         const characterGuide = await this.setup.class?.system?.fetchSuggestedGear();
         const inventory = await this.setup.class?.system?.fetchInventoryChoices();
 
         return {
             ...(characterGuide ?? {}),
             inventory: {
-                take: inventory.take?.filter(x => x) ?? [],
+                take: inventory.take?.filter(Boolean) ?? [],
                 choiceA:
                     inventory.choiceA
-                        ?.filter(x => x)
+                        ?.filter(Boolean)
                         .map(x => ({ ...x, uuid: x.uuid, selected: x.uuid === choiceA?.uuid })) ?? [],
                 choiceB:
                     inventory.choiceB
@@ -380,6 +464,133 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                         .map(x => ({ ...x, uuid: x.uuid, selected: x.uuid === choiceB?.uuid })) ?? []
             }
         };
+    }
+    
+    async loadItems() {
+        const browserSettings = game.settings.get(
+            CONFIG.DH.id,
+            CONFIG.DH.SETTINGS.gameSettings.CompendiumBrowserSettings
+        );
+        const promises = game.packs
+            .filter(p => p.metadata?.type === 'Item')
+            .map(pack => pack.getDocuments());
+        Promise.all(promises).then(async result => {
+            this.items = ItemBrowser.sortBy(
+                result.flatMap(r => r).filter(r => !browserSettings.isEntryExcluded.bind(browserSettings)(r)),
+                'name'
+            );
+            const cardTheme =
+                game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.appearance).tooltipCardTheme;
+
+            /* If any noticeable slowdown occurs, consider replacing with enriching description on clicking to expand descriptions */
+            for (const item of this.items) {
+                if (['weapon', 'armor'].includes(item.type)) {
+                    item.system.enrichedTags = await foundry.applications.handlebars.renderTemplate(
+                        'systems/daggerheart/templates/ui/itemBrowser/item-tags.hbs',
+                        { item: item.system }
+                    );
+                }
+            }
+
+            if (this.presets?.filter) {
+                Object.entries(this.presets.filter).forEach(([k, v]) => {
+                    const filter = this.fieldFilter.find(c => c.name === k);
+                    if (filter) filter.value = v.value;
+                });
+            }
+
+            const subclassGroups = [];
+
+            for (const item of this.items.filter(item => item.system?.linkedClass)) {
+                const linkedClass = await foundry.utils.fromUuid(item.system.linkedClass);
+
+                if (
+                    subclassGroups.some(classItem => classItem.uuid === item.system.linkedClass)
+                ) {} else {
+                    if (linkedClass) {
+                        subclassGroups.push({
+                            label: linkedClass.name.toLowerCase(),
+                            uuid: linkedClass.uuid,
+                            items: this.items.filter(item => item.system?.linkedClass === linkedClass.uuid)
+                        })
+                    }
+                }
+            }
+
+            const ancestryGroups = {
+                label: game.i18n.localize('DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.ancestry'),
+                items: []
+            };
+            for (const item of this.items.filter(item => item.type == 'ancestry')) {
+                item.embedCard = Array.from(await item.system.toEmbed({ theme: cardTheme })).map(el => el.outerHTML).join('');
+                ancestryGroups.items.push(item)
+            }
+
+            const communityGroups = {
+                label: game.i18n.localize('DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.community'),
+                items: []
+            };
+            for (const item of this.items.filter(item => item.type == 'community')) {
+                item.embedCard = Array.from(await item.system.toEmbed({ theme: cardTheme })).map(el => el.outerHTML).join('');
+                communityGroups.items.push(item)
+            }
+
+            const domainCardGroups = {
+                label: game.i18n.localize('DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.domainCards'),
+                items: []
+            };
+            for (const item of this.items.filter(item => item.type == 'domainCard')) {
+                item.embedCard = Array.from(await item.system.toEmbed({ theme: cardTheme })).map(el => el.outerHTML).join('');
+                domainCardGroups.items.push(item)
+            }
+
+            const equipmentGroups = {
+                primaryWeapon: {
+                    label: game.i18n.localize('DAGGERHEART.ITEMS.Class.guide.suggestedPrimaryWeaponTitle'),
+                    items: [],
+                    columns: CONFIG.DH.ITEMBROWSER.typeConfig.weapons.columns
+                },
+                secondaryWeapon: {
+                    label: game.i18n.localize('DAGGERHEART.ITEMS.Class.guide.suggestedSecondaryWeaponTitle'),
+                    items: [],
+                    columns: CONFIG.DH.ITEMBROWSER.typeConfig.weapons.columns
+                },
+                armor: {
+                    label: game.i18n.localize('DAGGERHEART.ITEMS.Class.guide.suggestedArmorTitle'),
+                    items: [],
+                    columns: CONFIG.DH.ITEMBROWSER.typeConfig.armors.columns
+                },
+                selectedTable: 'primaryWeapon'
+            }
+
+            for (const item of this.items.filter(item => item.type == 'weapon' && item.system.tier === 1)) {
+                if (item.system.secondary) {
+                    equipmentGroups.secondaryWeapon.items.push(item)
+                } else {
+                    equipmentGroups.primaryWeapon.items.push(item)
+                }
+            }
+            for (const item of this.items.filter(item => item.type == 'armor' && item.system.tier === 1)) {
+                equipmentGroups.armor.items.push(item)
+            }
+
+            subclassGroups.sort((a, b) => a.label.localeCompare(b.label))
+
+            this.subclassGroups = subclassGroups;
+            this.ancestryGroups = ancestryGroups;
+            this.communityGroups = communityGroups;
+            this.domainCardGroups = domainCardGroups;
+            this.equipmentGroups = equipmentGroups;
+            this.selectedTable = equipmentGroups[equipmentGroups.selectedTable];
+            this.render();
+        });
+    }
+
+    formatLabel(item, field) {
+        const property = foundry.utils.getProperty(item, field.key);
+        if (Array.isArray(property)) property.join(', ');
+        if (typeof field.format !== 'function') return property ?? '-';
+        return _loc(field.format(property));
     }
 
     async save() {
@@ -393,69 +604,60 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     /*  Event Handlers                              */
     /* -------------------------------------------- */
 
+    async _preRender(context, options) {
+        await super._preRender(context, options);
+        if (options.isFirstRender) this.loadItems();
+    }
+
     /** @this {DhCharacterCreation} */
     static async updateForm(event, _, formData) {
         this.setup = foundry.utils.mergeObject(this.setup, formData.object);
         if (this.setup.ancestryName === this.setup.defaultAncestryName) {
             this.setup.ancestryName = null;
         }
-
-        this.setup.visibility = this.#calculateUpdateVisibility();
         this.save();
     }
 
-    mixedAncestryToggle(event) {
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onMixedAncestryToggle(event) {
         event.preventDefault();
         event.stopPropagation();
-        this.setup.mixedAncestry = this.setup.mixedAncestry ? null : {};
+        if (this.setup.mixedAncestry) {
+            this.setup.mixedAncestry = null;
+        } else {
+            this.setup.mixedAncestry = {
+                second: { uuid: null },
+                selected: []
+            };
+        }
         this.save();
     }
 
-    _createDragDropHandlers() {
-        return this.options.dragDrop.map(d => {
-            d.callbacks = {
-                dragstart: this._onDragStart.bind(this),
-                drop: this._onDrop.bind(this)
-            };
-            return new foundry.applications.ux.DragDrop.implementation(d);
-        });
-    }
+    /**
+     * Used for multiclass selection
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onSelectAncestryFeature(event, target) {
+        event.preventDefault();
+        event.stopPropagation();
 
-    static async viewCompendium(event, target) {
-        const type = target.dataset.compendium ?? target.dataset.type,
-            equipment = ['armor', 'weapon'];
+        const uuid = target.dataset.uuid;
+        const featureType = target.dataset.featureType;
+        const ancestryType = target.dataset.ancestryType;
+        const selected = await foundry.utils.fromUuid(uuid);
 
-        const presets = {
-            folder: equipment.includes(type) ? `equipments.folders.${type}s` : type,
-            render: {
-                noFolder: true
-            }
-        };
+        const otherAncestryType = ancestryType === 'primary' ? 'secondary' : 'primary';
+        const otherFeatureType = featureType === 'primary' ? 'secondary' : 'primary';
+        const otherAncestry = otherAncestryType === 'primary' ? this.setup.ancestry : this.setup.mixedAncestry.second;
+        const otherSelected = await fromUuid(otherAncestry.system[`${otherFeatureType}Feature`]);
 
-        if (type === 'domains')
-            presets.filter = {
-                'level.max': { key: 'level.max', value: 1 },
-                'system.domain': { key: 'system.domain', value: this.setup.class?.system.domains ?? null }
-            };
+        this.setup.mixedAncestry.selected = [selected.uuid, otherSelected.uuid];
 
-        if (type === 'subclasses') {
-            const classItem = this.setup.class;
-            presets.filter = {
-                'system.linkedClass': { key: 'system.linkedClass', value: classItem?.sourceUuid }
-            };
-        }
-
-        if (equipment.includes(type))
-            presets.filter = {
-                'system.tier': { key: 'system.tier', value: 1 },
-                type: { key: 'type', value: type }
-            };
-
-        ui.compendiumBrowser.open(presets);
-    }
-
-    static async viewItem(_, target) {
-        (await foundry.utils.fromUuid(target.dataset.uuid)).sheet.render(true);
+        this.save();
     }
 
     /**
@@ -471,7 +673,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             return acc;
         }, {});
 
-        this.setup.visibility = this.#calculateUpdateVisibility();
         this.save();
     }
 
@@ -480,7 +681,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
      * @this {DhCharacterCreation}
      */
     static async #onEquipmentChoice(_, target) {
-        this.equipment.inventory[target.dataset.path] = await foundry.utils.fromUuid(target.dataset.uuid);
+        this.setup.equipment.inventory[target.dataset.path] = await foundry.utils.fromUuid(target.dataset.uuid);
         this.save();
     }
 
@@ -489,10 +690,12 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
      * @this {DhCharacterCreation}
      */
     static #onSetupGoNext() {
-        const tabKeys = Object.keys(this.TAB_INDICES);
-        const currentTabIdx = tabKeys.indexOf(this.tabGroups.setup);
-        const nextTab = tabKeys[currentTabIdx + 1];
-        if (nextTab) this.tabGroups.setup = nextTab;
+        const currentTabIdx = this.TAB_INDICES[this.tabGroups.setup];
+        const nextTab = Object.entries(this.TAB_INDICES).find(([id, idx]) => idx === currentTabIdx + 1)?.[0];
+        if (nextTab) {
+            this.tabGroups.setup = nextTab;
+        }
+
         this.render();
     }
 
@@ -528,7 +731,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
         // Add the class first. All other items validate it during pre creation
         await this.character.createEmbeddedDocuments('Item', [createEmbeddedItemData(this.setup.class)]);
-
+        
         const newItems = [
             createEmbeddedItemData(await setup.createAncestryItem()),
             createEmbeddedItemData(setup.community),
@@ -575,101 +778,133 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         this.close();
     }
 
-    async _onDragStart(event) {
-        const target = event.currentTarget;
-        event.dataTransfer.setData('text/plain', JSON.stringify(target.dataset));
-    }
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onSelectItem(_, target) {
+        const type = target.dataset.type
+        
+        switch (type) {
+            case 'subclass':
+                const subclass = await foundry.utils.fromUuid(target.dataset.uuid);
+                const classItem = await foundry.utils.fromUuid(subclass.system?.linkedClass);
+                this.setup.class = classItem;
+                this.setup.subclass = subclass;
+                break;
 
-    async _onDrop(event) {
-        const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
-        const item = await foundry.utils.fromUuid(data.uuid);
-        if (item.type === 'ancestry' && event.target.closest('.primary-ancestry-card')) {
-            this.setup.ancestry = item;
-        } else if (item.type === 'ancestry' && event.target.closest('.secondary-ancestry-card')) {
-            this.setup.mixedAncestry.second = item;
-        } else if (item.type === 'community' && event.target.closest('.community-card')) {
-            this.setup.community = item;
-        } else if (item.type === 'class' && event.target.closest('.class-card')) {
-            this.setup.class = item;
-            this.setup.subclass = null;
-            this.setup.domainCards = [];
-        } else if (item.type === 'subclass' && event.target.closest('.subclass-card')) {
-            const classSubclasses = await this.setup.class.system.fetchSubclasses();
-            if (classSubclasses.every(subclass => subclass.uuid !== item.uuid)) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.subclassNotInClass'));
-                return;
-            }
+            case 'ancestry':
+                const ancestry = await foundry.utils.fromUuid(target.dataset.uuid);
+                if (
+                    this.setup.ancestry &&
+                    this.setup.mixedAncestry &&
+                    (ancestry.uuid !== this.setup.ancestry?.uuid)
+                ) {
+                    this.setup.mixedAncestry = {
+                        second: ancestry,
+                        selected: [this.setup.ancestry.system.primaryFeature, ancestry.system.secondaryFeature]
+                    }
+                } else {
+                    this.setup.ancestry = ancestry;
+                }
+                break;
 
-            this.setup.subclass = item;
-        } else if (item.type === 'domainCard' && event.target.closest('.domain-card')) {
-            if (!this.setup.class.uuid) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.missingClass'));
-                return;
-            }
+            case 'community':
+                const community = await foundry.utils.fromUuid(target.dataset.uuid);
+                this.setup.community = community;
+                break;
 
-            if (!this.setup.class.system.domains.includes(item.system.domain)) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.wrongDomain'));
-                return;
-            }
+            case 'domainCard':
+                const card = await foundry.utils.fromUuid(target.dataset.uuid);
+                const selected = this.setup.domainCards.map(c => c.uuid);
+                if (card && !selected.includes(card.uuid)) {
+                    this.setup.domainCards.push(card);
+                } else {
+                    this.setup.domainCards = this.setup.domainCards.filter(d => d.uuid !== card?.uuid);
+                }
+                break;
 
-            if (item.system.level > 1) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.cardTooHighLevel'));
-                return;
-            }
+            case 'weapon':
+                const weapon = await foundry.utils.fromUuid(target.dataset.itemUuid);
 
-            if (this.setup.domainCards.some(card => card.uuid === item.uuid)) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.duplicateCard'));
-                return;
-            }
+                if (weapon.system.secondary) {
+                    if (this.equipment.primaryWeapon?.system?.burden === burden.twoHanded.value) return ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.primaryIsTwoHanded'));
+                    this.equipment.secondaryWeapon = weapon;
+                } else {
+                    this.equipment.primaryWeapon = weapon;
+                }
+                break;
 
-            const idx = event.target.closest('.domain-card').dataset.card;
-            this.setup.domainCards[idx ?? Math.max(0, this.setup.domainCards.length)] = item;
-            this.setup.domainCards = this.setup.domainCards.filter(Boolean);
-        } else if (item.type === 'armor' && event.target.closest('.armor-card')) {
-            if (item.system.tier > 1) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.itemTooHighTier'));
-                return;
-            }
-
-            this.equipment.armor = item;
-        } else if (item.type === 'weapon' && event.target.closest('.primary-weapon-card')) {
-            if (item.system.secondary) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.notPrimary'));
-                return;
-            }
-
-            if (item.system.tier > 1) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.itemTooHighTier'));
-                return;
-            }
-
-            if (item.system.burden === CONFIG.DH.GENERAL.burden.twoHanded.value) {
-                this.equipment.secondaryWeapon = {};
-            }
-
-            this.equipment.primaryWeapon = item;
-        } else if (item.type === 'weapon' && event.target.closest('.secondary-weapon-card')) {
-            if (this.equipment.primaryWeapon?.system?.burden === burden.twoHanded.value) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.primaryIsTwoHanded'));
-                return;
-            }
-
-            if (!item.system.secondary) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.notSecondary'));
-                return;
-            }
-
-            if (item.system.tier > 1) {
-                ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.itemTooHighTier'));
-                return;
-            }
-
-            this.equipment.secondaryWeapon = item;
-        } else {
-            return;
+            case 'armor':
+                const armor = await foundry.utils.fromUuid(target.dataset.itemUuid);
+                this.equipment.armor = armor;
+                break;
         }
 
-        this.setup.visibility = this.#calculateUpdateVisibility();
+        this.save();
+    }
+
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onApplySuggestedEquips(_, target) {
+        const suggestions = await this.getEquipmentSuggestions();
+        this.equipment.primaryWeapon = suggestions.primaryWeapon
+        this.equipment.secondaryWeapon = suggestions.secondaryWeapon
+        this.equipment.armor = suggestions.armor
+        this.save();
+    }
+
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onRemoveSelectedItem(_, target) {
+        const type = target.dataset.type;
+        const itemType = target.dataset.itemType;
+        const indexID = target.dataset.id;
+
+        switch (itemType) {
+            case 'armor':
+                if (type === 'primaryWeapon') {
+                    this.equipment.primaryWeapon = {}
+                } else if (type === 'secondaryWeapon') {
+                    this.equipment.secondaryWeapon = {}
+                } else {
+                    this.equipment.armor = {}
+                }
+                break;
+        
+            case 'ancestry':
+                if (type === 'primaryAncestry') {
+                    this.setup.ancestry = { uuid: null }
+                } else if (type === 'secondaryAncestry') {
+                    this.setup.mixedAncestry.second = { uuid: null };
+                    this.setup.mixedAncestry.selected = [];
+                }
+                break;
+            
+            case 'domainCard':
+                this.setup.domainCards[indexID] = {}
+                break;
+
+            case 'community': {
+                this.setup.community = {};
+            }
+        }
+
+        this.save();
+    }
+
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onSelectTable(_, target) {
+        const table = target.dataset.table;
+        this.equipmentGroups.selectedTable = table;
+        this.selectedTable = this.equipmentGroups[table];
         this.save();
     }
 }
