@@ -1,0 +1,81 @@
+.daggerheart.dh-style.dialog.character-creation {
+    .main-selections-container {
+        .hope-feature,
+        .class-feature {
+            .description {
+                .typography();
+            }
+        }
+        
+        .class-info {
+            .domains {
+                .domains-list {
+                    display: flex;
+                    gap: 10px;
+                    
+                    .domain-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 5px 10px;
+                        border-radius: 3px;
+                        color: light-dark(@dark, @beige);
+                        background: light-dark(@dark-15, @beige-15);
+                        border: 1px solid light-dark(@dark, @beige);
+
+                        img {
+                            width: 20px;
+                            height: 20px;
+                            object-fit: cover;
+                            filter: @golden-filter;
+
+                        }
+                    }
+                }
+            }
+
+            .class-items {
+                .class-item-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 30px;
+                    margin-left: 10px;
+
+                    .class-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+
+                        img {
+                            width: 1.75rem;
+                            height: 1.75rem;
+                            border-radius: 3px;
+                            object-fit: cover;
+                        }
+                    }
+                }
+            }
+        }
+
+        .subclass-info {
+            .sublcass-img {
+                width: 100%;
+                min-height: 120px;
+                max-height: 400px;
+                border-radius: 3px;
+                object-fit: cover;
+            }
+
+            .description {
+                text-align: center;
+                font-family: @font-subtitle;
+                font-weight: bold;
+                font-size: 18px;
+                background: light-dark(@chat-blue-bg, @golden-bg);
+                padding: 10px 5px;
+                border-radius: 3px;
+                border: 1px solid light-dark(@dark-blue-40, @golden-40);
+            }
+        }
+    }
+}
