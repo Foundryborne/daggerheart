@@ -538,6 +538,8 @@ export function getIconVisibleActiveEffects(effects) {
 }
 
 export async function getFeaturesHTMLData(features) {
+    if (!features) return [];
+
     const result = [];
     for (const feature of features) {
         if (!feature) continue;
