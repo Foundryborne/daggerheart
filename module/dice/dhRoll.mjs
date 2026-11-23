@@ -383,14 +383,6 @@ export default class DHRoll extends BaseRoll {
         return {};
     }
 
-    /** 
-     * Returns the change keys associated with this roll class.
-     * @returns {string[]} 
-     */
-    getActionChangeKeys() {
-        return [];
-    }
-
     /** @inheritdoc */
     __prepareData(data) {
         // Ensure certain data exists to prevent errors

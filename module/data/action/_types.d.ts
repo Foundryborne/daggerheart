@@ -84,6 +84,15 @@ export interface MoveFlags {
     mute: boolean;
 }
 
+export interface MoveBonusEffect {
+    id: string;
+    name: string;
+    description: string;
+    changes: unknown;
+    origEffect: unknown;
+    selected: boolean;
+}
+
 export interface MoveCost {
     key: string; 
     scale: number; 
