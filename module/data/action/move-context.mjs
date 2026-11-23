@@ -200,6 +200,29 @@ export class MoveContext {
             this.damageEffects = this.#mergeBonusEffects(this.damageEffects, extracted);
         }
 
+
+        // The config is overriden for damage/healing. This needs to be refactored to be able to extract for all phases
+        // Get new bonus effects but preserve existing references and selected status (in case of double re-init)
+        if (this.roll) {
+            this.roll.modifiers = foundry.utils.deepClone(this.roll.baseModifiers) ?? [];
+            this.roll.modifiers.push(...this.#extractModifiers({ bonusEffects: this.bonusEffects, path: 'system.bonuses.roll', rollData }));
+            const actorExperiences = rollData.experiences;
+            for (const m of this.experiences?.filter(m => !!actorExperiences[m]) ?? []) {
+                this.roll.modifiers.push({
+                    label: actorExperiences[m].name,
+                    value: actorExperiences[m].value
+                });
+            }
+        }
+
+        if (this.damageFormula) {
+            const type = this.hasHealing ? 'healing' : 'damage';
+            this.damageFormula.modifiers = [];            
+            // todo: how did temporary modifiers work?
+            const extractedModifiers = this.#extractModifiers({ bonusEffects: this.damageEffects, path: `system.bonuses.${type}`, rollData });
+            this.damageFormula.modifiers.push(...extractedModifiers);
+        }
+
         this.guaranteedCritical = this.actor?.appliedEffects.reduce((a, c) => {
             const change = c.system.changes.find(ch => ch.key === 'system.rules.roll.guaranteedCritical');
             if (change) a = true;
@@ -439,6 +462,37 @@ export class MoveContext {
                 return acc;
             }, {})
         );
+    }
+
+    /**
+     * Grabs all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
+     * that match a given change.key partial path.
+     * @param {string} path The full or partial effect.change key 
+     * @returns {[{ label: string, value: any} ]}
+     */
+    #extractModifiers({ bonusEffects, path, rollData }) {
+        const modifiers = [];
+        for (const effect of Object.values(bonusEffects)) {
+            if (!effect.selected) continue;
+            for (const change of effect.changes) {
+                if (!change.key?.includes(path)) continue;
+                
+                // TODO: We should handle override and all other modes. It'll have to be done in a different way
+                // as we cannot just go through each change and sum them up. We'll have to get the total value with
+                // overrides and everything considered.
+                if (!['add', 'subtract'].includes(change.type)) continue;
+
+                const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
+                    rollData,
+                    change,
+                    effect.origEffect
+                );
+                const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
+                modifiers.push({ label: effect.name, value: typedValue });
+            }
+        }
+
+        return modifiers;
     }
 
     /** Internal helper to merge new effects into old effects, removing/adding what exists, while maintaining references */
