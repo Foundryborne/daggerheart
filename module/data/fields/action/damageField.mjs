@@ -50,7 +50,6 @@ export default class DamageField extends fields.SchemaField {
             damageFormula,
             resourceFormulas
         });
-        damageConfig.isCritical = Boolean(config.evaluated?.isCritical);
 
         if (DamageField.getAutomation() === CONFIG.DH.SETTINGS.actionAutomationChoices.always.id)
             damageConfig.dialog.configure = false;

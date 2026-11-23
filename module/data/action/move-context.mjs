@@ -201,11 +201,10 @@ export class MoveContext {
         }
 
 
-        // The config is overriden for damage/healing. This needs to be refactored to be able to extract for all phases
-        // Get new bonus effects but preserve existing references and selected status (in case of double re-init)
+        // Extract Roll and damage modifiers
         if (this.roll) {
             this.roll.modifiers = foundry.utils.deepClone(this.roll.baseModifiers) ?? [];
-            this.roll.modifiers.push(...this.#extractModifiers({ bonusEffects: this.bonusEffects, path: 'system.bonuses.roll', rollData }));
+            this.roll.modifiers.push(...this.#extractModifiers('roll', { rollData }));
             const actorExperiences = rollData.experiences;
             for (const m of this.experiences?.filter(m => !!actorExperiences[m]) ?? []) {
                 this.roll.modifiers.push({
@@ -214,13 +213,9 @@ export class MoveContext {
                 });
             }
         }
-
         if (this.damageFormula) {
             const type = this.hasHealing ? 'healing' : 'damage';
-            this.damageFormula.modifiers = [];            
-            // todo: how did temporary modifiers work?
-            const extractedModifiers = this.#extractModifiers({ bonusEffects: this.damageEffects, path: `system.bonuses.${type}`, rollData });
-            this.damageFormula.modifiers.push(...extractedModifiers);
+            this.damageFormula.modifiers = this.#extractModifiers(type, { rollData });
         }
 
         this.guaranteedCritical = this.actor?.appliedEffects.reduce((a, c) => {
@@ -443,17 +438,17 @@ export class MoveContext {
                 if (!(effect instanceof ActiveEffect)) return acc;
 
                 const conditionalsPassed = rollData && effect.system?.testConditionals?.(rollData, { phase: 'roll' });
+                if (!conditionalsPassed) return acc;
 
                 // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
-                if (
-                    conditionalsPassed && 
-                    (effect.system.changes ?? []).some(x => changeKeys.some(key => x.key?.includes(key)))
-                ) {
+                const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.affects === type);
+                if (effect.system.changes?.some(x => changeKeys.some(key => x.key?.includes(key))) || bonuses?.length) {
                     acc[effect.id] = {
                         id: effect.id,
                         name: effect.name,
                         description: effect.description,
                         changes: effect.system.changes,
+                        bonuses,
                         origEffect: effect,
                         selected: !effect.disabled
                     };
@@ -467,10 +462,12 @@ export class MoveContext {
     /**
      * Grabs all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
      * that match a given change.key partial path.
-     * @param {string} path The full or partial effect.change key 
+     * @param {"roll" | "damage" | "healing"} type 
      * @returns {[{ label: string, value: any} ]}
      */
-    #extractModifiers({ bonusEffects, path, rollData }) {
+    #extractModifiers(type, { rollData } = {}) {
+        const bonusEffects = type === 'roll' ? this.bonusEffects : this.damageEffects;
+        const path = `system.bonuses.${type}`
         const modifiers = [];
         for (const effect of Object.values(bonusEffects)) {
             if (!effect.selected) continue;
@@ -489,6 +486,11 @@ export class MoveContext {
                 );
                 const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
                 modifiers.push({ label: effect.name, value: typedValue });
+            }
+            for (const bonus of effect.bonuses) {
+                const adjustments = rollData.rules?.bonusAdjustments?.[bonus.identifier] ?? [];
+                const formula = bonus.getFormula({ adjustments, rollData });
+                modifiers.push({ label: effect.name, value: formula, damageType: bonus.damageType })
             }
         }
 
