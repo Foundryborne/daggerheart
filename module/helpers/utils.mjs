@@ -901,7 +901,7 @@ export function createShallowProxy(obj) {
             return key in overrides || key in target;
         },
         getOwnPropertyDescriptor(target, p) {
-            return Reflect.getOwnPropertyDescriptor(target, p) ?? Reflect.getOwnPropertyDescriptor(overrides, p);
+            return Reflect.getOwnPropertyDescriptor(overrides, p) ?? Reflect.getOwnPropertyDescriptor(target, p);
         },
         ownKeys(target) {
             const baseKeys = Reflect.ownKeys(target);
