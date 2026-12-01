@@ -1,5 +1,5 @@
 import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
-import { omit } from '../../helpers/functional.mjs';
+import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
@@ -128,12 +128,6 @@ export class MoveContext {
         }, data.flags ?? {});
     }
 
-    /** @deprecated */
-    get data() {
-        foundry.utils.logCompatibilityWarning('MoveContext#data is deprecated. Use MoveContext#getRollData() instead', { since: '2.12.8' })
-        return this.getRollData();
-    }
-
     /**
      * @returns {typeof CONFIG.Dice.daggerheart[keyof typeof CONFIG.Dice.daggerheart]}
      */
@@ -153,6 +147,10 @@ export class MoveContext {
         data.scale = this.costs?.length // Right now only return the first scalable cost.
             ? (this.costs.find(c => c.scalable)?.total ?? 1)
             : 1;
+        data.toJSON = () => {
+            // In case anyone tries to serialize this roll data, keep to a very minimal set of things
+            return pick(this.data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold'])
+        }
 
         return data;
     }

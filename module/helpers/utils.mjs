@@ -877,6 +877,12 @@ export function createShallowProxy(obj) {
     if (obj._isShallowProxy) return obj;
 
     const overrides = {};
+
+    // override any wrapped data models to return non-source data instead of source data
+    if (typeof obj.toObject === 'function' && obj.toJSON) {
+        overrides.toJSON = undefined;
+    }
+
     return new Proxy(obj, {
         get(target, prop, receiver) {
             if (prop === '_isShallowProxy') return true;
@@ -893,6 +899,14 @@ export function createShallowProxy(obj) {
         },
         has(target, key) {
             return key in overrides || key in target;
+        },
+        getOwnPropertyDescriptor(target, p) {
+            return Reflect.getOwnPropertyDescriptor(target, p) ?? Reflect.getOwnPropertyDescriptor(overrides, p);
+        },
+        ownKeys(target) {
+            const baseKeys = Reflect.ownKeys(target);
+            const bonusKeys = Object.keys(overrides);
+            return [...new Set([...baseKeys, ...bonusKeys])];
         }
     });
 }
