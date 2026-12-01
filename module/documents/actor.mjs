@@ -935,6 +935,10 @@ export default class DhActor extends Actor {
                 key: CONFIG.DH.GENERAL.healingTypes.hitPoints.id
             };
             if (this.type === 'character' && !isDirect && hpDamage.value > 0 && this.#canReduceDamage(hpDamage.value, hpDamage.damageTypes)) {
+                if (this.owner.id !== game.user.id) {  
+                    ui.notifications.info(_loc('DAGGERHEART.UI.Notifications.damageReductionDialogOpened', { user: this.owner.name }));
+                }
+
                 const armorSlotResult = await this.owner.query(
                     'armorSlot',
                     {
