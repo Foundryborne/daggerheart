@@ -18,24 +18,24 @@ export default class EffectsField extends fields.ArrayField {
     /**
      * Apply Effects Action Workflow part.
      * Must be called within Action context or similar.
-     * @param {object} config                    Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
+     * @param {object} context                    Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
      * @param {object[]} [targets=null]     Array of targets to override pre-selected ones.
      * @param {boolean} [force=false]       If the method should be executed outside of Action workflow, for ChatMessage button for example.
      */
-    static async execute(config, targets = null, force = false) {
-        if (!config.hasEffect) return;
-        let message = config.message ?? ui.chat.collection.get(config.parent?._id);
-        if (!message && !config.skips.createMessage) {
+    static async execute(context, targets = null, force = false) {
+        if (!context.hasEffect) return;
+        let message = context.message ?? ui.chat.collection.get(context.parent?._id);
+        if (!message && !context.skips.createMessage) {
             const roll = new CONFIG.Dice.daggerheart.DHRoll('');
             roll._evaluated = true;
             // TODO: Find a better solution instead of simulating an empty roll and muting the roll sound
-            config.flags.mute = true;
-            message = config.message = await CONFIG.Dice.daggerheart.DHRoll.toMessage(roll, config);
-            config.flags.actionChatMessageHandled = true;
+            context.flags.mute = true;
+            message = context.message = await roll.toMessage({ context });
+            context.flags.actionChatMessageHandled = true;
         }
         if (EffectsField.getAutomation() || force) {
-            targets ??= 
-                (config.targets ?? message.system?.targets ?? []).filter(t => !config.hasRoll || t.hitResult?.success);
+            targets ??= (context.targets ?? message.system?.targets ?? [])
+                .filter(t => !context.hasRoll || t.hitResult?.success);
             EffectsField.applyEffects.call(this, targets);
         }
     }

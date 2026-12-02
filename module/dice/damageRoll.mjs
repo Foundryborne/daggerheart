@@ -94,7 +94,7 @@ export default class DamageRoll extends DHRoll {
             await triggerChatRollFx([roll]);
         } else if (!config.source?.message) {
             config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            config.message = await this.toMessage(roll, config);
+            config.message = await roll.toMessage({ config });
         }
 
         if (config.source?.message) {
@@ -138,5 +138,16 @@ export default class DamageRoll extends DHRoll {
         if (!damageBonus) return [];
 
         return [{ label: _loc('DAGGERHEART.GENERAL.damageModifier'), value: damageBonus }];
+    }
+
+    /** @inheritdoc */
+    async toMessage(messageData = {}, options) {
+        messageData.context = await game.system.api.data.actions.MoveContext.build(messageData.context ?? {
+            damageFormula: {},
+            damage: {
+                main: this
+            }
+        });
+        return super.toMessage(messageData, options);
     }
 }
