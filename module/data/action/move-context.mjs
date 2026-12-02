@@ -175,7 +175,7 @@ export class MoveContext {
      */
     async initialize() {
         const rollData = this.getRollData();
-        const applicableEffects = this.actor.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true });
+        const applicableEffects = this.actor?.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true }) ?? [];
         this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
             const conditionalPassed = effect.system.testConditionals(rollData, { 
                 phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id 
