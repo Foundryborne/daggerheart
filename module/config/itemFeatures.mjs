@@ -2120,12 +2120,12 @@ export const createWeaponFeatures = () => ({
                         {
                             key: 'system.damageThresholds.major',
                             type: 'add',
-                            value: '1 + @system.tier'
+                            value: '1 + ITEM.@system.tier'
                         },
                         {
                             key: 'system.damageThresholds.severe',
                             type: 'add',
-                            value: '1 + @system.tier'
+                            value: '1 + ITEM.@system.tier'
                         }
                     ]
                 }
