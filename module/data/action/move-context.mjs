@@ -57,7 +57,9 @@ export class MoveContext {
             triggers: false,
             createMessage: false,
             updateCountdowns: false,
-            reaction: false
+            reaction: false,
+            bonusEffects: Boolean(data.bonusEffects),
+            damageEffects: Boolean(data.damageEffects)
         }, data.skips ?? {});
         this.damageOptions = data.damageOptions ?? {};
 
@@ -187,11 +189,15 @@ export class MoveContext {
         }, []);
 
         // Acquire bonus effects for the main roll and damage, so that we can start getting modifiers
-        // todo: support bonus effects defined in user supplied data that aren't in effects
-        const damageVariant = this.hasHealing ? 'healing' : this.hasDamage ? 'damage' : null;
-        this.bonusEffects = this.#mergeBonusEffects(this.bonusEffects, this.roll ? this.#extractEffects('roll', { rollData }) : {});
-        this.damageEffects = this.#mergeBonusEffects(
-            this.damageEffects, damageVariant ? this.#extractEffects(damageVariant, { rollData }) : {});
+        if (!this.skips.bonusEffects) {
+            const extracted = this.roll ? this.#extractEffects('roll', { rollData }) : {};
+            this.bonusEffects = this.#mergeBonusEffects(this.bonusEffects, extracted);
+        }
+        if (!this.skips.damageEffects) {
+            const damageVariant = this.hasHealing ? 'healing' : this.hasDamage ? 'damage' : null;
+            const extracted = damageVariant ? this.#extractEffects(damageVariant, { rollData }) : {};
+            this.damageEffects = this.#mergeBonusEffects(this.damageEffects, extracted);
+        }
 
         this.guaranteedCritical = this.actor?.appliedEffects.reduce((a, c) => {
             const change = c.system.changes.find(ch => ch.key === 'system.rules.roll.guaranteedCritical');
