@@ -122,7 +122,9 @@
 
                 <div class="levelup-card-selection subclass-cards">
                     {{#each this.subclassCards}}
+                        <span data-tooltip="{{concat "#item#" this.uuid}}" data-rank="{{this.subclassRank}}">
                         {{> "systems/daggerheart/templates/levelup/parts/selectable-card-preview.hbs" img=this.img header=this.featureLabel name=this.name path=this.path selected=this.selected uuid=this.uuid isMulticlass=this.isMulticlass featureState=this.featureState disabled=this.disabled }}
+                        </span>
                     {{/each}}
                 </div>
             </div>

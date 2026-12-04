@@ -125,18 +125,11 @@ export default class DhCharacterLevelUp extends LevelUpBase {
 
                 context.subclassCards = [];
                 if (advancementChoices.subclass?.length > 0) {
-                    const featureStateIncrease = Object.values(this.levelup.levels).reduce((acc, level) => {
-                        acc += Object.values(level.choices).filter(choice => {
-                            return Object.values(choice).every(checkbox => checkbox.type === 'subclass');
-                        }).length;
-                        return acc;
-                    }, 0);
-
                     for (const subclass of possibleSubclasses) {
                         const choice =
                             advancementChoices.subclass.find(x => x.data[0] === subclass.uuid) ??
                             advancementChoices.subclass.find(x => x.data.length === 0);
-                        const featureState = subclass.system.featureState + featureStateIncrease;
+                        const featureState = 1 + this.levelup.classUpgradeChoices.subclasses.length;
                         const data = await foundry.utils.fromUuid(subclass.uuid);
                         context.subclassCards.push({
                             ...data.toObject(),
@@ -144,6 +137,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                             uuid: data.uuid,
                             selected: subclassSelections.includes(subclass.uuid),
                             featureState: featureState,
+                            subclassRank: featureState === 3 ? 'mastery' : featureState === 2 ? 'specialization' : 'foundation',
                             featureLabel: game.i18n.localize(subclassFeatureLabels[featureState]),
                             isMulticlass: subclass.system.isMulticlass ? 'true' : 'false'
                         });
