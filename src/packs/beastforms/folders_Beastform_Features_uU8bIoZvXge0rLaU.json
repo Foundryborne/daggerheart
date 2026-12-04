@@ -7,6 +7,10 @@
   "_id": "uU8bIoZvXge0rLaU",
   "description": "",
   "sort": 0,
-  "flags": {},
+  "flags": {
+    "daggerheart": {
+      "defaultEntity": "feature"
+    }
+  },
   "_key": "!folders!uU8bIoZvXge0rLaU"
 }
