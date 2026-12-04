@@ -127,10 +127,6 @@ export default class D20Roll extends DHRoll {
         } else if (config.roll.difficulty) data.success = roll.isCritical || roll.total >= config.roll.difficulty;
     }
 
-    resetFormula() {
-        return (this._formula = this.constructor.getFormula(this.terms));
-    }
-
     async evaluate(options) {
         const result = await super.evaluate(options);
 

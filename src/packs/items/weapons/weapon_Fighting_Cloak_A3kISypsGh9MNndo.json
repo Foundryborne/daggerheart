@@ -132,13 +132,13 @@
           {
             "key": "system.damageThresholds.major",
             "type": "add",
-            "value": "1 + @system.tier",
+            "value": "1 + @item.tier",
             "phase": "initial"
           },
           {
             "key": "system.damageThresholds.severe",
             "type": "add",
-            "value": "1 + @system.tier",
+            "value": "1 + @item.tier",
             "phase": "initial"
           }
         ],

@@ -183,7 +183,9 @@
         margin: 0.5rem 0;
     }
 
-    .item-description-inner-container {
+    .item-description-inner-container,
+    .features .feature,
+    &.features .feature {
         > p:first-of-type {
             display: inline;
         }
@@ -238,7 +240,7 @@
         }
     }
     
-    .features .feature {
+    .features .feature:not(:first-child) {
         margin-top: 0.5em;
     }
 
@@ -255,6 +257,33 @@
         ::marker {
             content: "• ";
             font-weight: 700;
+        }
+    }
+
+    .inline-roll {
+        display: inline;
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0;
+        > i:first-child {
+            display: none;
+        }
+    }
+
+    table {
+        font-size: 0.9em;
+        margin-top: 0.35em;
+
+        thead {
+            background-color: var(--domain-color-2, var(--domain-color-1, #333));
+            color: white;
+            border: none;
+        }
+
+        td, th {
+            line-height: 1.05;
+            padding: 0.25em 0.3em 0 0.3em;
         }
     }
 }

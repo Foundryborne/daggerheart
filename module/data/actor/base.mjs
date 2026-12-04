@@ -293,7 +293,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
      * @returns {Promise<object>}
      * @protected
      */
-    async _prepareEmbedContext(options = {}) {
+    async _prepareEmbedContext(config = {}, options = {}) {
         const actor = this.parent;
         const { TextEditor } = foundry.applications.ux;
         const description = await TextEditor.implementation.enrichHTML(this.description, {
@@ -343,7 +343,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
         const template = this.constructor.embedTemplate;
         if (!template) return null;
 
-        const context = await this._prepareEmbedContext(options);
+        const context = await this._prepareEmbedContext(config, options);
         context.config = config;
         const content = await foundry.applications.handlebars.renderTemplate(template, context);
         const container = document.createElement('div');

@@ -3752,7 +3752,12 @@
                 "spellcastTrait": "Spellcast Trait",
                 "foundationFeatures": "Foundation Features",
                 "specializationFeature": "Specialization Feature",
-                "masteryFeature": "Mastery Feature"
+                "masteryFeature": "Mastery Feature",
+                "rank": {
+                    "foundation": "Foundation",
+                    "specialization": "Specialization",
+                    "mastery": "Mastery"
+                }
             },
             "Transformation": {
                 "featuresLabel": "Transformation Features"
@@ -4447,7 +4452,8 @@
                 "reloadRequired": "The {weapon} must be reloaded to be used!",
                 "partnerRequired": "A partner must be assigned to use this action.",
                 "actorMissing": "The actor {actorName} could not be dealt damage as it no longer exists",
-                "outdatedModules": "Some of your modules are incompatible and will cause issues with the system. Please disable the following modules: {modules}"
+                "outdatedModules": "Some of your modules are incompatible and will cause issues with the system. Please disable the following modules: {modules}",
+                "damageReductionDialogOpened": "The Damage Reduction Dialog was opened for {user}"
             },
             "Progress": {
                 "migrationLabel": "Performing system migration. Please wait and do not close Foundry."

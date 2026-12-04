@@ -156,7 +156,7 @@ export default class DhpAdversary extends DhCreature {
     }
 
     /** @inheritdoc */
-    async _prepareEmbedContext(options) {
+    async _prepareEmbedContext(config, options) {
         const adversaryTypes = CONFIG.DH.ACTOR.allAdversaryTypes();
         const attack = this.attack ? {
             name: this.attack.name,
@@ -171,7 +171,7 @@ export default class DhpAdversary extends DhCreature {
         const colossusAdjacentParts = isColossusPart ? this.typeData.adjacentParts : null;
 
         return {
-            ...(await super._prepareEmbedContext(options)),
+            ...(await super._prepareEmbedContext(config, options)),
             actor: this.parent,
             type: _loc(adversaryTypes[this.type]?.label),
             attack,

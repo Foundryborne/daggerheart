@@ -73,7 +73,10 @@
                     {{#if this.multiclass.subclasses}}
                         <div class="levelup-domains-selection-container">
                             {{#each this.multiclass.subclasses}}
-                                <div class="levelup-domain-selection-container {{#if this.disabled}}disabled{{/if}}" {{#if (not this.disabled)}}data-action="selectSubclass" data-uuid="{{../multiclass.uuid}}" data-subclass="{{this.uuid}}" data-path="{{../multiclass.path}}" {{/if}}>
+                                <div 
+                                    class="levelup-domain-selection-container {{#if this.disabled}}disabled{{/if}}" {{#if (not this.disabled)}}data-action="selectSubclass" data-uuid="{{../multiclass.uuid}}" data-subclass="{{this.uuid}}" data-path="{{../multiclass.path}}" {{/if}}
+                                    data-tooltip="{{concat "#item#" this.uuid}}" data-rank="{{this.subclassRank}}"
+                                >
                                     <div class="levelup-domain-label">{{localize this.name}}</div>
                                     <img src="{{this.img}}" />
                                     {{#if this.selected}}
@@ -122,7 +125,9 @@
 
                 <div class="levelup-card-selection subclass-cards">
                     {{#each this.subclassCards}}
+                        <span data-tooltip="{{concat "#item#" this.uuid}}" data-rank="{{this.subclassRank}}">
                         {{> "systems/daggerheart/templates/levelup/parts/selectable-card-preview.hbs" img=this.img header=this.featureLabel name=this.name path=this.path selected=this.selected uuid=this.uuid isMulticlass=this.isMulticlass featureState=this.featureState disabled=this.disabled }}
+                        </span>
                     {{/each}}
                 </div>
             </div>
