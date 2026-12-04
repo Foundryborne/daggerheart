@@ -5,7 +5,7 @@
   "_id": "wg1H0hROc2acHwZh",
   "img": "icons/magic/water/orb-water-ice-pink.webp",
   "system": {
-    "description": "<p>Play the Elemental Origin if you want to channel raw magic to</p><p>take the shape of a particular element</p>",
+    "description": "<p>Play the Elemental Origin if you want to channel raw magic to take the shape of a particular element</p>",
     "spellcastingTrait": "instinct",
     "features": [
       {
