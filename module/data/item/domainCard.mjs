@@ -137,29 +137,6 @@ export default class DHDomainCard extends BaseDataItem {
         return labels;
     }
 
-    /** @inheritdoc */
-    async toEmbed(config = {}, options = {}) {
-        // Card styling has certain defaults designed for embedding
-        config.caption ??= false;
-        config.cite ??= false;
-        config.inline ??= true;
-
-        const description = await this.getEnrichedDescription({ gmNotes: false, type: 'embed' }, options);
-        const domains = CONFIG.DH.DOMAIN.allDomains();
-        const content = await foundry.applications.handlebars.renderTemplate(this.constructor.embedTemplate, {
-            item: this.parent,
-            description,
-            domain: foundry.utils.mergeObject({ color: 'black' }, domains[this.domain] ?? {}),
-            cardType: CONFIG.DH.DOMAIN.cardTypes[this.type]
-        })
-        const container = document.createElement('div');
-        container.innerHTML = content;
-        if (['dark', 'light'].includes(config.theme)) {
-            container.children[0].classList.add('themed', `theme-${config.theme}`);
-        }
-        return container.children;
-    }
-
     /**
      * Switch Domain Card vault state
      * 
@@ -214,5 +191,18 @@ export default class DHDomainCard extends BaseDataItem {
         if (config) {
             return !!(await this.toggleVault(false));
         }
+    }
+
+    /** @inheritdoc */
+    async _prepareEmbedContext(config = {}, options = {}) {
+        const description = await this.getEnrichedDescription({ gmNotes: false, type: 'embed' }, options);
+        const domains = CONFIG.DH.DOMAIN.allDomains();
+        return {
+            item: this.parent,
+            description,
+            domain: foundry.utils.mergeObject({ color: 'black' }, domains[this.domain] ?? {}),
+            cardType: CONFIG.DH.DOMAIN.cardTypes[this.type]
+        };
+
     }
 }

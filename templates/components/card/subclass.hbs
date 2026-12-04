@@ -1,4 +1,4 @@
-<div class="dh-card subclass">
+<div class="dh-card subclass" style="--domain-color-1: {{domain1.color}}; --domain-color-2: {{domain2.color}}">
     <header class="dh-card-header">
         <img class="portrait" src="{{item.img}}"/>
         {{#> "systems/daggerheart/templates/components/card-banner.hbs" level=item.system.level domain=domain1 domain2=domain2}}
@@ -15,6 +15,15 @@
             <div class="type"><span>{{classItem.name}}</span></div>
         </section>
         <header class="name">{{item.name}}</header>
+        {{#if rankLabel}}
+            <div class="rank">{{rankLabel}}</div>
+        {{/if}}
+        {{#if spellcastTrait}}
+            <div class="spellcast-trait">
+                <strong>{{localize "DAGGERHEART.ITEMS.Subclass.spellcastTrait"}}:</strong>
+                <span>{{spellcastTrait}}</span>
+            </div>
+        {{/if}}
         <section class="dh-card-description description">
             {{{description}}}
         </section>
