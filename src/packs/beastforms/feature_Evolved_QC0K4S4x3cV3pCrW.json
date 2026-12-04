@@ -1,0 +1,23 @@
+{
+  "folder": "uU8bIoZvXge0rLaU",
+  "name": "Evolved",
+  "type": "feature",
+  "_id": "QC0K4S4x3cV3pCrW",
+  "img": "icons/creatures/magical/humanoid-giant-forest-blue.webp",
+  "system": {
+    "attribution": {
+      "srd": false
+    },
+    "description": "<p>Pick a Tier 1 Beastform option and become a larger, more powerful version of that creature. While you're in this form, you retain all traits and features from the original form and gain the following bonuses:</p><ul><li><p>A +6 bonus to damage rolls</p></li><li><p>A +1 bonus to the trait used by this form</p></li><li><p>A +2 bonus to Evasion</p></li></ul>",
+    "gmNotes": "",
+    "resource": null,
+    "actions": {},
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!QC0K4S4x3cV3pCrW"
+}
