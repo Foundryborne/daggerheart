@@ -16,7 +16,9 @@
     },
     "mainTrait": "strength",
     "advantageOn": {},
-    "features": [],
+    "features": [
+      "Item.j7pg5qjNfjWZh3Xp"
+    ],
     "evolved": {
       "mainTraitBonus": 0,
       "damageBonus": 0,
@@ -29,7 +31,7 @@
       "features": 2,
       "maximumTier": 2
     },
-    "examples": "",
+    "examples": "Griffon, Sphinx, etc.",
     "attribution": {
       "source": "Daggerheart Core Rulebook",
       "page": null,

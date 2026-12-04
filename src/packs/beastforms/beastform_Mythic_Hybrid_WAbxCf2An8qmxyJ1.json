@@ -16,7 +16,9 @@
     },
     "mainTrait": "strength",
     "advantageOn": {},
-    "features": [],
+    "features": [
+      "Item.PJoqqVt8RwwVkBRm"
+    ],
     "evolved": {
       "mainTraitBonus": 0,
       "damageBonus": 0,
@@ -29,7 +31,7 @@
       "features": 3,
       "maximumTier": 3
     },
-    "examples": "",
+    "examples": "Chimera, Cockatrice, Manticore, etc.",
     "attribution": {
       "source": "Daggerheart Core Rulebook",
       "page": null,

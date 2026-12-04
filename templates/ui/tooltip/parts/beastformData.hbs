@@ -3,8 +3,9 @@
         <div class="tooltip-description dh-card-description">{{{description}}}</div>
     {{/if}}
 
-    <div class="tags">
-        {{#with item.system.beastformAttackData}} 
+    {{#with item.system.beastformAttackData}}
+        {{#if this.traitBonus}}
+        <div class="tags">
             <div class="tag">
                 <span>{{localize "DAGGERHEART.ITEMS.Beastform.mainTrait"}} {{this.trait}}</span>
             </div>
@@ -17,17 +18,20 @@
             <div class="tag">
                 <span>{{localize "DAGGERHEART.GENERAL.damage"}} {{this.damage}} <i class="fa-solid fa-hand-fist"></i></span>
             </div>
-        {{/with}}
-    </div>
+        </div>
+        {{/if}}
+    {{/with}}
 
-    <h2 class="tooltip-title">{{localize "DAGGERHEART.ITEMS.Beastform.FIELDS.advantageOn.label"}}</h2>
-    <div class="tags advantages">
-        {{#each item.system.advantageOn as | chip |}}
-            <div class="tag">
-                <span>{{ifThen chip.value chip.value chip}}</span>
-            </div>
-        {{/each}}
-    </div>
+    {{#unless (or (eq item.system.beastformType 'evolved') (eq item.system.beastformType 'hybrid'))}}
+        <h2 class="tooltip-title">{{localize "DAGGERHEART.ITEMS.Beastform.FIELDS.advantageOn.label"}}</h2>
+        <div class="tags advantages">
+            {{#each item.system.advantageOn as | chip |}}
+                <div class="tag">
+                    <span>{{ifThen chip.value chip.value chip}}</span>
+                </div>
+            {{/each}}
+        </div>
+    {{/unless}}
 
     {{#with item.system.features as |features|}}
         {{#if (gt features.length 0)}}

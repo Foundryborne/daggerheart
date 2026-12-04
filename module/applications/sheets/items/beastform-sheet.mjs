@@ -73,6 +73,9 @@ export default class BeastformSheet extends DHBaseItemSheet {
         await super._preparePartContext(partId, context, options);
 
         switch (partId) {
+            case 'features': 
+                context.canCreateFeatures = true;
+                break;
             case 'settings':
                 context.advantageOn = JSON.stringify(
                     Object.keys(context.document.system.advantageOn).map(key => ({

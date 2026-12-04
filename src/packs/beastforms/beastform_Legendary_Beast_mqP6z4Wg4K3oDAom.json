@@ -16,7 +16,9 @@
     },
     "mainTrait": "agility",
     "advantageOn": {},
-    "features": [],
+    "features": [
+      "Item.uwg2pcdSvV4DCMGC"
+    ],
     "evolved": {
       "mainTraitBonus": 1,
       "maximumTier": 1,
@@ -29,7 +31,7 @@
       "advantages": 2,
       "features": 2
     },
-    "examples": "",
+    "examples": "Upgraded Tier 1 Options",
     "attribution": {
       "source": "Daggerheart Core Rulebook",
       "page": null,
