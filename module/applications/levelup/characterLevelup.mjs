@@ -171,6 +171,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                         subclasses: subclasses.map(subclass => ({
                             ...subclass,
                             uuid: subclass.uuid,
+                            subclassRank: 'foundation',
                             selected: data.secondaryData.subclass === subclass.uuid,
                             disabled: data.secondaryData.subclass && data.secondaryData.subclass !== subclass.uuid
                         })),

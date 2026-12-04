@@ -73,7 +73,10 @@
                     {{#if this.multiclass.subclasses}}
                         <div class="levelup-domains-selection-container">
                             {{#each this.multiclass.subclasses}}
-                                <div class="levelup-domain-selection-container {{#if this.disabled}}disabled{{/if}}" {{#if (not this.disabled)}}data-action="selectSubclass" data-uuid="{{../multiclass.uuid}}" data-subclass="{{this.uuid}}" data-path="{{../multiclass.path}}" {{/if}}>
+                                <div 
+                                    class="levelup-domain-selection-container {{#if this.disabled}}disabled{{/if}}" {{#if (not this.disabled)}}data-action="selectSubclass" data-uuid="{{../multiclass.uuid}}" data-subclass="{{this.uuid}}" data-path="{{../multiclass.path}}" {{/if}}
+                                    data-tooltip="{{concat "#item#" this.uuid}}" data-rank="{{this.subclassRank}}"
+                                >
                                     <div class="levelup-domain-label">{{localize this.name}}</div>
                                     <img src="{{this.img}}" />
                                     {{#if this.selected}}
