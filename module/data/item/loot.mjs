@@ -71,11 +71,11 @@ export default class DHLoot extends BaseDataItem {
     }
 
     /** @inheritdoc */
-    async getDescriptionData(options, config) {
-        const data = await super.getDescriptionData(options, config);
+    async getDescriptionData(config = {}, options = {}) {
+        const data = await super.getDescriptionData(config, options);
         const categoryData = CONFIG.DH.ITEM.itemCategories[this.category];
         try {
-            await categoryData?.updateDescriptionData?.(this.parent, data, options, config);
+            await categoryData?.updateDescriptionData?.(this.parent, data, config, options);
         } catch (ex) {
             console.error(ex);
         }

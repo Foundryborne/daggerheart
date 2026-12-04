@@ -77,7 +77,7 @@
         }
 
         span {
-            padding-top: 0.2em;
+            padding-top: 0.22em;
         }
 
         i {
@@ -183,19 +183,20 @@
         display: flex;
         flex-direction: column;
         max-height: calc(var(--height) * 0.75);
+        font-size: calc(13px * var(--scale));
         > header.name {
             text-align: center;
             text-transform: uppercase;
             font: 900 calc(16px * var(--scale))/1 @font-description;
             letter-spacing: -1%;
             padding: calc(8px * var(--scale)) 0;
-            margin-bottom: -0.125em; // 2px less
+            text-box: trim-end cap alphabetic;
         }
         > section.description {
-            font-size: calc(13px * var(--scale));
             flex: 1;
             overflow: auto;
             padding: 0 calc(10px * var(--scale));
+            margin-top: 0.2em;
             .with-scroll-shadows();
         }
         .attribution {
@@ -350,6 +351,25 @@ body.dh-old-firefox-cards {
                 inset: 0;
                 line-height: 2.2;
                 z-index: 2;
+            }
+        }
+    }
+
+    > article {
+        > .rank {
+            align-self: center;
+            font-family: @font-description;
+            font-style: italic;
+            margin-top: -0.1em;
+        }
+        > .spellcast-trait {
+            align-self: center;
+            font-family: @font-description;
+            letter-spacing: -4%;
+            text-transform: uppercase;
+            margin-top: 0.18em;
+            strong {
+                font-weight: 900;
             }
         }
     }

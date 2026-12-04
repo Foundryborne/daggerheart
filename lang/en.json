@@ -3752,7 +3752,12 @@
                 "spellcastTrait": "Spellcast Trait",
                 "foundationFeatures": "Foundation Features",
                 "specializationFeature": "Specialization Feature",
-                "masteryFeature": "Mastery Feature"
+                "masteryFeature": "Mastery Feature",
+                "rank": {
+                    "foundation": "Foundation",
+                    "specialization": "Specialization",
+                    "mastery": "Mastery"
+                }
             },
             "Transformation": {
                 "featuresLabel": "Transformation Features"
