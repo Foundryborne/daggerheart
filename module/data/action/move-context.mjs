@@ -208,6 +208,10 @@ export class MoveContext {
             this.dialog.configure = false;
         }
 
+        if (this.roll && this.actor?.system && 'criticalThreshold' in this.actor.system) {
+            this.roll.criticalThreshold ??= this.actor.system?.criticalThreshold;
+        }
+
         if (this.costs && this.actor) {
             // todo: consider deleting calcCosts and handling all sanitization here. A lot of the bind logic is confusing to follow
             const CostField = game.system.api.fields.ActionFields.CostField;
