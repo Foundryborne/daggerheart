@@ -149,7 +149,7 @@ export class MoveContext {
             : 1;
         data.toJSON = () => {
             // In case anyone tries to serialize this roll data, keep to a very minimal set of things
-            return pick(this.data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold'])
+            return pick(data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold'])
         }
 
         return data;
