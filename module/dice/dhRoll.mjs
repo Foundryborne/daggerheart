@@ -115,12 +115,13 @@ export default class DHRoll extends BaseRoll {
         return rollBreakdown;
     }
 
-    /**
-     * @param {DHRoll} roll 
-     * @param {MoveContext} config
-     */
-    static async toMessage(roll, config) {
-        config = await game.system.api.data.actions.MoveContext.build(config);
+    /** @inheritdoc */
+    async toMessage(messageData = {}, { messageMode, create = true } = {}) {
+        const config = await game.system.api.data.actions.MoveContext.build(messageData.config ?? {
+            roll: {},
+            evaluated: this
+        });
+
         const { actor, item, action } = config;
         let actionDescription = null;
         if (action?.chatDisplay) {
@@ -141,24 +142,26 @@ export default class DHRoll extends BaseRoll {
         
         const cls = getDocumentClass('ChatMessage');
         const msgData = {
-            type: this.messageType,
+            type: this.constructor.messageType,
             user: game.user.id,
-            title: roll.title,
+            title: this.title,
             speaker: cls.getSpeaker({ actor }),
             sound: config.flags.mute ? null : CONFIG.sounds.dice,
+            ...messageData,
             system: { 
                 ...foundry.utils.deepClone(config), 
                 actionDescription,
                 reloadCheckValue: reloadResult.rollValue,
                 successConsumed: config.roll?.success
             },
-            rolls: [roll]
+            rolls: [this]
         };
 
-        if (roll._evaluated) {
+        if (create) {
+            if (!this._evaluated) await this.evaluate({allowInteractive: messageMode !== 'blind'});
             const message = await cls.create(msgData, { messageMode: config.selectedMessageMode });
 
-            if (roll.formula !== '' && game.dice3d) {
+            if (this.formula !== '' && game.dice3d) {
                 await game.dice3d.waitFor3DAnimationByMessageID(message.id);
             }
 

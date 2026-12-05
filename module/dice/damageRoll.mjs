@@ -102,7 +102,7 @@ export default class DamageRoll extends DHRoll {
             await triggerChatRollFx([roll]);
         } else if (!config.source?.message) {
             config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            config.message = await this.toMessage(roll, config);
+            config.message = await roll.toMessage({ config });
         }
 
         if (config.source?.message) {
@@ -287,5 +287,16 @@ export default class DamageRoll extends DHRoll {
 
         config.modifiers = mods;
         return mods;
+    }
+
+    /** @inheritdoc */
+    async toMessage(messageData = {}, options) {
+        messageData.config = await game.system.api.data.actions.MoveContext.build(messageData.config ?? {
+            damageFormula: {},
+            damage: {
+                main: this
+            }
+        });
+        return super.toMessage(messageData, options);
     }
 }

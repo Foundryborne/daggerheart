@@ -44,7 +44,7 @@ export default class SaveField extends fields.SchemaField {
             // TODO: Find a better solution instead of simulating an empty roll and muting the roll sound
             config.flags.mute = true;
             config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            message = config.message = await CONFIG.Dice.daggerheart.DHRoll.toMessage(roll, config);
+            message = config.message = await roll.toMessage({ config });
         }
         if (SaveField.getAutomation() !== CONFIG.DH.SETTINGS.actionAutomationChoices.never.id || force) {
             targets ??= config.targets.filter(t => !config.hasRoll || t.hitResult?.success);
