@@ -1,6 +1,8 @@
-// Base theming for the resource bars (both pips and non-pips).
+// Base theming for the resource bars and main stat numbers (both pips and non-pips).
 // * Anything that starts with slot- is for pips
 // * Anything that starts with status- is for non-pips
+// * slot-section is the wrapper element for each slot
+// * status-section or status-number is the wrapper element for number based ones
 
 // Theme sidebar backgrounds
 .appTheme({
@@ -132,24 +134,17 @@
 }
 
 /** Main non-pips style */
-.status-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-
+.status-section,
+.status-number {
     .status-value {
         position: relative;
         display: flex;
-        padding: 0 5px;
-        font-size: 1.5rem;
+        border: 1px solid @sidebar-status-color-bg;
         align-items: center;
-        width: 100px;
-        height: 40px;
         justify-content: center;
+        overflow: hidden;
         text-align: center;
         z-index: 2;
-        color: @beige;
 
         > * {
             z-index: 1;
@@ -167,7 +162,6 @@
 
             &.bar-input {
                 padding: 0;
-                color: @beige;
                 backdrop-filter: none;
                 background: transparent;
                 transition: all 0.3s ease;
@@ -183,45 +177,68 @@
         .bar-label {
             width: 40px;
         }
+
+        // Because of the progress bar color, these are forced dark mode
+        &:has(.progress-bar) {
+            color: @beige;
+            background: @dark-blue;
+        }
     }
+        
     .progress-bar {
         position: absolute;
         appearance: none;
         width: 100%;
         height: 100%;
-        border: 1px solid @color-border;
-        border-radius: 6px;
-        z-index: 0;
-        background: @dark-blue;
-        color: var(--beige, #efe6d8);
+        background: transparent;
+        border: none;
 
         &::-webkit-progress-bar {
             border: none;
             background: @dark-blue;
-            border-radius: 6px;
         }
         &::-webkit-progress-value {
             background: @gradient-hp;
-            border-radius: 6px;
         }
         &.stress-color::-webkit-progress-value {
             background: @gradient-stress;
-            border-radius: 6px;
         }
         &::-moz-progress-bar {
             background: @gradient-hp;
-            border-radius: 6px;
         }
         &.stress-color::-moz-progress-bar {
             background: @gradient-stress;
-            border-radius: 6px;
         }
     }
+
+    .status-label {
+        background: @sidebar-status-color-bg;
+        color: @sidebar-status-color-label;
+        h4 {
+            color: inherit;
+        }
+    }
+}
+
+.status-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+
+    .status-value {
+        padding: 0 5px;
+        font-size: 1.5rem;
+        width: 100px;
+        height: 40px;
+        border-radius: 6px;
+        color: @beige;
+    }
+
     .status-label {
         position: relative;
         height: 22px;
         width: 79px;
-        background: @sidebar-status-color-bg;
 
         &.pointy {
             clip-path: path('M0 0H79L74 16.5L39 22L4 16.5L0 0Z');
@@ -234,6 +251,14 @@
             line-height: 18px;
             color: @sidebar-status-color-label;
         }
+    }
+}
+
+.status-number {
+    .status-value {
+        background: light-dark(transparent, @dark-blue);
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
     }
 }
 
