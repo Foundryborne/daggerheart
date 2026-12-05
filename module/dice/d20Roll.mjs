@@ -161,7 +161,7 @@ export default class D20Roll extends DHRoll {
             await triggerChatRollFx([roll]);
         } else if (!config.source?.message) {
             config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            config.message = await this.toMessage(roll, config);
+            config.message = await roll.toMessage({ config });
         }
 
         return config;
