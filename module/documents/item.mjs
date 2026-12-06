@@ -305,16 +305,19 @@ export default class DhItem extends foundry.documents.Item {
             description: await this.system.getEnrichedDescription()
         };
 
+        const embed = item instanceof Item ? await item.system.toEmbed() : null;
+        const content = embed?.[0]?.outerHTML ?? await foundry.applications.handlebars.renderTemplate(
+            'systems/daggerheart/templates/ui/chat/ability-use.hbs',
+            systemData
+        );
+
         const msg = {
             type: 'abilityUse',
             user: game.user.id,
             actor: item.actor,
             speaker: cls.getSpeaker({ actor: item.actor }),
             system: systemData,
-            content: await foundry.applications.handlebars.renderTemplate(
-                'systems/daggerheart/templates/ui/chat/ability-use.hbs',
-                systemData
-            ),
+            content,
             flags: {
                 daggerheart: {
                     cssClass: 'dh-chat-message dh-style'
