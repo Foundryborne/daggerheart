@@ -67,7 +67,7 @@ export default class DhCreature extends BaseDataActor {
                         }
                     ]);
                 }
-            } else if (this.resources.stress.value >= this.resources.stress.max) {
+            } else if (changes.system.resources.stress.value < this.resources.stress.max) {
                 this.parent.deleteEmbeddedDocuments(
                     'ActiveEffect',
                     autoEffects.map(x => x.id)
