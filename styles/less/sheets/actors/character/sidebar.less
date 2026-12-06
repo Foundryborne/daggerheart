@@ -103,28 +103,15 @@
             }
 
             // Armor Slot styling of either kind
-            .status-section.armor-slots,
+            .status-number.armor-slots,
             .slot-section.armor-slots {
                 display: flex;
                 white-space: nowrap;
-
-                .progress-bar {
-                    border-bottom: none;
-                    border-radius: 6px 6px 0 0;
-                    &::-webkit-progress-bar,
-                    &::-webkit-progress-value {
-                        border-radius: 6px 6px 0 0;
-                    }
-                }
                 
                 .status-label,
                 .slot-label {
-                    color: @sidebar-status-color-label;
-                    background: @sidebar-status-color-bg;
-                    
                     i {
                         font-size: var(--font-size-12);
-                        color: @sidebar-status-color-label;
                     }
 
                     &:hover {
@@ -142,14 +129,17 @@
             }
 
             // Armor slot styling for numerical slots
-            .status-section.armor-slots {
+            .status-number.armor-slots {
                 width: 95px;
 
                 .status-value {
                     padding: 0 6px;
                     font-size: 1.2rem;
-                    width: 80px;
                     height: 30px;
+
+                    &:has(.progress-bar) {                    
+                        width: 80px;
+                    }
 
                     input[type='number'] {
                         font-size: 1.2rem;
@@ -242,48 +232,16 @@
                 align-items: center;
                 flex-direction: column;
 
-                &.armor-slots {
-                    width: 95px;
-                }
-
                 .status-value {
-                    position: relative;
-                    display: flex;
                     width: 50px;
                     height: 30px;
-                    border: 1px solid @sidebar-status-color-bg;
-                    border-bottom: none;
-                    border-radius: 6px 6px 0 0;
                     padding: 0 6px;
                     font-size: 1.2rem;
-                    align-items: center;
-                    justify-content: center;
-                    background: light-dark(transparent, @dark-blue);
-                    z-index: 2;
 
                     input[type='number'] {
-                        background: transparent;
                         font-size: 1.2rem;
                         width: 30px;
                         height: 20px;
-                        text-align: center;
-                        border: none;
-                        outline: 2px solid transparent;
-                        color: light-dark(@dark-blue, @beige);
-
-                        &.bar-input {
-                            padding: 0;
-                            color: light-dark(@dark-blue, @beige);
-                            backdrop-filter: none;
-                            background: transparent;
-                            transition: all 0.3s ease;
-
-                            &:hover,
-                            &:focus {
-                                background: @semi-transparent-dark-blue;
-                                backdrop-filter: blur(9.5px);
-                            }
-                        }
                     }
 
                     .bar-label {
@@ -295,14 +253,12 @@
                     padding: 2px 10px;
                     width: 100%;
                     border-radius: 3px;
-                    background: @sidebar-status-color-bg;
 
                     h4 {
                         font-weight: bold;
                         text-align: center;
                         line-height: 18px;
                         font-size: var(--font-size-12);
-                        color: @sidebar-status-color-label;
                     }
                 }
             }
