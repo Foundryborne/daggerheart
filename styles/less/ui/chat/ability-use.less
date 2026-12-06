@@ -37,6 +37,7 @@
 }
 
 .daggerheart.chat {
+    // This styling is for any "card-like" one, not actual cards
     &.domain-card {
         display: flex;
         flex-direction: column;
@@ -155,5 +156,17 @@
                 font-size: 1.5em;
             }
         }
+    }
+}
+
+.chat-log .chat-message:has(.message-content > .dh-card) {
+    overflow: hidden;
+    .message-content {
+        padding: 0;
+    }
+    .dh-card {
+        border: none;
+        border-radius: unset;
+        --width: calc(var(--sidebar-width) - var(--chat-message-spacing) * 2);
     }
 }
