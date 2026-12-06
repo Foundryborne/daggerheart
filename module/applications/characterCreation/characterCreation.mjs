@@ -161,7 +161,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     };
 
     get title() {
-        return game.i18n.format('DAGGERHEART.APPLICATIONS.CharacterCreation.title', { actor: this.character.name });
+        return _loc('DAGGERHEART.APPLICATIONS.CharacterCreation.title', { actor: this.character.name });
     }
 
     get equipment() {
@@ -346,35 +346,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         }
     }
 
-    async save() {
-        this.setup.visibility = Math.max(this.setup.visibility, this.#calculateUpdateVisibility());
-        this.setup.updateSource(this.setup.toObject(false));
-        await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
-        this.render();
-    }
-
-    /* -------------------------------------------- */
-    /*  Event Handlers                              */
-    /* -------------------------------------------- */
-
-    /** @this {DhCharacterCreation} */
-    static async updateForm(event, _, formData) {
-        this.setup = foundry.utils.mergeObject(this.setup, formData.object);
-        if (this.setup.ancestryName === this.setup.defaultAncestryName) {
-            this.setup.ancestryName = null;
-        }
-
-        this.setup.visibility = this.#calculateUpdateVisibility();
-        this.save();
-    }
-
-    mixedAncestryToggle(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        this.setup.mixedAncestry = this.setup.mixedAncestry ? null : {};
-        this.save();
-    }
-
     getNrSelectedTrait() {
         const traitCompareArray = [
             ...game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew).traitArray
@@ -409,6 +380,35 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                         .map(x => ({ ...x, uuid: x.uuid, selected: x.uuid === choiceB?.uuid })) ?? []
             }
         };
+    }
+
+    async save() {
+        this.setup.visibility = Math.max(this.setup.visibility, this.#calculateUpdateVisibility());
+        this.setup.updateSource(this.setup.toObject(false));
+        await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
+        this.render();
+    }
+
+    /* -------------------------------------------- */
+    /*  Event Handlers                              */
+    /* -------------------------------------------- */
+
+    /** @this {DhCharacterCreation} */
+    static async updateForm(event, _, formData) {
+        this.setup = foundry.utils.mergeObject(this.setup, formData.object);
+        if (this.setup.ancestryName === this.setup.defaultAncestryName) {
+            this.setup.ancestryName = null;
+        }
+
+        this.setup.visibility = this.#calculateUpdateVisibility();
+        this.save();
+    }
+
+    mixedAncestryToggle(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.setup.mixedAncestry = this.setup.mixedAncestry ? null : {};
+        this.save();
     }
 
     _createDragDropHandlers() {
