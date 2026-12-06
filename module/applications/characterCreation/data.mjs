@@ -33,6 +33,7 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                 new fields.SchemaField({
                     name: new fields.StringField({ blank: true, initial: '' }),
                     value: new fields.NumberField({ initial: 2, integer: true }),
+                    description: new fields.StringField(),
                     core: new fields.BooleanField({ initial: true })
                 })
             ),
