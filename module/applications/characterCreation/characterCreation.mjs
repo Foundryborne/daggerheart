@@ -1,5 +1,7 @@
 import { abilities } from '../../config/actorConfig.mjs';
 import { burden } from '../../config/generalConfig.mjs';
+import { fromUuids } from '../../helpers/utils.mjs';
+import { CharacterCreatorData } from './data.mjs';
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
@@ -9,18 +11,27 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
         this.character = character;
 
-        this.setup = {
+        /** 
+         * Persistable character creator data. It becomes loaded in _prepareContext()
+         * @type {import('./_types').LoadedCharacterCreatorData}
+         */
+        this.setup;
+
+        try {
+            // Load from previous data. If there isn't any or the data errors, this gets handled separately
+            this.setup = character.flags.daggerheart.characterSetup
+                ? new CharacterCreatorData(character.flags.daggerheart.characterSetup)
+                : null;
+        } catch (ex) {
+            console.error(ex);
+        }
+
+        this.setup ??= new CharacterCreatorData({
             traits: Object.keys(this.character.system.traits).reduce((acc, key) => {
                 acc[key] = { value: null };
                 return acc;
             }, {}),
-            ancestryName: {
-                primary: '',
-                secondary: ''
-            },
-            mixedAncestry: false,
-            primaryAncestry: this.character.system.ancestry ?? {},
-            secondaryAncestry: {},
+            ancestry: this.character.system.ancestry ?? {},
             community: this.character.system.community ?? {},
             class: this.character.system.class?.value ?? {},
             subclass: this.character.system.class?.subclass ?? {},
@@ -28,29 +39,20 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                 [foundry.utils.randomID()]: { name: '', value: 2, core: true },
                 [foundry.utils.randomID()]: { name: '', value: 2, core: true }
             },
-            domainCards: {
-                [foundry.utils.randomID()]: {},
-                [foundry.utils.randomID()]: {}
+            domainCards: [],
+            equipment: {
+                armor: {},
+                primaryWeapon: {},
+                secondaryWeapon: {},
+                inventory: {
+                    choiceA: {},
+                    choiceB: {}
+                }
             },
             visibility: 1
-        };
-
-        this.equipment = {
-            armor: {},
-            primaryWeapon: {},
-            secondaryWeapon: {},
-            inventory: {
-                take: {},
-                choiceA: {},
-                choiceB: {}
-            }
-        };
+        });
 
         this._dragDrop = this._createDragDropHandlers();
-    }
-
-    get title() {
-        return game.i18n.format('DAGGERHEART.APPLICATIONS.CharacterCreation.title', { actor: this.character.name });
     }
 
     static DEFAULT_OPTIONS = {
@@ -60,10 +62,10 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         actions: {
             viewCompendium: this.viewCompendium,
             viewItem: this.viewItem,
-            useSuggestedTraits: this.useSuggestedTraits,
-            equipmentChoice: this.equipmentChoice,
-            setupGoNext: this.setupGoNext,
-            finish: this.finish
+            useSuggestedTraits: this.#onUseSuggestedTraits,
+            equipmentChoice: this.#onEquipmentChoice,
+            setupGoNext: this.#onSetupGoNext,
+            finish: this.#onFinish
         },
         form: {
             handler: this.updateForm,
@@ -148,6 +150,24 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         }
     };
 
+    TAB_INDICES = {
+        class: 1,
+        ancestry: 2,
+        community: 3,
+        traits: 4,
+        experience: 5,
+        domainCards: 6,
+        equipment: 7
+    };
+
+    get title() {
+        return game.i18n.format('DAGGERHEART.APPLICATIONS.CharacterCreation.title', { actor: this.character.name });
+    }
+
+    get equipment() {
+        return this.setup.equipment;
+    }
+
     _getTabs(tabs) {
         for (const v of Object.values(tabs)) {
             v.active = this.tabGroups[v.group]
@@ -156,27 +176,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                     ? v.active
                     : false;
             v.cssClass = v.active ? 'active' : '';
-
-            switch (v.id) {
-                case 'ancestry':
-                    v.disabled = this.setup.visibility < 2;
-                    break;
-                case 'community':
-                    v.disabled = this.setup.visibility < 3;
-                    break;
-                case 'traits':
-                    v.disabled = this.setup.visibility < 4;
-                    break;
-                case 'experience':
-                    v.disabled = this.setup.visibility < 5;
-                    break;
-                case 'domainCards':
-                    v.disabled = this.setup.visibility < 6;
-                    break;
-                case 'equipment':
-                    v.disabled = this.setup.visibility < 7;
-                    break;
-            }
+            v.disabled = this.setup.visibility < this.TAB_INDICES[v.id];
         }
 
         return tabs;
@@ -196,6 +196,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async _prepareContext(_options) {
         this.tabGroups.setup = this.tabGroups.setup ?? 'class';
         const context = await super._prepareContext(_options);
+        await this.setup.initialize();
 
         context.tabs = this._getTabs(this.constructor.TABS);
         const availableTraitModifiers = game.settings
@@ -208,7 +209,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             }
         }
 
-        context.suggestedTraits = this.setup.class.system
+        context.suggestedTraits = this.setup.class?.system
             ? Object.keys(this.setup.class.system.characterGuide.suggestedTraits).map(traitKey => {
                 const trait = this.setup.class.system.characterGuide.suggestedTraits[traitKey];
                 return `${game.i18n.localize(`DAGGERHEART.CONFIG.Traits.${traitKey}.short`)} ${trait > 0 ? `+${trait}` : trait}`;
@@ -238,19 +239,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             nrSelected: Object.values(this.setup.experiences).reduce((acc, exp) => acc + (exp.name ? 1 : 0), 0)
         };
 
-        context.mixedAncestry = Number(this.setup.mixedAncestry);
-
-        const { primary, secondary, overwrite } = this.setup.ancestryName;
-        context.ancestryName = overwrite ?? (primary && secondary ? `${primary}/${secondary}` : primary);
-        for (const ancestryKey of ['primaryAncestry', 'secondaryAncestry']) {
-            context[ancestryKey] = {
-                ...this.setup[ancestryKey],
-                compendium: 'ancestries',
-                primaryFeature: await fromUuid(this.setup[ancestryKey]?.system?.primaryFeature),    
-                secondaryFeature: await fromUuid(this.setup[ancestryKey]?.system?.secondaryFeature)
-            };
-        }
-        context.community = { ...this.setup.community, compendium: 'communities' };
+        context.community = this.setup.community;
         context.class = { ...this.setup.class, compendium: 'classes' };
         context.subclass = { ...this.setup.subclass, compendium: 'subclasses' };
 
@@ -258,10 +247,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         context.classDomains = context.class.uuid
             ? context.class.system.domains.map(key => game.i18n.localize(allDomainData[key].label))
             : [];
-        context.domainCards = Object.keys(this.setup.domainCards).reduce((acc, x) => {
-            acc[x] = { ...this.setup.domainCards[x], compendium: 'domains' };
-            return acc;
-        }, {});
+        context.domainCards = this.setup.domainCards;
+        context.totalDomainCards = this.setup.totalDomainCards;
+        context.missingCards = this.setup.totalDomainCards - this.setup.domainCards.length;
 
         context.visibility = this.setup.visibility;
 
@@ -271,29 +259,24 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async _preparePartContext(partId, context) {
         switch (partId) {
             case 'footer':
+                // todo: replace with a logic to check that the *current* tab is complete
                 context.isLastTab = this.tabGroups.setup === 'equipment';
-                switch (this.tabGroups.setup) {
-                    case null:
-                    case 'class':
-                        context.nextDisabled = this.setup.visibility === 1;
-                        break;
-                    case 'ancestry':
-                        context.nextDisabled = this.setup.visibility === 2;
-                        break;
-                    case 'community':
-                        context.nextDisabled = this.setup.visibility === 3;
-                        break;
-                    case 'traits':
-                        context.nextDisabled = this.setup.visibility === 4;
-                        break;
-                    case 'experience':
-                        context.nextDisabled = this.setup.visibility === 5;
-                        break;
-                    case 'domainCards':
-                        context.nextDisabled = this.setup.visibility === 6;
-                        break;
+                context.nextDisabled = this.setup.visibility === this.TAB_INDICES[this.tabGroups.setup];
+                break;
+            case 'ancestry':
+                context.mixedAncestry = Boolean(this.setup.mixedAncestry);
+                const prepareAncestryData = async ancestry => {
+                    return {
+                        ...(ancestry ?? {}),
+                        uuid: ancestry?.uuid,
+                        compendium: 'ancestries',
+                        primaryFeature: await fromUuid(ancestry?.system?.primaryFeature),
+                        secondaryFeature: await fromUuid(ancestry?.system?.secondaryFeature)
+                    }
                 }
-
+                context.primaryAncestry = await prepareAncestryData(this.setup.ancestry);
+                context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
+                context.ancestryName = this.setup.ancestryName || this.setup.defaultAncestryName;
                 break;
             case 'equipment':
                 const suggestions = await this.getEquipmentSuggestions(
@@ -344,39 +327,52 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         return context;
     }
 
-    static async updateForm(event, _, formData) {
-        this.setup = foundry.utils.mergeObject(this.setup, formData.object);
-
-        this.setup.visibility = this.getUpdateVisibility();
-        this.render();
-    }
-
-    mixedAncestryToggle(event) {
-        event.preventDefault();
-        event.stopPropagation();
-        this.setup.mixedAncestry = !this.setup.mixedAncestry;
-        if (!this.setup.mixedAncestry) this.setup.secondaryAncestry = {};
-
-        this.render();
-    }
-
-    getUpdateVisibility() {
+    #calculateUpdateVisibility() {
         switch (this.setup.visibility) {
             case 7:
                 return 7;
             case 6:
-                return Object.values(this.setup.domainCards).every(x => x.uuid) ? 7 : 6;
+                return this.setup.domainCards.length >= this.setup.totalDomainCards ? 7 : 6;
             case 5:
                 return Object.values(this.setup.experiences).every(x => x.name) ? 6 : 5;
             case 4:
                 return this.getNrSelectedTrait() === 6 ? 5 : 4;
             case 3:
-                return this.setup.community.uuid ? 4 : 3;
+                return this.setup.community?.uuid ? 4 : 3;
             case 2:
-                return this.setup.primaryAncestry.uuid ? 3 : 2;
+                return this.setup.ancestry?.uuid ? 3 : 2;
             case 1:
-                return this.setup.class.uuid && this.setup.subclass.uuid ? 2 : 1;
+                return this.setup.class?.uuid && this.setup.subclass?.uuid ? 2 : 1;
         }
+    }
+
+    async save() {
+        this.setup.visibility = Math.max(this.setup.visibility, this.#calculateUpdateVisibility());
+        this.setup.updateSource(this.setup.toObject(false));
+        await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
+        this.render();
+    }
+
+    /* -------------------------------------------- */
+    /*  Event Handlers                              */
+    /* -------------------------------------------- */
+
+    /** @this {DhCharacterCreation} */
+    static async updateForm(event, _, formData) {
+        this.setup = foundry.utils.mergeObject(this.setup, formData.object);
+        if (this.setup.ancestryName === this.setup.defaultAncestryName) {
+            this.setup.ancestryName = null;
+        }
+
+        this.setup.visibility = this.#calculateUpdateVisibility();
+        this.save();
+    }
+
+    mixedAncestryToggle(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.setup.mixedAncestry = this.setup.mixedAncestry ? null : {};
+        this.save();
     }
 
     getNrSelectedTrait() {
@@ -394,7 +390,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async getEquipmentSuggestions(choiceA, choiceB) {
-        if (!this.setup.class.uuid) return { inventory: { take: [] } };
+        if (!this.setup.class) return { inventory: { take: [] } };
 
         const characterGuide = await this.setup.class?.system?.fetchSuggestedGear();
         const inventory = await this.setup.class?.system?.fetchInventoryChoices();
@@ -462,7 +458,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         (await foundry.utils.fromUuid(target.dataset.uuid)).sheet.render(true);
     }
 
-    static useSuggestedTraits() {
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static #onUseSuggestedTraits() {
         this.setup.traits = Object.keys(this.setup.traits).reduce((acc, traitKey) => {
             acc[traitKey] = {
                 ...this.setup.traits[traitKey],
@@ -471,109 +471,82 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             return acc;
         }, {});
 
-        this.setup.visibility = this.getUpdateVisibility();
-        this.render();
+        this.setup.visibility = this.#calculateUpdateVisibility();
+        this.save();
     }
 
-    static async equipmentChoice(_, target) {
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onEquipmentChoice(_, target) {
         this.equipment.inventory[target.dataset.path] = await foundry.utils.fromUuid(target.dataset.uuid);
+        this.save();
+    }
+
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static #onSetupGoNext() {
+        const tabKeys = Object.keys(this.TAB_INDICES);
+        const currentTabIdx = tabKeys.indexOf(this.tabGroups.setup);
+        const nextTab = tabKeys[currentTabIdx + 1];
+        if (nextTab) this.tabGroups.setup = nextTab;
         this.render();
     }
 
-    static setupGoNext() {
-        switch (this.setup.visibility) {
-            case 2:
-                this.tabGroups.setup = 'ancestry';
-                break;
-            case 3:
-                this.tabGroups.setup = 'community';
-                break;
-            case 4:
-                this.tabGroups.setup = 'traits';
-                break;
-            case 5:
-                this.tabGroups.setup = 'experience';
-                break;
-            case 6:
-                this.tabGroups.setup = 'domainCards';
-                break;
-            case 7:
-                this.tabGroups.setup = 'equipment';
-                break;
-        }
-
-        this.render();
-    }
-
-    static async finish(_, button) {
+    /**
+     * @type {ApplicationClickAction}
+     * @this {DhCharacterCreation}
+     */
+    static async #onFinish(_, button) {
         button.disabled = true;
 
-        const primaryAncestryFeature = this.setup.primaryAncestry.system.primaryFeature;
-        const secondaryAncestryFeature = this.setup.secondaryAncestry?.uuid
-            ? this.setup.secondaryAncestry.system.secondaryFeature
-            : this.setup.primaryAncestry.system.secondaryFeature;
-
-        const { primary, secondary, overwrite } = this.setup.ancestryName;
-        const ancestry = {
-            ...this.setup.primaryAncestry,
-            name: overwrite ?? (primary && secondary ? `${primary}/${secondary}` : primary),
-            system: {
-                ...this.setup.primaryAncestry.system,
-                features: [
-                    { type: 'primary', item: primaryAncestryFeature },
-                    { type: 'secondary', item: secondaryAncestryFeature }
-                ]
-            }
-        };
-
         // Inner function to create the base item data
-        async function createEmbeddedItemData(baseDataOrString) {
-            const uuid = typeof baseDataOrString === 'string' ? baseDataOrString : baseDataOrString.uuid ?? baseDataOrString._uuid;
-            const baseData = typeof baseDataOrString === 'string' ? null : baseDataOrString;
-            const data = baseData instanceof Item 
-                ? baseData
-                : await foundry.utils.fromUuid(uuid) ?? baseData ?? null;
-            const compendiumSource = uuid.startsWith('Compendium.') ? uuid : baseData._stats?.compendiumSource ?? null;
+        function createEmbeddedItemData(baseData) {
+            if (!baseData || !(typeof baseData === 'object')) throw new Error('Unexpected missing baseData');
+            const uuid = baseData.uuid ?? baseData._stats?.compendiumSource ?? baseData.stats?.duplicateSource;
+            if (!uuid) throw new Error('Unexpected non-existing uuid', baseData);
+            
+            const compendiumSource = baseData._stats?.compendiumSource ?? (uuid.startsWith('Compendium.') ? uuid : null);
             return {
-                ...(baseData ?? data),
-                id: data.id,
-                uuid: uuid,
-                _uuid: uuid,
-                effects: data.effects?.map(effect => effect.toObject()),
-                flags: baseData?.flags ?? data.flags,
+                ...baseData,
+                effects: baseData.effects?.map(effect => effect.toObject()),
+                flags: baseData?.flags,
                 _stats: {
-                    ...data._stats,
+                    ...baseData._stats,
                     compendiumSource,
                     // mutually exclusive with compendiumSource
                     duplicateSource: !compendiumSource && uuid && !uuid.startsWith('Compendium.') ? uuid : null
                 }
             };
         }
-
-        // Add the class first. All other items validate it during pre creation
-        await this.character.createEmbeddedDocuments('Item', [await createEmbeddedItemData(this.setup.class)]);
         
         // Add the remaining items
+        const setup = await this.setup.initialize();
+
+        // Add the class first. All other items validate it during pre creation
+        await this.character.createEmbeddedDocuments('Item', [createEmbeddedItemData(this.setup.class)]);
+
         const newItems = [
-            await createEmbeddedItemData(ancestry),
-            await createEmbeddedItemData(this.setup.community),
-            await createEmbeddedItemData(this.setup.subclass),
-            ...(await Promise.all(
-                Object.values(this.setup.domainCards).map(d => createEmbeddedItemData(d))
-            ))
+            createEmbeddedItemData(await setup.createAncestryItem()),
+            createEmbeddedItemData(setup.community),
+            createEmbeddedItemData(setup.subclass),
+            ...setup.domainCards.map(d => createEmbeddedItemData(d))
         ];
-        if (this.equipment.armor.uuid)
-            newItems.push(await createEmbeddedItemData(this.equipment.armor));
-        if (this.equipment.primaryWeapon.uuid)
-            newItems.push(await createEmbeddedItemData(this.equipment.primaryWeapon));
-        if (this.equipment.secondaryWeapon.uuid)
-            newItems.push(await createEmbeddedItemData(this.equipment.secondaryWeapon));
-        if (this.equipment.inventory.choiceA.uuid)
-            newItems.push(await createEmbeddedItemData(this.equipment.inventory.choiceA));
-        if (this.equipment.inventory.choiceB.uuid)
-            newItems.push(await createEmbeddedItemData(this.equipment.inventory.choiceB));
-        for (const uuid of this.setup.class.system.inventory.take.filter(Boolean)) {
-            newItems.push(await createEmbeddedItemData(uuid));
+        if (setup.equipment.armor)
+            newItems.push(createEmbeddedItemData(setup.equipment.armor));
+        if (setup.equipment.primaryWeapon)
+            newItems.push(createEmbeddedItemData(setup.equipment.primaryWeapon));
+        if (setup.equipment.secondaryWeapon)
+            newItems.push(createEmbeddedItemData(setup.equipment.secondaryWeapon));
+        if (setup.equipment.inventory.choiceA)
+            newItems.push(createEmbeddedItemData(setup.equipment.inventory.choiceA));
+        if (setup.equipment.inventory.choiceB)
+            newItems.push(createEmbeddedItemData(setup.equipment.inventory.choiceB));
+        for (const data of await fromUuids(this.setup.class.system.inventory.take)) {
+            newItems.push(createEmbeddedItemData(data));
         }
 
         await this.character.createEmbeddedDocuments('Item', newItems);
@@ -587,6 +560,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                             acc[`${key}`] = _del;
                             return acc;
                         }, {})
+                    }
+                },
+                flags: {
+                    daggerheart: {
+                        characterSetup: _del
                     }
                 }
             },
@@ -606,20 +584,15 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
         const item = await foundry.utils.fromUuid(data.uuid);
         if (item.type === 'ancestry' && event.target.closest('.primary-ancestry-card')) {
-            this.setup.ancestryName.primary = item.name;
-            this.setup.primaryAncestry = item;
+            this.setup.ancestry = item;
         } else if (item.type === 'ancestry' && event.target.closest('.secondary-ancestry-card')) {
-            this.setup.ancestryName.secondary = item.name;
-            this.setup.secondaryAncestry = item;
+            this.setup.mixedAncestry.second = item;
         } else if (item.type === 'community' && event.target.closest('.community-card')) {
             this.setup.community = item;
         } else if (item.type === 'class' && event.target.closest('.class-card')) {
             this.setup.class = item;
-            this.setup.subclass = {};
-            this.setup.domainCards = {
-                [foundry.utils.randomID()]: {},
-                [foundry.utils.randomID()]: {}
-            };
+            this.setup.subclass = null;
+            this.setup.domainCards = [];
         } else if (item.type === 'subclass' && event.target.closest('.subclass-card')) {
             const classSubclasses = await this.setup.class.system.fetchSubclasses();
             if (classSubclasses.every(subclass => subclass.uuid !== item.uuid)) {
@@ -644,12 +617,14 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                 return;
             }
 
-            if (Object.values(this.setup.domainCards).some(card => card.uuid === item.uuid)) {
+            if (this.setup.domainCards.some(card => card.uuid === item.uuid)) {
                 ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.duplicateCard'));
                 return;
             }
 
-            this.setup.domainCards[event.target.closest('.domain-card').dataset.card] = item;
+            const idx = event.target.closest('.domain-card').dataset.card;
+            this.setup.domainCards[idx ?? Math.max(0, this.setup.domainCards.length)] = item;
+            this.setup.domainCards = this.setup.domainCards.filter(Boolean);
         } else if (item.type === 'armor' && event.target.closest('.armor-card')) {
             if (item.system.tier > 1) {
                 ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.itemTooHighTier'));
@@ -694,7 +669,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             return;
         }
 
-        this.setup.visibility = this.getUpdateVisibility();
-        this.render();
+        this.setup.visibility = this.#calculateUpdateVisibility();
+        this.save();
     }
 }
