@@ -683,6 +683,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
 
         for (const li of html.querySelectorAll('.items-list .inventory-item, .card-list .card-item')) {
             const item = await getDocFromElement(li);
+            if (!item) continue;
+            
             const matchesSearch = !query || foundry.applications.ux.SearchFilter.testQuery(rgx, item.name);
             if (matchesSearch) this.#filteredItems.loadout.search.add(item.id);
             const { menu } = this.#filteredItems.loadout;
