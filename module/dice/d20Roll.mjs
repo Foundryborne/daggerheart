@@ -38,7 +38,7 @@ export default class D20Roll extends DHRoll {
     get isCritical() {
         if (!this.d20._evaluated) return false;
 
-        const criticalThreshold = this.options.actionType === 'reaction' ? 20 : this.data.criticalThreshold;
+        const criticalThreshold = this.options.actionType === 'reaction' ? 20 : this.options.roll?.criticalThreshold ?? 20;
         return this.d20.total >= criticalThreshold;
     }
 
