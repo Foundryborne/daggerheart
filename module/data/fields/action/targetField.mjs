@@ -23,6 +23,7 @@ export default class TargetField extends fields.SchemaField {
     /**
      * Update Action Workflow config object.
      * Must be called within Action context.
+     * @todo move to MoveContext, target acquisition is a general thing that would be useful to modules
      * @param {object} config    Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
      */
     prepareConfig(config) {
@@ -36,7 +37,7 @@ export default class TargetField extends fields.SchemaField {
             const actor = fromUuidSync(config.targetUuid);
             targets = [actor.token ?? actor.prototypeToken];
         } else {
-            targets = Array.from(game.user.targets);
+            targets = Array.from(game.user.targets).filter(t => t.actor?.metadata?.targetable);
             if (this.target.type !== CONFIG.DH.GENERAL.targetTypes.any.id) {
                 targets = targets.filter(target => TargetField.isTargetFriendly(this.actor, target, this.target.type));
                 if (this.target.amount && targets.length > this.target.amount) targets = [];
