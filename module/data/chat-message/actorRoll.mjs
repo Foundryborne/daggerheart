@@ -244,15 +244,18 @@ export default class DHActorRoll extends DhBaseChatData {
 
         if (!this.targeting.usingSelect) return this.targets.map(getCommonData);
 
-        return (canvas.tokens?.controlled ?? []).map(token => ({
-            id: token.id,
-            actorId: token.document.actor?.uuid,
-            _actorId: token.document.actor?.id,
-            name: token.document.prototype?.name ?? token.document.name,
-            img: token.document.actor?.img ?? token.document.texture.src,
-            difficulty: token.document.actor?.system.difficulty,
-            evasion: token.document.actor?.system.evasion
-        })).map(getCommonData);
+        return (canvas.tokens?.controlled ?? [])
+            .filter(t => t.actor?.metadata.targetable)
+            .map(token => ({
+                id: token.id,
+                actorId: token.document.actor?.uuid,
+                _actorId: token.document.actor?.id,
+                name: token.document.prototype?.name ?? token.document.name,
+                img: token.document.actor?.img ?? token.document.texture.src,
+                difficulty: token.document.actor?.system.difficulty,
+                evasion: token.document.actor?.system.evasion
+            }))
+            .map(getCommonData);
     }
 
     /**

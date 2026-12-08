@@ -101,6 +101,7 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
  * @property {boolean} hasInventory whether this actor supports inventory items a display of them. A gold field will still be necessary.
  * @property {string[]} unquantifiable The inventory items that are never quantifiable on this actor type
  * @property {boolean} transferrableWithoutOwner if true, item transfers done by players without permissions will be sent to the GM
+ * @property {boolean} targetable Whether this actor is a valid target type for actions
  */
 
 /** Base actor type data model for all actors in Daggerheart */
@@ -118,7 +119,8 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
             usesSize: false,
             hasInventory: false,
             unquantifiable: [],
-            transferrableWithoutOwner: false
+            transferrableWithoutOwner: false,
+            targetable: false
         };
     }
 
