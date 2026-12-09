@@ -57,7 +57,7 @@ export default class DhActorDirectory extends foundry.applications.sidebar.tabs.
             const transformed = documents.map(d => game.actors.fromCompendium(d, { keepId: true }));
             const pack = this.collection.collection;
             if ('createOrReplaceDocuments' in this.documentClass) {
-                await this.documentClass.createOrReplaceDocuments(documents, { pack, preserve: ['ownership'] });
+                await this.documentClass.createOrReplaceDocuments(transformed, { pack, preserve: ['ownership'] });
             } else {
                 await this.documentClass.createDocuments(transformed, { pack, keepId: true });
             }
