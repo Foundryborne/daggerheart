@@ -6,6 +6,8 @@ export {};
 declare module './colossusAdversaryType.mjs' {
     export default interface ColossusAdversaryType {
         type: 'colossus';
+        role: 'framework' | 'part';
+        parts: { uuid: string; quantity: string }[];
     }
 }
 

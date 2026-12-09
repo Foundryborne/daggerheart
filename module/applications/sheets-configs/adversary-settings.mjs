@@ -153,15 +153,16 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         const actor = this.actor;
         switch (partId) {
             case 'colossus': {
-                if (actor.system.typeData?.type === 'colossus') {
-                    const framework = await actor.system.typeData.fetchFrameworkActor();
+                const typeData = actor.system.typeData;
+                if (typeData?.type === 'colossus') {
+                    const framework = await typeData.fetchFrameworkActor();
                     context.colossus = {
-                        role: actor.system.typeData?.role,
+                        role: typeData?.role,
                         framework: {
                             actor: framework,
-                            linked: await actor.system.typeData?.isLinkedFramework(framework)
+                            linked: await typeData.isLinkedFramework(framework)
                         },
-                        parts: (await actor.system.typeData.calculatePartStatus())?.filter(p => p.role === 'part')
+                        parts: await typeData.fetchParts()
                     };
                 }
 
