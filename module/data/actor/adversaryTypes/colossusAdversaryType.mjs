@@ -214,9 +214,9 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
         }
 
         for (const part of frameworkActor.system.typeData?.parts ?? []) {
+            const baseActor = await this.#fetchPartBaseActor(part.uuid);
             for (let i = 0; i < part.quantity; i++) {
                 const activeActor = getMatchingActor(part.uuid);
-                const baseActor = await this.#fetchPartBaseActor(part.uuid);
                 const resolvedActor = activeActor ?? baseActor;
                 data.push({
                     uuid: part.uuid,
@@ -233,6 +233,19 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
         }
 
         return data;
+    }
+
+    /** Fetches all parts of this framework, ignoring things like active actor. Does not flatten the part structure */
+    async fetchParts() {
+        const frameworkActor = resolveNearestDocument(this, Actor);
+        return Promise.all(this.parts.map(async p => {
+            const actor = await this.#fetchPartBaseActor(p.uuid);
+            return {
+                actor,
+                quantity: p.quantity,
+                linked: await frameworkActor.system.typeData.isLinkedFramework(actor)
+            }
+        }))
     }
 
     /**
@@ -274,9 +287,11 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
     /**
      * Create tokens for the parts in the scene
      * TODO: consider working for a part as well, although avoid the infinite recursion
-     * @param {DhTokenDocument} token 
+     * @param {object} [options]
+     * @param {DhTokenDocument} options.token
+     * @param {DhActor[]} options.missingParts
      */
-    async placeParts({token, missingParts} = {}) {
+    async placeParts({ token, missingParts } = {}) {
         const actor = resolveNearestDocument(this, Actor);
         token ??= actor?.token;
         if (this.role !== 'framework') {

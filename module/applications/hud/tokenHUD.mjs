@@ -21,6 +21,11 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
 
     static #nonCombatTypes = ['environment', 'companion', 'party'];
 
+    /** @type {DhActor} */
+    get actor() {
+        return super.actor;
+    }
+
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
         if (!this.actor) return context;
@@ -125,17 +130,19 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
         await this.toggleClowncar([this.actor.system.companion], this.document);
     }
 
+    /** @this DHTokenHUD */
     static async #onToggleColossi(_, button) {
         const actor = this.actor;
         const document = this.document;
-        const isColossus = actor?.type === 'adversary' && actor.system.type === 'colossus';
-        if (!isColossus || actor.system.typeData?.role !== 'framework') return;
+        const typeData = this.actor?.system?.typeData;
+        const isColossus = actor?.type === 'adversary' && typeData?.type === 'colossus';
+        if (!isColossus || typeData?.role !== 'framework') return;
 
         const retrieveText = 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossiParts';
         const depositText = 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositColossiParts';
-        const missingParts = await actor.system.typeData.getMissingParts();
+        const missingParts = await typeData.getMissingParts();
         if (missingParts.length) {
-            const result = await actor.system.typeData.placeParts({ missingParts });
+            const result = await typeData.placeParts({ token: document, missingParts });
             if (result === false) return;
 
             this.flipClowncarIcon(button, retrieveText, depositText);
@@ -150,7 +157,7 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
             if (!confirmed) return;
 
             this.flipClowncarIcon(button, retrieveText, depositText);
-            await this.toggleClowncar(actor.system.typeData.partActors, document);
+            await this.toggleClowncar(typeData.partActors, document);
             await actor.update({ 'system.typeData.partActors': _del });
         }
     }
