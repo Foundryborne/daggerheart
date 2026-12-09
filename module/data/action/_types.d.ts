@@ -47,6 +47,8 @@ interface MoveContextParams {
         createMessage?: boolean;
         updateCountdowns?: boolean;
         reaction?: boolean;
+        bonusEffects?: boolean;
+        damageEffects?: boolean;
     };        
     source: {
         /** uuid of the actor this roll is coming from */
