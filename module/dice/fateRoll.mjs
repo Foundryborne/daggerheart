@@ -15,7 +15,6 @@ export default class FateRoll extends D20Roll {
     }
 
     get dHope() {
-        if (!(this.dice[0] instanceof foundry.dice.terms.Die)) this.createBaseDice();
         return this.dice[0];
     }
 
@@ -25,7 +24,6 @@ export default class FateRoll extends D20Roll {
     }
 
     get dFear() {
-        if (!(this.dice[0] instanceof foundry.dice.terms.Die)) this.createBaseDice();
         return this.dice[0];
     }
 
@@ -62,16 +60,15 @@ export default class FateRoll extends D20Roll {
 
     /** @inheritDoc */
     static fromData(data) {
-        data.terms[0].class = foundry.dice.terms.Die.name;
+        if (data.terms[0]) data.terms[0].class = foundry.dice.terms.Die.name;
         return super.fromData(data);
     }
 
-    createBaseDice() {
-        if (this.dice[0] instanceof foundry.dice.terms.Die) {
-            this.terms = [this.terms[0]];
-            return;
-        }
+    /** @inheritdoc */
+    ensureValidBaseTerms() {
+        const fateType = this.options.roll?.fateType ?? (this.terms[0]?.modifiers?.includes('f') ? 'Fear' : 'Hope');
         const { FearDie, HopeDie } = game.system.api.dice.diceTypes;
-        this.terms[0] = this.fateDie === 'Hope' ? new HopeDie({ faces: 12 }) : new FearDie({ faces: 12 });
+        const cls = fateType === 'Hope' ? HopeDie : FearDie;
+        this.terms = [new cls({ ...(this.terms[0] ?? {}), faces: this.terms[0]?.faces ?? 12 })];
     }
 }

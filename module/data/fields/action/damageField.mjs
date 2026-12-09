@@ -1,5 +1,5 @@
 import FormulaField from '../formulaField.mjs';
-import { getAllResourceLabels, omit, setsEqual } from '../../../helpers/utils.mjs';
+import { getAllResourceLabels, setsEqual } from '../../../helpers/utils.mjs';
 import IterableTypedObjectField from '../iterableTypedObjectField.mjs';
 import { MoveContext } from '../../action/_module.mjs';
 
@@ -46,8 +46,7 @@ export default class DamageField extends fields.SchemaField {
         // The reuse needs to handle damage dialog being separately configurable from roll dialog
         messageId = config.message?._id ?? messageId;
         const damageConfig = await MoveContext.build({
-            dialog: {},
-            ...omit(config, ['evaluated']),
+            ...config,
             damageFormula,
             resourceFormulas
         });
