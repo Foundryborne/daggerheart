@@ -76,20 +76,18 @@
                 .level-button {
                     color: light-dark(@dark, @beige);
                     font-size: var(--font-size-18);
-                    line-height: 1;
-                    min-height: unset;
                     height: min-content;
                     padding: 4px;
-                    font-family: 'Cinzel', serif;
+                    font-family: @font-body;
+                    text-transform: uppercase;
+                    font-weight: bold;
                     margin: 0;
-                    font-weight: normal;
-                    border-color: light-dark(@dark-blue, @golden);
-                    background-color: light-dark(transparent, @deep-black);
+                    border-color: light-dark(@dark-blue-40, @golden-40);
+                    background: light-dark(@dark-blue-40, @dark-golden-40);
 
                     &:hover {
                         background-image: none;
-                        background-color: var(--color-warm-2);
-                        filter: drop-shadow(0 0 3px lightgray);
+                        background: light-dark(@dark-blue-90, @dark-golden-80);
                     }
                 }
             }

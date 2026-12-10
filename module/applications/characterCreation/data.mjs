@@ -67,10 +67,6 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
         this.ancestry = await fromUuid(source.ancestry.uuid) ?? null;
         if (this.mixedAncestry) {
             this.mixedAncestry.second = await fromUuid(source.mixedAncestry.second.uuid) ?? null;
-            this.mixedAncestry.selected = [
-                this.ancestry?.system?.primaryFeature,
-                this.mixedAncestry.second?.system?.secondaryFeature
-            ];
         }
         this.community = await fromUuid(source.community.uuid) ?? null;
         this.domainCards = [];
