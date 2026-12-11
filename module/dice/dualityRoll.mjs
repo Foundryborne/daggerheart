@@ -184,12 +184,6 @@ export default class DualityRoll extends D20Roll {
                 value: this.data.traits[this.options.roll.trait].value
             });
 
-        const weapons = ['primaryWeapon', 'secondaryWeapon'];
-        weapons.forEach(w => {
-            if (this.options.source.item && this.options.source.item === this.data[w]?.id)
-                modifiers.push(...this.getBonus(`roll.${w}`));
-        });
-
         return modifiers;
     }
 

@@ -1,6 +1,14 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/** @import DamageRoll from "../../dice/damageRoll.mjs" */
+
 export default class DamageDialog extends HandlebarsApplicationMixin(ApplicationV2) {
+    /**
+     * 
+     * @param {DamageRoll} roll 
+     * @param {MoveContext} config 
+     * @param {object} options 
+     */
     constructor(roll, config = {}, options = {}) {
         super(options);
 
@@ -32,7 +40,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             icon: 'fa-solid fa-dice'
         },
         actions: {
-            toggleSelectedEffect: this.toggleSelectedEffect,
+            toggleSelectedEffect: this.#onToggleSelectedEffect,
             updateDamageType: DamageDialog.#onUpdateDamageType,
             updateGroupAttack: this.updateGroupAttack,
             toggleCritical: this.toggleCritical,
@@ -79,7 +87,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             icon
         }));
         context.modifiers = this.config.modifiers;
-        context.hasSelectedEffects = Boolean(Object.keys(this.selectedEffects).length);
+        context.hasSelectedEffects = Boolean(this.selectedEffects.size);
         context.selectedEffects = this.selectedEffects;
 
         context.damageOptions = this.config.damageOptions;
@@ -147,8 +155,9 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         this.render();
     }
 
-    static toggleSelectedEffect(_event, button) {
-        this.selectedEffects[button.dataset.key].selected = !this.selectedEffects[button.dataset.key].selected;
+    /** @this DamageDialog */
+    static #onToggleSelectedEffect(_event, button) {
+        this.selectedEffects.toggle(button.dataset.key);
         this.render();
     }
 

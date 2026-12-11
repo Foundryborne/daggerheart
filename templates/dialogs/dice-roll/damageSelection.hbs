@@ -7,8 +7,8 @@
         <fieldset class="dialog-selection-container">
             <legend>{{localize "DAGGERHEART.GENERAL.Effect.plural"}}</legend>
 
-            {{#each selectedEffects as |effect id|}}
-                <div class="selection-chip {{#if effect.selected}}selected{{/if}}" data-action="toggleSelectedEffect" data-key="{{id}}" data-tooltip="{{this.description}}">
+            {{#each selectedEffects as |effect|}}
+                <div class="selection-chip {{#if effect.selected}}selected{{/if}}" data-action="toggleSelectedEffect" data-key="{{effect.id}}" data-tooltip="{{effect.description}}">
                     <span><i class="{{ifThen effect.selected "fa-solid" "fa-regular"}} fa-circle"></i></span>
                     <span class="label">{{effect.name}}</span>
                 </div>

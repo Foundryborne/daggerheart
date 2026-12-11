@@ -102,12 +102,10 @@ export default class D20Roll extends DHRoll {
     }
 
     getRollBonuses() {
-        const modifiers = foundry.utils.deepClone(this.options.roll.baseModifiers) ?? [];
-        modifiers.push(
-            ...this.getBonus('system.bonuses.roll')
-        );
-
-        return modifiers;
+        return [
+            ...foundry.utils.deepClone(this.options.roll.baseModifiers ?? []),
+            ...super.getRollBonuses()
+        ];
     }
 
     /** @inheritdoc */

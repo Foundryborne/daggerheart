@@ -1,4 +1,5 @@
 import DamageDialog from '../applications/dialogs/damageDialog.mjs';
+import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { ChatDamageData } from '../data/chat-message/chatDamageData.mjs';
 import { getCritDamageBonus, parseRallyDice, triggerChatRollFx } from '../helpers/utils.mjs';
 import DHRoll from './dhRoll.mjs';
@@ -6,7 +7,12 @@ import DHRoll from './dhRoll.mjs';
 export default class DamageRoll extends DHRoll {
     constructor(formula, data = {}, options = {}) {
         super(formula, data, options);
-        this.bonusEffects = options.damageEffects ?? options.bonusEffects;
+        // Get bonus effects in the right form, though ensure the reference does not change if its already correct
+        const bonusEffects = options.damageEffects;
+        const type = this.options.messageType ?? (this.options.hasHealing ? 'healing' : 'damage');
+        this.bonusEffects = bonusEffects instanceof BonusEffectCollection 
+            ? bonusEffects
+            : new BonusEffectCollection(bonusEffects ?? {}, { type });
     }
 
     get isCritical() {
@@ -139,13 +145,6 @@ export default class DamageRoll extends DHRoll {
             total = rolls.reduce((a, c) => a + c.total, 0);
         }
         return { formula, total };
-    }
-
-    getRollBonuses() {
-        const type = this.options.messageType ?? (this.options.hasHealing ? 'healing' : 'damage');
-        const modifiers = [...this.getBonus(`system.bonuses.${type}`)];
-
-        return modifiers;
     }
 
     /** @inheritdoc */
