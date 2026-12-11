@@ -222,7 +222,7 @@ export default class DamageRoll extends DHRoll {
                 }
             }
 
-            const damageTakenMultiplier = this.bonusEffects.getTotalBonus('system.rules.attack.damage.hpDamageMultiplier');
+            const damageTakenMultiplier = this.bonusEffects.getTotalBonus('system.rules.attack.damage.hpDamageMultiplier', { initial: 1 });
             if (damageTakenMultiplier && damageTakenMultiplier !== 1) {
                 // The fully built up roll needs to be set inside of a paranthetical term, so we build the dice anew with all the pushed in terms.
                 // We clone it to avoid infinite recursion.
