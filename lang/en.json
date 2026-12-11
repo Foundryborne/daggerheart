@@ -2940,6 +2940,36 @@
                         }
                     }
                 },
+                "bonus": {
+                    "name": "Bonus",
+                    "FIELDS": {
+                        "affects": {
+                            "label": "Affects"
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "damageType": {
+                            "label": "Damage Type"
+                        }
+                    }
+                },
+                "bonusAdjustment": {
+                    "name": "Bonus Adjustment",
+                    "FIELDS": {
+                        "mode": {
+                            "label": "Mode"
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "change": {
+                            "type": {
+                                "label": "Property"
+                            }
+                        }
+                    }
+                },
                 "standardAttack": {
                     "name": "Standard Attack",
                     "FIELDS": {

@@ -10,6 +10,7 @@ import { getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
  * Action specific state/context for a specific use of an action.
  */
 export class MoveContext {
+    /** @type {DhActiveEffect[]} */
     #effects;
 
     /**
@@ -193,12 +194,12 @@ export class MoveContext {
 
         // Acquire bonus effects for the main roll and damage, so that we can start getting modifiers
         if (!this.skips.bonusEffects) {
-            const extracted = this.roll ? this.#extractEffects('roll', { rollData }) : {};
+            const extracted = this.roll ? this.#extractBonusEffects('roll', { rollData }) : {};
             this.bonusEffects.update(extracted);
         }
         if (!this.skips.damageEffects) {
             const damageVariant = this.hasHealing ? 'healing' : this.hasDamage ? 'damage' : null;
-            const extracted = damageVariant ? this.#extractEffects(damageVariant, { rollData }) : {};
+            const extracted = damageVariant ? this.#extractBonusEffects(damageVariant, { rollData }) : {};
             this.damageEffects.type = damageVariant;
             this.damageEffects.update(extracted);
         }
@@ -401,6 +402,14 @@ export class MoveContext {
             if (isDamage) {
                 const tempModifiers = this.#extractTemporaryModifers();
 
+                // Add any damage types the modifier might add unless damage type is choosable. 
+                // In Daggerheart, types combine, but otherworldly forces a choice.
+                if (!rollData.rules?.attack?.canChooseDamageType) {
+                    for (const m of modifiers) {
+                        if (m.damageType) damageTypes.add(m.damageType);
+                    }
+                }
+
                 /* To Remove When Reaction System */
                 for (const mod in tempModifiers) {
                     const modifier = tempModifiers[mod];
@@ -497,8 +506,10 @@ export class MoveContext {
         return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated']);
     }
 
-    /** @returns {import('./_types').BonusEffect[]} */
-    #extractEffects(type, { rollData }) {
+    /** 
+     * Extracts bonus effects from the list of applicable effects. 
+     * @returns {import('./_types').BonusEffect[]} */
+    #extractBonusEffects(type, { rollData }) {
         if (!this.actor) return {};
 
         const changeKeys = [`system.bonuses.${type}`];
@@ -508,17 +519,17 @@ export class MoveContext {
             if (!(effect instanceof ActiveEffect)) return acc;
 
             const conditionalsPassed = rollData && effect.system?.testConditionals?.(rollData, { phase: 'roll' });
+            if (!conditionalsPassed) return acc;
 
             // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
-            if (
-                conditionalsPassed && 
-                (effect.system.changes ?? []).some(x => changeKeys.some(key => x.key?.includes(key)))
-            ) {
+            const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.affects === type);
+            if (bonuses?.length || effect.system.changes?.some(x => changeKeys.some(key => x.key?.includes(key)))) {
                 acc.push({
                     id: effect.id,
                     name: effect.name,
                     description: effect.description,
                     changes: effect.system.changes,
+                    bonuses,
                     origEffect: effect,
                     selected: !effect.disabled
                 });

@@ -19,7 +19,64 @@
     "featureForm": "passive",
     "actorResources": []
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Have No Fear",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonusAdjustment",
+            "phase": "initial",
+            "identifier": "faceYourFear",
+            "priority": null,
+            "change": {
+              "mode": "upgrade",
+              "value": "3",
+              "type": "multiplier"
+            }
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "conditionals": [],
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "Kk9FVTiLQZrb3x8c",
+      "img": "icons/magic/unholy/silhouette-light-fire-blue.webp",
+      "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!items.effects!8TH6h6a36h09mf6d.Kk9FVTiLQZrb3x8c"
+    }
+  ],
   "sort": 0,
   "flags": {},
   "_key": "!items!8TH6h6a36h09mf6d"
