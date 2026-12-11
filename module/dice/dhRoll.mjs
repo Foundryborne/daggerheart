@@ -292,29 +292,6 @@ export default class DHRoll extends BaseRoll {
         }, 0);
     }
 
-    getBonusBreakdown() {
-        const changeKeys = this.getActionChangeKeys();
-        const effectBreakdown = Object.values(this.bonusEffects)
-            .filter(effect => effect.selected)
-            .map(effect => {
-                const totalValue = effect.changes.reduce((acc, change) => {
-                    if (!changeKeys.some(key => change.key?.includes(key))) return acc;
-                    const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                        this.data,
-                        change,
-                        effect.origEffect
-                    );
-                    
-                    return Number.isNumeric(changeValue) ? acc + Number.parseInt(changeValue) : acc; 
-                }, 0);
-
-                return { label: effect.origEffect.name, value: totalValue };
-            }
-            );
-
-        return [...effectBreakdown];
-    }
-
     getFaces(faces) {
         return Number(faces.startsWith('d') ? faces.replace('d', '') : faces);
     }
