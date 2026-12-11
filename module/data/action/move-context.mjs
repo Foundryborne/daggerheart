@@ -1,6 +1,7 @@
 import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
 import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
+import { BonusEffectCollection } from './bonus-effects.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
 
@@ -71,9 +72,9 @@ export class MoveContext {
         /** The uses that will be spent by this context */
         this.uses = data.uses ?? {};
         /** Resolved bonus effect data, mostly to restore selected status */
-        this.bonusEffects = data.bonusEffects ?? {};
+        this.bonusEffects = new BonusEffectCollection(data.bonusEffects ?? {}, { type: 'roll' });
         /** Resolved bonus effect data for damage, mostly to restore selected status */
-        this.damageEffects = data.damageEffects ?? {};
+        this.damageEffects = new BonusEffectCollection(data.damageEffects ?? {});
         
         // Initialize props based on the documents and action
         // todo: determine which ones we can kill. hasTarget may need an alternative solution
@@ -192,12 +193,13 @@ export class MoveContext {
         // Acquire bonus effects for the main roll and damage, so that we can start getting modifiers
         if (!this.skips.bonusEffects) {
             const extracted = this.roll ? this.#extractEffects('roll', { rollData }) : {};
-            this.bonusEffects = this.#mergeBonusEffects(this.bonusEffects, extracted);
+            this.bonusEffects.update(extracted);
         }
         if (!this.skips.damageEffects) {
             const damageVariant = this.hasHealing ? 'healing' : this.hasDamage ? 'damage' : null;
             const extracted = damageVariant ? this.#extractEffects(damageVariant, { rollData }) : {};
-            this.damageEffects = this.#mergeBonusEffects(this.damageEffects, extracted);
+            this.damageEffects.type = damageVariant;
+            this.damageEffects.update(extracted);
         }
 
         this.guaranteedCritical = this.actor?.appliedEffects.reduce((a, c) => {
@@ -406,6 +408,7 @@ export class MoveContext {
         return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated']);
     }
 
+    /** @returns {import('./_types').BonusEffect[]} */
     #extractEffects(type, { rollData }) {
         if (!this.actor) return {};
 
@@ -413,52 +416,28 @@ export class MoveContext {
         const changeKeys = [`system.bonuses.${type}`];
         if (type === 'damage' || type === 'healing') changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
 
-        return (
-            // todo: improve safety. When used improperly, effects is a list of data, not active effects
-            // it can be worked around provisionarily by using getActionRelevantEffects()
-            (this.#effects ?? []).reduce((acc, effect) => {
-                if (!(effect instanceof ActiveEffect)) return acc;
+        return (this.#effects ?? []).reduce((acc, effect) => {
+            if (!(effect instanceof ActiveEffect)) return acc;
 
-                const conditionalsPassed = rollData && effect.system?.testConditionals?.(rollData, { phase: 'roll' });
+            const conditionalsPassed = rollData && effect.system?.testConditionals?.(rollData, { phase: 'roll' });
 
-                // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
-                if (
-                    conditionalsPassed && 
-                    (effect.system.changes ?? []).some(x => changeKeys.some(key => x.key?.includes(key)))
-                ) {
-                    acc[effect.id] = {
-                        id: effect.id,
-                        name: effect.name,
-                        description: effect.description,
-                        changes: effect.system.changes,
-                        origEffect: effect,
-                        selected: !effect.disabled
-                    };
-                }
-
-                return acc;
-            }, {})
-        );
-    }
-
-    /** Internal helper to merge new effects into old effects, removing/adding what exists, while maintaining references */
-    #mergeBonusEffects(effects, newEffects) {
-        if (effects) {
-            const newKeys = Object.keys(newEffects);
-            for (const key of newKeys) {
-                effects[key] = foundry.utils.mergeObject(
-                    effects[key] ?? {}, 
-                    { ...newEffects[key], selected: effects[key]?.selected ?? newEffects[key]?.selected },
-                    { recursive: false }
-                );
+            // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
+            if (
+                conditionalsPassed && 
+                (effect.system.changes ?? []).some(x => changeKeys.some(key => x.key?.includes(key)))
+            ) {
+                acc.push({
+                    id: effect.id,
+                    name: effect.name,
+                    description: effect.description,
+                    changes: effect.system.changes,
+                    origEffect: effect,
+                    selected: !effect.disabled
+                });
             }
-            for (const oldKey of Object.keys(effects).filter(k => !newKeys.includes(k))) {
-                delete effects[oldKey];
-            }
-            return effects;
-        } else {
-            return newEffects;
-        }
+
+            return acc;
+        }, []);
     }
 }
 
