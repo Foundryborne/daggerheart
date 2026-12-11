@@ -1,3 +1,5 @@
+import { resolveNearestDocument } from '../../helpers/utils.mjs';
+
 /**
  * A collection of effect objects extracted from the actor for a specific type of roll.
  * @extends {Collection<string, import("./_types").BonusEffect>}
@@ -80,19 +82,38 @@ export class BonusEffectCollection extends Collection {
      * @param {string} path The full or partial effect.change key 
      * @returns {number}
      */
-    getTotalBonus(path) {
-        return this.reduce((acc, effect) => {
-            if (!effect.selected) return acc;
-            return acc + effect.changes.reduce((acc, change) => {
-                if (!change.key?.includes(path)) return acc;
-                const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                    this.data,
-                    change,
-                    effect.origEffect
-                );
-                
-                return Number.isNumeric(changeValue) ? acc + changeValue : acc; 
-            }, 0);
-        }, 0);
+    getTotalBonus(path, { initial = 0 } = {}) {
+        const DhActiveEffect = CONFIG.ActiveEffect.documentClass;
+        const changes = this
+            .filter(e => e.selected)
+            .flatMap(e => e.changes.filter(c => c.key?.includes(path)))
+            .sort((a, b) => a.priority - b.priority);
+        return changes.reduce((acc, change) => {
+            const changeValue = DhActiveEffect.getChangeValue(
+                this.data,
+                change,
+                change.effect ?? resolveNearestDocument(change, ActiveEffect)
+            );
+
+            if (!Number.isNumeric(changeValue)) return acc;
+
+            switch (change.type) {
+                case 'override':
+                    return changeValue;
+                case 'upgrade':
+                    return Math.max(acc, changeValue);
+                case 'downgrade':
+                    return Math.min(acc, changeValue);
+                case 'multiply':
+                    return acc * changeValue;
+                case 'subtract':
+                    return acc - changeValue;
+                default:
+                    // add
+                    return acc + changeValue;
+            }
+            
+            return Number.isNumeric(changeValue) ? acc + changeValue : acc; 
+        }, initial);
     }
 }
