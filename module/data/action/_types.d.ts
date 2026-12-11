@@ -1,4 +1,5 @@
 import DhChatMessage from '../../documents/chatMessage.mjs';
+import BonusChange from '../activeEffect/changeTypes/bonus.mjs';
 import { DHDamageData, DHResourceData } from '../fields/action/damageField.mjs';
 import * as dice from './_module.mjs';
 
@@ -99,6 +100,8 @@ export interface BonusEffect {
     name: string;
     description: string;
     selected: boolean;
+    changes: unknown[];
+    bonuses: BonusChange[];
 }
 
 declare module './baseAction.mjs' {
