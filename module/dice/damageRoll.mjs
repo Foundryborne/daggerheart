@@ -185,7 +185,7 @@ export default class DamageRoll extends DHRoll {
         }
 
         if (isDamage && formulaData.applyTo === CONFIG.DH.GENERAL.healingTypes.hitPoints.id) {
-            formulaData.modifiers = this.getRollBonuses(formulaData);
+            formulaData.modifiers = this.bonusEffects.getModifiers(formulaData);
             this.addModifiers(formulaData);
             formulaData.modifiers?.forEach(m => {
                 formulaData.roll.terms.push(...this.formatModifier(m.value));
