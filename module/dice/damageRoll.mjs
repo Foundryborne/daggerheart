@@ -1,4 +1,5 @@
 import DamageDialog from '../applications/dialogs/damageDialog.mjs';
+import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { ChatDamageData } from '../data/chat-message/chatDamageData.mjs';
 import { getCritDamageBonus, parseRallyDice, triggerChatRollFx } from '../helpers/utils.mjs';
 import DHRoll from './dhRoll.mjs';
@@ -6,7 +7,12 @@ import DHRoll from './dhRoll.mjs';
 export default class DamageRoll extends DHRoll {
     constructor(formula, data = {}, options = {}) {
         super(formula, data, options);
-        this.bonusEffects = options.damageEffects ?? options.bonusEffects;
+        // Get bonus effects in the right form, though ensure the reference does not change if its already correct
+        const bonusEffects = options.damageEffects;
+        const type = this.options.messageType ?? (this.options.hasHealing ? 'healing' : 'damage');
+        this.bonusEffects = bonusEffects instanceof BonusEffectCollection 
+            ? bonusEffects
+            : new BonusEffectCollection(bonusEffects ?? {}, { type });
     }
 
     get isCritical() {
@@ -140,22 +146,6 @@ export default class DamageRoll extends DHRoll {
         }
         return { formula, total };
     }
-
-    getRollBonuses() {
-        const type = this.options.messageType ?? (this.options.hasHealing ? 'healing' : 'damage');
-        const modifiers = [...this.getBonus(`system.bonuses.${type}`)];
-
-        return modifiers;
-    }
-
-    /** @inheritdoc */
-    getActionChangeKeys() {
-        const type = this.options.messageType ?? (this.options.hasHealing ? 'healing' : 'damage');
-        return [
-            'system.rules.attack.damage.hpDamageMultiplier',
-            `system.bonuses.${type}`
-        ];
-    }
     
     static getRollBreakdownBaseTerms(action) {
         const damageBonus = action?.damage?.main?.value.bonus;
@@ -186,7 +176,7 @@ export default class DamageRoll extends DHRoll {
         }
 
         if (isDamage && formulaData.applyTo === CONFIG.DH.GENERAL.healingTypes.hitPoints.id) {
-            formulaData.modifiers = this.getRollBonuses(formulaData);
+            formulaData.modifiers = this.bonusEffects.getModifiers(formulaData);
             this.addModifiers(formulaData);
             formulaData.modifiers?.forEach(m => {
                 formulaData.roll.terms.push(...this.formatModifier(m.value));
@@ -223,7 +213,7 @@ export default class DamageRoll extends DHRoll {
                 }
             }
 
-            const damageTakenMultiplier = this.getTotalBonus('system.rules.attack.damage.hpDamageMultiplier');
+            const damageTakenMultiplier = this.bonusEffects.getTotalBonus('system.rules.attack.damage.hpDamageMultiplier', { initial: 1 });
             if (damageTakenMultiplier && damageTakenMultiplier !== 1) {
                 // The fully built up roll needs to be set inside of a paranthetical term, so we build the dice anew with all the pushed in terms.
                 // We clone it to avoid infinite recursion.
