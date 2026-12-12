@@ -191,7 +191,6 @@ const registerNonConfigSettings = () => {
         default: 0,
         onChange: () => {
             if (ui.resources) ui.resources.render();
-            ui.combat.render({ force: true });
         }
     });
 
