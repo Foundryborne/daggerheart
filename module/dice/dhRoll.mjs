@@ -259,10 +259,6 @@ export default class DHRoll extends BaseRoll {
         }
     }
 
-    getRollBonuses() {
-        return this.bonusEffects.getModifiers(this.data);
-    }
-
     addModifiers(roll) {
         roll = roll ?? this.options.roll;
         roll.modifiers?.forEach(m => {
@@ -275,18 +271,8 @@ export default class DHRoll extends BaseRoll {
     }
 
     constructFormula(config) {
-        this.terms = Roll.parse(this.options.roll.formula, config.data);
-
-        this.options.roll.modifiers = this.getRollBonuses();
-        this.addModifiers();
-
-        if (this.options.extraFormula) {
-            this.terms.push(
-                new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(this.options.extraFormula, this.data)
-            );
-        }
-        return (this._formula = this.constructor.getFormula(this.terms));
+        // implemented by sub classes
+        return (this._formula = '');
     }
 
     /**
