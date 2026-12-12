@@ -171,11 +171,6 @@ export default class DualityRoll extends D20Roll {
                 new foundry.dice.terms.Die({ faces: this.rallyFaces })
             );
     }
-
-    /** @inheritdoc */
-    getActionChangeKeys() {
-        return ['system.bonuses.roll'];
-    }
     
     /** @inheritdoc */
     static async build(config, message) {
