@@ -53,27 +53,25 @@ export default class D20Roll extends DHRoll {
     constructFormula(config) {
         this.terms = [];
         this.ensureValidBaseTerms();
-        this.configureModifiers();
-        this.resetFormula();
-        return this._formula;
-    }
-
-    /** 
-     * Modifies the terms to have the correct base dice for the type of roll.
-     * This needs to happen as early as possible, and doing it during AST parsing can lead to bad reroll results.
-     */
-    ensureValidBaseTerms() {
-        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) {
-            this.terms[0] = new foundry.dice.terms.Die({ faces: 20 });
-        }
-    }
-
-    configureModifiers() {
+        
         this.applyAdvantage();
 
-        this.baseTerms = foundry.utils.deepClone(this.dice);
+        const trait = this.options.roll.trait && this.data.traits?.[this.options.roll.trait]
+            ? this.options.roll.trait
+            : null;
 
-        this.options.roll.modifiers = this.getRollBonuses();
+        this.baseTerms = foundry.utils.deepClone(this.dice);
+        this.options.roll.modifiers = [
+            trait ? {
+                label: _loc(
+                    this.options.roll.type === CONFIG.DH.GENERAL.rollTypes.spellcast.id
+                        ? 'DAGGERHEART.CONFIG.RollTypes.spellcast.name'
+                        : CONFIG.DH.ACTOR.traits[trait].label),
+                value: this.data.traits[this.options.roll.trait].value
+            } : null,
+            ...foundry.utils.deepClone(this.options.roll.baseModifiers ?? []),
+            ...this.bonusEffects.getModifiers(this.data)
+        ].filter(Boolean);
 
         const actorExperiences = this.data?.experiences ?? {};
         for (const m of this.options.experiences?.filter(m => !!actorExperiences[m]) ?? []) {
@@ -90,6 +88,19 @@ export default class D20Roll extends DHRoll {
                 ...this.constructor.parse(this.options.extraFormula, this.data)
             );
         }
+
+        this.resetFormula();
+        return this._formula;
+    }
+
+    /** 
+     * Modifies the terms to have the correct base dice for the type of roll.
+     * This needs to happen as early as possible, and doing it during AST parsing can lead to bad reroll results.
+     */
+    ensureValidBaseTerms() {
+        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) {
+            this.terms[0] = new foundry.dice.terms.Die({ faces: 20 });
+        }
     }
 
     applyAdvantage() {
@@ -99,20 +110,6 @@ export default class D20Roll extends DHRoll {
             this.d20.number = 2;
             this.d20.modifiers.push(this.hasAdvantage ? 'kh' : 'kl');
         }
-    }
-
-    getRollBonuses() {
-        const modifiers = foundry.utils.deepClone(this.options.roll.baseModifiers) ?? [];
-        modifiers.push(
-            ...this.getBonus('system.bonuses.roll')
-        );
-
-        return modifiers;
-    }
-
-    /** @inheritdoc */
-    getActionChangeKeys() {
-        return ['system.bonuses.roll'];
     }
 
     /** @inheritdoc */
