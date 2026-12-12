@@ -88,32 +88,11 @@ export class BonusEffectCollection extends Collection {
             .filter(e => e.selected)
             .flatMap(e => e.changes.filter(c => c.key?.includes(path)))
             .sort((a, b) => a.priority - b.priority);
+        const field = new foundry.data.fields.NumberField(); // todo: consider pulling from data model
         return changes.reduce((acc, change) => {
-            const changeValue = DhActiveEffect.getChangeValue(
-                this.data,
-                change,
-                change.effect ?? resolveNearestDocument(change, ActiveEffect)
-            );
-
-            if (!Number.isNumeric(changeValue)) return acc;
-
-            switch (change.type) {
-                case 'override':
-                    return changeValue;
-                case 'upgrade':
-                    return Math.max(acc, changeValue);
-                case 'downgrade':
-                    return Math.min(acc, changeValue);
-                case 'multiply':
-                    return acc * changeValue;
-                case 'subtract':
-                    return acc - changeValue;
-                default:
-                    // add
-                    return acc + changeValue;
-            }
-            
-            return Number.isNumeric(changeValue) ? acc + changeValue : acc; 
+            const effect = change.effect ?? resolveNearestDocument(change, ActiveEffect);
+            const changeValue = DhActiveEffect.getChangeValue(this.data, change, effect);
+            return field.applyChange(acc, {}, { ...change, value: changeValue });
         }, initial);
     }
 }
