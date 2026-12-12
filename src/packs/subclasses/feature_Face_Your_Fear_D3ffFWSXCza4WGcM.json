@@ -51,7 +51,7 @@
       },
       "_id": "E1bCKdWTeLopfn13",
       "img": "icons/magic/light/orb-hand-green.webp",
-      "disabled": false,
+      "disabled": true,
       "start": {
         "time": 0,
         "combat": null,
