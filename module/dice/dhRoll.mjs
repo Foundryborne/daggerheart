@@ -1,4 +1,5 @@
 import D20RollDialog from '../applications/dialogs/d20RollDialog.mjs';
+import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { getAllResourceLabels } from '../helpers/utils.mjs';
 import BaseRoll from './baseRoll.mjs';
 
@@ -14,7 +15,11 @@ export default class DHRoll extends BaseRoll {
     constructor(formula, data = {}, options = {}) {
         // @todo: Consider constructing a RollConfig here if its a plain object to guarantee certain properties
         super(formula, data, foundry.utils.mergeObject(options, { roll: [] }, { overwrite: false }));
-        this.bonusEffects = options.bonusEffects ?? {};
+        // Get bonus effects in the right form, though ensure the reference does not change if its already correct
+        const bonusEffects = options.bonusEffects;
+        this.bonusEffects = bonusEffects instanceof BonusEffectCollection 
+            ? bonusEffects
+            : new BonusEffectCollection(bonusEffects ?? {}, { type: 'roll' });
 
         if (!this.data || !Object.keys(this.data).length) {
             this.data = options.getRollData?.() ?? options.data ?? {};
@@ -254,10 +259,6 @@ export default class DHRoll extends BaseRoll {
         }
     }
 
-    getRollBonuses() {
-        return [];
-    }
-
     addModifiers(roll) {
         roll = roll ?? this.options.roll;
         roll.modifiers?.forEach(m => {
@@ -265,99 +266,13 @@ export default class DHRoll extends BaseRoll {
         });
     }
 
-    /**
-     * Sums the values of all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
-     * that match a given change.key partial path. Only for use on ActiveEffects.change with strictly numerical values.
-     * @param {string} path The full or partial effect.change key 
-     * @returns {number}
-     */
-    getTotalBonus(path) {
-        return Object.values(this.bonusEffects).reduce((acc, effect) => {
-            if (!effect.selected) return acc;
-            return acc + effect.changes.reduce((acc, change) => {
-                if (!change.key?.includes(path)) return acc;
-                const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                    this.data,
-                    change,
-                    effect.origEffect
-                );
-                
-                return Number.isNumeric(changeValue) ? acc + changeValue : acc; 
-            }, 0);
-        }, 0);
-    }
-
-    getBonusBreakdown() {
-        const changeKeys = this.getActionChangeKeys();
-        const effectBreakdown = Object.values(this.bonusEffects)
-            .filter(effect => effect.selected)
-            .map(effect => {
-                const totalValue = effect.changes.reduce((acc, change) => {
-                    if (!changeKeys.some(key => change.key?.includes(key))) return acc;
-                    const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                        this.data,
-                        change,
-                        effect.origEffect
-                    );
-                    
-                    return Number.isNumeric(changeValue) ? acc + Number.parseInt(changeValue) : acc; 
-                }, 0);
-
-                return { label: effect.origEffect.name, value: totalValue };
-            }
-            );
-
-        return [...effectBreakdown];
-    }
-
-    /**
-     * Grabs all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
-     * that match a given change.key partial path.
-     * @param {string} path The full or partial effect.change key 
-     * @returns {[{ label: string, value: any} ]}
-     */
-    getBonus(path) {
-        const modifiers = [];
-        for (const effect of Object.values(this.bonusEffects)) {
-            if (!effect.selected) continue;
-            for (const change of effect.changes) {
-                if (!change.key?.includes(path)) continue;
-                
-                // TODO: We should handle override and all other modes. It'll have to be done in a different way
-                // as we cannot just go through each change and sum them up. We'll have to get the total value with
-                // overrides and everything considered.
-                if (!['add', 'subtract'].includes(change.type)) continue;
-
-                const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                    this.data,
-                    change,
-                    effect.origEffect
-                );
-                const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
-                modifiers.push({ label: effect.name, value: typedValue });
-            }
-        }
-
-        return modifiers;
-    }
-
     getFaces(faces) {
         return Number(faces.startsWith('d') ? faces.replace('d', '') : faces);
     }
 
     constructFormula(config) {
-        this.terms = Roll.parse(this.options.roll.formula, config.data);
-
-        this.options.roll.modifiers = this.getRollBonuses();
-        this.addModifiers();
-
-        if (this.options.extraFormula) {
-            this.terms.push(
-                new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(this.options.extraFormula, this.data)
-            );
-        }
-        return (this._formula = this.constructor.getFormula(this.terms));
+        // implemented by sub classes
+        return (this._formula = '');
     }
 
     /**
@@ -381,14 +296,6 @@ export default class DHRoll extends BaseRoll {
     /** @param {MoveContext} config */
     static temporaryModifierBuilder(config) {
         return {};
-    }
-
-    /** 
-     * Returns the change keys associated with this roll class.
-     * @returns {string[]} 
-     */
-    getActionChangeKeys() {
-        return [];
     }
 
     /** @inheritdoc */

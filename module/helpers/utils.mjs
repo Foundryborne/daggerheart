@@ -352,13 +352,16 @@ export function updateLinkedItemApps(options, sheet) {
     }
 }
 
-export const itemAbleRollParse = (value, actor, item) => {
+/** 
+ * Helper that performs a formula replacement, handling DH specific special syntax.
+ */
+export const itemAbleRollParse = (value, actor, item, rollData) => {
     if (!value) return value;
 
     const isItemTarget = value.toLowerCase().includes('item.@');
     const slicedValue = isItemTarget ? value.replaceAll(/item\.@/gi, '@') : value;
     const model = isItemTarget || item instanceof Item ? item : actor;
-    const rollData = isItemTarget || !model?.getRollData ? model : model.getRollData();
+    rollData ??= isItemTarget || !model?.getRollData ? model : model.getRollData();
 
     try {
         // The AE may be referring to a field (like a config value) that also refers to a field

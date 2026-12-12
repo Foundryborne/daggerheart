@@ -94,6 +94,13 @@ export interface MoveCost {
     maxStep: number;
 }
 
+export interface BonusEffect {
+    id: string;
+    name: string;
+    description: string;
+    selected: boolean;
+}
+
 declare module './baseAction.mjs' {
     export default interface DHBaseAction {
         _id: string;
