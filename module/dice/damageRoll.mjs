@@ -1,7 +1,7 @@
 import DamageDialog from '../applications/dialogs/damageDialog.mjs';
 import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { ChatDamageData } from '../data/chat-message/chatDamageData.mjs';
-import { getCritDamageBonus, parseRallyDice, triggerChatRollFx } from '../helpers/utils.mjs';
+import { getCritDamageBonus, triggerChatRollFx } from '../helpers/utils.mjs';
 import DHRoll from './dhRoll.mjs';
 
 export default class DamageRoll extends DHRoll {
@@ -13,6 +13,10 @@ export default class DamageRoll extends DHRoll {
         this.bonusEffects = bonusEffects instanceof BonusEffectCollection 
             ? bonusEffects
             : new BonusEffectCollection(bonusEffects ?? {}, { type });
+    }
+
+    get damageTypes() {
+        return this.options.damageTypes ?? [];
     }
 
     get isCritical() {
@@ -37,41 +41,23 @@ export default class DamageRoll extends DHRoll {
     }
 
     /** @inheritdoc */
-    static async build(config = {}, message = {}) {
+    static async build(config, message = {}) {
         const roll = await this.buildConfigure(config, message);
         if (!roll) return;
 
         if (config.skips?.createMessage) config.messageRoll = roll;
 
         if (config.evaluate !== false) {
-            if (config.dialog.configure === false) roll.constructFormulas(config);
-        
-            const evaluateRoll = async roll => {
-                await roll.roll.evaluate();
-                roll.roll.options = {
-                    ...roll.roll.options,
-                    breakdown: this.getRollBreakdown(roll.roll, roll, config.action),
-                    damageTypes: roll.damageTypes ? [...roll.damageTypes] : [],
-                    fullRestore: !!roll.fullRestore,
-                    itemId: roll.itemId
-                };
-                return roll.roll;
-            }
+            const calculated = config.calculateDamage(config);
 
             const noExistingDamageConfig = !config.damage;
             if (noExistingDamageConfig) config.damage = { main: null, resources: {} };
 
-            if (config.damageFormula) {
-                config.damage.main = await evaluateRoll(config.damageFormula);
-                config.damage.main.options = { 
-                    ...config.damage.main.options,
-                    damageTypes: 
-                        config.damageFormula.damageTypes ? [...config.damageFormula.damageTypes] : []
-                };
+            if (calculated.main) {
+                config.damage.main = await calculated.main.evaluate();
             }
-            
-            for (const roll of config.resourceFormulas) {
-                config.damage.resources[roll.applyTo] = await evaluateRoll(roll);
+            for (const [applyTo, roll] of Object.entries(calculated.resources)) {
+                config.damage.resources[applyTo] = await roll.evaluate();
             }
 
             if (noExistingDamageConfig) {
@@ -152,130 +138,5 @@ export default class DamageRoll extends DHRoll {
         if (!damageBonus) return [];
 
         return [{ label: _loc('DAGGERHEART.GENERAL.damageModifier'), value: damageBonus }];
-    }
-
-    constructFormulas(config) {
-        return {
-            damageFormula: this.constructFormula(this.options.damageFormula, config, true),
-            resourceFormulas: this.options.resourceFormulas.map(x => this.constructFormula(x, config))
-        };
-    }
-
-    constructFormula(formulaData, config, isDamage) {
-        if (!formulaData) return null;
-        this.options.isCritical = config.isCritical;
-
-        formulaData.roll = new this.constructor(Roll.replaceFormulaData(formulaData.formula, this.data));
-        formulaData.roll.terms = Roll.parse(formulaData.roll.formula, this.data);
-
-        if (formulaData.extraFormula) {
-            formulaData.roll.terms.push(
-                new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(formulaData.extraFormula, this.data)
-            );
-        }
-
-        if (isDamage && formulaData.applyTo === CONFIG.DH.GENERAL.healingTypes.hitPoints.id) {
-            formulaData.modifiers = this.bonusEffects.getModifiers(formulaData);
-            this.addModifiers(formulaData);
-            formulaData.modifiers?.forEach(m => {
-                formulaData.roll.terms.push(...this.formatModifier(m.value));
-            });
-
-            /* To Remove When Reaction System */
-            for (const mod in config.modifiers) {
-                const modifier = config.modifiers[mod];
-                if (
-                    modifier.beforeCrit === true && 
-                    (modifier.enabled || modifier.value)
-                ) modifier.callback(formulaData);
-            }
-
-            /* To Remove When Reaction System */
-            for (const mod in config.modifiers) {
-                const modifier = config.modifiers[mod];
-                if (!modifier.beforeCrit && (modifier.enabled || modifier.value)) modifier.callback(formulaData);
-            }
-
-            if (config.damageOptions.groupAttack?.numAttackers > 1) {
-                const damageTypes = [foundry.dice.terms.Die, foundry.dice.terms.NumericTerm];
-                for (const term of formulaData.roll.terms) {
-                    if (damageTypes.some(type => term instanceof type)) {
-                        term.number *= config.damageOptions.groupAttack.numAttackers;
-                    }
-                }
-            }
-
-            if (config.isCritical && config.dialog.configure !== false) {
-                const total = getCritDamageBonus(formulaData.roll.terms)
-                if (total > 0) {
-                    formulaData.roll.terms.push(...this.formatModifier(total));
-                }
-            }
-
-            const damageTakenMultiplier = this.bonusEffects.getTotalBonus('system.rules.attack.damage.hpDamageMultiplier', { initial: 1 });
-            if (damageTakenMultiplier && damageTakenMultiplier !== 1) {
-                // The fully built up roll needs to be set inside of a paranthetical term, so we build the dice anew with all the pushed in terms.
-                // We clone it to avoid infinite recursion.
-                formulaData.roll = Roll.fromTerms(formulaData.roll.terms);
-
-                formulaData.roll.terms = [
-                    new foundry.dice.terms.ParentheticalTerm({ 
-                        roll: formulaData.roll.clone(), 
-                        term: formulaData.formula 
-                    }),
-                    new foundry.dice.terms.OperatorTerm({ operator: '*' }),
-                    new foundry.dice.terms.NumericTerm({ number: damageTakenMultiplier })
-                ];
-            }
-        }
-
-        formulaData.roll._formula = this.constructor.getFormula(formulaData.roll.terms);
-        
-        return formulaData;
-    }
-
-    /** @param {MoveContext} config **/
-    static temporaryModifierBuilder(config) {
-        const mods = {};
-        
-        const actor = config.actor;
-        if (actor) {
-            // Bardic Rally
-            const rallyChoices = (actor.appliedEffects ?? []).reduce((a, c) => {
-                const change = c.system.changes.find(ch => ch.key === 'system.bonuses.rally');
-                if (change) a.push({ value: c.id, label: parseRallyDice(change.value, c) });
-                return a;
-            }, []);
-            if (rallyChoices.length) {
-                mods.rally = {
-                    label: 'DAGGERHEART.CLASS.Feature.rallyDice',
-                    values: rallyChoices,
-                    value: null,
-                    beforeCrit: true,
-                    callback: part => {
-                        const rallyFaces = config.modifiers.rally.values.find(
-                            r => r.value === config.modifiers.rally.value
-                        )?.label;
-                        part.roll.terms.push(
-                            new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                            ...this.parse(`1${rallyFaces}`)
-                        );
-                    }
-                };
-            }
-
-            const item = actor.items.get(config.source.item);
-            for (const [key, data] of Object.entries(item?.system.rollModifiers ?? {})) {
-                mods[key] = {
-                    label: data.label,
-                    enabled: true,
-                    callback: part => part.roll.terms[0].modifiers.push(...data.modifiers)
-                };
-            }
-        }
-
-        config.modifiers = mods;
-        return mods;
     }
 }
