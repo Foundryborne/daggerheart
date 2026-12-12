@@ -1,0 +1,27 @@
+<input type="hidden" name="{{concat "system.changes." index ".type"}}" value="{{type}}" />
+<input type="hidden" name="{{concat "system.changes." index ".phase"}}" value="{{phase}}" />
+
+<div class="nest-inputs">
+    {{formGroup fields.identifier name=(concat "system.changes." index ".identifier") value=identifier}}
+    {{formGroup fields.priority name=(concat "system.changes." index ".priority") value=priority placeholder="20" localize=true}}
+</div>
+<div class="nest-inputs">
+    {{> "typeSelect"}}
+    {{#if (eq change.type "dice")}}
+        {{formGroup fields.change.types.dice.fields.mode name=(concat "system.changes." index ".change.mode") value=change.mode localize=true}}
+        {{formGroup fields.change.types.dice.fields.value name=(concat "system.changes." index ".change.value") value=change.value localize=true}}
+    {{else}}
+        {{formGroup fields.change.types.multiplier.fields.mode name=(concat "system.changes." index ".change.mode") value=change.mode localize=true}}
+        {{formGroup fields.change.types.multiplier.fields.value name=(concat "system.changes." index ".change.value") value=change.value localize=true}}
+    {{/if}}
+</div>
+
+{{#*inline "typeSelect"}}
+    <div class="form-group">
+        <label>{{localize "DAGGERHEART.EFFECTS.ChangeTypes.bonusAdjustment.FIELDS.change.type.label"}}</label>
+        {{log fields.change}}
+        <select class="bonus-adjustment-type-select" data-index="{{index}}">
+            {{selectOptions fields.change.types selected=change.type localize=true}}
+        </select>
+    </div>
+{{/inline}}

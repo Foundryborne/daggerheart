@@ -19,7 +19,64 @@
     "featureForm": "passive",
     "actorResources": []
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Power of the Gods",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonusAdjustment",
+            "phase": "initial",
+            "identifier": "wings-of-light",
+            "priority": null,
+            "change": {
+              "mode": "override",
+              "value": "d12",
+              "type": "dice"
+            }
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "conditionals": [],
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "qX7WcKnSotAk8nuI",
+      "img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+      "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>While flying, you deal an extra 1d12 damage instead of 1d8 from your \"Wings of Light\" feature.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!items.effects!Yij5sNyP1Ii7BAbc.qX7WcKnSotAk8nuI"
+    }
+  ],
   "sort": 0,
   "flags": {},
   "_key": "!items!Yij5sNyP1Ii7BAbc"

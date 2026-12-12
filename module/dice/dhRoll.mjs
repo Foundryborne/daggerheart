@@ -268,6 +268,7 @@ export default class DHRoll extends BaseRoll {
         return Number(faces.startsWith('d') ? faces.replace('d', '') : faces);
     }
 
+    // todo: convert to static method or move out, roll formulas should be immutable
     constructFormula(config) {
         // implemented by sub classes
         return (this._formula = '');
