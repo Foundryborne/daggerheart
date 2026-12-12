@@ -27,7 +27,7 @@
           {
             "type": "bonusAdjustment",
             "phase": "initial",
-            "identifier": "markedForDeath",
+            "identifier": "marked-for-death",
             "priority": null,
             "change": {
               "mode": "upgrade",

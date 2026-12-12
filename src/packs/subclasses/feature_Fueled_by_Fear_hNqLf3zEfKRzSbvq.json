@@ -28,7 +28,7 @@
           {
             "type": "bonusAdjustment",
             "phase": "initial",
-            "identifier": "faceYourFear",
+            "identifier": "face-your-fear",
             "priority": null,
             "change": {
               "mode": "upgrade",

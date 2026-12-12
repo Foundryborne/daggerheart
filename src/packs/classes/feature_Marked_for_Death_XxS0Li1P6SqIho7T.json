@@ -116,7 +116,6 @@
             "phase": "initial",
             "priority": 20,
             "affects": "damage",
-            "identifier": "markedForDeath",
             "value": {
               "multiplier": "tier",
               "flatMultiplier": "0",

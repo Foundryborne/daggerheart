@@ -30,7 +30,6 @@
             "phase": "initial",
             "priority": 20,
             "affects": "damage",
-            "identifier": "faceYourFear",
             "value": {
               "multiplier": "flat",
               "flatMultiplier": "1",
