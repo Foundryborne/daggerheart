@@ -135,6 +135,17 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
         return context;
     }
 
+    /** @inheritdoc */
+    _attachPartListeners(partId, htmlElement, options) {
+        super._attachPartListeners(partId, htmlElement, options);
+
+        for (const element of htmlElement.querySelectorAll('select[data-change-die]')) {
+            element.addEventListener('change', event => {
+                this.#onChangeDie(event, element);
+            });
+        }
+    }
+
     getTraitModifiers() {
         return Object.values(abilities).map(a => ({
             id: a.id,
@@ -226,6 +237,13 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
     /** @this D20RollDialog */
     static async #onSubmitRoll(event) {
         await this.close({ submitted: true });
+    }
+
+    async #onChangeDie(event, target) {
+        const denomination = Number(target.value.slice(1));
+        const type = target.dataset.type;
+        this.config.roll[`${type}Dice`] = denomination;
+        this.render();
     }
 
     /** @override */

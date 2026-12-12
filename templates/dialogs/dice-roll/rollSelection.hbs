@@ -35,7 +35,7 @@
                             <img class="dice-icon" src="{{concat 'systems/daggerheart/assets/icons/dice/hope/' @root.roll.dHope.denomination '.svg'}}" alt="">
                             <div class="dice-select">
                                 <span class="label">{{localize "DAGGERHEART.GENERAL.hope"}}</span>
-                                <select name="roll.dice.dHope">
+                                <select data-change-die data-type="hope">
                                     {{selectOptions diceOptions selected=@root.roll.dHope.denomination}}
                                 </select>
                             </div>
@@ -45,7 +45,7 @@
                             <img class="dice-icon" src="{{concat 'systems/daggerheart/assets/icons/dice/fear/' @root.roll.dFear.denomination '.svg'}}" alt="">
                             <div class="dice-select">
                                 <span class="label">{{localize "DAGGERHEART.GENERAL.fear"}}</span>
-                                <select name="roll.dice.dFear">
+                                <select data-change-die data-type="fear">
                                     {{selectOptions diceOptions selected=@root.roll.dFear.denomination}}
                                 </select>
                             </div>

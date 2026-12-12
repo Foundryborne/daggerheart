@@ -70,6 +70,8 @@ export interface MoveRollProps {
     trait?: string;
     fateType?: string;
     difficulty?: number;
+    hopeDice?: number;
+    fearDice?: number;
 }
 
 /** Processing flags. Not part of the move, but tracks information about its usage */
