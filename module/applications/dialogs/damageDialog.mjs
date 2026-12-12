@@ -68,15 +68,19 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
     }
 
     async _prepareContext(_options) {
+        // Re-initialize if required first, then get the roll data
+        await this.config.initialize();
+
         const context = await super._prepareContext(_options);
         context.config = CONFIG.DH;
         context.title = this.config.title ?? this.title;
 
-        const { damageFormula, resourceFormulas } = this.roll.constructFormulas(this.config); 
-        context.damageFormula = damageFormula;
-        context.resourceFormulas = resourceFormulas;
-        const damageTypes = damageFormula?.damageTypes ?? new Set();
+        const damage = this.config.calculateDamage();
+        context.damage = damage;
+        const damageTypes = new Set(damage.main?.damageTypes);
 
+        context.damageFormula = this.config.damageFormula;
+        context.resourceFormulas = this.config.resourceFormulas;
         context.hasHealing = this.config.hasHealing;
         context.directDamage = this.config.directDamage;
         context.selectedMessageMode = this.config.selectedMessageMode;
@@ -117,13 +121,11 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
 
     static updateRollConfiguration(_event, _, formData) {
         const data = foundry.utils.expandObject(formData.object);
+        this.config.selectedMessageMode = data.selectedMessageMode;
 
         if (this.config.damageFormula) 
             foundry.utils.mergeObject(this.config.damageFormula, data.damageFormula);
-        
         foundry.utils.mergeObject(this.config.resourceFormulas, data.resourceFormulas);
-        foundry.utils.mergeObject(this.config.modifiers, data.modifiers);
-        this.config.selectedMessageMode = data.selectedMessageMode;
 
         if (data.damageOptions) {
             const numAttackers = data.damageOptions.groupAttack?.numAttackers;
@@ -173,23 +175,6 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
     }
 
     static async submitRoll() {
-        /* Sideeffect occuring in constructFormulas that sets this.config.isCritical to the false value. Can remove the below if it can be prevented */
-        const sideEffectSafeIsCritical = this.config.isCritical;
-        const { damageFormula, resourceFormulas } = this.roll.constructFormulas({ ...this.config, isCritical: false }); 
-
-        this.config.isCritical = sideEffectSafeIsCritical;
-
-        /* If the isCritical state has been altered in the dialog, we update the roll options */
-        if (this.config.isCritical !== this.originalIsCritical) {
-            damageFormula.roll.options.isCritical = this.config.isCritical;
-
-            for (const formula of resourceFormulas)
-                formula.roll.optionsisCritical = this.config.isCritical;
-        }
-
-        this.config.damageFormula = damageFormula;
-        this.config.resourceFormulas = resourceFormulas;
-
         await this.close({ submitted: true });
     }
 

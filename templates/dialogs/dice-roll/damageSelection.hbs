@@ -33,12 +33,12 @@
         </fieldset>
     {{/if}}
     
-    {{#if @root.damageFormula}}
-        {{#with @root.damageFormula}}
+    {{#if @root.damage.main}}
+        {{#with @root.damage}}
             <div class="damage-formula">
-                <span class="damage-resource"><b>{{localize "DAGGERHEART.GENERAL.formula"}}:</b> {{roll.formula}}</span>
+                <span class="damage-resource"><b>{{localize "DAGGERHEART.GENERAL.formula"}}:</b> {{main.formula}}</span>
                 <span class="damage-details">
-                    {{#if damageTypes}}
+                    {{#if @root.selectedDamageTypes}}
                         {{#if @root.canChooseDamageType}}
                             {{#each @root.damageTypesChoices as | choice |}}
                                 <div class="damage-choice">
@@ -47,7 +47,7 @@
                                 </div>
                             {{/each}}
                         {{else}}
-                            {{#each damageTypes as | type | }}
+                            {{#each @root.selectedDamageTypes as | type | }}
                                 {{#with (lookup @root.config.GENERAL.damageTypes type)}}
                                     <i class="fa-solid {{icon}}"></i>
                                 {{/with}}
@@ -57,7 +57,7 @@
                 </span>
             </div>
             <div class="bonuses form-group flexrow">
-                <input type="text" value="{{extraFormula}}" name="damageFormula.extraFormula" placeholder="{{localize "DAGGERHEART.GENERAL.situationalBonus"}}">
+                <input type="text" value="{{@root.damageFormula.extraFormula}}" name="damageFormula.extraFormula" placeholder="{{localize "DAGGERHEART.GENERAL.situationalBonus"}}">
                 <button class="critical-chip" data-action="toggleCritical">
                     <span><i class="{{#if @root.isCritical}}fa-solid{{else}}fa-regular{{/if}} fa-circle"></i></span>
                     <span class="label">{{localize "DAGGERHEART.GENERAL.criticalShort"}}</span>
@@ -66,7 +66,7 @@
         {{/with}}
     {{/if}}
 
-    {{#each @root.resourceFormulas}}
+    {{#each @root.damage.resources as |roll|}}
         <div class="damage-formula">
             <span class="damage-resource">
                 <b>{{localize "DAGGERHEART.GENERAL.formula"}}:</b> 

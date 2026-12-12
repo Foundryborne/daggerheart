@@ -2,6 +2,7 @@ import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
 import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
 import { BonusEffectCollection } from './bonus-effects.mjs';
+import { getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
 
@@ -380,6 +381,94 @@ export class MoveContext {
         this.flags.resourcesSpent = true;
     }
 
+    /**
+     * Using this config, calculates the damage roll and resource rolls. 
+     * It does not assign to this.damage, that has to be done after its evaluated.
+     */
+    calculateDamage() {
+        const DamageRoll = CONFIG.Dice.daggerheart.DamageRoll;
+        const rollData = this.getRollData();
+        const modifiers = this.damageEffects.getModifiers(rollData);
+        const damageTypes = new Set(this.damageFormula.damageTypes ?? []);
+
+        const calculateRoll = (data, isDamage) => {
+            if (!data) return null;
+
+            const parts = [data.formula, data.extraFormula].filter(Boolean);
+            if (isDamage) parts.push(...modifiers.map(m => m.value));
+            let roll = new DamageRoll(parts.join(' + '), rollData);
+
+            if (isDamage) {
+                const tempModifiers = this.#extractTemporaryModifers();
+
+                /* To Remove When Reaction System */
+                for (const mod in tempModifiers) {
+                    const modifier = tempModifiers[mod];
+                    if (
+                        modifier.beforeCrit === true && 
+                        (modifier.enabled || modifier.value)
+                    ) modifier.callback(rollData);
+                }
+
+                /* To Remove When Reaction System */
+                for (const mod in tempModifiers) {
+                    const modifier = tempModifiers[mod];
+                    if (!modifier.beforeCrit && (modifier.enabled || modifier.value)) {
+                        modifier.callback({ ...data, roll });
+                    }
+                }
+
+                if (this.damageOptions.groupAttack?.numAttackers > 1) {
+                    const damageTermTypes = [foundry.dice.terms.Die, foundry.dice.terms.NumericTerm];
+                    for (const term of roll.terms) {
+                        if (damageTermTypes.some(type => term instanceof type)) {
+                            term.number *= this.damageOptions.groupAttack.numAttackers;
+                        }
+                    }
+                }
+
+                if (this.isCritical && this.dialog.configure !== false) {
+                    const total = getCritDamageBonus(roll.terms)
+                    if (total > 0) {
+                        roll.terms.push(...roll.formatModifier(total));
+                    }
+                }
+
+                const damageTakenMultiplier = this.damageEffects.getTotalBonus('system.rules.attack.damage.hpDamageMultiplier', { initial: 1 });
+                if (damageTakenMultiplier && damageTakenMultiplier !== 1) {
+                    // The fully built up roll needs to be set inside of a paranthetical term, so we build the dice anew with all the pushed in terms.
+                    // We clone it to avoid infinite recursion.
+                    roll = Roll.fromTerms(roll.terms);
+
+                    roll.terms = [
+                        new foundry.dice.terms.ParentheticalTerm({ 
+                            roll: roll.clone(), 
+                            term: roll.formula 
+                        }),
+                        new foundry.dice.terms.OperatorTerm({ operator: '*' }),
+                        new foundry.dice.terms.NumericTerm({ number: damageTakenMultiplier })
+                    ];
+                }
+            }
+
+            roll.options = {
+                damageTypes: isDamage ? [...damageTypes] : [],
+                breakdown: DamageRoll.getRollBreakdown(roll, { modifiers }, this.action),
+                fullRestore: !!data.fullRestore,
+                itemId: data.itemId
+            };
+
+            return roll;
+        };
+
+        return {
+            main: calculateRoll(this.damageFormula, true),
+            resources: Object.fromEntries(
+                this.resourceFormulas.map(x => ([x.applyTo, calculateRoll(x, false)]))
+            )
+        };
+    }
+
     static async build(data, options = {}) {
         // If this is already a RollConfig and there are no options, do a passthrough
         // This allows passing users to pass plain objects to functions that expect a RollConfig.
@@ -437,6 +526,52 @@ export class MoveContext {
 
             return acc;
         }, []);
+    }
+
+    /** 
+     * Extracts all temporary modifiers, include dice modifiers, used for the roll.
+     * Some of these like bard ralley are harcoded and could be made generic.
+     */
+    #extractTemporaryModifers() {
+        const actor = this.actor;
+        if (!actor) return {};
+
+        const mods = {};
+        
+        // Bardic Rally
+        const rallyChoices = (actor.appliedEffects ?? []).reduce((a, c) => {
+            const change = c.system.changes.find(ch => ch.key === 'system.bonuses.rally');
+            if (change) a.push({ value: c.id, label: parseRallyDice(change.value, c) });
+            return a;
+        }, []);
+        if (rallyChoices.length) {
+            mods.rally = {
+                label: 'DAGGERHEART.CLASS.Feature.rallyDice',
+                values: rallyChoices,
+                value: null,
+                beforeCrit: true,
+                callback: part => {
+                    const rallyFaces = this.modifiers.rally.values.find(
+                        r => r.value === this.modifiers.rally.value
+                    )?.label;
+                    part.roll.terms.push(
+                        new foundry.dice.terms.OperatorTerm({ operator: '+' }),
+                        ...this.parse(`1${rallyFaces}`)
+                    );
+                }
+            };
+        }
+
+        const item = actor.items.get(this.source.item);
+        for (const [key, data] of Object.entries(item?.system.rollModifiers ?? {})) {
+            mods[key] = {
+                label: data.label,
+                enabled: true,
+                callback: part => part.roll.terms[0].modifiers.push(...data.modifiers)
+            };
+        }
+
+        return mods;
     }
 }
 

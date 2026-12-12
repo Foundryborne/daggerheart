@@ -67,8 +67,6 @@ export default class DHRoll extends BaseRoll {
             if (Hooks.call(`${CONFIG.DH.id}.preRoll${hook.capitalize()}`, config, message) === false) return null;
         }
 
-        this.temporaryModifierBuilder(config);
-
         let roll = this.createRollInstance(config);
         if (config.dialog.configure !== false) {
             // Open Roll Dialog
@@ -291,11 +289,6 @@ export default class DHRoll extends BaseRoll {
         }
 
         return modifierTotal;
-    }
-
-    /** @param {MoveContext} config */
-    static temporaryModifierBuilder(config) {
-        return {};
     }
 
     /** @inheritdoc */
