@@ -412,7 +412,6 @@ export class MoveContext {
     #extractEffects(type, { rollData }) {
         if (!this.actor) return {};
 
-        // Recreation of getActionChangeKeys(). Eventually that function can be removed
         const changeKeys = [`system.bonuses.${type}`];
         if (type === 'damage' || type === 'healing') changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
 
