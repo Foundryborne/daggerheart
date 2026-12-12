@@ -19,9 +19,6 @@ export default class DHRoll extends BaseRoll {
         if (!this.data || !Object.keys(this.data).length) {
             this.data = options.getRollData?.() ?? options.data ?? {};
         }
-        
-        // temporarily saved to allow restoring, since this.data is not persisted. Remove in 2.14.0
-        options.data = this.data; 
     }
 
     get title() {
@@ -392,5 +389,13 @@ export default class DHRoll extends BaseRoll {
      */
     getActionChangeKeys() {
         return [];
+    }
+
+    /** @inheritdoc */
+    __prepareData(data) {
+        // Ensure certain data exists to prevent errors
+        data = super._prepareData(data) ?? {};
+        data.rules ??= {};
+        return data;
     }
 }

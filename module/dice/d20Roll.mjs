@@ -6,7 +6,7 @@ import DHRoll from './dhRoll.mjs';
 export default class D20Roll extends DHRoll {
     constructor(formula, data = {}, options = {}) {
         super(formula, data, options);
-        this.constructFormula();
+        this.ensureValidBaseTerms();
     }
 
     static ADV_MODE = {
@@ -22,12 +22,10 @@ export default class D20Roll extends DHRoll {
     }
 
     get d20() {
-        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) this.createBaseDice();
         return this.terms[0];
     }
 
     set d20(faces) {
-        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) this.createBaseDice();
         this.terms[0].faces = this.getFaces(faces);
     }
 
@@ -53,18 +51,21 @@ export default class D20Roll extends DHRoll {
     }
 
     constructFormula(config) {
-        this.createBaseDice();
+        this.terms = [];
+        this.ensureValidBaseTerms();
         this.configureModifiers();
         this.resetFormula();
         return this._formula;
     }
 
-    createBaseDice() {
-        if (this.terms[0] instanceof foundry.dice.terms.Die) {
-            this.terms = [this.terms[0]];
-            return;
+    /** 
+     * Modifies the terms to have the correct base dice for the type of roll.
+     * This needs to happen as early as possible, and doing it during AST parsing can lead to bad reroll results.
+     */
+    ensureValidBaseTerms() {
+        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) {
+            this.terms[0] = new foundry.dice.terms.Die({ faces: 20 });
         }
-        this.terms[0] = new foundry.dice.terms.Die({ faces: 20 });
     }
 
     configureModifiers() {
