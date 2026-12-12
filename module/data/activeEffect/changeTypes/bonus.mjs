@@ -26,9 +26,9 @@ export default class BonusChange extends foundry.abstract.DataModel {
                 required: true,
                 nullable: false,
                 choices: {
-                    roll: 'Roll',
-                    damage: 'Damage',
-                    healing: 'Healing'
+                    roll: 'DAGGERHEART.EFFECTS.ChangeTypes.bonus.FIELDS.affects.choices.roll',
+                    damage: 'DAGGERHEART.EFFECTS.ChangeTypes.bonus.FIELDS.affects.choices.damage',
+                    healing: 'DAGGERHEART.EFFECTS.ChangeTypes.bonus.FIELDS.affects.choices.healing'
                 },
                 initial: 'roll'
             }),

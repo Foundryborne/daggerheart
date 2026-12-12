@@ -3,7 +3,7 @@
 <input type="hidden" name="{{concat "system.changes." index ".priority"}}" value="{{priority}}" />
 
 <div class="nest-inputs">
-    {{formGroup fields.affects name=(concat "system.changes." index ".affects") value=affects classes="affects"}}
+    {{formGroup fields.affects name=(concat "system.changes." index ".affects") value=affects classes="affects" localize=true}}
     {{formGroup fields.identifier name=(concat "system.changes." index ".identifier") value=identifier placeholder=@root.nameSlug dataset=(object placeholderIsNameSlug='')}}
 </div>
 <div class="nest-inputs formula">

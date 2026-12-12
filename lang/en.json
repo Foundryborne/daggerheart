@@ -2944,7 +2944,12 @@
                     "name": "Bonus",
                     "FIELDS": {
                         "affects": {
-                            "label": "Affects"
+                            "label": "Affects",
+                            "choices": {
+                                "roll": "Roll",
+                                "damage": "Damage",
+                                "healing": "Healing"
+                            }
                         },
                         "identifier": {
                             "label": "Identifier"
