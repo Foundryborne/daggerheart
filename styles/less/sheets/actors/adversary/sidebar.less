@@ -294,6 +294,21 @@
             }
         }
 
+        .adversary-pools-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .adversary-pool-container {
+                display: flex;
+                align-items: center;
+
+                &.inactive {
+                    opacity: 0.4;
+                }
+            }
+        }
+
         .reaction-section {
             display: flex;
             margin: 10px;

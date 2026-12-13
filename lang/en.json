@@ -361,7 +361,9 @@
                 "adversaryReactionRoll": {
                     "headerTitle": "Adversary Reaction Roll"
                 },
-                "stats": "Stats"
+                "stats": "Stats",
+                "adversaryPools": "Pools",
+                "adversaryPoolsDisabled": "Adversary Pools can only be altered from a token on the canvas"
             },
             "Base": {
                 "CannotAddType": "Cannot add {itemType} items to {actorType} actors.",

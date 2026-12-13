@@ -46,7 +46,8 @@ export default class AdversarySheet extends DHBaseActorSheet {
             toggleResourceDice: AdversarySheet.#toggleResourceDice,
             handleResourceDice: AdversarySheet.#handleResourceDice,
             advanceResourceDie: AdversarySheet.#advanceResourceDie,
-            placeColossiParts: AdversarySheet.#onPlaceColossiParts
+            placeColossiParts: AdversarySheet.#onPlaceColossiParts,
+            increasePoolValue: AdversarySheet.#onIncreasePoolValue
         },
         dragDrop: [
             {
@@ -163,12 +164,14 @@ export default class AdversarySheet extends DHBaseActorSheet {
     _attachPartListeners(partId, htmlElement, options) {
         super._attachPartListeners(partId, htmlElement, options);
 
+        for (const element of htmlElement.querySelectorAll('.adversary-pool-container'))
+            element.addEventListener('contextmenu', this.onDecreasePoolValue.bind(this));
+
         for (const element of htmlElement.querySelectorAll('.inventory-item-resource')) {
             element.addEventListener('change', this.updateItemResource.bind(this));
             element.addEventListener('click', e => e.stopPropagation());
         }
 
-        
         htmlElement.querySelectorAll('.item-resource.die').forEach(element => {
             element.addEventListener('contextmenu', this.lowerResourceDie.bind(this));
         });
@@ -367,6 +370,27 @@ export default class AdversarySheet extends DHBaseActorSheet {
         this.minimize();
         await this.document.system.typeData.placeParts({ missingParts });
         this.maximize();       
+    }
+
+    static async #onIncreasePoolValue(_, target) {
+        const { poolIdentifier } = target.dataset;
+        
+        const tags = this.document.system.tags.map(x => ({
+            ...x,
+            value: x.identifier === poolIdentifier ? x.value + 1 : x.value 
+        }));
+        await this.document.update({ 'system.tags': tags })
+    }
+
+    async onDecreasePoolValue(event) {
+        const target = event.target.closest('.adversary-pool-container');
+        const { poolIdentifier } = target.dataset;
+
+        const tags = this.document.system.tags.map(x => ({
+            ...x,
+            value: x.identifier === poolIdentifier ? Math.max(x.value - 1, 0) : x.value 
+        }));
+        await this.document.update({ 'system.tags': tags })
     }
 
     lowerResourceDie(event) {
