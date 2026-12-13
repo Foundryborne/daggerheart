@@ -215,6 +215,9 @@ export class MoveContext {
             this.damageEffects.update(extracted);
         }
 
+        // Create temporary modifiers, but only once - these don't rely on other configurations
+        this.damageOptions.tempModifiers ??= this.#extractTemporaryModifers();
+
         this.guaranteedCritical = this.actor?.appliedEffects.reduce((a, c) => {
             const change = c.system.changes.find(ch => ch.key === 'system.rules.roll.guaranteedCritical');
             if (change) a = true;
@@ -411,7 +414,7 @@ export class MoveContext {
             let roll = new DamageRoll(parts.join(' + '), rollData);
 
             if (isDamage) {
-                const tempModifiers = this.#extractTemporaryModifers();
+                const tempModifiers = this.damageOptions.tempModifiers;
 
                 // Add any damage types the modifier might add unless damage type is choosable. 
                 // In Daggerheart, types combine, but otherworldly forces a choice.

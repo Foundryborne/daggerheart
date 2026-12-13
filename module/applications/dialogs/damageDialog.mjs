@@ -90,7 +90,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             label,
             icon
         }));
-        context.modifiers = this.config.modifiers;
+        context.tempModifiers = this.config.damageOptions.tempModifiers;
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
         context.selectedEffects = this.selectedEffects;
 
