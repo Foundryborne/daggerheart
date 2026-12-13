@@ -187,7 +187,7 @@ export class MoveContext {
             }
 
             const evaluated = this.evaluated;
-            if (this.hasDamage) this.damageOptions.duality ??= evaluated?.withHope ? 'hope' : evaluated?.withFear ? 'fear' : null;
+            if (this.hasDamage) this.damageOptions.duality ??= evaluated?.duality;
         }
 
         // Extract effects, and test conditionals
@@ -402,7 +402,8 @@ export class MoveContext {
         const calculateRoll = (data, isDamage) => {
             if (!data) return null;
 
-            const baseFormula = this.damageOptions.duality === 'fear'
+            const duality = data.altFormula ? this.damageOptions.duality ?? this.evaluated?.duality : null;
+            const baseFormula = duality === 'fear'
                 ? data.altFormula?.fear ?? data.formula
                 : data.formula;
             const parts = [baseFormula, data.extraFormula].filter(Boolean);
@@ -474,7 +475,8 @@ export class MoveContext {
                 damageTypes: isDamage ? [...damageTypes] : [],
                 breakdown: DamageRoll.getRollBreakdown(roll, { modifiers }, this.action),
                 fullRestore: !!data.fullRestore,
-                itemId: data.itemId
+                itemId: data.itemId,
+                duality
             };
 
             return roll;

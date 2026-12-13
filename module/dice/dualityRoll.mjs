@@ -100,6 +100,10 @@ export default class DualityRoll extends D20Roll {
         return this.dHope.total < this.dFear.total;
     }
 
+    get duality() {
+        return this.withHope ? 'hope' : this.withFear ? 'fear' : null;
+    }
+
     get totalLabel() {
         const label = this.guaranteedCritical
             ? 'DAGGERHEART.GENERAL.guaranteedCriticalSuccess'
