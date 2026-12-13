@@ -46,7 +46,9 @@ export default class AdversarySheet extends DHBaseActorSheet {
             toggleResourceDice: AdversarySheet.#toggleResourceDice,
             handleResourceDice: AdversarySheet.#handleResourceDice,
             advanceResourceDie: AdversarySheet.#advanceResourceDie,
-            placeColossiParts: AdversarySheet.#onPlaceColossiParts
+            placeColossiParts: AdversarySheet.#onPlaceColossiParts,
+            increasePoolValue: AdversarySheet.#onIncreasePoolValue,
+            decreasePoolValue: AdversarySheet.#onDecreasePoolValue
         },
         dragDrop: [
             {
@@ -163,11 +165,6 @@ export default class AdversarySheet extends DHBaseActorSheet {
     _attachPartListeners(partId, htmlElement, options) {
         super._attachPartListeners(partId, htmlElement, options);
 
-        for (const element of htmlElement.querySelectorAll('.adversary-pool-container')) {
-            element.addEventListener('click', this.#onIncreasePoolValue.bind(this));
-            element.addEventListener('contextmenu', this.#onDecreasePoolValue.bind(this));
-        }
-
         for (const element of htmlElement.querySelectorAll('.inventory-item-resource')) {
             element.addEventListener('change', this.updateItemResource.bind(this));
             element.addEventListener('click', e => e.stopPropagation());
@@ -246,6 +243,7 @@ export default class AdversarySheet extends DHBaseActorSheet {
         const attackBonus = this.document.system.attack?.roll.bonus;
         context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
         context.adversaryTags = Object.values(this.document.system.tags);
+        context.adversaryTagsDisabled = !this.document.token && !this.document.prototypeToken.actorLink;
 
         if (this.actor.system.type === 'colossus' && this.actor.system.typeData?.type === 'colossus') {
             context.colossusData = {
@@ -374,17 +372,15 @@ export default class AdversarySheet extends DHBaseActorSheet {
         this.maximize();       
     }
 
-    async #onIncreasePoolValue(event) {
-        const target = event.target.closest('.adversary-pool-container');
-        const { poolIdentifier } = target.dataset;
+    static async #onIncreasePoolValue(_, button) {
+        const { poolIdentifier } = button.dataset;
 
         const prevValue = this.document.system.tags[poolIdentifier].value;
         await this.document.update({ [`system.tags.${poolIdentifier}.value`]: prevValue + 1 });
     }
 
-    async #onDecreasePoolValue(event) {
-        const target = event.target.closest('.adversary-pool-container');
-        const { poolIdentifier } = target.dataset;
+    static async #onDecreasePoolValue(_, button) {
+        const { poolIdentifier } = button.dataset;
 
         const prevValue = this.document.system.tags[poolIdentifier].value;
         await this.document.update({ [`system.tags.${poolIdentifier}.value`]: Math.max(prevValue - 1, 0) });

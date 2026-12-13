@@ -142,11 +142,23 @@
                     <side-line-div></side-line-div>
                 </div>
                 {{#each document.system.tags as |tag identifier|}}
-                    <span {{#unless ../document.token}}data-tooltip="{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPoolsDisabled"}}"{{/unless}}>
-                    <a class="adversary-pool-container {{#unless ../document.token}}inactive{{/unless}}" data-action="increasePoolValue" data-pool-identifier="{{identifier}}" {{disabled (not ../document.token)}}>
-                        <span>{{tag.label}}: {{tag.value}}</span>
-                    </a>
-                    </span>
+                    <div class="adversary-pool-container {{#if @root.adversaryTagsDisabled}}inactive{{/if}}" {{#if @root.adversaryTagsDisabled}}data-tooltip="{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPoolsDisabled"}}"{{/if}}>
+                        <span class="adversary-pool-label">{{tag.label}}</span>
+                        <div class="adversary-pool-right-section">
+                                <a class="adversary-pool-tool" data-action="decreasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-minus"></i></a>
+                                <div
+                                    class="input adversary-pool-input"
+                                    contenteditable="plaintext-only"
+                                    data-property="{{concat "system.tags." identifier ".value"}}"
+                                    placeholder="{{localize "DAGGERHEART.GENERAL.actorName"}}"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+                                    {{tag.value}}
+                                </div>
+                                <a class="adversary-pool-tool" data-action="increasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-plus"></i></a>
+                        </div>
+                    </div>
                 {{/each}}
             </section>
         {{/if}}
