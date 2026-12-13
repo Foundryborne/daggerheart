@@ -194,19 +194,6 @@ export default class DamageField extends fields.SchemaField {
     }
 
     /**
-     * Return value or valueAlt from damage part
-     * Must be called within Action context or similar.
-     * @param {object} part Damage Part
-     * @param {object} data Action getRollData
-     * @returns Formula value object
-     */
-    static getFormulaValue(part, data) {
-        return data.hasRoll && part.resultBased && data.evaluated?.withFear && part.valueAlt
-            ? part.valueAlt
-            : part.value;
-    }
-
-    /**
      * Prepare formulas for Damage Roll
      * Must be called within Action context or similar.
      * @param {DHResourceData[]} damageData  Array of DHResourceData
@@ -214,12 +201,15 @@ export default class DamageField extends fields.SchemaField {
      * @returns
      */
     static formatFormulas(damageData, data) {
-        const formulas = damageData.map(x => ({
-            formula: x.fullRestore ? '0' : DamageField.getFormulaValue.call(this, x, data).getFormula(this.actor),
-            damageTypes: x.type ?? new Set(),
-            applyTo: x.applyTo,
-            fullRestore: !!x.fullRestore,
-            itemId: x.itemId
+        const formulas = damageData.map(part => ({
+            formula: part.fullRestore ? '0' : part.value.getFormula(this.actor),
+            altFormula: part.resultBased && part.valueAlt ? {
+                fear: part.valueAlt.getFormula(this.actor)
+            } : null,
+            damageTypes: part.type ?? new Set(),
+            applyTo: part.applyTo,
+            fullRestore: !!part.fullRestore,
+            itemId: part.itemId
         }));
 
         const formattedFormulas = [];
