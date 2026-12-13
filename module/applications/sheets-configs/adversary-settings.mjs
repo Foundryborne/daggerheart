@@ -94,12 +94,12 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
     async #onUpdateAdversaryTags(options) {
         const document = this.document;
         const tags = options.map(x => ({ label: x.name, identifier: x.name.slugify() }));
-        const removedTags = this.document.system.tags.filter(x => !options.some(o => o.identifier === x.identifier));
-        CONFIG.DH.TagManager.cleanTags('adversary', removedTags.map(x => x.identifier));
-
         await document.update({ 
             'system.tags': tags
         });
+
+        const removedTags = this.document.system.tags.filter(x => !options.some(o => o.value === x.identifier));
+        if (removedTags.length) CONFIG.DH.TagManager.cleanTags('adversary', removedTags.map(x => x.identifier));
     }
 
     async #onUpdateSubTypes(options) {

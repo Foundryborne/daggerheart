@@ -13,30 +13,23 @@ export default class TagManager extends Map {
             actors.push(...await pack.getIndex({ fields: ['system.tags'] }));
         }
 
-        const startingAmounts = identifiers.reduce((acc, x) => {
-            acc[x] = -1;
+        const identifiersToRemove = identifiers.reduce((acc, x) => {
+            acc[x] = true;
             return acc;
         }, {});
-        const existingTagAmounts = actors.reduce((acc, x) => {
-            for (const tag of x.system.tags ?? []) {
-                if (acc[tag.identifier] === undefined) continue;
-                acc[tag.identifier] += 1;
-            }
-            
-            return acc;
-        }, startingAmounts);
 
-        const identifiersToRemove = Object.entries(existingTagAmounts).reduce((acc, [key, amount]) => {
-            if (!amount) acc.push(key);
-            return acc;
-        }, []);
+        for (const actor of actors) {
+            for (const tag of actor.system.tags ?? []) 
+                if (identifiersToRemove[tag.identifier])
+                    identifiersToRemove[tag.identifier] = false;
+        }
 
-        if (!identifiersToRemove.length) return;
-        
         const data = this.get(category);
-        for (const identifier of identifiersToRemove) {
+        for (const identifier in identifiersToRemove) {
+            if (!identifiersToRemove[identifier]) continue;
             delete data[identifier];
         }
+
         this.set('adversary', data);
     }
 
