@@ -46,8 +46,7 @@ export default class AdversarySheet extends DHBaseActorSheet {
             toggleResourceDice: AdversarySheet.#toggleResourceDice,
             handleResourceDice: AdversarySheet.#handleResourceDice,
             advanceResourceDie: AdversarySheet.#advanceResourceDie,
-            placeColossiParts: AdversarySheet.#onPlaceColossiParts,
-            increasePoolValue: AdversarySheet.#onIncreasePoolValue
+            placeColossiParts: AdversarySheet.#onPlaceColossiParts
         },
         dragDrop: [
             {
@@ -164,8 +163,10 @@ export default class AdversarySheet extends DHBaseActorSheet {
     _attachPartListeners(partId, htmlElement, options) {
         super._attachPartListeners(partId, htmlElement, options);
 
-        for (const element of htmlElement.querySelectorAll('.adversary-pool-container'))
-            element.addEventListener('contextmenu', this.onDecreasePoolValue.bind(this));
+        for (const element of htmlElement.querySelectorAll('.adversary-pool-container')) {
+            element.addEventListener('click', this.#onIncreasePoolValue.bind(this));
+            element.addEventListener('contextmenu', this.#onDecreasePoolValue.bind(this));
+        }
 
         for (const element of htmlElement.querySelectorAll('.inventory-item-resource')) {
             element.addEventListener('change', this.updateItemResource.bind(this));
@@ -373,14 +374,15 @@ export default class AdversarySheet extends DHBaseActorSheet {
         this.maximize();       
     }
 
-    static async #onIncreasePoolValue(_, target) {
+    async #onIncreasePoolValue(event) {
+        const target = event.target.closest('.adversary-pool-container');
         const { poolIdentifier } = target.dataset;
 
         const prevValue = this.document.system.tags[poolIdentifier].value;
         await this.document.update({ [`system.tags.${poolIdentifier}.value`]: prevValue + 1 });
     }
 
-    async onDecreasePoolValue(event) {
+    async #onDecreasePoolValue(event) {
         const target = event.target.closest('.adversary-pool-container');
         const { poolIdentifier } = target.dataset;
 
