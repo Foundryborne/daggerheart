@@ -69,7 +69,14 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         super._attachPartListeners(partId, htmlElement, options);
 
         const element = htmlElement.querySelector('.adversary-tag-input');
-        tagifyElement(element, CONFIG.DH.TagManager.fetchCategory('adversary'), this.#onUpdateAdversaryTags.bind(this), { enforceWhitelist: false });
+        if (element) {
+            tagifyElement(
+                element, 
+                CONFIG.DH.TagManager.fetchCategory('adversary'), 
+                this.#onUpdateAdversaryTags.bind(this), 
+                { enforceWhitelist: false }
+            );
+        }
 
         if (partId === 'details') {
             const subTypeOptions = Object.values(CONFIG.DH.ACTOR.adversarySubTypes);
@@ -93,13 +100,20 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
 
     async #onUpdateAdversaryTags(options) {
         const document = this.document;
-        const tags = options.map(x => ({ label: x.name, identifier: x.name.slugify() }));
+        const selectedTags = options.map(x => ({ identifier: x.name.slugify(), label: x.name }));
+        const toRemove = 
+            Object.keys(document._source.system.tags)
+                .filter(x => !selectedTags.some(t => t.identifier === x.identifier));
+        const toAdd = selectedTags.filter(t => !(t.identifier in document._source.system.tags)); 
+
         await document.update({ 
-            'system.tags': tags
+            'system.tags': {
+                ...Object.fromEntries(toAdd.map(t => [t.identifier, t])),
+                ...Object.fromEntries(toRemove.map(t => [t, _del]))
+            }
         });
 
-        const removedTags = this.document.system.tags.filter(x => !options.some(o => o.value === x.identifier));
-        if (removedTags.length) CONFIG.DH.TagManager.cleanTags('adversary', removedTags.map(x => x.identifier));
+        if (toRemove.length) CONFIG.DH.TagManager.cleanTags('adversary', toRemove);
     }
 
     async #onUpdateSubTypes(options) {
@@ -167,7 +181,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         const actor = this.actor;
         switch (partId) {
             case 'details': {
-                context.adversaryTags = this.document.system.tags.map(tag => tag.identifier);
+                context.adversaryTags = Object.keys(this.document.system.tags);
                 break;
             }
             case 'colossus': {

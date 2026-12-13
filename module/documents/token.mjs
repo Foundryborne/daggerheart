@@ -467,7 +467,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
             actor.system.typeData.handleAbandonedParts(actor, this)
         }
         // If the created actor has tags, sync their values with the canvas state
-        if (actor?.system.tags.length)
+        if (actor?.system.tags)
             CONFIG.DH.TagManager.syncNewAdversaryPools(actor);
     }
 

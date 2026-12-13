@@ -244,7 +244,8 @@ export default class AdversarySheet extends DHBaseActorSheet {
     async _prepareSidebarContext(context, options) {
         const attackBonus = this.document.system.attack?.roll.bonus;
         context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
-        
+        context.adversaryTags = Object.values(this.document.system.tags);
+
         if (this.actor.system.type === 'colossus' && this.actor.system.typeData?.type === 'colossus') {
             context.colossusData = {
                 isFramework: this.actor.system.typeData?.role === 'framework',
@@ -373,23 +374,17 @@ export default class AdversarySheet extends DHBaseActorSheet {
 
     static async #onIncreasePoolValue(_, target) {
         const { poolIdentifier } = target.dataset;
-        
-        const tags = this.document.system.tags.map(x => ({
-            ...x,
-            value: x.identifier === poolIdentifier ? x.value + 1 : x.value 
-        }));
-        await this.document.update({ 'system.tags': tags })
+
+        const prevValue = this.document.system.tags[poolIdentifier].value;
+        await this.document.update({ [`system.tags.${poolIdentifier}.value`]: prevValue + 1 });
     }
 
     async onDecreasePoolValue(event) {
         const target = event.target.closest('.adversary-pool-container');
         const { poolIdentifier } = target.dataset;
 
-        const tags = this.document.system.tags.map(x => ({
-            ...x,
-            value: x.identifier === poolIdentifier ? Math.max(x.value - 1, 0) : x.value 
-        }));
-        await this.document.update({ 'system.tags': tags })
+        const prevValue = this.document.system.tags[poolIdentifier].value;
+        await this.document.update({ [`system.tags.${poolIdentifier}.value`]: Math.max(prevValue - 1, 0) });
     }
 
     lowerResourceDie(event) {
