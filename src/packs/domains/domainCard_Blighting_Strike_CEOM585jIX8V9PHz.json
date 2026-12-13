@@ -225,7 +225,7 @@
   "img": "systems/daggerheart/assets/icons/domains/domain-card/dread.png",
   "effects": [
     {
-      "name": "Blightning Strike",
+      "name": "Blighting Strike",
       "disabled": false,
       "img": "icons/magic/lightning/bolt-strike-beam-pink.webp",
       "description": "<p>The target's next successful attack deals half damage.</p>",
