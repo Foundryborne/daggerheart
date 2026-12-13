@@ -103,7 +103,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         const selectedTags = options.map(x => ({ identifier: x.name.slugify(), label: x.name }));
         const toRemove = 
             Object.keys(document._source.system.tags)
-                .filter(x => !selectedTags.some(t => t.identifier === x.identifier));
+                .filter(x => !selectedTags.some(t => t.identifier === x));
         const toAdd = selectedTags.filter(t => !(t.identifier in document._source.system.tags)); 
 
         await document.update({ 

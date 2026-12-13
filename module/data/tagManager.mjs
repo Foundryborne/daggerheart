@@ -3,25 +3,27 @@ export default class TagManager extends Map {
         const categoryData = this.get(category);
         const data = categoryData ?? {};
 
-        for (const tag of Object.values(tags)) this._addCategoryTag(data, tag);
+        for (const [identifier, tag] of Object.entries(tags ?? {})) this._addCategoryTag(data, identifier, tag);
         this.set(category, data);
     }
 
     async cleanTags(category, identifiers) {
-        const actors = [...game.actors]; 
-        for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
-            actors.push(...await pack.getIndex({ fields: ['system.tags'] }));
-        }
-
         const identifiersToRemove = identifiers.reduce((acc, x) => {
             acc[x] = true;
             return acc;
         }, {});
+        const updateIdentifiers = collection => {
+            for (const actor of collection) {
+                for (const identifier of Object.keys(actor.system.tags ?? {})) 
+                    if (identifiersToRemove[identifier])
+                        identifiersToRemove[identifier] = false;
+            }
+        };
 
-        for (const actor of actors) {
-            for (const tag of Object.values(actor.system.tags ?? {})) 
-                if (identifiersToRemove[tag.identifier])
-                    identifiersToRemove[tag.identifier] = false;
+        updateIdentifiers(game.actors);
+        for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
+            const index = await pack.getIndex({ fields: ['system.tags'] });
+            updateIdentifiers(index);
         }
 
         const data = this.get(category);
@@ -45,13 +47,13 @@ export default class TagManager extends Map {
                 if (!actor || actor.type !== 'adversary' || actor.id === initiatingActor) continue;
 
                 let hasIdentifier = false;
-                const tags = Object.values(actor.system.tags).reduce((acc, tag) => {
-                    if (tag.identifier === key) {
+                const tags = Object.entries(actor.system.tags).reduce((acc, [actorTagKey, tag]) => {
+                    if (actorTagKey === key) {
                         hasIdentifier = true;
                         tag.value = value;    
                     }
 
-                    acc[tag.identifier] = tag;
+                    acc[actorTagKey] = tag;
                     return acc;
                 }, {});
                 
@@ -66,27 +68,27 @@ export default class TagManager extends Map {
 
         let needsUpdate = false;
         const tags = {};
-        for (const tag of Object.values(actor.system.tags)) {
+        for (const [key, tag] of Object.entries(actor.system.tags)) {
             const newTag = foundry.utils.deepClone(tag);
             const valueSource = syncScene.tokens.find(x => 
                 x.id !== actor.token.id &&
                 x.actor?.type === 'adversary' &&
-                x.actor?.system.tags[newTag.identifier]);
-            const tagSource = valueSource?.actor.system.tags[newTag.identifier];
+                x.actor?.system.tags[key]);
+            const tagSource = valueSource?.actor.system.tags[key];
             if (tagSource) {
                 newTag.value = tagSource.value;
                 needsUpdate = true;
             }
 
-            tags[newTag.identifier] = newTag;
+            tags[key] = newTag;
         }
 
         if (needsUpdate)
             actor.update({ 'system.tags': tags });
     }
 
-    _addCategoryTag(categoryData, tag) {
-        const { identifier, label, value } = tag;
+    _addCategoryTag(categoryData, identifier, tag) {
+        const { label, value } = tag;
 
         categoryData[identifier] = {
             label,
