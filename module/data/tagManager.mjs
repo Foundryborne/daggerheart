@@ -3,7 +3,7 @@ export default class TagManager extends Map {
         const categoryData = this.get(category);
         const data = categoryData ?? {};
 
-        for (const tag of tags) this._addCategoryTag(data, tag);
+        for (const tag of Object.values(tags)) this._addCategoryTag(data, tag);
         this.set(category, data);
     }
 
@@ -19,7 +19,7 @@ export default class TagManager extends Map {
         }, {});
 
         for (const actor of actors) {
-            for (const tag of actor.system.tags ?? []) 
+            for (const tag of Object.values(actor.system.tags ?? {})) 
                 if (identifiersToRemove[tag.identifier])
                     identifiersToRemove[tag.identifier] = false;
         }
@@ -38,22 +38,22 @@ export default class TagManager extends Map {
         const syncScene = initiatingActor.token?.scene;
         if (!syncScene) return;
 
-        for (const tag of tags) {
-            const { identifier, value } = tag;
+        for (const [key, data] of Object.entries(tags)) {
+            const { value } = data;
             for (const token of syncScene.tokens) {
                 const actor = token.actor;
                 if (!actor || actor.type !== 'adversary' || actor.id === initiatingActor) continue;
 
                 let hasIdentifier = false;
-                const tags = actor.system.tags.reduce((acc, tag) => {
-                    if (tag.identifier === identifier) {
+                const tags = Object.values(actor.system.tags).reduce((acc, tag) => {
+                    if (tag.identifier === key) {
                         hasIdentifier = true;
                         tag.value = value;    
                     }
 
-                    acc.push(tag);
+                    acc[tag.identifier] = tag;
                     return acc;
-                }, []);
+                }, {});
                 
                 if (hasIdentifier) actor.update({ 'system.tags': tags });
             }
@@ -65,20 +65,20 @@ export default class TagManager extends Map {
         if (!syncScene) return;
 
         let needsUpdate = false;
-        const tags = [];
-        for (const tag of actor.system.tags) {
+        const tags = {};
+        for (const tag of Object.values(actor.system.tags)) {
             const newTag = foundry.utils.deepClone(tag);
             const valueSource = syncScene.tokens.find(x => 
                 x.id !== actor.token.id &&
                 x.actor?.type === 'adversary' &&
-                x.actor?.system.tags.some(t => t.identifier === newTag.identifier));
-            const tagSource = valueSource?.actor.system.tags.find(x => x.identifier === newTag.identifier);
+                x.actor?.system.tags[newTag.identifier]);
+            const tagSource = valueSource?.actor.system.tags[newTag.identifier];
             if (tagSource) {
                 newTag.value = tagSource.value;
                 needsUpdate = true;
             }
 
-            tags.push(newTag);
+            tags[newTag.identifier] = newTag;
         }
 
         if (needsUpdate)
