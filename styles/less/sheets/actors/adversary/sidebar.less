@@ -300,11 +300,38 @@
             gap: 4px;
 
             .adversary-pool-container {
+                padding: 0 8px;
                 display: flex;
+                gap: 8px;
                 align-items: center;
+                justify-content: space-between;
 
                 &.inactive {
                     opacity: 0.4;
+
+                    .adversary-pool-right-section {
+                        pointer-events: none;
+                    }
+                }
+
+                .adversary-pool-right-section {
+                    display: flex;
+                    align-items: center;
+                    gap: 2px;
+
+                    .adversary-pool-input {
+                        border: 1px solid transparent;
+                        width: 24px;
+                        text-align: center;
+
+                        &:hover {
+                            border: 1px solid var(--dh-input-color-border);
+                        }
+                    }
+
+                    .adversary-pool-tool {
+                        font-size: 18px;
+                    }
                 }
             }
         }

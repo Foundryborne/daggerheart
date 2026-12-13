@@ -37,7 +37,7 @@ export default class TagManager extends Map {
 
     /* Does not sync to prototype actors */
     syncAdversaryPools(initiatingActor, tags) {
-        const syncScene = initiatingActor.token?.scene;
+        const syncScene = initiatingActor.token?.scene ?? initiatingActor.getActiveTokens()?.[0]?.scene;
         if (!syncScene) return;
 
         for (const [key, data] of Object.entries(tags)) {
@@ -63,17 +63,18 @@ export default class TagManager extends Map {
     }
 
     syncNewAdversaryPools(actor) {
-        const syncScene = actor.token?.scene;
+        const syncScene = actor.token?.scene ?? actor.getActiveTokens()?.[0]?.scene;
         if (!syncScene) return;
 
         let needsUpdate = false;
         const tags = {};
         for (const [key, tag] of Object.entries(actor.system.tags)) {
             const newTag = foundry.utils.deepClone(tag);
-            const valueSource = syncScene.tokens.find(x => 
-                x.id !== actor.token.id &&
-                x.actor?.type === 'adversary' &&
-                x.actor?.system.tags[key]);
+            const valueSource = syncScene.tokens
+                .filter(x => 
+                    x.actor?.type === 'adversary' &&
+                    x.actor?.system.tags[key])
+                .sort((a, b) => a.value - b.value)[0];
             const tagSource = valueSource?.actor.system.tags[key];
             if (tagSource) {
                 newTag.value = tagSource.value;
