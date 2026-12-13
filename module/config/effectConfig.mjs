@@ -97,6 +97,10 @@ export const conditionalTypes = {
     damageType: {
         id: 'damageType',
         label: 'DAGGERHEART.CONFIG.ConditionalType.damageType'
+    },
+    duality: {
+        id: 'duality',
+        label: 'DAGGERHEART.CONFIG.ConditionalType.duality'
     }
 };
 

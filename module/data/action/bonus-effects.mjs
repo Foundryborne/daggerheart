@@ -25,11 +25,18 @@ export class BonusEffectCollection extends Collection {
         const newKeys = list.map(e => e.id);
         for (const item of list) {
             const existing = this.get(item.id);
+
+            // If changes have led to a conditional swap, update selection to match
+            if (existing && existing.conditionalsPassed !== item.conditionalsPassed) {
+                existing.selected = item.conditionalsPassed;
+            }
+
             const newItem = foundry.utils.mergeObject(
                 existing ?? {}, 
                 { ...item, selected: existing?.selected ?? item?.selected },
                 { recursive: false }
             );
+
             this.set(item.id, newItem);
         }
         for (const oldKey of this.keys().filter(k => !newKeys.includes(k))) {

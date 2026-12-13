@@ -43,14 +43,19 @@
           "description": "",
           "type": ""
         },
-        "conditionals": [],
+        "conditionals": [
+          {
+            "type": "duality",
+            "dualityType": "fear"
+          }
+        ],
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": []
       },
       "_id": "E1bCKdWTeLopfn13",
       "img": "icons/magic/light/orb-hand-green.webp",
-      "disabled": true,
+      "disabled": false,
       "start": {
         "time": 0,
         "combat": null,
@@ -65,7 +70,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "",
+      "description": "<p>When you succeed with Fear on an attack roll, you deal an extra <strong>1d10</strong> magic damage.</p>",
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
