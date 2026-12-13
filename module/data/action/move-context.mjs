@@ -180,6 +180,17 @@ export class MoveContext {
      * Can be called after making changes to data in order to re-initialize using new data.
      */
     async initialize() {
+        // Preset certain properties before effect and modifier extraction
+        if (this.roll) {
+            if (this.actor?.system && 'criticalThreshold' in this.actor.system) {
+                this.roll.criticalThreshold ??= this.actor.system?.criticalThreshold;
+            }
+
+            const evaluated = this.evaluated;
+            if (this.hasDamage) this.damageOptions.duality ??= evaluated?.withHope ? 'hope' : evaluated?.withFear ? 'fear' : null;
+        }
+
+        // Extract effects, and test conditionals
         const rollData = this.getRollData();
         const applicableEffects = this.actor?.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true }) ?? [];
         this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
@@ -211,10 +222,6 @@ export class MoveContext {
         }, false);
         if (this.guaranteedCritical) {
             this.dialog.configure = false;
-        }
-
-        if (this.roll && this.actor?.system && 'criticalThreshold' in this.actor.system) {
-            this.roll.criticalThreshold ??= this.actor.system?.criticalThreshold;
         }
 
         if (this.costs && this.actor) {
@@ -395,7 +402,10 @@ export class MoveContext {
         const calculateRoll = (data, isDamage) => {
             if (!data) return null;
 
-            const parts = [data.formula, data.extraFormula].filter(Boolean);
+            const baseFormula = this.damageOptions.duality === 'fear'
+                ? data.altFormula?.fear ?? data.formula
+                : data.formula;
+            const parts = [baseFormula, data.extraFormula].filter(Boolean);
             if (isDamage) parts.push(...modifiers.map(m => m.value));
             let roll = new DamageRoll(parts.join(' + '), rollData);
 

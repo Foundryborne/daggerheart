@@ -96,6 +96,13 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
 
         context.damageOptions = this.config.damageOptions;
         context.rangeOptions = CONFIG.DH.GENERAL.groupAttackRange;
+
+        context.showDuality = [this.config.damageFormula, ...Object.values(this.config.resourceFormulas)]
+            .some(p => p?.altFormula?.fear);
+        context.dualityOptions = {
+            hope: 'DAGGERHEART.GENERAL.hope',
+            fear: 'DAGGERHEART.GENERAL.fear'
+        };
         
         if (this.canChooseDamageType) {
             const previousDamageType = 
@@ -129,7 +136,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
 
         if (data.damageOptions) {
             const numAttackers = data.damageOptions.groupAttack?.numAttackers;
-            if (typeof numAttackers !== 'number' || numAttackers % 1 !== 0) {
+            if (data.damageOptions.groupAttack && (typeof numAttackers !== 'number' || numAttackers % 1 !== 0)) {
                 data.damageOptions.groupAttack.numAttackers = null;
             }
 

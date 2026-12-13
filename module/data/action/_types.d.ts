@@ -41,6 +41,7 @@ interface MoveContextParams {
     damage: unknown;
     damageOptions: {
         groupAttack?: boolean;
+        duality?: 'hope' | 'fear';
     };
     skips: {
         resources?: boolean;

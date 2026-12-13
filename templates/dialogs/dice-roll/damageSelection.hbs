@@ -58,6 +58,11 @@
             </div>
             <div class="bonuses form-group flexrow">
                 <input type="text" value="{{@root.damageFormula.extraFormula}}" name="damageFormula.extraFormula" placeholder="{{localize "DAGGERHEART.GENERAL.situationalBonus"}}">
+                {{#if @root.showDuality}}
+                    <select name="damageOptions.duality">
+                        {{selectOptions @root.dualityOptions selected=@root.damageOptions.duality localize=true}}
+                    </select>
+                {{/if}}
                 <button class="critical-chip" data-action="toggleCritical">
                     <span><i class="{{#if @root.isCritical}}fa-solid{{else}}fa-regular{{/if}} fa-circle"></i></span>
                     <span class="label">{{localize "DAGGERHEART.GENERAL.criticalShort"}}</span>
