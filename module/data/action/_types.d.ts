@@ -42,6 +42,7 @@ interface MoveContextParams {
     damageOptions: {
         groupAttack?: boolean;
         duality?: 'hope' | 'fear';
+        tempModifiers?: Record<string, unknown>;
     };
     skips: {
         resources?: boolean;
