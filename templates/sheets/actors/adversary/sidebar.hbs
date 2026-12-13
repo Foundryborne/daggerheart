@@ -71,6 +71,35 @@
                 </ul>
             </section>
         {{/if}}
+        {{#if adversaryTags}}
+            <section class="adversary-pools-container">
+                <div class="title">
+                    <side-line-div class="invert"></side-line-div>
+                    <h3>{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPools"}}</h3>
+                    <side-line-div></side-line-div>
+                </div>
+                {{#each document.system.tags as |tag identifier|}}
+                    <div class="adversary-pool-container {{#if @root.adversaryTagsDisabled}}inactive{{/if}}" {{#if @root.adversaryTagsDisabled}}data-tooltip="{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPoolsDisabled"}}"{{/if}}>
+                        <span class="adversary-pool-label">{{tag.label}}</span>
+                        <div class="adversary-pool-right-section">
+                                <a class="adversary-pool-tool" data-action="decreasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-minus"></i></a>
+                                <div
+                                    class="input adversary-pool-input"
+                                    contenteditable="plaintext-only"
+                                    data-property="{{concat "system.tags." identifier ".value"}}"
+                                    placeholder="{{localize "DAGGERHEART.GENERAL.actorName"}}"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    data-dtype="Number"
+                                >
+                                    {{tag.value}}
+                                </div>
+                                <a class="adversary-pool-tool" data-action="increasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-plus"></i></a>
+                        </div>
+                    </div>
+                {{/each}}
+            </section>
+        {{/if}}
         {{#unless (empty source.system.experiences)}}
             <section class="experience-section">
                 <div class="title">
@@ -132,34 +161,6 @@
                         </div>
                     {{/each}}
                 </div>
-            </section>
-        {{/if}}
-        {{#if adversaryTags}}
-            <section class="adversary-pools-container">
-                <div class="title">
-                    <side-line-div class="invert"></side-line-div>
-                    <h3>{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPools"}}</h3>
-                    <side-line-div></side-line-div>
-                </div>
-                {{#each document.system.tags as |tag identifier|}}
-                    <div class="adversary-pool-container {{#if @root.adversaryTagsDisabled}}inactive{{/if}}" {{#if @root.adversaryTagsDisabled}}data-tooltip="{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPoolsDisabled"}}"{{/if}}>
-                        <span class="adversary-pool-label">{{tag.label}}</span>
-                        <div class="adversary-pool-right-section">
-                                <a class="adversary-pool-tool" data-action="decreasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-minus"></i></a>
-                                <div
-                                    class="input adversary-pool-input"
-                                    contenteditable="plaintext-only"
-                                    data-property="{{concat "system.tags." identifier ".value"}}"
-                                    placeholder="{{localize "DAGGERHEART.GENERAL.actorName"}}"
-                                    autocomplete="off"
-                                    spellcheck="false"
-                                >
-                                    {{tag.value}}
-                                </div>
-                                <a class="adversary-pool-tool" data-action="increasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-plus"></i></a>
-                        </div>
-                    </div>
-                {{/each}}
             </section>
         {{/if}}
     </div>
