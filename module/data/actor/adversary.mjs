@@ -112,7 +112,6 @@ export default class DhpAdversary extends DhCreature {
                 damage: bonusField('DAGGERHEART.GENERAL.damage')
             }, { persisted: false }),
             tags: new fields.TypedObjectField(new fields.SchemaField({
-                identifier: new fields.StringField({ nullable: false }),
                 label: new fields.StringField({ nullable: false }),
                 value: new fields.NumberField({ initial: 0, min: 0 })
             }))

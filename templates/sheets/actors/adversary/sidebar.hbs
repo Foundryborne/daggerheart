@@ -141,9 +141,9 @@
                     <h3>{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPools"}}</h3>
                     <side-line-div></side-line-div>
                 </div>
-                {{#each document.system.tags as |tag|}}
+                {{#each document.system.tags as |tag identifier|}}
                     <span {{#unless ../document.token}}data-tooltip="{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPoolsDisabled"}}"{{/unless}}>
-                    <a class="adversary-pool-container {{#unless ../document.token}}inactive{{/unless}}" data-action="increasePoolValue" data-pool-identifier="{{tag.identifier}}" {{disabled (not ../document.token)}}>
+                    <a class="adversary-pool-container {{#unless ../document.token}}inactive{{/unless}}" data-action="increasePoolValue" data-pool-identifier="{{identifier}}" {{disabled (not ../document.token)}}>
                         <span>{{tag.label}}: {{tag.value}}</span>
                     </a>
                     </span>

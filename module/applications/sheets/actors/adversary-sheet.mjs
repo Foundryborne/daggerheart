@@ -16,13 +16,13 @@ export default class AdversarySheet extends DHBaseActorSheet {
     }
 
     async #loadAdversaryTags() {
-        const actors = [...game.actors]; 
         for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
-            actors.push(...await pack.getIndex({ fields: ['system.tags'] }));
+            for (const index of await pack.getIndex({ fields: ['system.tags'] }))
+                CONFIG.DH.TagManager.registerTags('adversary', index.system.tags);
         }
-        for (const actor of actors) {
-            if (actor.system.tags) CONFIG.DH.TagManager.registerTags('adversary', actor.system.tags);
-        }
+
+        for (const actor of game.actors) 
+            CONFIG.DH.TagManager.registerTags('adversary', actor.system.tags);
     }
 
     /** @inheritDoc */
