@@ -1,6 +1,6 @@
 import D20RollDialog from '../applications/dialogs/d20RollDialog.mjs';
 import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
-import { getAllResourceLabels } from '../helpers/utils.mjs';
+import { getAllResourceLabels, triggerChatRollFx } from '../helpers/utils.mjs';
 import BaseRoll from './baseRoll.mjs';
 
 export default class DHRoll extends BaseRoll {
@@ -47,9 +47,32 @@ export default class DHRoll extends BaseRoll {
      * @returns {MoveContext}
      */
     static async build(config = {}, message = {}) {
+        // This is mostly likely a subclass. If its not, this is a dice pool, just roll as is
         const cls = config.rollClass
-        if (!cls) throw new Error('You cannot call build() on the base roll class');
-        return cls.build(config, message);
+        if (cls && cls !== DHRoll) return cls.build(config, message);
+        
+        const roll = await this.buildConfigure(config, message);
+        if (!roll) return;
+
+        if (config.skips?.createMessage) config.messageRoll = roll;
+
+        if (config.evaluate !== false) {
+            await roll.evaluate();
+            config.evaluated = roll;
+        }
+        
+        for (const hook of config.hooks) {
+            if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
+        }
+
+        if (config.skips?.createMessage) {
+            await triggerChatRollFx([roll]);
+        } else if (!config.source?.message) {
+            config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
+            config.message = await this.toMessage(roll, config);
+        }
+
+        return config;
     }
 
     static createRollInstance(config) {
@@ -270,8 +293,9 @@ export default class DHRoll extends BaseRoll {
 
     // todo: convert to static method or move out, roll formulas should be immutable
     constructFormula(config) {
-        // implemented by sub classes
-        return (this._formula = '');
+        // This is normally handled by subclasses. If its here, its likely just a static dice pool
+        this.terms = Roll.parse(this.options.roll.formula, config.getRollData?.() ?? this.data);
+        return (this._formula = this.constructor.getFormula(this.terms));
     }
 
     /**
