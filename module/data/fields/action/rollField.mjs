@@ -61,28 +61,24 @@ export class DHActionRollData extends foundry.abstract.DataModel {
 
     getFormula() {
         if (!this.type) return;
-        let formula;
-        switch (this.type) {
-            case 'diceSet':
-                if (this.diceRolling.multiplier === 'custom') {
-                    formula = this.diceRolling.custom;
-                } else {
-                    const multiplier =
-                        this.diceRolling.multiplier === 'flat'
-                            ? this.diceRolling.flatMultiplier
-                            : `@${this.diceRolling.multiplier}`;
-                    formula = `${multiplier}${this.diceRolling.dice}`;
-                    
-                    if (this.diceRolling.compare && this.diceRolling.treshold) {
-                        formula = `(${formula}cs${CONFIG.DH.ACTIONS.diceCompare[this.diceRolling.compare].operator}${this.diceRolling.treshold})`;
-                    }
+
+        if (this.type === 'diceSet') {
+            if (this.diceRolling.multiplier === 'custom') {
+                return this.diceRolling.custom;
+            } else {
+                const multiplier =
+                    this.diceRolling.multiplier === 'flat'
+                        ? this.diceRolling.flatMultiplier
+                        : `@${this.diceRolling.multiplier}`;
+                let formula = `${multiplier}${this.diceRolling.dice}`;
+                if (this.diceRolling.compare && this.diceRolling.treshold) {
+                    formula = `(${formula}cs${CONFIG.DH.ACTIONS.diceCompare[this.diceRolling.compare].operator}${this.diceRolling.treshold})`;
                 }
-                break;
-            default:
-                formula = '';
-                break;
+                return formula;
+            }
         }
-        return formula;
+        
+        return '';
     }
 
     getModifier() {
