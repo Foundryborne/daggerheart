@@ -2940,6 +2940,41 @@
                         }
                     }
                 },
+                "bonus": {
+                    "name": "Bonus",
+                    "FIELDS": {
+                        "affects": {
+                            "label": "Affects",
+                            "choices": {
+                                "roll": "Roll",
+                                "damage": "Damage",
+                                "healing": "Healing"
+                            }
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "damageType": {
+                            "label": "Damage Type"
+                        }
+                    }
+                },
+                "bonusAdjustment": {
+                    "name": "Bonus Adjustment",
+                    "FIELDS": {
+                        "mode": {
+                            "label": "Mode"
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "change": {
+                            "type": {
+                                "label": "Property"
+                            }
+                        }
+                    }
+                },
                 "standardAttack": {
                     "name": "Standard Attack",
                     "FIELDS": {

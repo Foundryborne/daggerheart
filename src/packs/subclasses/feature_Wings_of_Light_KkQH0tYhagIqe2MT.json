@@ -111,15 +111,23 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.damage.dice",
-            "type": "add",
-            "value": "1d8",
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "identifier": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "1",
+              "dice": "d8",
+              "bonus": "0"
+            },
+            "damageType": null
           }
         ],
         "duration": {
-          "description": ""
+          "description": "",
+          "type": ""
         },
         "rangeDependence": null,
         "stacking": null,
@@ -141,7 +149,14 @@
       "_stats": {
         "compendiumSource": null
       },
-      "start": null,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
       "showIcon": 1,
       "folder": null,
       "_key": "!items.effects!KkQH0tYhagIqe2MT.PfCwuVbKLxhnrm9X"

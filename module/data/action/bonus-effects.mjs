@@ -47,7 +47,7 @@ export class BonusEffectCollection extends Collection {
      * Grabs all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
      * that match a given change.key partial path.
      * @param {rollData} rollData The roll data to extract from 
-     * @returns {[{ label: string, value: any}]}
+     * @returns {[{ label: string; value: any; damageType?: "physical" | "magical" | null}]}
      */
     getModifiers(rollData) {
         const path = `system.bonuses.${this.type}`
@@ -70,6 +70,11 @@ export class BonusEffectCollection extends Collection {
                 );
                 const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
                 modifiers.push({ label: effect.name, value: typedValue });
+            }
+            for (const bonus of effect.bonuses) {
+                const adjustments = rollData.rules?.bonusAdjustments?.[bonus.identifier] ?? [];
+                const formula = bonus.getFormula({ adjustments, rollData });
+                modifiers.push({ label: effect.name, value: formula, damageType: bonus.damageType });
             }
         }
 
