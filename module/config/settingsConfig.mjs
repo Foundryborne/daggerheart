@@ -45,7 +45,8 @@ export const gameSettings = {
     SpotlightRequestQueue: 'SpotlightRequestQueue',
     CompendiumBrowserSettings: 'CompendiumBrowserSettings',
     SpotlightTracker: 'SpotlightTracker',
-    ActiveParty: 'ActiveParty'
+    ActiveParty: 'ActiveParty',
+    TagData: 'TagData'
 };
 
 export const actionAutomationChoices = {
