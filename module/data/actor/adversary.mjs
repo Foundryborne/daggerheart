@@ -110,7 +110,12 @@ export default class DhpAdversary extends DhCreature {
             bonuses: new fields.SchemaField({
                 roll: bonusField('DAGGERHEART.GENERAL.roll'),
                 damage: bonusField('DAGGERHEART.GENERAL.damage')
-            }, { persisted: false })
+            }, { persisted: false }),
+            tags: new fields.ArrayField(new fields.SchemaField({
+                identifier: new fields.StringField({ nullable: false }),
+                label: new fields.StringField({ nullable: false }),
+                value: new fields.NumberField({ initial: 0, min: 0 })
+            }))
         };
     }
 
@@ -211,6 +216,7 @@ export default class DhpAdversary extends DhCreature {
     /** @inheritdoc */
     prepareBaseData() {
         super.prepareBaseData();
+
         if (this.attack) {
             this.attack.roll.isStandardAttack = true;
         }
@@ -233,6 +239,7 @@ export default class DhpAdversary extends DhCreature {
         }
 
         this.typeData?.prepareBaseData?.();
+        CONFIG.DH.TagManager.registerTags('adversary', this.tags);
     }
 
     /** @inheritdoc */

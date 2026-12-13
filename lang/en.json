@@ -3537,6 +3537,10 @@
                 "single": "Summon",
                 "plural": "Summons"
             },
+            "tag": {
+                "single": "Tag",
+                "plural": "Tags"
+            },
             "take": "Take",
             "Target": {
                 "single": "Target",

@@ -68,6 +68,9 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
     _attachPartListeners(partId, htmlElement, options) {
         super._attachPartListeners(partId, htmlElement, options);
 
+        const element = htmlElement.querySelector('.adversary-tag-input');
+        tagifyElement(element, CONFIG.DH.TagManager.fetchCategory('adversary'), this.#onUpdateAdversaryTags.bind(this), { enforceWhitelist: false });
+
         if (partId === 'details') {
             const subTypeOptions = Object.values(CONFIG.DH.ACTOR.adversarySubTypes);
             if (subTypeOptions.length) {
@@ -86,6 +89,17 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
                 })
             }
         }
+    }
+
+    async #onUpdateAdversaryTags(options) {
+        const document = this.document;
+        const tags = options.map(x => ({ label: x.name, identifier: x.name.slugify() }));
+        const removedTags = this.document.system.tags.filter(x => !options.some(o => o.identifier === x.identifier));
+        CONFIG.DH.TagManager.cleanTags('adversary', removedTags.map(x => x.identifier));
+
+        await document.update({ 
+            'system.tags': tags
+        });
     }
 
     async #onUpdateSubTypes(options) {
@@ -152,6 +166,10 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         context = await super._preparePartContext(partId, context);
         const actor = this.actor;
         switch (partId) {
+            case 'details': {
+                context.adversaryTags = this.document.system.tags.map(tag => tag.identifier);
+                break;
+            }
             case 'colossus': {
                 const typeData = actor.system.typeData;
                 if (typeData?.type === 'colossus') {

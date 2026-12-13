@@ -9,6 +9,22 @@ import { prepareFeatureData } from '../sheet-helpers.mjs';
 
 /** @extends {DHBaseActorSheet<DhActor<DhAdversary>>} */
 export default class AdversarySheet extends DHBaseActorSheet {
+    constructor(options) {
+        super(options);
+
+        this.#loadAdversaryTags(); // Load tags without awaiting
+    }
+
+    async #loadAdversaryTags() {
+        const actors = [...game.actors]; 
+        for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
+            actors.push(...await pack.getIndex({ fields: ['system.tags'] }));
+        }
+        for (const actor of actors) {
+            if (actor.system.tags) CONFIG.DH.TagManager.registerTags('adversary', actor.system.tags);
+        }
+    }
+
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
         classes: ['adversary'],
