@@ -33,6 +33,58 @@ export default class TagManager extends Map {
         this.set('adversary', data);
     }
 
+    /* Does not sync to prototype actors */
+    syncAdversaryPools(initiatingActor, tags) {
+        const syncScene = initiatingActor.token?.scene;
+        if (!syncScene) return;
+
+        for (const tag of tags) {
+            const { identifier, value } = tag;
+            for (const token of syncScene.tokens) {
+                const actor = token.actor;
+                if (!actor || actor.type !== 'adversary' || actor.id === initiatingActor) continue;
+
+                let hasIdentifier = false;
+                const tags = actor.system.tags.reduce((acc, tag) => {
+                    if (tag.identifier === identifier) {
+                        hasIdentifier = true;
+                        tag.value = value;    
+                    }
+
+                    acc.push(tag);
+                    return acc;
+                }, []);
+                
+                if (hasIdentifier) actor.update({ 'system.tags': tags });
+            }
+        }
+    }
+
+    syncNewAdversaryPools(actor) {
+        const syncScene = actor.token?.scene;
+        if (!syncScene) return;
+
+        let needsUpdate = false;
+        const tags = [];
+        for (const tag of actor.system.tags) {
+            const newTag = foundry.utils.deepClone(tag);
+            const valueSource = syncScene.tokens.find(x => 
+                x.id !== actor.token.id &&
+                x.actor?.type === 'adversary' &&
+                x.actor?.system.tags.some(t => t.identifier === newTag.identifier));
+            const tagSource = valueSource?.actor.system.tags.find(x => x.identifier === newTag.identifier);
+            if (tagSource) {
+                newTag.value = tagSource.value;
+                needsUpdate = true;
+            }
+
+            tags.push(newTag);
+        }
+
+        if (needsUpdate)
+            actor.update({ 'system.tags': tags });
+    }
+
     _addCategoryTag(categoryData, tag) {
         const { identifier, label, value } = tag;
 

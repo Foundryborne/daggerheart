@@ -460,12 +460,15 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
     async _onCreate(data, options, userId) {
         await super._onCreate(data, options, userId);
 
-        // If the created actor is a colossus framework part, link up any existing abandoned parts.
         const actor = this.actor;
+        // If the created actor is a colossus framework part, link up any existing abandoned parts.
         const isColossus = actor?.type === 'adversary' && actor.system.type === 'colossus';
         if (isColossus && actor.system.typeData?.role === 'framework') {
             actor.system.typeData.handleAbandonedParts(actor, this)
         }
+        // If the created actor has tags, sync their values with the canvas state
+        if (actor?.system.tags.length)
+            CONFIG.DH.TagManager.syncNewAdversaryPools(actor);
     }
 
     /** @inheritdoc */

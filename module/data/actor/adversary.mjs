@@ -370,6 +370,10 @@ export default class DhpAdversary extends DhCreature {
     _onUpdate(changes, options, userId) {
         super._onUpdate(changes, options, userId);
 
+        if (changes.system?.tags) {
+            CONFIG.DH.TagManager.syncAdversaryPools(this.parent, changes.system.tags);
+        }
+
         if (game.user.id === userId && changes.system?.type && !options?.isRefresh) {
             const existingHordeFeature = 
                 this.parent.items.find(x => x.getFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.actorFlags.hordeFeature));
