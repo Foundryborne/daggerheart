@@ -28,4 +28,27 @@
     </fieldset>
     
     {{> "systems/daggerheart/templates/sheets/global/partials/resource-section/resource-section.hbs" }}
+
+    <fieldset>
+        <legend data-tooltip="Tokens are properties that are added to characters that can be used by other features">
+            Character Tokens
+            <a data-action="addPropertyToken"><i class="fa-solid fa-plus icon-button"></i></a>
+        </legend>
+        {{#if document.system.tokens.length}}
+            <div class="token-row">
+                <div>Property</div>
+                <div>Initial Value</div>
+                <div class="controls"></div>
+            </div>
+        {{/if}}
+        {{#each document.system.tokens as |token idx|}}
+            <div class="token-row" data-idx="{{idx}}">
+                {{formInput @root.systemFields.tokens.element.fields.key value=token.key name=(concat "system.tokens." idx ".key")}}
+                {{formInput @root.systemFields.tokens.element.fields.initialValue value=token.initialValue  name=(concat "system.tokens." idx ".initialValue")}}
+                <div class="controls">
+                    <a data-action="removePropertyToken"><i class="fa-solid fa-trash icon-button"></i></a>
+                </div>
+            </div>
+        {{/each}}
+    </fieldset>
 </section>
