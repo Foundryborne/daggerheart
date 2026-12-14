@@ -17,7 +17,7 @@
     </div>
 
     {{#each typedChanges.bonus as |bonus|}}
-        <fieldset class="typed-change-container optional" data-type="bonus">
+        <fieldset class="typed-change-container optional" data-type="bonus" data-index="{{bonus.index}}">
             <legend>
                 {{localize "DAGGERHEART.EFFECTS.ChangeTypes.bonus.name"}} 
                 <a class="icon fa-solid fa-trash" data-action="removeCustomChange" data-index="{{bonus.index}}" data-type="bonus"></a>

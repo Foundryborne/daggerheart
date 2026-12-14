@@ -6,7 +6,11 @@ import DHBaseItemSheet from '../api/base-item.mjs';
 export default class FeatureSheet extends DHBaseItemSheet {
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
-        classes: ['feature']
+        classes: ['feature'],
+        actions: {
+            addPropertyToken: this.#onAddPropertyToken,
+            removePropertyToken: this.#onRemovePropertyToken
+        }
     };
 
     /** @inheritdoc */
@@ -54,5 +58,19 @@ export default class FeatureSheet extends DHBaseItemSheet {
         context.featureActorResources = CONFIG.DH.RESOURCE.optionalResources;
         
         return context;
+    }
+
+    /** @this FeatureSheet */
+    static #onAddPropertyToken() {
+        const newTokens = foundry.utils.deepClone(this.item._source.system.tokens);
+        this.item.update({ 'system.tokens': [...newTokens, { key: 'propertyName' }]});
+    }
+
+    /** @this FeatureSheet */
+    static #onRemovePropertyToken(event) {
+        const idx = event.target.closest('[data-idx]')?.dataset.idx;
+        const newTokens = foundry.utils.deepClone(this.item._source.system.tokens);
+        newTokens.splice(Number(idx), 1);
+        this.item.update({ 'system.tokens': newTokens });
     }
 }

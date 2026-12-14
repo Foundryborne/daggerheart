@@ -43,13 +43,34 @@ export default class DHFeature extends BaseDataItem {
             actorResources: new fields.SetField(new fields.StringField({
                 required: true,
                 nullable: false
-            }))
+            })),
+            tokens: new fields.ArrayField(
+                new fields.SchemaField({
+                    key: new fields.StringField({ required: true, blank: false }),
+                    initialValue: new fields.StringField({ required: true, initial: '0' })
+                })
+            )
         };
     }
     
     prepareBaseData() {
         super.prepareBaseData();
         this.inactive = false; // May be set by other features
+
+        // Include tokens in actor data
+        const actor = this.actor;
+        if (actor && actor.system?.rules?.tokens) {
+            const rollData = this.getRollData();
+            for (const token of this.tokens) {
+                const value = Roll.replaceFormulaData(token.initialValue, rollData);
+                try {
+                    actor.system.rules.tokens[token.key] = Roll.safeEval(value);
+                } catch (ex) {
+                    console.warn(ex);
+                    actor.system.rules.tokens[token.key] = value;
+                }
+            }
+        }
     }
 
     prepareDerivedData() {
