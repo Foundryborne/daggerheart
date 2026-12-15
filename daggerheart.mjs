@@ -425,6 +425,14 @@ Hooks.on('ready', async () => {
         });
     }
 
+    // Register artist fields for compendium art. These are used in _preUpdate when changing images.
+    // First time application occurs in the applyCompendiumArt hook
+    for (const entry of game.compendiumArt.values()) {
+        if (entry.artist && entry.img?.startsWith('modules/')) {
+            CONFIG.DH.artistMap[entry.img] ||= entry.artist;
+        }
+    }
+
     runMigrations();
 });
 
@@ -633,5 +641,12 @@ Hooks.on('renderRollResolver', (document, html) => {
         if (!legend) continue;
         
         legend.childNodes[0].nodeValue = `${dualityLabel} `;
+    }
+});
+
+// Apply compendium art to new ones
+Hooks.on('applyCompendiumArt', (_cls, source, _pack, art) => {
+    if (art?.artist && source.system?.attribution) {
+        source.system.attribution.artist = art.artist;
     }
 });
