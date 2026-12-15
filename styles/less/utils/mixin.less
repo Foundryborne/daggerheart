@@ -165,7 +165,6 @@
         padding: 0 0 0 1.25rem;
 
         li {
-            margin-bottom: var(--paragraph-spacing);
             p {
                 margin: 0;
             }
@@ -252,11 +251,13 @@
 /** More card like typography styles, minus font. Some of these may become part of dh-typography later */
 .card-typography() {
     ul, ol {
-        margin: 0.5em 0;
         padding-left: 0.60em;
         ::marker {
             content: "• ";
             font-weight: 700;
+        }
+        li {
+            font-size: 0.93em;
         }
     }
 
