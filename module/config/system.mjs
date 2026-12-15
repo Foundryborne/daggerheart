@@ -35,6 +35,9 @@ export const SYSTEM = {
     ITEMBROWSER,
     LOOKUP,
 
+    /** Mapping of artists by image used to automatically update artist attribution when switching to this image */
+    artistMap: {},
+
     /**
      * Lore entries are used by items to link to the journal entry for the full description
      * These items can link to a journal directly, but this allows overrides without dealing with the
