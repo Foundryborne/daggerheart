@@ -39,13 +39,13 @@
     </div>
     <div class="character-details">
         <div>
-            {{> classHeritage item=document.system.class.value key="classes" label=(localize "TYPES.Item.class")}}
-            <span class="dot">•</span>
-            {{> classHeritage item=document.system.class.subclass key="subclasses" label=(localize "TYPES.Item.subclass")}}
-            <span class="dot">•</span>
             {{> classHeritage item=document.system.community key="communities" label=(localize "TYPES.Item.community")}}
             <span class="dot">•</span>
             {{> classHeritage item=document.system.ancestry key="ancestries" label=(localize "TYPES.Item.ancestry")}}
+            <span class="dot">•</span>
+            {{> classHeritage item=document.system.class.subclass key="subclasses" label=(localize "TYPES.Item.subclass")}}
+            <span class="dot">•</span>
+            {{> classHeritage item=document.system.class.value key="classes" label=(localize "TYPES.Item.class")}}
         </div>
 
         {{#if (or document.system.multiclass.value document.system.multiclass.subclass)}}
