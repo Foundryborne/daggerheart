@@ -25,13 +25,21 @@ export default class DhActor extends Actor {
     }
 
     /**
-     * Return the first Actor active owner.
+     * Return a user owning the actor. Priority goes by assigned character --> player owner --> active GM
      */
     get owner() {
-        const user =
-            this.hasPlayerOwner && game.users.players.find(u => this.testUserPermission(u, 'OWNER') && u.active);
-        if (!user) return game.users.activeGM;
-        return user;
+        const { assignedUser, playerOwner, gmOwner } = game.users.reduce((data, user) => {
+            if (!user.active) return data;
+
+            if (!data.assignedUser && user.character?.id === this.id)
+                data.assignedUser = user;
+            else if (!data.playerOwner && !user.isGM && this.testUserPermission(user, 'OWNER'))
+                data.playerOwner = user;
+
+            return data;
+        }, { assignedUser: null, playerOwner: null, gmOwner: game.users.activeGM });
+
+        return assignedUser ?? playerOwner ?? gmOwner;
     }
 
     /**
