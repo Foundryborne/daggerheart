@@ -474,10 +474,10 @@ export function getCritDamageBonus(terms) {
     const modifierPattern = new RegExp(String.raw`(${modifierUnion})${modifierRegexp}`, 'gi');
 
     return critRoll.dice.reduce((acc, dice) => {
-        if (dice.evaluated) {
+        if (dice._evaluated) {
             acc += dice.faces * dice.results.filter(r => r.active).length
         } else {
-            let nrDice = dice._number;
+            let nrDice = dice.number;
             let numericalChange = 0;
             for (const sequence of dice.modifiers) {
                 for (const [modifier, command] of sequence.matchAll(modifierPattern)) {
