@@ -156,6 +156,7 @@ export class MoveContext {
 
     getRollData() {
         const data = this.action?.getRollData() ?? this.item?.getRollData() ?? this.actor?.getRollData() ?? {};
+        data.damageOptions = this.damageOptions;
         data.experiences = this.companion?.system?.experiences ?? this.actor?.system.experiences ?? {};
         data.traits ??= {};
         data.rules ??= {};
@@ -195,7 +196,8 @@ export class MoveContext {
         const applicableEffects = this.actor?.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true }) ?? [];
         this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
             const conditionalPassed = effect.system.testConditionals(rollData, { 
-                phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id 
+                phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id,
+                failureMode: 'hide'
             });
             if (conditionalPassed)
                 acc.push(effect);
@@ -533,8 +535,9 @@ export class MoveContext {
         return (this.#effects ?? []).reduce((acc, effect) => {
             if (!(effect instanceof ActiveEffect)) return acc;
 
-            const conditionalsPassed = rollData && effect.system?.testConditionals?.(rollData, { phase: 'roll' });
-            if (!conditionalsPassed) return acc;
+            // Test if this should be disabled by default. 
+            // "hidden" type conditioanls are filtered out earlier during #effects extraction
+            const conditionalsPassed = effect.system?.testConditionals?.(rollData, { phase: 'roll' });
 
             // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
             const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.affects === type);
@@ -543,10 +546,12 @@ export class MoveContext {
                     id: effect.id,
                     name: effect.name,
                     description: effect.description,
+                    conditionalTypes: effect.system?.conditionals?.map(c => c.type) ?? [],
                     changes: effect.system.changes,
                     bonuses,
                     origEffect: effect,
-                    selected: !effect.disabled
+                    conditionalsPassed: conditionalsPassed,
+                    selected: conditionalsPassed && !effect.disabled
                 });
             }
 

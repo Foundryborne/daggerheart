@@ -97,8 +97,9 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         context.damageOptions = this.config.damageOptions;
         context.rangeOptions = CONFIG.DH.GENERAL.groupAttackRange;
 
-        context.showDuality = [this.config.damageFormula, ...Object.values(this.config.resourceFormulas)]
-            .some(p => p?.altFormula?.fear);
+        const hasAltFormula = [this.config.damageFormula, ...Object.values(this.config.resourceFormulas)]
+            .some(p => p?.altFormula?.fear)
+        context.showDuality = hasAltFormula || this.config.damageEffects.some(e => e.conditionalTypes.includes('duality'));
         context.dualityOptions = {
             hope: 'DAGGERHEART.GENERAL.hope',
             fear: 'DAGGERHEART.GENERAL.fear'
