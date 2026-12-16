@@ -343,7 +343,7 @@ Hooks.on('setup', () => {
     };
     CONFIG.Actor.trackableAttributes = {
         character: {
-            bar: [...actorCommon.bar, 'resources.hitPoints', 'resources.hope'],
+            bar: [...actorCommon.bar, 'resources.hitPoints', 'resources.hope', 'resources.armor'],
             value: [
                 ...actorCommon.value,
                 ...traits,
