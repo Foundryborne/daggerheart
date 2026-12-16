@@ -92,7 +92,7 @@ export default class DualityRoll extends D20Roll {
 
     get withHope() {
         if (!this._evaluated || this.guaranteedCritical) return false;
-        return this.dHope.total > this.dFear.total;
+        return this.dHope.total > this.dFear.total; // if equal should also be true, but this may break things
     }
 
     get withFear() {
@@ -101,7 +101,7 @@ export default class DualityRoll extends D20Roll {
     }
 
     get duality() {
-        return this.withHope ? 'hope' : this.withFear ? 'fear' : null;
+        return this.withHope || this.isCritical ? 'hope' : this.withFear ? 'fear' : null;
     }
 
     get totalLabel() {

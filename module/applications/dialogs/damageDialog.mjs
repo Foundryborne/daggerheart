@@ -162,8 +162,10 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
     /** @this DamageDialog */
     static #onToggleCritical() {
         this.config.isCritical = !this.config.isCritical;
-        if (this.config.isCritical && this.config.damageOptions?.duality === 'fear') {
-            this.config.damageOptions.duality = 'hope';
+        if (this.config.damageOptions?.duality) {
+            this.config.damageOptions.duality = this.config.isCritical 
+                ? 'hope'
+                : (this.config.evaluated?.duality ?? this.config.damageOptions.duality);
         }
         this.render();
     }
