@@ -824,7 +824,7 @@ export default class DhCharacter extends DhCreature {
         // Redirect armor updates. This allows resource bars to work
         // Resource bars could also work by altering modifyTokenAttribute, but this may enable other things too
         const currentArmor = this.resources.armor?.value ?? 0;
-        const updatedArmor = changes.system.resources?.armor?.value ?? currentArmor;
+        const updatedArmor = changes.system?.resources?.armor?.value ?? currentArmor;
         if (currentArmor !== updatedArmor) {
             // Note that armor updates accept deltas, not absolute
             delete changes.system.resources.armor;
