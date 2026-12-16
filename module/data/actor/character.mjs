@@ -498,6 +498,10 @@ export default class DhCharacter extends DhCreature {
         return trait === 'spellcast' ? this.spellcastModifierTrait?.key ?? null : trait;
     }
 
+    /** 
+     * Updates armor stored in various sources. The value given is a delta.
+     * TODO: consider swapping to absolute values, rather than relative. This is a breaking change, so not soon.
+     */
     async updateArmorValue({ value: armorChange = 0, clear = false }) {
         if (armorChange === 0 && !clear) return;
 
@@ -815,6 +819,16 @@ export default class DhCharacter extends DhCreature {
                     }
                 });
             }
+        }
+
+        // Redirect armor updates. This allows resource bars to work
+        // Resource bars could also work by altering modifyTokenAttribute, but this may enable other things too
+        const currentArmor = this.resources.armor?.value ?? 0;
+        const updatedArmor = changes.system?.resources?.armor?.value ?? currentArmor;
+        if (currentArmor !== updatedArmor) {
+            // Note that armor updates accept deltas, not absolute
+            delete changes.system.resources.armor;
+            this.updateArmorValue({ value: updatedArmor - currentArmor });
         }
 
         /* Force companion data prep */
