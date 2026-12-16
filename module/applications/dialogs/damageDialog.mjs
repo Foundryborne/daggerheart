@@ -9,7 +9,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
      * @param {MoveContext} config 
      * @param {object} options 
      */
-    constructor(roll, config = {}, options = {}) {
+    constructor(roll, config, options = {}) {
         super(options);
 
         this.roll = roll;
@@ -43,7 +43,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             toggleSelectedEffect: this.#onToggleSelectedEffect,
             updateDamageType: DamageDialog.#onUpdateDamageType,
             updateGroupAttack: this.updateGroupAttack,
-            toggleCritical: this.toggleCritical,
+            toggleCritical: this.#onToggleCritical,
             submitRoll: this.submitRoll
         },
         form: {
@@ -159,8 +159,12 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         this.render();
     }
 
-    static toggleCritical() {
+    /** @this DamageDialog */
+    static #onToggleCritical() {
         this.config.isCritical = !this.config.isCritical;
+        if (this.config.isCritical && this.config.damageOptions?.duality === 'fear') {
+            this.config.damageOptions.duality = 'hope';
+        }
         this.render();
     }
 
