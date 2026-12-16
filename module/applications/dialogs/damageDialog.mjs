@@ -9,7 +9,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
      * @param {MoveContext} config 
      * @param {object} options 
      */
-    constructor(roll, config = {}, options = {}) {
+    constructor(roll, config, options = {}) {
         super(options);
 
         this.roll = roll;
@@ -43,7 +43,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             toggleSelectedEffect: this.#onToggleSelectedEffect,
             updateDamageType: DamageDialog.#onUpdateDamageType,
             updateGroupAttack: this.updateGroupAttack,
-            toggleCritical: this.toggleCritical,
+            toggleCritical: this.#onToggleCritical,
             submitRoll: this.submitRoll
         },
         form: {
@@ -90,12 +90,19 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             label,
             icon
         }));
-        context.modifiers = this.config.modifiers;
+        context.tempModifiers = this.config.damageOptions.tempModifiers;
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
         context.selectedEffects = this.selectedEffects;
 
         context.damageOptions = this.config.damageOptions;
         context.rangeOptions = CONFIG.DH.GENERAL.groupAttackRange;
+
+        context.showDuality = [this.config.damageFormula, ...Object.values(this.config.resourceFormulas)]
+            .some(p => p?.altFormula?.fear);
+        context.dualityOptions = {
+            hope: 'DAGGERHEART.GENERAL.hope',
+            fear: 'DAGGERHEART.GENERAL.fear'
+        };
         
         if (this.canChooseDamageType) {
             const previousDamageType = 
@@ -129,7 +136,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
 
         if (data.damageOptions) {
             const numAttackers = data.damageOptions.groupAttack?.numAttackers;
-            if (typeof numAttackers !== 'number' || numAttackers % 1 !== 0) {
+            if (data.damageOptions.groupAttack && (typeof numAttackers !== 'number' || numAttackers % 1 !== 0)) {
                 data.damageOptions.groupAttack.numAttackers = null;
             }
 
@@ -152,8 +159,14 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         this.render();
     }
 
-    static toggleCritical() {
+    /** @this DamageDialog */
+    static #onToggleCritical() {
         this.config.isCritical = !this.config.isCritical;
+        if (this.config.damageOptions?.duality) {
+            this.config.damageOptions.duality = this.config.isCritical 
+                ? 'hope'
+                : (this.config.evaluated?.duality ?? this.config.damageOptions.duality);
+        }
         this.render();
     }
 

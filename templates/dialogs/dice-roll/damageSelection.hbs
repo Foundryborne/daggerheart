@@ -58,6 +58,11 @@
             </div>
             <div class="bonuses form-group flexrow">
                 <input type="text" value="{{@root.damageFormula.extraFormula}}" name="damageFormula.extraFormula" placeholder="{{localize "DAGGERHEART.GENERAL.situationalBonus"}}">
+                {{#if @root.showDuality}}
+                    <select name="damageOptions.duality">
+                        {{selectOptions @root.dualityOptions selected=@root.damageOptions.duality localize=true}}
+                    </select>
+                {{/if}}
                 <button class="critical-chip" data-action="toggleCritical">
                     <span><i class="{{#if @root.isCritical}}fa-solid{{else}}fa-regular{{/if}} fa-circle"></i></span>
                     <span class="label">{{localize "DAGGERHEART.GENERAL.criticalShort"}}</span>
@@ -85,18 +90,18 @@
         {{/unless}}
     {{/each}}
 
-    {{#unless (empty @root.modifiers)}}
+    {{#unless (empty @root.tempModifiers)}}
         <fieldset class="modifier-container two-columns">
             <legend>{{localize "DAGGERHEART.GENERAL.Modifier.plural"}}</legend>
-            {{#each @root.modifiers}}
+            {{#each @root.tempModifiers}}
                 <span class="formula-label">{{ localize label }}</span>
                 {{#if (hasProperty this "values")}}
-                    <select name="modifiers.{{@key}}.value">
+                    <select name="damageOptions.tempModifiers.{{@key}}.value">
                         {{selectOptions values blank="" selected=value}}
                     </select>
                 {{/if}}
                 {{#if (hasProperty this "enabled")}}
-                    <input type="checkbox" name="modifiers.{{@key}}.enabled" {{ checked enabled }}>
+                    <input type="checkbox" name="damageOptions.tempModifiers.{{@key}}.enabled" {{ checked enabled }}>
                 {{/if}}
             {{/each}}
         </fieldset>

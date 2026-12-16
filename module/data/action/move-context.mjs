@@ -180,6 +180,17 @@ export class MoveContext {
      * Can be called after making changes to data in order to re-initialize using new data.
      */
     async initialize() {
+        // Preset certain properties before effect and modifier extraction
+        if (this.roll) {
+            if (this.actor?.system && 'criticalThreshold' in this.actor.system) {
+                this.roll.criticalThreshold ??= this.actor.system?.criticalThreshold;
+            }
+
+            const evaluated = this.evaluated;
+            if (this.hasDamage) this.damageOptions.duality ??= evaluated?.duality;
+        }
+
+        // Extract effects, and test conditionals
         const rollData = this.getRollData();
         const applicableEffects = this.actor?.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true }) ?? [];
         this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
@@ -204,6 +215,9 @@ export class MoveContext {
             this.damageEffects.update(extracted);
         }
 
+        // Create temporary modifiers, but only once - these don't rely on other configurations
+        this.damageOptions.tempModifiers ??= this.#extractTemporaryModifers();
+
         this.guaranteedCritical = this.actor?.appliedEffects.reduce((a, c) => {
             const change = c.system.changes.find(ch => ch.key === 'system.rules.roll.guaranteedCritical');
             if (change) a = true;
@@ -211,10 +225,6 @@ export class MoveContext {
         }, false);
         if (this.guaranteedCritical) {
             this.dialog.configure = false;
-        }
-
-        if (this.roll && this.actor?.system && 'criticalThreshold' in this.actor.system) {
-            this.roll.criticalThreshold ??= this.actor.system?.criticalThreshold;
         }
 
         if (this.costs && this.actor) {
@@ -395,12 +405,16 @@ export class MoveContext {
         const calculateRoll = (data, isDamage) => {
             if (!data) return null;
 
-            const parts = [data.formula, data.extraFormula].filter(Boolean);
+            const duality = data.altFormula ? this.damageOptions.duality ?? this.evaluated?.duality : null;
+            const baseFormula = duality === 'fear'
+                ? data.altFormula?.fear ?? data.formula
+                : data.formula;
+            const parts = [baseFormula, data.extraFormula].filter(Boolean);
             if (isDamage) parts.push(...modifiers.map(m => m.value));
             let roll = new DamageRoll(parts.join(' + '), rollData);
 
             if (isDamage) {
-                const tempModifiers = this.#extractTemporaryModifers();
+                const tempModifiers = this.damageOptions.tempModifiers;
 
                 // Add any damage types the modifier might add unless damage type is choosable. 
                 // In Daggerheart, types combine, but otherworldly forces a choice.
@@ -464,7 +478,8 @@ export class MoveContext {
                 damageTypes: isDamage ? [...damageTypes] : [],
                 breakdown: DamageRoll.getRollBreakdown(roll, { modifiers }, this.action),
                 fullRestore: !!data.fullRestore,
-                itemId: data.itemId
+                itemId: data.itemId,
+                duality
             };
 
             return roll;
