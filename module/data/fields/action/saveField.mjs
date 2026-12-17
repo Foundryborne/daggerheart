@@ -30,28 +30,28 @@ export default class SaveField extends fields.SchemaField {
     /**
      * Reaction Roll Action Workflow part.
      * Must be called within Action context or similar.
-     * @param {MoveContext} config                    Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
+     * @param {MoveContext} context                    Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
      * @param {object[]} [targets=null]     Array of targets to override pre-selected ones.
      * @param {boolean} [force=false]       If the method should be executed outside of Action workflow, for ChatMessage button for example.
      */
-    static async execute(config, targets = null, force = false) {
-        if (!config.hasSave) return;
-        let message = config.message ?? ui.chat.collection.get(config.parent?._id);
+    static async execute(context, targets = null, force = false) {
+        if (!context.hasSave) return;
+        let message = context.message ?? ui.chat.collection.get(context.parent?._id);
 
-        if (!message && !config.skips.createMessage) {
+        if (!message && !context.skips.createMessage) {
             const roll = new CONFIG.Dice.daggerheart.DHRoll('');
             roll._evaluated = true;
             // TODO: Find a better solution instead of simulating an empty roll and muting the roll sound
-            config.flags.mute = true;
-            config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            message = config.message = await CONFIG.Dice.daggerheart.DHRoll.toMessage(roll, config);
+            context.flags.mute = true;
+            context.flags.actionChatMessageHandled ||= context.action?.chatDisplay;
+            message = context.message = await roll.toMessage({ context });
         }
         if (SaveField.getAutomation() !== CONFIG.DH.SETTINGS.actionAutomationChoices.never.id || force) {
-            targets ??= config.targets.filter(t => !config.hasRoll || t.hitResult?.success);
-            await SaveField.rollAllSave.call(this, targets, config.event, message);
+            targets ??= context.targets.filter(t => !context.hasRoll || t.hitResult?.success);
+            await SaveField.rollAllSave.call(this, targets, context.event, message);
             
             /* Update config with the saveRoll results, could probably be done in a neater way */
-            for (const target of config.targets) {
+            for (const target of context.targets) {
                 const saveData = message.system.targetSaves[target.id];
                 const saveSuccessfull = saveData === undefined ? false : 
                     saveData.isCritical || (saveData.value >= (this.save.difficulty ?? this.actor?.system.difficulty));
