@@ -242,7 +242,13 @@ export default class AdversarySheet extends DHBaseActorSheet {
     async _prepareSidebarContext(context, options) {
         const attackBonus = this.document.system.attack?.roll.bonus;
         context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
-        context.adversaryTags = Object.values(this.document.system.tags);
+        
+        const adversaryTags = CONFIG.DH.TagManager.fetchCategory('adversary');
+        context.adversaryTags = Object.entries(this.document.system.tags).reduce((acc, [key, tag]) => {
+            if (adversaryTags[key]?.isPool) acc.push(tag);
+
+            return acc;
+        }, []);
         context.adversaryTagsDisabled = !this.document.token && !this.document.prototypeToken.actorLink;
 
         if (this.actor.system.type === 'colossus' && this.actor.system.typeData?.type === 'colossus') {
@@ -375,15 +381,15 @@ export default class AdversarySheet extends DHBaseActorSheet {
     static async #onIncreasePoolValue(_, button) {
         const { poolIdentifier } = button.dataset;
 
-        const prevValue = this.document.system.tags[poolIdentifier].value;
-        await this.document.update({ [`system.tags.${poolIdentifier}.value`]: prevValue + 1 });
+        const prevValue = this.document.system.tags[poolIdentifier].pool;
+        await this.document.update({ [`system.tags.${poolIdentifier}.pool`]: prevValue + 1 });
     }
 
     static async #onDecreasePoolValue(_, button) {
         const { poolIdentifier } = button.dataset;
 
-        const prevValue = this.document.system.tags[poolIdentifier].value;
-        await this.document.update({ [`system.tags.${poolIdentifier}.value`]: Math.max(prevValue - 1, 0) });
+        const prevValue = this.document.system.tags[poolIdentifier].pool;
+        await this.document.update({ [`system.tags.${poolIdentifier}.pool`]: Math.max(prevValue - 1, 0) });
     }
 
     lowerResourceDie(event) {

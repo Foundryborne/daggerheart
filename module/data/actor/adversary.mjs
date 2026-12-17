@@ -113,7 +113,7 @@ export default class DhpAdversary extends DhCreature {
             }, { persisted: false }),
             tags: new fields.TypedObjectField(new fields.SchemaField({
                 label: new fields.StringField({ nullable: false }),
-                value: new fields.NumberField({ initial: 0, min: 0 })
+                pool: new fields.NumberField({ initial: 0, min: 0 })
             }))
         };
     }
@@ -136,6 +136,10 @@ export default class DhpAdversary extends DhCreature {
 
     get features() {
         return this.parent.items.filter(x => x.type === 'feature');
+    }
+
+    get featurePools() {
+        return this.features.flatMap(x => x.system.pools);
     }
 
     isItemValid(source) {

@@ -41,7 +41,7 @@ export default class TagManager extends Map {
         if (!syncScene) return;
 
         for (const [key, data] of Object.entries(tags)) {
-            const { value } = data;
+            const { pool } = data;
             for (const token of syncScene.tokens) {
                 const actor = token.actor;
                 if (!actor || actor.type !== 'adversary' || actor.id === initiatingActor) continue;
@@ -50,7 +50,7 @@ export default class TagManager extends Map {
                 const tags = Object.entries(actor.system.tags).reduce((acc, [actorTagKey, tag]) => {
                     if (actorTagKey === key) {
                         hasIdentifier = true;
-                        tag.value = value;    
+                        tag.pool = pool;    
                     }
 
                     acc[actorTagKey] = tag;
@@ -74,10 +74,10 @@ export default class TagManager extends Map {
                 .filter(x => 
                     x.actor?.type === 'adversary' &&
                     x.actor?.system.tags[key])
-                .sort((a, b) => a.value - b.value)[0];
+                .sort((a, b) => a.pool - b.pool)[0];
             const tagSource = valueSource?.actor.system.tags[key];
             if (tagSource) {
-                newTag.value = tagSource.value;
+                newTag.pool = tagSource.pool;
                 needsUpdate = true;
             }
 
@@ -88,12 +88,29 @@ export default class TagManager extends Map {
             actor.update({ 'system.tags': tags });
     }
 
+    addPoolDataToTags(category, sourceToken, pools) {
+        const categoryData = this.get(category);
+        if (!categoryData) return;
+
+        for (const pool of pools) {
+            if (!categoryData[pool.tagIdentifier]) categoryData[pool.tagIdentifier] = {}; 
+            categoryData[pool.tagIdentifier].isPool = true;
+        }
+
+        this.set(category, categoryData);
+
+        for (const token of sourceToken.scene.tokens) {
+            if (token.id !== sourceToken.id) token.actor?.sheet.render();
+        }
+    }
+
     _addCategoryTag(categoryData, identifier, tag) {
-        const { label, value } = tag;
+        const { label, pool } = tag;
 
         categoryData[identifier] = {
+            ...categoryData[identifier] ?? {},
             label,
-            value: Math.max((categoryData[identifier]?.value ?? 0), value)
+            pool: Math.max((categoryData[identifier]?.pool ?? 0), pool)
         };
         
         return categoryData;

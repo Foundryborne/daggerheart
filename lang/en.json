@@ -3780,7 +3780,8 @@
                 "activeWhenEvolved": "Active When Evolved",
                 "evolutionFeature": "Evolution Feature",
                 "evolutionLocked": "Features with an evolution action must be of evolution type",
-                "actorResources": "Actor Resources"
+                "actorResources": "Actor Resources",
+                "adversaryPools": "Adversary Pools"
             },
             "Item": {
                 "FIELDS": {
