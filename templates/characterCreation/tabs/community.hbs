@@ -4,15 +4,21 @@
     data-group='{{tabs.community.group}}'
 >
     <div class="main-selections-container">
-        <fieldset class="section-container">
-            <legend>{{localize "TYPES.Item.community"}}</legend>
-            <div class="selections-outer-container">
-                <div class="selections-container community-card">
-                    {{#> "systems/daggerheart/templates/components/card-preview.hbs" community compendium="communities" }}
-                        {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.selectCommunity"}}
-                    {{/"systems/daggerheart/templates/components/card-preview.hbs"}}
+        <div data-application-part="communitySelections"></div>
+
+        <line-div></line-div>
+
+        <div class="community-list card-list scroll-container {{#if community}}full{{/if}}">
+            {{#each choosableCommunities as |community|}}
+                <div class="card {{#if (eq @root.community.uuid community.uuid)}}selected{{/if}}" data-uuid="{{community.uuid}}" data-type="community" data-action="selectItem">
+                    {{{community.embedCard}}}
+                    {{#if community.loreReferencePath}}
+                        <a class="lore-reference" data-action="viewLore" data-reference="{{community.loreReferencePath}}">
+                            <i class="fa-solid fa-book"></i>
+                        </a>
+                    {{/if}}
                 </div>
-            </div>
-        </fieldset>
+            {{/each}}
+        </div>
     </div>
 </section>
