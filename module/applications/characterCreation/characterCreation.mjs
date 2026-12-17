@@ -131,8 +131,16 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             template: 'systems/daggerheart/templates/characterCreation/tabs/ancestry.hbs',
             scrollable: ['.scroll-container']
         },
+        ancestrySelections: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/ancestrySelections.hbs',
+            scrollable: ['.scroll-container']
+        },
         community: {
             template: 'systems/daggerheart/templates/characterCreation/tabs/community.hbs',
+            scrollable: ['.scroll-container']
+        },
+        communitySelections: {
+            template: 'systems/daggerheart/templates/characterCreation/tabs/communitySelections.hbs',
             scrollable: ['.scroll-container']
         },
         traits: {
@@ -327,11 +335,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                 context.isLastTab = this.tabGroups.setup === 'equipment';
                 context.nextDisabled = this.setup.visibility === this.TAB_INDICES[this.tabGroups.setup]
                 break;
-            case 'ancestry': {
+            case 'ancestry':
+            case 'ancestrySelections': {
                 context.choosableAncestries = this.ancestries;
                 context.mixedAncestry = Boolean(this.setup.mixedAncestry);
-                context.selectedAncestries =
-                    [this.setup.ancestry?.uuid, this.setup.mixedAncestry?.second?.uuid].filter(Boolean);
+                context.selectedAncestries = this.setup.selectedAncestryUuids;
                 const prepareAncestryData = async ancestry => {
                     const primaryFeature = await fromUuid(ancestry?.system?.primaryFeature);
                     const secondaryFeature = await fromUuid(ancestry?.system?.secondaryFeature);
@@ -359,9 +367,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                 context.primaryAncestry = await prepareAncestryData(this.setup.ancestry);
                 context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
                 context.ancestryName = this.setup.ancestryName || this.setup.defaultAncestryName;
+                context.ancestriesFull = context.selectedAncestries.length >= (this.setup.mixedAncestry ? 2 : 1);
                 break;
             }
             case 'community':
+            case 'communitySelections':
                 context.community = this.setup.community;
                 context.choosableCommunities = this.communities;
                 break;
@@ -604,11 +614,14 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         return _loc(field.format(property, item));
     }
 
-    async save() {
+    /** 
+     * @param {import('@client/applications/api/handlebars-application.mjs').HandlebarsRenderOptions} renderOptions
+     */
+    async save(renderOptions) {
         this.setup.visibility = Math.max(this.setup.visibility, this.#calculateUpdateVisibility());
         this.setup.updateSource(this.setup.toObject(false));
         await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
-        this.render();
+        this.render(renderOptions);
     }
 
     /* -------------------------------------------- */
@@ -794,7 +807,43 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
      * @this {DhCharacterCreation}
      */
     static async #onSelectItem(_, target) {
-        const type = target.dataset.type
+        const type = target.dataset.type;
+
+        if (type === 'ancestry') {
+            const setup = this.setup;
+            const ancestry = await foundry.utils.fromUuid(target.dataset.uuid);
+            if (setup.ancestry && setup.mixedAncestry && (ancestry.uuid !== setup.ancestry?.uuid)) {
+                this.setup.mixedAncestry = {
+                    second: ancestry,
+                    selected: [this.setup.ancestry.system.primaryFeature, ancestry.system.secondaryFeature]
+                }
+            } else {
+                this.setup.ancestry = ancestry;
+            }
+
+            // Avoid very slow card-rendering.  Re-render optimistically
+            const selectedAncestries = this.setup.selectedAncestryUuids;
+            const ancestriesFull = selectedAncestries.length >= (this.setup.mixedAncestry ? 2 : 1);
+            this.element.querySelector('.ancestry-list').classList.toggle('full', ancestriesFull);
+            for (const card of this.element.querySelectorAll('.ancestry-list .card[data-uuid]')) {
+                card.classList.toggle('selected', selectedAncestries.includes(card.dataset.uuid));
+            }
+            await this.save({ parts: ['tabs', 'ancestrySelections', 'footer'] });
+            return;
+        }
+        
+        if (type === 'community') {
+            const community = await foundry.utils.fromUuid(target.dataset.uuid);
+            this.setup.community = community;
+
+            // Avoid very slow card-rerendering. Re-render optimistically
+            this.element.querySelector('.community-list').classList.toggle('full', !!this.setup.community);
+            for (const card of this.element.querySelectorAll('.community-list .card[data-uuid]')) {
+                card.classList.toggle('selected', card.dataset.uuid === this.setup.community?.uuid);
+            }
+            await this.save({ parts: ['tabs', 'communitySelections', 'footer'] });
+            return;
+        }
         
         switch (type) {
             case 'subclass':
@@ -805,27 +854,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                 this.setup.domainCards = this.setup.domainCards.filter(
                     c => classItem.system.domains?.includes(c.system.domain)
                 );
-                break;
-
-            case 'ancestry':
-                const ancestry = await foundry.utils.fromUuid(target.dataset.uuid);
-                if (
-                    this.setup.ancestry &&
-                    this.setup.mixedAncestry &&
-                    (ancestry.uuid !== this.setup.ancestry?.uuid)
-                ) {
-                    this.setup.mixedAncestry = {
-                        second: ancestry,
-                        selected: [this.setup.ancestry.system.primaryFeature, ancestry.system.secondaryFeature]
-                    }
-                } else {
-                    this.setup.ancestry = ancestry;
-                }
-                break;
-
-            case 'community':
-                const community = await foundry.utils.fromUuid(target.dataset.uuid);
-                this.setup.community = community;
                 break;
 
             case 'domainCard':
