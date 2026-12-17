@@ -516,6 +516,16 @@
                     transition: all 0.3s ease;
                     position: relative;
 
+                    // Certain things included in order to 
+                    .dh-card {
+                        will-change: opacity;
+                        transition: opacity 0.3s ease;
+                        img {
+                            will-change: transform; // scrolling w/ large images in 1440p is slow in ancestry without
+                            transition: none;
+                        }
+                    }
+
                     &:not(.selected):hover { 
                         box-shadow: 0 0 12px light-dark(@dark-blue, @golden);
                     }

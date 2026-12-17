@@ -53,6 +53,11 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
         }
     }
 
+    /** @returns {string[]} */
+    get selectedAncestryUuids() {
+        return [this.ancestry?.uuid, this.mixedAncestry?.second?.uuid].filter(Boolean)
+    }
+
     get defaultAncestryName() {
         const primaryAncestry = this.ancestry;
         const secondaryAncestry = this.mixedAncestry?.second;
