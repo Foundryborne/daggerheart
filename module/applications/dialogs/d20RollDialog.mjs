@@ -1,4 +1,3 @@
-import { abilities } from '../../config/actorConfig.mjs';
 import { getAllResources } from '../../helpers/utils.mjs';
 
 /** @import DHRoll from '../../dice/dhRoll.mjs'; */
@@ -147,7 +146,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
     }
 
     getTraitModifiers() {
-        return Object.values(abilities).map(a => ({
+        return Object.values(CONFIG.DH.ACTOR.traits).map(a => ({
             id: a.id,
             label: `${game.i18n.localize(a.label)} (${this.actor.system.traits[a.id]?.value.signedString() ?? 0})`
         }));
@@ -166,11 +165,18 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
             this.roll = foundry.utils.mergeObject(this.roll, rest.roll.dice);
         }
         if (rest.hasOwnProperty('trait')) {
+            // Get previous should-be title to check against
+            const previousTrait = this.config.roll.trait;
+            const previousTraitTitle = _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
+                ability: _loc(CONFIG.DH.ACTOR.traits[previousTrait]?.label)
+            });
+
             this.config.roll.trait = rest.trait;
-            if (!this.config.source.item && this.config.roll.trait)
-                this.config.title = game.i18n.format('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                    ability: game.i18n.localize(abilities[this.config.roll.trait]?.label)
+            if (!this.config.source.item && this.config.roll.trait && this.config.title === previousTraitTitle) {
+                this.config.title = _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
+                    ability: _loc(CONFIG.DH.ACTOR.traits[this.config.roll.trait]?.label)
                 });
+            }
         }
         this.config.extraFormula = rest.extraFormula;
         this.render();
