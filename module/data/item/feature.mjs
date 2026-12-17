@@ -43,6 +43,9 @@ export default class DHFeature extends BaseDataItem {
             actorResources: new fields.SetField(new fields.StringField({
                 required: true,
                 nullable: false
+            })),
+            pools: new fields.ArrayField(new fields.SchemaField({
+                tagIdentifier: new fields.StringField({ nullable: false })
             }))
         };
     }
