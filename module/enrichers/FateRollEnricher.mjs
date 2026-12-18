@@ -24,20 +24,19 @@ function getFateMessage(roll, flavor) {
     const fateTypeData = getFateTypeData(roll?.type);
 
     if (!fateTypeData)
-        return ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.fateTypeParsing'));
+        return ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.fateTypeParsing'));
 
     const { value: fateType, label: fateTypeLabel } = fateTypeData;
-    const title = flavor ?? game.i18n.localize('DAGGERHEART.GENERAL.fateRoll');
 
     const fateElement = document.createElement('span');
     const anchor = createHtmlElement('a', {
         className: 'content-link fate-roll-button',
         data: {
-            title,
+            title: flavor,
             label: fateTypeLabel,
             fateType
         },
-        html: title
+        html: flavor ?? _loc('DAGGERHEART.GENERAL.fateRoll')
     });
     fateElement.append(anchor);
 
@@ -50,7 +49,7 @@ export const renderFateButton = async event => {
 
     const fateTypeData = getFateTypeData(button.dataset?.fateType);
 
-    if (!fateTypeData) ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.fateTypeParsing'));
+    if (!fateTypeData) ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.fateTypeParsing'));
     const { value: fateType } = fateTypeData;
 
     await enrichedFateRoll(

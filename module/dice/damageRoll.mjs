@@ -33,6 +33,11 @@ export default class DamageRoll extends DHRoll {
         return super.total + criticalDamageBonus;
     }
 
+    /** @inheritdoc */
+    get title() {
+        return _loc('DAGGERHEART.GENERAL.damageRoll');
+    }
+
     static DefaultDialog = DamageDialog;
 
     static createRollInstance(config) {

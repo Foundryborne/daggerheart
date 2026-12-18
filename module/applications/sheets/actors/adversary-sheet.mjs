@@ -293,7 +293,6 @@ export default class AdversarySheet extends DHBaseActorSheet {
         const config = await MoveContext.build({
             actor: this.actor,
             event,
-            title: game.i18n.localize('DAGGERHEART.GENERAL.reactionRoll'),
             headerTitle: game.i18n.localize('DAGGERHEART.ACTORS.Adversary.adversaryReactionRoll.headerTitle'),
             roll: {
                 type: 'trait'
