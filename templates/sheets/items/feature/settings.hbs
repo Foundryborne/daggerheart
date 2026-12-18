@@ -3,23 +3,26 @@
     data-tab='{{tabs.settings.id}}'
     data-group='{{tabs.settings.group}}'
 >
-    <fieldset class="two-columns">
+    <fieldset class="standard-form">
         <legend>{{localize "DAGGERHEART.GENERAL.general"}}</legend>
-        <span>{{localize "DAGGERHEART.CONFIG.FeatureForm.label"}}</span>
-        <span {{#if featureFormData.tooltip}}data-tooltip="{{featureFormData.tooltip}}"{{/if}}>
-            {{formInput document.system.schema.fields.featureForm value=document.system.featureForm choices=featureFormChoices disabled=featureFormData.disabled localize=true}}
-        </span>
-        <span>{{localize "DAGGERHEART.ITEMS.Feature.actorResources"}}</span>
-        <multi-select name="system.actorResources">
-            {{selectOptions featureActorResources selected=document.system.actorResources localize=true}}
-        </multi-select>
-    </fieldset>
-
-    <fieldset>
-        <legend>{{localize "DAGGERHEART.ITEMS.Feature.adversaryPools"}}</legend>
-        
+        <div class="form-group">
+            <label>{{localize "DAGGERHEART.CONFIG.FeatureForm.label"}}</label>
+            <div class="form-fields" {{#if featureFormData.tooltip}}data-tooltip="{{featureFormData.tooltip}}"{{/if}}>
+                {{formInput document.system.schema.fields.featureForm value=document.system.featureForm choices=featureFormChoices disabled=featureFormData.disabled localize=true}}
+            </div>
+        </div>
+        <div class="form-group">
+            <label>{{localize "DAGGERHEART.ITEMS.Feature.actorResources"}}</label>
+            <div class="form-fields">
+                <multi-select name="system.actorResources">
+                    {{selectOptions featureActorResources selected=document.system.actorResources localize=true}}
+                </multi-select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>{{localize "DAGGERHEART.ITEMS.Feature.adversaryPools"}}</label>
             <input class="pool-tag-input" value="{{pools}}" />
-        
+        </div>
     </fieldset>
     
     {{> "systems/daggerheart/templates/sheets/global/partials/resource-section/resource-section.hbs" }}
