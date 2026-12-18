@@ -19,10 +19,12 @@
                 </multi-select>
             </div>
         </div>
-        <div class="form-group">
-            <label>{{localize "DAGGERHEART.ITEMS.Feature.adversaryPools"}}</label>
-            <input class="pool-tag-input" value="{{pools}}" />
-        </div>
+        {{#if (or (eq document.actor.type "adversary") pools.length)}}
+            <div class="form-group">
+                <label>{{localize "DAGGERHEART.ITEMS.Feature.adversaryPools"}}</label>
+                <input class="pool-tag-input" value="{{pools}}" />
+            </div>
+        {{/if}}
     </fieldset>
     
     {{> "systems/daggerheart/templates/sheets/global/partials/resource-section/resource-section.hbs" }}
