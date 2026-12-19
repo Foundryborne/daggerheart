@@ -361,7 +361,9 @@
                 "adversaryReactionRoll": {
                     "headerTitle": "Adversary Reaction Roll"
                 },
-                "stats": "Stats"
+                "stats": "Stats",
+                "adversaryPools": "Pools",
+                "adversaryPoolsDisabled": "Adversary Pools can only be altered from a token on the canvas"
             },
             "Base": {
                 "CannotAddType": "Cannot add {itemType} items to {actorType} actors.",
@@ -3537,6 +3539,10 @@
                 "single": "Summon",
                 "plural": "Summons"
             },
+            "tag": {
+                "single": "Tag",
+                "plural": "Tags"
+            },
             "take": "Take",
             "Target": {
                 "single": "Target",
@@ -3778,7 +3784,8 @@
                 "activeWhenEvolved": "Active When Evolved",
                 "evolutionFeature": "Evolution Feature",
                 "evolutionLocked": "Features with an evolution action must be of evolution type",
-                "actorResources": "Actor Resources"
+                "actorResources": "Actor Resources",
+                "adversaryPools": "Adversary Pools"
             },
             "Item": {
                 "FIELDS": {
