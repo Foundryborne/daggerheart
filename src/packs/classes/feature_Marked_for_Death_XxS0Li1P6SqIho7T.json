@@ -114,7 +114,7 @@
           {
             "key": "system.bonuses.damage.bonus",
             "type": "add",
-            "value": "(@system.tier)d4",
+            "value": "@tierd4",
             "priority": null,
             "phase": "initial"
           }
