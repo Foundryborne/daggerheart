@@ -112,9 +112,6 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
                 ...Object.fromEntries(toRemove.map(t => [t, _del]))
             }
         });
-
-        game.system.tagManager.registerActorTags('adversary', document);
-        if (toRemove.length) game.system.tagManager.cleanTags('adversary', toRemove);
     }
 
     async #onUpdateSubTypes(options) {

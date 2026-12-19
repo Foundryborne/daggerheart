@@ -373,7 +373,12 @@ export default class DhpAdversary extends DhCreature {
         super._onUpdate(changes, options, userId);
 
         if (changes.system?.tags) {
-            game.system.tagManager.syncAdversaryPools(this.parent, changes.system.tags);
+            const deletedTags = Object.entries(changes.system.tags)
+                .filter(([_, t]) => t instanceof foundry.data.operators.ForcedDeletion)
+                .map(([k, _]) => k);
+            game.system.tagManager.registerActorTags('adversary', document);
+            game.system.tagManager.cleanTags('adversary', deletedTags);
+            game.system.tagManager.syncAdversaryPools(this.parent);
         }
 
         if (game.user.id === userId && changes.system?.type && !options?.isRefresh) {

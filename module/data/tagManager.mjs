@@ -1,3 +1,6 @@
+/** @import { DhAdversary } from "./actor/_module.mjs"; */
+
+/** Main cache for shared tags, as well as general pool management */
 export default class TagManager {
     /** @type {Map<string, Record<string, { label: string }>>} */
     #tags = new Map();
@@ -32,6 +35,7 @@ export default class TagManager {
      */
     registerActorTags(category, actor) {
         const tags = actor.system.tags;
+        if (!tags) return;
         const categoryData = this.#tags.get(category);
         const data = categoryData ?? {};
 
@@ -48,6 +52,7 @@ export default class TagManager {
      * @param {string[]} identifiers 
      */
     async cleanTags(category, identifiers) {
+        if (identifiers.length === 0) return;
         const identifiersToRemove = identifiers.reduce((acc, x) => {
             acc[x] = true;
             return acc;
@@ -61,6 +66,7 @@ export default class TagManager {
         };
 
         updateIdentifiers(game.actors);
+        updateIdentifiers(canvas.scene.tokens.map(t => t.actor).filter(Boolean));
         for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
             const index = await pack.getIndex({ fields: ['system.tags'] });
             updateIdentifiers(index);
@@ -77,10 +83,11 @@ export default class TagManager {
 
     /**
      * Sync all the pool values for tags on actors in the initiating actors scene.
-     * @param {Actor} initiatingActor 
+     * @param {DhActor<DhAdversary>} initiatingActor 
      * @param {*} tags 
      */
-    syncAdversaryPools(initiatingActor, tags) {
+    syncAdversaryPools(initiatingActor) {
+        const tags = initiatingActor.system.tags;
         const syncScene = initiatingActor.token?.scene ?? initiatingActor.getActiveTokens()?.[0]?.scene;
         if (!syncScene) return;
 
