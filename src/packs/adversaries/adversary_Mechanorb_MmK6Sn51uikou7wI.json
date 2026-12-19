@@ -138,7 +138,6 @@
     "typeData": null,
     "tags": {
       "mechanorb": {
-        "identifier": "mechanorb",
         "label": "Mechanorb",
         "value": 0
       }
@@ -180,7 +179,12 @@
         "resource": null,
         "actions": {},
         "granter": null,
-        "actorResources": []
+        "actorResources": [],
+        "pools": [
+          {
+            "tag": "mechanorb"
+          }
+        ]
       },
       "_id": "r2jnaUwHvPBQKDmg",
       "img": "icons/commodities/tech/levers-colored.webp",
@@ -193,7 +197,7 @@
               {
                 "key": "system.bonuses.roll.bonus",
                 "type": "add",
-                "value": "@system.tags.mechanorb.value",
+                "value": "@system.tags.mechanorb.pool",
                 "priority": null,
                 "phase": "initial"
               }

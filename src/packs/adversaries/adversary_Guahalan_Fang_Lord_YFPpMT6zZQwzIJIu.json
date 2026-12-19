@@ -140,7 +140,13 @@
     "disadvantageSources": [],
     "notes": "",
     "criticalThreshold": 20,
-    "typeData": null
+    "typeData": null,
+    "tags": {
+      "guahalan": {
+        "label": "Guahalan",
+        "pool": 0
+      }
+    }
   },
   "items": [
     {
@@ -154,7 +160,12 @@
         "resource": null,
         "actions": {},
         "granter": null,
-        "actorResources": []
+        "actorResources": [],
+        "pools": [
+          {
+            "tag": "guahalan"
+          }
+        ]
       },
       "_id": "YAEDgiRcxB9Y5Xpv",
       "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
