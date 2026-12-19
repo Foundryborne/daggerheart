@@ -560,6 +560,7 @@ export async function getFeaturesHTMLData(features) {
  * Given a simple flavor-less formula with only +/- operators, returns a list of damage partial terms.
  * All subtracted terms become negative terms.
  * If there are no dice, it returns 0d1 for that term.
+ * @returns {{ bonus: number; diceQuantity: number; faces: number }[]}
  */
 export function parseTermsFromSimpleFormula(formula) {
     const roll = formula instanceof Roll ? formula : new Roll(formula);

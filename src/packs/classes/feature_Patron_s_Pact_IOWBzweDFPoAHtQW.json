@@ -59,11 +59,12 @@
           "bonus": null,
           "advState": "neutral",
           "diceRolling": {
-            "multiplier": "flat",
+            "multiplier": "custom",
             "flatMultiplier": 1,
             "dice": "d6",
             "compare": null,
-            "treshold": null
+            "treshold": null,
+            "custom": "d@system.rules.tokens.patronDie"
           },
           "useDefault": false
         },
@@ -78,7 +79,13 @@
     },
     "featureForm": "passive",
     "granter": null,
-    "actorResources": []
+    "actorResources": [],
+    "tokens": [
+      {
+        "key": "patronDie",
+        "initialValue": "match(when(gte(@system.level, 5), 8), 6)"
+      }
+    ]
   },
   "effects": [],
   "sort": 0,
