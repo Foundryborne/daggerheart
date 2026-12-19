@@ -1093,6 +1093,8 @@ export default class DhActor extends Actor {
                     target: r.target,
                     resources: { [path]: value }
                 };
+            } else if (r.isTag) {
+                updates.actor.resources[`system.tags.${r.key}.pool`] = Math.max(this.system.tags[r.key].pool + r.value, 0);
             } else {
                 const valueFunc = (base, resource, baseMax) => {
                     if (resource.clear) return baseMax && !base.isReversed ? baseMax : 0;
