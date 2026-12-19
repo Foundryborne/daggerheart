@@ -83,17 +83,13 @@
                         <span class="adversary-pool-label">{{tag.label}}</span>
                         <div class="adversary-pool-right-section">
                                 <a class="adversary-pool-tool" data-action="decreasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-minus"></i></a>
-                                <div
-                                    class="input adversary-pool-input"
-                                    contenteditable="plaintext-only"
-                                    data-property="{{concat "system.tags." identifier ".pool"}}"
+                                <input 
+                                    type="number"
+                                    class="adversary-pool-input plain"
+                                    name="{{concat "system.tags." identifier ".pool"}}"
                                     placeholder="{{localize "DAGGERHEART.GENERAL.actorName"}}"
-                                    autocomplete="off"
-                                    spellcheck="false"
-                                    data-dtype="Number"
-                                >
-                                    {{tag.pool}}
-                                </div>
+                                    value="{{tag.pool}}" 
+                                />
                                 <a class="adversary-pool-tool" data-action="increasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-plus"></i></a>
                         </div>
                     </div>
