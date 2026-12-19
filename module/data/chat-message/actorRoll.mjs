@@ -231,14 +231,16 @@ export default class DHActorRoll extends DhBaseChatData {
                 saveData.isCritical || 
                 (saveData.value >= (this.action.save.difficulty ?? this.action.actor?.baseSaveDifficulty));
             const hasResistData = this.hasDamage && this.damage?.main && actor;
-            const resistData = hasResistData ? actor.getResistanceStatus(this.damage.main.options.damageTypes) : null;
+            const resistData = hasResistData ? 
+                actor.getDamageTotalModifications(this.damage.main.options.damageTypes, this.action) : null;
 
             return {
                 ...data,
                 hitResult: this.hasRoll ? { success: hitSuccessfull } : null,
                 saveResult: saveData ? { success: saveSuccessfull } : null,
                 resistant: Boolean(resistData?.resistant),
-                immune: Boolean(resistData?.immune)
+                immune: Boolean(resistData?.immune),
+                damageTakenMultiplier: resistData?.damageTakenMultiplier 
             }
         }
 
