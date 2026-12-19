@@ -72,7 +72,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         if (element) {
             tagifyElement(
                 element, 
-                CONFIG.DH.TagManager.fetchCategory('adversary'), 
+                game.system.tagManager.fetchCategory('adversary'), 
                 this.#onUpdateAdversaryTags.bind(this), 
                 { enforceWhitelist: false }
             );
@@ -113,7 +113,8 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
             }
         });
 
-        if (toRemove.length) CONFIG.DH.TagManager.cleanTags('adversary', toRemove);
+        game.system.tagManager.registerActorTags('adversary', document);
+        if (toRemove.length) game.system.tagManager.cleanTags('adversary', toRemove);
     }
 
     async #onUpdateSubTypes(options) {

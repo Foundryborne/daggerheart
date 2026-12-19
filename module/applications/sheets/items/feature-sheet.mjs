@@ -8,17 +8,7 @@ export default class FeatureSheet extends DHBaseItemSheet {
     constructor(options) {
         super(options);
 
-        this.#loadAdversaryTags(); // Load tags without awaiting
-    }
-
-    async #loadAdversaryTags() {
-        for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
-            for (const index of await pack.getIndex({ fields: ['system.tags'] }))
-                CONFIG.DH.TagManager.registerTags('adversary', index.system.tags);
-        }
-
-        for (const actor of game.actors) 
-            CONFIG.DH.TagManager.registerTags('adversary', actor.system.tags);
+        game.system.tagManager.registerAllActorCategoryTags('adversary');
     }
 
     /** @inheritDoc */
@@ -65,7 +55,7 @@ export default class FeatureSheet extends DHBaseItemSheet {
         if (element) {
             tagifyElement(
                 element, 
-                CONFIG.DH.TagManager.fetchCategory('adversary'), 
+                game.system.tagManager.fetchCategory('adversary'), 
                 this.#onUpdatePoolTags.bind(this)
             );
         }
@@ -83,17 +73,17 @@ export default class FeatureSheet extends DHBaseItemSheet {
         };
 
         context.featureActorResources = CONFIG.DH.RESOURCE.optionalResources;
-        context.pools = this.document.system.pools.map(x => x.tagIdentifier);
+        context.pools = this.document.system.pools.map(x => x.tag);
 
         return context;
     }
 
     async #onUpdatePoolTags(options) {
         const document = this.document;
-        const remaining = document.system.pools.filter(x => options.some(o => o.value === x.tagIdentifier));
+        const remaining = document.system.pools.filter(x => options.some(o => o.value === x.tag));
         const newPools = options
-            .filter(o => !document.system.pools.some(x => x.tagIdentifier === o.value))
-            .map(x => ({ tagIdentifier: x.value }));
+            .filter(o => !document.system.pools.some(x => x.tag === o.value))
+            .map(x => ({ tag: x.value }));
 
         await document.update({ 
             'system.pools': [...remaining, ...newPools]

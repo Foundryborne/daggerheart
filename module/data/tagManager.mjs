@@ -1,12 +1,49 @@
 export default class TagManager extends Map { 
-    registerTags(category, tags) {
+    /**
+     * Retrieve all tags from a given category
+     * @param {string} category 
+     * @returns { [identifier: string]: { label: string } }
+     */
+    fetchCategory(category) {
+        return this.get(category);
+    }
+
+    /**
+     * Register all Actor tags of a given category
+     * @param {string} category
+     */
+    async registerAllActorCategoryTags(category) {
+        for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
+            for (const index of await pack.getIndex({ fields: ['system.tags'] }))
+                this.registerActorTags(category, index);
+        }
+
+        for (const actor of game.actors) 
+            this.registerActorTags(category, actor);
+    }
+
+    /**
+     * Register all tags for an actor 
+     * @param {string} category 
+     * @param {Actor} actor 
+     */
+    registerActorTags(category, actor) {
+        const tags = actor.system.tags;
         const categoryData = this.get(category);
         const data = categoryData ?? {};
 
-        for (const [identifier, tag] of Object.entries(tags ?? {})) this._addCategoryTag(data, identifier, tag);
+        for (const [identifier, tag] of Object.entries(tags ?? {})) {
+            data[identifier] = { label: tag.label };
+        }
+
         this.set(category, data);
     }
 
+    /**
+     * Remove tags that no longer exist on any actors
+     * @param {string} category 
+     * @param {string[]} identifiers 
+     */
     async cleanTags(category, identifiers) {
         const identifiersToRemove = identifiers.reduce((acc, x) => {
             acc[x] = true;
@@ -35,7 +72,11 @@ export default class TagManager extends Map {
         this.set('adversary', data);
     }
 
-    /* Does not sync to prototype actors */
+    /**
+     * Sync all the pool values for tags on actors in the initiating actors scene.
+     * @param {Actor} initiatingActor 
+     * @param {*} tags 
+     */
     syncAdversaryPools(initiatingActor, tags) {
         const syncScene = initiatingActor.token?.scene ?? initiatingActor.getActiveTokens()?.[0]?.scene;
         if (!syncScene) return;
@@ -62,6 +103,10 @@ export default class TagManager extends Map {
         }
     }
 
+    /**
+     * Sync the pool values for tags on an actor to the active one in the scene.
+     * @param {*} actor 
+     */
     syncNewAdversaryPools(actor) {
         const syncScene = actor.token?.scene ?? actor.getActiveTokens()?.[0]?.scene;
         if (!syncScene) return;
@@ -88,35 +133,25 @@ export default class TagManager extends Map {
             actor.update({ 'system.tags': tags });
     }
 
-    addPoolDataToTags(category, sourceToken, pools) {
+    /**
+     * Refresh any open adversary sheets as needed when the presence of a pool might've changed.
+     * @param {*} sourceToken 
+     */
+    refreshPoolActors(sourceToken) {
+        const actor = sourceToken.actor;
+        if (!actor) return;
+
+        const category = actor.type;
+        const pools = actor.system.featurePools;
         const categoryData = this.get(category);
-        if (!categoryData) return;
 
-        for (const pool of pools) {
-            if (!categoryData[pool.tagIdentifier]) categoryData[pool.tagIdentifier] = {}; 
-            categoryData[pool.tagIdentifier].isPool = true;
+        if (!categoryData || !pools?.length) return;
+
+        const tags = pools.map(x => x.tag);
+        const sceneActors = sourceToken.scene.tokens.map(x => x.actor).filter(Boolean);
+        for (const actor of sceneActors) {
+            if (tags.some(x => Boolean(actor.system.tags[x])))
+                actor.sheet.render();
         }
-
-        this.set(category, categoryData);
-
-        for (const token of sourceToken.scene.tokens) {
-            if (token.id !== sourceToken.id) token.actor?.sheet.render();
-        }
-    }
-
-    _addCategoryTag(categoryData, identifier, tag) {
-        const { label, pool } = tag;
-
-        categoryData[identifier] = {
-            ...categoryData[identifier] ?? {},
-            label,
-            pool: Math.max((categoryData[identifier]?.pool ?? 0), pool)
-        };
-        
-        return categoryData;
-    }
-
-    fetchCategory(category) {
-        return this.get(category);
     }
 }
