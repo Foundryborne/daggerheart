@@ -468,13 +468,9 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         }
         // If the created actor has tags, sync their values with the canvas state
         if (actor?.system.tags)
-            CONFIG.DH.TagManager.syncNewAdversaryPools(actor);
+            game.system.tagManager.syncNewAdversaryPools(actor);
 
-        // TODO: Insufficient on it's own at least
-        const featurePools = actor?.system.featurePools;
-        if (featurePools?.length) {
-            CONFIG.DH.TagManager.addPoolDataToTags('adversary', this, featurePools);
-        }  
+        game.system.tagManager.refreshPoolActors(this);
     }
 
     /** @inheritdoc */
@@ -526,5 +522,10 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         if (this.actor && !this.actor.prototypeToken?.actorLink) {
             game.system.registeredTriggers.unregisterItemTriggers(this.actor.items);
         }
+    }
+
+    _onDelete(options, userId) {
+        super._onDelete(options, userId);
+        game.system.tagManager.refreshPoolActors(this);
     }
 }

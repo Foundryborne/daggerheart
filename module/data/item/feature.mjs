@@ -45,7 +45,7 @@ export default class DHFeature extends BaseDataItem {
                 nullable: false
             })),
             pools: new fields.ArrayField(new fields.SchemaField({
-                tagIdentifier: new fields.StringField({ nullable: false })
+                tag: new fields.StringField({ nullable: false })
             }))
         };
     }

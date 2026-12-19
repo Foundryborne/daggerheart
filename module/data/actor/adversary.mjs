@@ -242,7 +242,6 @@ export default class DhpAdversary extends DhCreature {
         }
 
         this.typeData?.prepareBaseData?.();
-        CONFIG.DH.TagManager.registerTags('adversary', this.tags);
     }
 
     /** @inheritdoc */
@@ -374,7 +373,7 @@ export default class DhpAdversary extends DhCreature {
         super._onUpdate(changes, options, userId);
 
         if (changes.system?.tags) {
-            CONFIG.DH.TagManager.syncAdversaryPools(this.parent, changes.system.tags);
+            game.system.tagManager.syncAdversaryPools(this.parent, changes.system.tags);
         }
 
         if (game.user.id === userId && changes.system?.type && !options?.isRefresh) {

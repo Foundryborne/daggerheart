@@ -12,17 +12,7 @@ export default class AdversarySheet extends DHBaseActorSheet {
     constructor(options) {
         super(options);
 
-        this.#loadAdversaryTags(); // Load tags without awaiting
-    }
-
-    async #loadAdversaryTags() {
-        for (const pack of game.packs.filter(x => x.metadata.type === 'Actor')) {
-            for (const index of await pack.getIndex({ fields: ['system.tags'] }))
-                CONFIG.DH.TagManager.registerTags('adversary', index.system.tags);
-        }
-
-        for (const actor of game.actors) 
-            CONFIG.DH.TagManager.registerTags('adversary', actor.system.tags);
+        game.system.tagManager.registerAllActorCategoryTags('adversary');
     }
 
     /** @inheritDoc */
@@ -243,13 +233,15 @@ export default class AdversarySheet extends DHBaseActorSheet {
         const attackBonus = this.document.system.attack?.roll.bonus;
         context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
         
-        const adversaryTags = CONFIG.DH.TagManager.fetchCategory('adversary');
+        const token = this.document.token ?? this.document.getActiveTokens()?.[0];
+        const sceneActors = token?.scene.tokens.map(x => x.actor).filter(Boolean) ?? [];
         context.adversaryTags = Object.entries(this.document.system.tags).reduce((acc, [key, tag]) => {
-            if (adversaryTags[key]?.isPool) acc.push(tag);
+            if (!this.document.isToken || sceneActors.some(x => x.system.featurePools.some(pool => pool.tag === key)))
+                acc.push(tag);
 
             return acc;
         }, []);
-        context.adversaryTagsDisabled = !this.document.token && !this.document.prototypeToken.actorLink;
+        context.adversaryTagsDisabled = !this.document.isToken && !this.document.prototypeToken.actorLink;
 
         if (this.actor.system.type === 'colossus' && this.actor.system.typeData?.type === 'colossus') {
             context.colossusData = {

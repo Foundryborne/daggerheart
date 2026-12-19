@@ -119,8 +119,6 @@ CONFIG.ux.TooltipManager = documents.DhTooltipManager;
 CONFIG.ux.TokenManager = new TokenManager();
 CONFIG.debug.triggers = false;
 
-CONFIG.DH.TagManager = new data.TagManager();
-
 // Fix on Foundry native formula replacement for DH
 // @todo: this should maybe be roll data bolt ons
 const nativeReplaceFormulaData = Roll.replaceFormulaData;
@@ -146,6 +144,7 @@ Hooks.once('init', () => {
         fields
     };
 
+    game.system.tagManager = new data.TagManager();
     game.system.registeredTriggers = new game.system.api.data.RegisteredTriggers();
 
     const { DocumentSheetConfig } = foundry.applications.apps;
