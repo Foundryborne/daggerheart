@@ -1,0 +1,268 @@
+{
+  "name": "Sage-Touched",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+  "type": "domainCard",
+  "folder": "gEVGjjPrjqxxZkb5",
+  "system": {
+    "description": "<p>When 4 or more of the domain cards in your loadout are from the Sage domain, gain the following benefits:</p><ul><li class=\"vertical-card-list\"><p>While you're in a natural environment, you gain a +2 bonus to your Spellcast Rolls.</p></li><li class=\"vertical-card-list\"><p>Once per rest, you can double your Agility or Instinct when making a roll that uses that trait. You must choose to do this before you roll.</p></li></ul>",
+    "domain": "sage",
+    "recallCost": 2,
+    "level": 7,
+    "type": "ability",
+    "actions": {
+      "JVrYhunJ2qr5uOcx": {
+        "type": "effect",
+        "_id": "JVrYhunJ2qr5uOcx",
+        "systemPath": "actions",
+        "description": "<p>Once per rest, you can double your Agility or Instinct when making a roll that uses that trait. You must choose to do this before you roll.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "resource",
+            "itemId": "VOSFaQHZbmhMyXwi",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "Mmax64mlLPYxJPB7",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Double Agility",
+        "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "zdu8GkVWby3nz8Pa": {
+        "type": "effect",
+        "_id": "zdu8GkVWby3nz8Pa",
+        "systemPath": "actions",
+        "description": "<p>Once per rest, you can double your Agility or Instinct when making a roll that uses that trait. You must choose to do this before you roll.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "resource",
+            "itemId": "VOSFaQHZbmhMyXwi",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "p03IjcyigL4b2WD1",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Double Instinct",
+        "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "resource": {
+      "type": "simple",
+      "value": 1,
+      "max": "1",
+      "icon": "",
+      "recovery": "shortRest",
+      "progression": "increasing",
+      "diceStates": {},
+      "dieFaces": "d4"
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "domainTouched": 4,
+    "gmNotes": "",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false
+  },
+  "flags": {},
+  "_id": "VOSFaQHZbmhMyXwi",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Increase Spellcasting",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.roll.bonus",
+            "type": "add",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "spellcast"
+            ],
+            "traits": []
+          }
+        ]
+      },
+      "_id": "7zMpgedPII5GIYUl",
+      "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>While you're in a natural environment, you gain a +2 bonus to your Spellcast Rolls.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!VOSFaQHZbmhMyXwi.7zMpgedPII5GIYUl"
+    },
+    {
+      "name": "Double Agility",
+      "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+      "transfer": true,
+      "_id": "Mmax64mlLPYxJPB7",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.agility.value",
+            "type": "multiply",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!VOSFaQHZbmhMyXwi.Mmax64mlLPYxJPB7"
+    },
+    {
+      "name": "Double Instinct",
+      "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+      "transfer": true,
+      "_id": "p03IjcyigL4b2WD1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.instinct.value",
+            "type": "multiply",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Once per rest, you can double your Agility or Instinct when making a roll that uses that trait. You must choose to do this before you roll.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!VOSFaQHZbmhMyXwi.p03IjcyigL4b2WD1"
+    }
+  ],
+  "_key": "!items!VOSFaQHZbmhMyXwi"
+}

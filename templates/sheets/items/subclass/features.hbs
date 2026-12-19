@@ -1,0 +1,55 @@
+<section
+    class='tab {{tabs.features.cssClass}} {{tabs.features.id}}'
+    data-tab='{{tabs.features.id}}'
+    data-group='{{tabs.features.group}}'
+>
+    <fieldset>
+        <legend>{{localize "TYPES.Item.class"}}</legend>
+        {{#if class}}
+            <div class="feature-list">
+                <li class="feature-line">
+                    {{#if class.missing}}
+                        <i class="fa-solid fa-link-slash hint image-icon" inert></i>
+                        <span class="hint">{{class.name}}</span>
+                    {{else}}
+                        <img class="image" src="{{class.img}}" />
+                        <span>{{class.name}}</span>
+                        <div class='controls'>
+                            <a
+                                class='effect-control'
+                                data-action='editDoc'
+                                data-item-uuid={{class.uuid}}
+                                data-tooltip='{{localize "DAGGERHEART.UI.Tooltip.openItemWorld"}}'
+                            >
+                                <i class="fa-solid fa-globe" inert></i>
+                            </a>
+                        </div>
+                    {{/if}}
+                </li>
+            </div>
+        {{else}}
+            <div class="drag-area">{{localize "DAGGERHEART.GENERAL.missingDragDropThing" thing=(localize "TYPES.Item.class")}}</div>
+        {{/if}}
+    </fieldset>
+
+    {{> rankFeatures type="foundation" label=(localize "DAGGERHEART.GENERAL.Tabs.foundation") features=features.foundation}}
+    {{> rankFeatures type="specialization" label=(localize "DAGGERHEART.GENERAL.Tabs.specialization") features=features.specialization}}
+    {{> rankFeatures type="mastery" label=(localize "DAGGERHEART.GENERAL.Tabs.mastery") features=features.mastery}}
+</section>
+
+{{#*inline "rankFeatures"}}
+    <fieldset class="drop-section" data-type="{{type}}">
+        <legend>
+            {{label}} 
+            <a><i data-action="addFeature" data-type="{{type}}" class="fa-solid fa-plus icon-button"></i></a>
+        </legend>
+
+        <div class="feature-list">
+            {{#each features as | feature |}}
+                {{> 'systems/daggerheart/templates/sheets/global/partials/feature-section-item.hbs' type=type uuid=feature.uuid feature=feature}}
+            {{else}}
+                <div class="drag-area">{{localize "DAGGERHEART.GENERAL.missingDragDropThing" thing=(localize "TYPES.Item.feature")}}</div>
+            {{/each}}
+        </div>
+    </fieldset>
+{{/inline}}

@@ -1,0 +1,231 @@
+{
+  "name": "Restoration",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/splendor.png",
+  "type": "domainCard",
+  "folder": "OwsbTSWzKq2WJmQN",
+  "system": {
+    "description": "<p>After a long rest, place a number of tokens equal to your Spellcast trait on this card. Touch a creature and spend any number of tokens to clear 2 Hit Points or 2 Stress for each token spent.</p><p>You can also spend a token from this card when touching a creature to clear the <em>Vulnerable</em> condition or heal a physical or magical ailment (the GM might require additional tokens depending on the strength of the ailment).</p><p>When you take a long rest, clear all unspent tokens.</p>",
+    "domain": "splendor",
+    "recallCost": 2,
+    "level": 6,
+    "type": "spell",
+    "resource": {
+      "type": "simple",
+      "value": 0,
+      "recovery": "longRest",
+      "max": "@cast",
+      "icon": "",
+      "progression": "decreasing",
+      "diceStates": {},
+      "dieFaces": "d4"
+    },
+    "actions": {
+      "udmHKUtCDClxeB4h": {
+        "type": "healing",
+        "_id": "udmHKUtCDClxeB4h",
+        "systemPath": "actions",
+        "description": "<p>Touch a creature and spend any number of tokens to clear 2 Hit Points or 2 Stress for each token spent.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "resource",
+            "itemId": "wUQFsRtww18naYaq",
+            "value": 1,
+            "scalable": true,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {
+            "hitPoints": {
+              "value": {
+                "custom": {
+                  "enabled": true,
+                  "formula": "@scale*2"
+                },
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null
+              },
+              "applyTo": "hitPoints",
+              "base": false,
+              "resultBased": false,
+              "valueAlt": null,
+              "fullRestore": false,
+              "itemId": null
+            }
+          }
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "name": "Heal Hitpoints",
+        "img": "icons/commodities/gems/gem-faceted-diamond-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "TvF88tS5x3Yof8Q1": {
+        "type": "healing",
+        "_id": "TvF88tS5x3Yof8Q1",
+        "systemPath": "actions",
+        "description": "<p>Touch a creature and spend any number of tokens to clear 2 Hit Points or 2 Stress for each token spent.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "resource",
+            "itemId": "wUQFsRtww18naYaq",
+            "value": 1,
+            "scalable": true,
+            "step": 1,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {
+            "stress": {
+              "value": {
+                "custom": {
+                  "enabled": true,
+                  "formula": "@scale*2"
+                },
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null
+              },
+              "applyTo": "stress",
+              "base": false,
+              "resultBased": false,
+              "valueAlt": null,
+              "fullRestore": false,
+              "itemId": null
+            }
+          }
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "name": "Reduce Stress",
+        "img": "icons/commodities/gems/gem-faceted-navette-red.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "LFDgLQ2CjnBEoTH9": {
+        "type": "effect",
+        "_id": "LFDgLQ2CjnBEoTH9",
+        "systemPath": "actions",
+        "description": "<p>You can also spend a token from this card when touching a creature to clear the <em>Vulnerable</em> condition or heal a physical or magical ailment (the GM might require additional tokens depending on the strength of the ailment).</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "resource",
+            "itemId": "wUQFsRtww18naYaq",
+            "value": 1,
+            "scalable": true,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Remove Condition",
+        "img": "icons/magic/light/beam-rays-yellow.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "wUQFsRtww18naYaq",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!wUQFsRtww18naYaq"
+}

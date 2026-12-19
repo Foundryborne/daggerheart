@@ -1,0 +1,428 @@
+{
+  "name": "Raging River",
+  "img": "systems/daggerheart/assets/icons/documents/actors/forest.svg",
+  "type": "environment",
+  "folder": "GQ0VnOLrKBIHR6Us",
+  "system": {
+    "potentialAdversaries": {
+      "UUdCj6oiRrJ4QWWD": {
+        "label": "Beasts",
+        "adversaries": [
+          "Compendium.daggerheart.adversaries.Actor.71qKDLKO3CsrNkdy",
+          "Compendium.daggerheart.adversaries.Actor.8KWVLWXFhlY2kYx0"
+        ]
+      },
+      "IOPWkNbGuLvPgnSy": {
+        "label": "Jagged Knife Bandits",
+        "adversaries": [
+          "Compendium.daggerheart.adversaries.Actor.MbBPIOxaxXYNApXz",
+          "Compendium.daggerheart.adversaries.Actor.CBKixLH3yhivZZuL",
+          "Compendium.daggerheart.adversaries.Actor.C0OMQqV7pN6t7ouR",
+          "Compendium.daggerheart.adversaries.Actor.aTljstqteGoLpCBq",
+          "Compendium.daggerheart.adversaries.Actor.XF4tYTq9nPJAy2ox",
+          "Compendium.daggerheart.adversaries.Actor.1zuyof1XuIfi3aMG"
+        ]
+      }
+    },
+    "notes": "",
+    "difficulty": 10,
+    "tier": 1,
+    "description": "<p>A swift-moving river without a bridge crossing, deep enough to sweep away most people.</p>",
+    "type": "traversal",
+    "impulses": "Bar crossing, carry away the unready, divide the land",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    }
+  },
+  "flags": {},
+  "_id": "t4cdqTfzcqP3H1vJ",
+  "sort": 3400000,
+  "prototypeToken": {
+    "name": "Raging River",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/daggerheart/assets/icons/documents/actors/forest.svg",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "resources.hitPoints"
+    },
+    "bar2": {
+      "attribute": "resources.stress"
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "depth": 1
+  },
+  "items": [
+    {
+      "name": "Dangerous Crossing",
+      "type": "feature",
+      "system": {
+        "description": "<p>Crossing the river requires the party to complete a <em>Progress Countdown (4)</em>.</p><section class=\"secret\" id=\"secret-l7tHfgFFOGdvlnll\"><p>A PC who rolls a failure with Fear is immediately targeted by the \"Undertow\" action without requiring a Fear to be spent on the feature.</p></section><section class=\"secret\" id=\"secret-VF0r7nXxQlmuwMpj\"><p><em>Have any of the PCs forded rivers like this before? Are any of them afraid of drowning?</em></p></section>",
+        "resource": null,
+        "actions": {
+          "91HPIEEcVKPQ5qqn": {
+            "type": "countdown",
+            "_id": "91HPIEEcVKPQ5qqn",
+            "systemPath": "actions",
+            "description": "<p>Crossing the river requires the party to complete a <em>Progress Countdown (4)</em>.</p><section class=\"secret\" id=\"secret-aKJuTbAZaPUFxoiE\"><p>A PC who rolls a failure with Fear is immediately targeted by the \"Undertow\" action without requiring a Fear to be spent on the feature.</p></section><section class=\"secret\" id=\"secret-GSYTFIq8J3k2a4Ww\"><p><em>Have any of the PCs forded rivers like this before? Are any of them afraid of drowning?</em></p></section>",
+            "chatDisplay": true,
+            "originItem": {
+              "type": "itemCollection"
+            },
+            "actionType": "action",
+            "cost": [],
+            "uses": {
+              "value": null,
+              "max": "",
+              "recovery": null,
+              "consumeOnSuccess": false
+            },
+            "countdown": [
+              {
+                "name": "Dangerous Crossing",
+                "type": "encounter",
+                "img": "icons/magic/water/wave-water-blue.webp",
+                "progress": {
+                  "looping": "noLooping",
+                  "type": "custom",
+                  "start": 1,
+                  "startFormula": "4",
+                  "current": 1
+                },
+                "ownership": {},
+                "hidden": null
+              }
+            ],
+            "name": "Start Countdown",
+            "img": "icons/magic/water/wave-water-blue.webp",
+            "range": "",
+            "baseAction": false,
+            "triggers": [],
+            "areas": []
+          }
+        },
+        "attribution": {},
+        "gmNotes": "",
+        "featureForm": "passive",
+        "granter": null,
+        "actorResources": []
+      },
+      "_id": "4ILX7BCinmsGqrJM",
+      "img": "icons/magic/water/wave-water-blue.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!actors.items!t4cdqTfzcqP3H1vJ.4ILX7BCinmsGqrJM"
+    },
+    {
+      "name": "Undertow",
+      "type": "feature",
+      "system": {
+        "description": "<p><strong>Spend a Fear</strong> to catch a PC in the undertow. They must make an Agility Reaction Roll. On a failure, they take <strong>1d6+1</strong> physical damage and are moved a Close distance down the river, becoming Vulnerable until they get out of the river. On a success, they must mark a Stress.</p><section id=\"secret-H6i1kuyHdtq9Eqgw\" class=\"secret\"><p><em>What trinkets and baubles lie along the bottom of the riverbed? Do predators swim these rivers?</em></p></section>",
+        "resource": null,
+        "actions": {
+          "f2e3gbhzD7z8BdCc": {
+            "type": "attack",
+            "_id": "f2e3gbhzD7z8BdCc",
+            "systemPath": "actions",
+            "description": "<p><strong>Spend a Fear</strong> to catch a PC in the undertow. They must make an Agility Reaction Roll. On a failure, they take <strong>1d6+1</strong> physical damage and are moved a Close distance down the river, becoming Vulnerable until they get out of the river. On a success, they must mark a Stress.</p><section class=\"secret\" id=\"secret-FmZbu6m2gtachqyE\"><p><em>What trinkets and baubles lie along the bottom of the riverbed? Do predators swim these rivers?</em></p></section>",
+            "chatDisplay": true,
+            "actionType": "action",
+            "cost": [
+              {
+                "scalable": false,
+                "key": "fear",
+                "value": 1,
+                "step": null,
+                "itemId": null,
+                "consumeOnSuccess": false
+              }
+            ],
+            "uses": {
+              "value": null,
+              "max": "",
+              "recovery": null,
+              "consumeOnSuccess": false
+            },
+            "damage": {
+              "main": {
+                "value": {
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "flatMultiplier": 1,
+                  "dice": "d6",
+                  "bonus": 1,
+                  "multiplier": "flat"
+                },
+                "applyTo": "hitPoints",
+                "type": [
+                  "physical"
+                ],
+                "base": false,
+                "resultBased": false,
+                "valueAlt": null,
+                "includeBase": false,
+                "direct": false,
+                "fullRestore": false,
+                "itemId": null
+              },
+              "resources": {}
+            },
+            "target": {
+              "type": "any",
+              "amount": 1
+            },
+            "effects": [
+              {
+                "_id": "T0ouSQyR8cVpAn79",
+                "onSave": false
+              }
+            ],
+            "roll": {
+              "type": null,
+              "trait": null,
+              "difficulty": null,
+              "bonus": null,
+              "advState": "neutral",
+              "diceRolling": {
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "compare": null,
+                "treshold": null
+              },
+              "useDefault": false
+            },
+            "save": {
+              "trait": "agility",
+              "difficulty": null,
+              "damageMod": "none"
+            },
+            "name": "Roll Save",
+            "img": "icons/magic/water/wave-water-teal.webp",
+            "range": "",
+            "baseAction": false,
+            "originItem": {
+              "type": "itemCollection"
+            },
+            "triggers": [],
+            "areas": []
+          }
+        },
+        "featureForm": "action",
+        "attribution": {},
+        "gmNotes": "",
+        "granter": null,
+        "actorResources": []
+      },
+      "_id": "WsNoSwwtv0r80BMj",
+      "img": "icons/magic/water/wave-water-teal.webp",
+      "effects": [
+        {
+          "name": "Undertow",
+          "img": "icons/magic/water/wave-water-teal.webp",
+          "transfer": false,
+          "_id": "T0ouSQyR8cVpAn79",
+          "type": "base",
+          "system": {
+            "changes": [],
+            "duration": {
+              "type": "temporary",
+              "description": "<p>Until you get out of the river.</p>"
+            },
+            "rangeDependence": null,
+            "stacking": null,
+            "targetDispositions": [],
+            "conditionals": []
+          },
+          "disabled": false,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "description": "<p><em>Vulnerable</em> until you get out of the river.</p>",
+          "tint": "#ffffff",
+          "statuses": [
+            "vulnerable"
+          ],
+          "sort": 0,
+          "flags": {},
+          "_stats": {
+            "compendiumSource": null
+          },
+          "start": {
+            "time": 0,
+            "combat": null,
+            "combatant": null,
+            "initiative": null,
+            "round": null,
+            "turn": null
+          },
+          "showIcon": 1,
+          "folder": null,
+          "_key": "!actors.items.effects!t4cdqTfzcqP3H1vJ.WsNoSwwtv0r80BMj.T0ouSQyR8cVpAn79"
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!actors.items!t4cdqTfzcqP3H1vJ.WsNoSwwtv0r80BMj"
+    },
+    {
+      "name": "Patient Hunter",
+      "type": "feature",
+      "system": {
+        "description": "<p><strong>Spend a Fear</strong> to summon a @UUID[Compendium.daggerheart.adversaries.Actor.8KWVLWXFhlY2kYx0]{Glass Snake} within Close range of a chosen PC. The Snake appears in or near the river and immediately takes the spotlight to use their \"Spinning Serpent\" action.</p><section class=\"secret\" id=\"secret-F8zsJQg3xWOPpH5v\"><p><em>What treasures does the beast have in their burrow? What travelers have already fallen victim to this predator?</em></p></section>",
+        "resource": null,
+        "actions": {
+          "uY9HMKE4Q5g7bRKg": {
+            "type": "summon",
+            "_id": "uY9HMKE4Q5g7bRKg",
+            "systemPath": "actions",
+            "baseAction": false,
+            "description": "",
+            "chatDisplay": true,
+            "originItem": {
+              "type": "itemCollection"
+            },
+            "actionType": "action",
+            "cost": [
+              {
+                "scalable": false,
+                "key": "fear",
+                "value": 1,
+                "itemId": null,
+                "step": null,
+                "consumeOnSuccess": false
+              }
+            ],
+            "uses": {
+              "value": null,
+              "max": "",
+              "recovery": null,
+              "consumeOnSuccess": false
+            },
+            "summon": [
+              {
+                "actorUUID": "Compendium.daggerheart.adversaries.Actor.8KWVLWXFhlY2kYx0",
+                "count": "1"
+              }
+            ],
+            "name": "Spend Fear",
+            "range": "",
+            "triggers": [],
+            "areas": []
+          }
+        },
+        "featureForm": "action",
+        "attribution": {},
+        "gmNotes": "",
+        "granter": null,
+        "actorResources": []
+      },
+      "_id": "SDTS3LOPMVJOt1S1",
+      "img": "icons/creatures/reptiles/snake-fangs-bite-green-yellow.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!actors.items!t4cdqTfzcqP3H1vJ.SDTS3LOPMVJOt1S1"
+    }
+  ],
+  "effects": [],
+  "_key": "!actors!t4cdqTfzcqP3H1vJ"
+}

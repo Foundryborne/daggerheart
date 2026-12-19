@@ -1,0 +1,32 @@
+{
+  "name": "Faun",
+  "img": "icons/magic/nature/leaf-flower-wreath-glow-green-blue.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Fauns resemble humanoid goats with curving horns, square pupils, and cloven hooves.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.nLL2zuDDDbbyxlrQ"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.gpW19TfJk0WWFh1S"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "faun",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "HaYhe6WqoXW5EbRl",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!HaYhe6WqoXW5EbRl"
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Blade-Touched",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+  "type": "domainCard",
+  "folder": "HAGbPLHwm0UozDeG",
+  "system": {
+    "description": "<p>When 4 or more of the domain cards in your loadout are from the Blade domain, gain the following benefits:</p><ul><li class=\"vertical-card-list-found\"><p>+2 bonus to your attack rolls</p></li><li class=\"vertical-card-list-found\"><p>+4 bonus to your Severe damage threshold</p></li></ul>",
+    "domain": "blade",
+    "recallCost": 1,
+    "level": 7,
+    "type": "ability",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "domainTouched": 4,
+    "gmNotes": "",
+    "resource": null,
+    "actions": {},
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false
+  },
+  "flags": {},
+  "_id": "Gb5bqpFSBiuBxUix",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Blade-Touched",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damageThresholds.severe",
+            "type": "add",
+            "value": 4,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.roll.bonus",
+            "type": "add",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          }
+        ]
+      },
+      "_id": "fBpLkCWGsB8MbymR",
+      "img": "icons/skills/melee/strike-sword-slashing-red.webp",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!Gb5bqpFSBiuBxUix.fBpLkCWGsB8MbymR"
+    }
+  ],
+  "_key": "!items!Gb5bqpFSBiuBxUix"
+}

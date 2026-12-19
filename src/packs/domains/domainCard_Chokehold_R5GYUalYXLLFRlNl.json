@@ -1,0 +1,156 @@
+{
+  "name": "Chokehold",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/midnight.png",
+  "type": "domainCard",
+  "folder": "hoDIPBzwYPxiSXGU",
+  "system": {
+    "description": "<p>When you position yourself behind a creature who's about your size, you can <strong>mark a Stress</strong> to pull them into a chokehold, making them temporarily <em>Vulnerable</em>.</p><p>When a creature attacks a target who is <em>Vulnerable</em> in this way, they deal an extra <strong>2d6</strong> damage.</p>",
+    "domain": "midnight",
+    "recallCost": 1,
+    "level": 3,
+    "type": "ability",
+    "actions": {
+      "QCMkze8rU0VB1VYL": {
+        "type": "effect",
+        "_id": "QCMkze8rU0VB1VYL",
+        "systemPath": "actions",
+        "description": "<p>When you position yourself behind a creature who's about your size, you can mark a <strong>Stress</strong> to pull them into a chokehold, making them temporarily <em>Vulnerable</em>.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "yzGem7IfViJdAv1H",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Pull into Chokehold",
+        "img": "icons/skills/melee/hand-grip-staff-teal.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "IwiUBldoDTUgT6mh": {
+        "type": "damage",
+        "_id": "IwiUBldoDTUgT6mh",
+        "systemPath": "actions",
+        "description": "<p>When a creature attacks a target who is <em>Vulnerable</em> in this way, they deal an extra <strong>2d6</strong> damage.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "name": "Damage",
+        "img": "icons/magic/control/debuff-chains-shackle-movement-red.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "R5GYUalYXLLFRlNl",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Chokehold",
+      "img": "icons/skills/wounds/injury-pain-body-orange.webp",
+      "transfer": false,
+      "_id": "yzGem7IfViJdAv1H",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Temporarily Vulnerable</p>",
+      "tint": "#ffffff",
+      "statuses": [
+        "vulnerable"
+      ],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!R5GYUalYXLLFRlNl.yzGem7IfViJdAv1H"
+    }
+  ],
+  "_key": "!items!R5GYUalYXLLFRlNl"
+}

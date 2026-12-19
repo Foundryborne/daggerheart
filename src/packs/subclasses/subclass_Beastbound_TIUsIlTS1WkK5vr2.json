@@ -1,0 +1,47 @@
+{
+  "folder": "ArVAtkgkm5bYpKHL",
+  "name": "Beastbound",
+  "type": "subclass",
+  "_id": "TIUsIlTS1WkK5vr2",
+  "img": "icons/creatures/mammals/elk-moose-marked-green.webp",
+  "system": {
+    "description": "<p>Play the Beastbound if you want to form a deep bond with an animal ally.</p>",
+    "spellcastingTrait": "agility",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.MBFXxIEwc0Dl4kJg"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.iCXtOWBKv1FdKdWz"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.hWsKyed1vfILg0I8"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.uGcs785h94RMtueH"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.xjZHD5Yo3Tu26rLm"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.BTyfve69LKqoOi9S",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!TIUsIlTS1WkK5vr2"
+}

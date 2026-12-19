@@ -1,0 +1,44 @@
+{
+  "folder": "hLn0v6ov6KuFgptu",
+  "name": "Tyris Soft Armor",
+  "type": "armor",
+  "_id": "PSW3BxCGmtLeWOxM",
+  "img": "icons/equipment/chest/robe-layered-purple.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 5
+    },
+    "description": "",
+    "actions": {},
+    "tier": 2,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 8,
+      "severe": 18
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "quiet": {
+        "value": "quiet",
+        "effectIds": [],
+        "actionIds": [
+          "Ch6IhuPewBeseGez"
+        ],
+        "config": {}
+      }
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!PSW3BxCGmtLeWOxM"
+}

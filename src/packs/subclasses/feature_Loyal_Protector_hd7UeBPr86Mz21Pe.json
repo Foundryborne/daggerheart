@@ -1,0 +1,65 @@
+{
+  "folder": "PD8T5cWuSzaoPdl5",
+  "name": "Loyal Protector",
+  "type": "feature",
+  "_id": "hd7UeBPr86Mz21Pe",
+  "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+  "system": {
+    "description": "<p>When an ally within Close range has 2 or fewer Hit Points and would take damage, you can <strong>mark a Stress</strong> to sprint to their side and take the damage instead.</p>",
+    "resource": null,
+    "actions": {
+      "Dxnu3gPSTSysJnb8": {
+        "type": "effect",
+        "_id": "Dxnu3gPSTSysJnb8",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "friendly",
+          "amount": 1
+        },
+        "name": "Mark Stress",
+        "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+        "range": "close",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 300000,
+  "flags": {},
+  "_key": "!items!hd7UeBPr86Mz21Pe"
+}

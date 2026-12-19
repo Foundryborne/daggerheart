@@ -1,0 +1,63 @@
+{
+  "name": "Bonding Honey",
+  "type": "consumable",
+  "_id": "PfQvqopXgvroBklL",
+  "img": "icons/consumables/food/soup-broth-bowl-wooden-yellow.webp",
+  "system": {
+    "description": "<p>This honey can be used to glue two objects together permanently.</p>",
+    "quantity": 1,
+    "actions": {
+      "SWrgUGHIWCXpED1b": {
+        "type": "effect",
+        "_id": "SWrgUGHIWCXpED1b",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "PfQvqopXgvroBklL",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/consumables/food/soup-broth-bowl-wooden-yellow.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4800000,
+  "flags": {},
+  "_key": "!items!PfQvqopXgvroBklL"
+}

@@ -1,0 +1,153 @@
+{
+  "folder": "nVfL09Rh27H0aAqS",
+  "name": "Wings of Light",
+  "type": "feature",
+  "_id": "KkQH0tYhagIqe2MT",
+  "img": "icons/magic/light/projectile-beam-yellow.webp",
+  "system": {
+    "description": "<p>You can fly. While flying, you can do the following:</p><ul><li><p>Mark a Stress to pick up and carry another willing creature approximately your size or smaller.</p></li><li><p>Spend a Hope to deal an extra 1d8 damage on a successful attack.</p></li></ul>",
+    "resource": null,
+    "actions": {
+      "rg2sLCTqY2rTo861": {
+        "type": "effect",
+        "_id": "rg2sLCTqY2rTo861",
+        "systemPath": "actions",
+        "description": "<p>Mark a Stress to pick up and carry another willing creature approximately your size or smaller.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark Stress",
+        "img": "icons/magic/light/projectile-beam-yellow.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "1qjnoz5I7NqrWMkp": {
+        "type": "effect",
+        "_id": "1qjnoz5I7NqrWMkp",
+        "systemPath": "actions",
+        "description": "<p>Spend a Hope to deal an extra 1d8 damage on a successful attack.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "PfCwuVbKLxhnrm9X",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Spend Hope",
+        "img": "icons/magic/light/projectile-beam-yellow.webp",
+        "range": "self",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Wings of Light",
+      "img": "icons/magic/light/projectile-beam-yellow.webp",
+      "transfer": false,
+      "_id": "PfCwuVbKLxhnrm9X",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.dice",
+            "type": "add",
+            "value": "1d8",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Deal an extra 1d8 damage on a successful attack.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!KkQH0tYhagIqe2MT.PfCwuVbKLxhnrm9X"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!KkQH0tYhagIqe2MT"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Companion",
+  "type": "feature",
+  "img": "icons/magic/life/heart-glowing-red.webp",
+  "system": {
+    "description": "<p>When you Help an Ally, you can roll a <strong>d8</strong> as your advantage die.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "jhWSC5bNZyYUAA5Q",
+  "sort": 2600000,
+  "_key": "!items!jhWSC5bNZyYUAA5Q"
+}

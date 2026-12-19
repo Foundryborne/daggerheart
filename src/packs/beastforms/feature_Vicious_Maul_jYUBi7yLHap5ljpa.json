@@ -1,0 +1,73 @@
+{
+  "name": "Vicious Maul",
+  "type": "feature",
+  "img": "icons/creatures/abilities/mouth-teeth-long-red.webp",
+  "system": {
+    "description": "<p>When you succeed on an attack against a target, you can <strong>spend a Hope</strong> to make them temporarily Vulnerable and gain a +1 bonus to your Proficiency for this attack.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Mauled",
+      "img": "icons/creatures/abilities/mouth-teeth-long-red.webp",
+      "transfer": false,
+      "_id": "MIAh9XNwDXGDktCm",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "type": "temporary",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "vulnerable"
+      ],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!jYUBi7yLHap5ljpa.MIAh9XNwDXGDktCm"
+    }
+  ],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "jYUBi7yLHap5ljpa",
+  "sort": 700000,
+  "_key": "!items!jYUBi7yLHap5ljpa"
+}

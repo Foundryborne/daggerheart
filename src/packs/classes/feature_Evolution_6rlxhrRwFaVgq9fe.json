@@ -1,0 +1,72 @@
+{
+  "folder": "GzNP2ejA3XoGSDRu",
+  "name": "Evolution",
+  "type": "feature",
+  "_id": "6rlxhrRwFaVgq9fe",
+  "img": "icons/magic/nature/wolf-paw-glow-large-orange.webp",
+  "system": {
+    "description": "<p><strong>Spend 3 Hope</strong> to transform into a Beastform without marking a Stress. When you do, choose one trait to raise by +1 until you drop out of that Beastform.</p>",
+    "resource": null,
+    "actions": {
+      "bj4m9E8ObFT0xDQ4": {
+        "type": "beastform",
+        "_id": "bj4m9E8ObFT0xDQ4",
+        "systemPath": "actions",
+        "description": "<p>Spend 3 Hope to transform into a Beastform without marking a Stress. When you do, choose one trait to raise by +1 until you drop out of that Beastform.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 3,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "beastform": {
+          "tierAccess": {
+            "exact": null
+          },
+          "modifications": {
+            "traitBonuses": [
+              {
+                "bonus": 1
+              }
+            ]
+          }
+        },
+        "name": "Beastform",
+        "img": "icons/magic/nature/wolf-paw-glow-large-orange.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 100000,
+  "flags": {},
+  "_key": "!items!6rlxhrRwFaVgq9fe"
+}

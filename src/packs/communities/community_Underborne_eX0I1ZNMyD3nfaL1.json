@@ -1,0 +1,25 @@
+{
+  "name": "Underborne",
+  "img": "icons/environment/wilderness/cave-entrance-dwarven-hill.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of an underborne community means you're from a subterranean society.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.aMla3xQuCHEwORGD"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "underborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "eX0I1ZNMyD3nfaL1",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!eX0I1ZNMyD3nfaL1"
+}

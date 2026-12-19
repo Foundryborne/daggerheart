@@ -1,0 +1,112 @@
+{
+  "name": "Wall Walk",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/arcana.png",
+  "type": "domainCard",
+  "folder": "o7kvw9NRGvDZSce2",
+  "system": {
+    "description": "<p><strong>Spend a Hope</strong> to allow a creature you can touch to climb on walls and ceilings as easily as walking on the ground. This lasts until the end of the scene or you cast Wall Walk again.</p>",
+    "domain": "arcana",
+    "recallCost": 1,
+    "level": 1,
+    "type": "spell",
+    "actions": {
+      "iqFrWFRVPnR1fYf4": {
+        "type": "effect",
+        "_id": "iqFrWFRVPnR1fYf4",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "s1q4O65vtoEDvvUF",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Cast",
+        "img": "icons/creatures/invertebrates/spider-pink-purple.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "1ROT08E1UVBwHLAS",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Wall Walk",
+      "img": "systems/daggerheart/assets/icons/domains/domain-card/arcana.png",
+      "transfer": false,
+      "_id": "s1q4O65vtoEDvvUF",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Can climb on walls and ceilings as easily as walking on the ground. This lasts until the end of the scene or you cast Wall Walk again.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!1ROT08E1UVBwHLAS.s1q4O65vtoEDvvUF"
+    }
+  ],
+  "_key": "!items!1ROT08E1UVBwHLAS"
+}

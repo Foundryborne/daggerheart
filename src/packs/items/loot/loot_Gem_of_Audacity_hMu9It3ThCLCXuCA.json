@@ -1,0 +1,23 @@
+{
+  "name": "Gem of Audacity",
+  "type": "loot",
+  "_id": "hMu9It3ThCLCXuCA",
+  "img": "icons/commodities/gems/gem-rough-cushion-pink-yellow.webp",
+  "system": {
+    "description": "<p>You can attach this gem to a weapon, allowing you to use your Presence when making an attack with that weapon.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!hMu9It3ThCLCXuCA"
+}

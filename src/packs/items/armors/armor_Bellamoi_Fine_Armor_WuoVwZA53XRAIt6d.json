@@ -1,0 +1,88 @@
+{
+  "folder": "rkSdPu86ybLz6aKF",
+  "name": "Bellamoi Fine Armor",
+  "type": "armor",
+  "_id": "WuoVwZA53XRAIt6d",
+  "img": "icons/equipment/chest/breastplate-layered-gold.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 5
+    },
+    "description": "",
+    "actions": {},
+    "tier": 3,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 11,
+      "severe": 27
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "gilded": {
+        "value": "gilded",
+        "effectIds": [
+          "Hy0sNtFS1JAXxgwC"
+        ],
+        "actionIds": [],
+        "config": {}
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "Gilded",
+      "description": "+1 to Presence",
+      "img": "icons/magic/control/control-influence-crown-gold.webp",
+      "_id": "Hy0sNtFS1JAXxgwC",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.presence.value",
+            "type": "add",
+            "value": 1,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!WuoVwZA53XRAIt6d.Hy0sNtFS1JAXxgwC"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!WuoVwZA53XRAIt6d"
+}

@@ -1,0 +1,80 @@
+<li 
+    class="inventory-item inventory-item-compact" 
+    data-item-id="{{item.id}}" {{#if (or (eq type 'action' ) (eq type 'attack' ))}} data-action-id="{{item.id}}" {{/if}} data-item-uuid="{{item.uuid}}" data-type="{{type}}" data-no-compendium-edit="{{noCompendiumEdit}}" draggable="true"
+    {{!-- Data added for external styling purposes --}}
+    {{#if (eq type 'domainCard')}}
+        data-level="{{item.system.level}}"
+        data-domain="{{item.system.domain}}"
+        {{#with (lookup @root.domains item.system.domain) as |domainData|}}
+            {{#if domainData.invertText}}data-domain-invert-text{{/if}}
+            style="--domain-color: {{domainData.color}}"
+        {{/with}}
+    {{/if}}
+    >
+    {{!-- Image --}}
+    <div class="img-portrait" data-action='{{ifThen (or (hasProperty item "use") (eq type "attack")) "useItem" (ifThen
+    (hasProperty item "toChat" ) "toChat" "editDoc" ) }}' {{#unless hideTooltip}} {{#if (eq type 'attack' )}}
+    data-tooltip="#attack#{{item.actor.uuid}}" {{else}} data-tooltip="#item#{{item.uuid}}" {{/if}} {{/unless}}>
+        <img src="{{item.img}}" class="item-img {{#if isActor}}actor-img{{/if}}" />
+        {{#if item.usable}}
+            {{#if @root.isNPC}}
+                <img class="roll-img d20" src="systems/daggerheart/assets/icons/dice/default/d20.svg" alt="d20">
+            {{else}}
+                <img class="roll-img duality" src="systems/daggerheart/assets/icons/dice/duality/DualityBW.svg" alt="2d12">
+            {{/if}}
+        {{/if}}
+    </div>
+
+    {{!-- Item Name --}}
+    <span class="item-name">{{localize item.name}}</span>
+
+    {{!-- Tags Start --}}
+    {{#with item}}
+        <div class="item-labels">
+            <div class="label">
+                {{#each this._getLabels as |label|}}
+                    <span>{{ifThen label.value label.value label}}</span>
+                    {{#each label.icons as |icon|}}
+                        <i class="fa-solid {{icon}}"></i>
+                    {{/each}}
+                    {{#if (not @last)}}
+                        <span>-</span>
+                    {{/if}}
+                {{/each}}
+            </div>
+        </div>
+    {{/with}}
+    {{!--Tags End --}}
+
+    {{!-- Controls --}}
+    {{#unless hideControls}}
+    <div class="controls">
+        {{#if isActor}}
+            <a data-action="editDoc" data-tooltip="DAGGERHEART.UI.Tooltip.openActorWorld">
+                <i class="fa-solid fa-fw fa-globe"></i>
+            </a>
+            {{#if (eq type 'adversary')}}
+                <a data-action='deleteAdversary' data-category="{{categoryAdversary}}" data-tooltip="CONTROLS.CommonDelete">
+                    <i class='fas fa-fw fa-trash'></i>
+                </a>
+            {{/if}}
+        {{else}}
+            {{#if (and (eq item.type 'weapon') item.system.itemFeatures.versatile)}}
+                <a class="{{#unless item.flags.daggerheart.versatileActive}}inactive{{/unless}}" data-action="toggleVersatileWeapon" data-tooltip="DAGGERHEART.UI.Tooltip.toggleVersatile">
+                    <i class="fa-regular fa-fw fa-right-left"></i>
+                </a>
+            {{/if}}
+            {{#if (hasProperty item "toChat")}}
+                <a data-action="toChat" data-tooltip="DAGGERHEART.UI.Tooltip.sendToChat">
+                    <i class="fa-regular fa-fw fa-message"></i>
+                </a>
+            {{/if}}
+            {{#unless hideContextMenu}}
+                <a data-action="triggerContextMenu" data-tooltip="DAGGERHEART.UI.Tooltip.moreOptions">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </a>
+            {{/unless}}
+        {{/if}}
+    </div>
+    {{/unless}}
+</li>

@@ -1,0 +1,10 @@
+<fieldset class="conditional-container">
+    <legend>
+        {{localize "DAGGERHEART.CONFIG.ConditionalType.weaponRestriction"}}
+        <a data-action="removeConditional" data-index="{{@key}}"><i class="fa-solid fa-trash" inert></i></a>
+    </legend>
+    <div class="conditional-inner-container">
+        <input type="hidden" value="{{this.type}}" name="{{concat "system.conditionals." @key ".type"}}" />
+        {{formGroup model.fields.weaponType value=this.weaponType name=(concat "system.conditionals." @key ".weaponType") localize=true }}
+    </div>
+</fieldset>

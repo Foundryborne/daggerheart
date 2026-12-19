@@ -1,0 +1,65 @@
+{
+  "folder": "DO1MpBfTgnAblNNz",
+  "name": "Partner-in-Arms",
+  "type": "feature",
+  "_id": "G54qY96XK62hgoK9",
+  "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
+  "system": {
+    "description": "<p>When an ally within Very Close range takes damage, you can mark an Armor Slot to reduce the severity by one threshold.</p>",
+    "resource": null,
+    "actions": {
+      "D6ClOGDgu6cLanjE": {
+        "type": "effect",
+        "_id": "D6ClOGDgu6cLanjE",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "armor",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "friendly",
+          "amount": 1
+        },
+        "name": "Mark Armor Slot",
+        "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
+        "range": "veryClose",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 300000,
+  "flags": {},
+  "_key": "!items!G54qY96XK62hgoK9"
+}

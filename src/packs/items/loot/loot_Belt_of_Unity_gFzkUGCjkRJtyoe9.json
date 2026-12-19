@@ -1,0 +1,62 @@
+{
+  "name": "Belt of Unity",
+  "type": "loot",
+  "_id": "gFzkUGCjkRJtyoe9",
+  "img": "icons/equipment/waist/belt-buckle-ornate-steel.webp",
+  "system": {
+    "description": "<p>Once per session, you can spend 5 Hope to lead a Tag Team Roll with three PCs instead of two.</p>",
+    "quantity": 1,
+    "actions": {
+      "SuaYNEUO9U9TIZWb": {
+        "type": "effect",
+        "_id": "SuaYNEUO9U9TIZWb",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 5,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "session",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/equipment/waist/belt-buckle-ornate-steel.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!gFzkUGCjkRJtyoe9"
+}

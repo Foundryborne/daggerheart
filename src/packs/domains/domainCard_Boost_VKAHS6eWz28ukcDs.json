@@ -1,0 +1,70 @@
+{
+  "name": "Boost",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/bone.png",
+  "type": "domainCard",
+  "folder": "3e8kCsLzLxiACJDb",
+  "system": {
+    "description": "<p><strong>Mark a Stress</strong> to boost off a willing ally within Close range, fling yourself into the air, and perform an aerial attack against a target within Far range. You have advantage on the attack, add a<strong> d10</strong> to the damage roll, and end your move within Melee range of the target.</p>",
+    "domain": "bone",
+    "recallCost": 1,
+    "level": 4,
+    "type": "ability",
+    "actions": {
+      "EA3lGjFhJAX1xoT4": {
+        "type": "effect",
+        "_id": "EA3lGjFhJAX1xoT4",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": 1
+        },
+        "name": "Mark Stress",
+        "img": "icons/skills/movement/arrow-upward-yellow.webp",
+        "range": "far",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "VKAHS6eWz28ukcDs",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!VKAHS6eWz28ukcDs"
+}

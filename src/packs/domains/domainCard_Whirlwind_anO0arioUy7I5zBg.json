@@ -1,0 +1,79 @@
+{
+  "name": "Whirlwind",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+  "type": "domainCard",
+  "folder": "9Xc6KzNyjDtTGZkp",
+  "system": {
+    "description": "<p>When you make a successful attack against a target within Very Close range, you can <strong>spend a Hope</strong> to use the attack against all other targets within Very Close range. All additional adversaries you succeed against with this ability take half damage.</p>",
+    "domain": "blade",
+    "recallCost": 0,
+    "level": 1,
+    "type": "ability",
+    "actions": {
+      "g9X0wRuCtAYzF576": {
+        "type": "effect",
+        "_id": "g9X0wRuCtAYzF576",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Spend a Hope",
+        "img": "icons/magic/control/buff-flight-wings-runes-purple-orange.webp",
+        "range": "",
+        "areas": [
+          {
+            "name": "Whirlwind",
+            "type": "placed",
+            "shape": "emanation",
+            "size": "veryClose",
+            "effects": [],
+            "hasHole": false
+          }
+        ],
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "anO0arioUy7I5zBg",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!anO0arioUy7I5zBg"
+}

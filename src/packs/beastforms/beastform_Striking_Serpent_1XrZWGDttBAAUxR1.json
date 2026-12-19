@@ -1,0 +1,146 @@
+{
+  "name": "Striking Serpent",
+  "type": "beastform",
+  "img": "icons/creatures/reptiles/serpent-horned-green.webp",
+  "system": {
+    "beastformType": "normal",
+    "tier": 2,
+    "tokenImg": "icons/creatures/reptiles/serpent-horned-green.webp",
+    "tokenRingImg": "icons/creatures/reptiles/serpent-horned-green.webp",
+    "tokenSize": {
+      "height": null,
+      "width": null,
+      "size": "small",
+      "scale": 1,
+      "depth": null
+    },
+    "mainTrait": "finesse",
+    "advantageOn": {
+      "5bQks8eptInw0g9i": {
+        "value": "Climb"
+      },
+      "j0mztP3MfVkA8KVL": {
+        "value": "Deceive"
+      },
+      "yuIbmhAqfJmtzE6x": {
+        "value": "Sprint"
+      }
+    },
+    "features": [
+      "Compendium.daggerheart.beastforms.Item.uW3853pViM9VAfHb",
+      "Compendium.daggerheart.beastforms.Item.cTlqpQZPy5TvdDAT"
+    ],
+    "evolved": {
+      "mainTraitBonus": 0,
+      "damageBonus": 0,
+      "evasionBonus": 0,
+      "increaseDamageDice": 0
+    },
+    "hybrid": {
+      "beastformOptions": 2,
+      "advantages": 2,
+      "features": 2
+    },
+    "examples": "Cobra, Rattlesnake, Viper, etc.",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    }
+  },
+  "effects": [
+    {
+      "type": "beastform",
+      "name": "Beastform Transformation",
+      "img": "icons/creatures/abilities/paw-print-pair-purple.webp",
+      "_id": "qGhLojWa5430zRd1",
+      "system": {
+        "characterTokenData": {
+          "tokenImg": null,
+          "tokenRingImg": "icons/svg/mystery-man.svg",
+          "tokenSize": {
+            "height": 1,
+            "width": 1,
+            "scale": 1
+          },
+          "usesDynamicToken": false
+        },
+        "advantageOn": {},
+        "featureIds": [],
+        "effectIds": [],
+        "changes": [
+          {
+            "key": "system.traits.finesse.value",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.evasion",
+            "type": "add",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "type": "standardAttack",
+            "phase": "initial",
+            "value": {
+              "name": "DAGGERHEART.ITEMS.Beastform.attackName",
+              "damageTypes": [
+                "physical"
+              ],
+              "attackRange": "veryClose",
+              "trait": "finesse",
+              "damageFormula": "@profd8 + 4",
+              "img": "icons/creatures/abilities/fang-tooth-poison-green.webp"
+            },
+            "priority": 0
+          }
+        ],
+        "duration": {
+          "type": "",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!1XrZWGDttBAAUxR1.qGhLojWa5430zRd1"
+    }
+  ],
+  "folder": "Rd30i5G7Pg0HtEUT",
+  "flags": {},
+  "_id": "1XrZWGDttBAAUxR1",
+  "sort": 0,
+  "_key": "!items!1XrZWGDttBAAUxR1"
+}

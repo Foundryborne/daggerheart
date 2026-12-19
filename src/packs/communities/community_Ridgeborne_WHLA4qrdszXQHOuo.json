@@ -1,0 +1,25 @@
+{
+  "name": "Ridgeborne",
+  "img": "icons/environment/wilderness/terrain-rocks-brown.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of a ridgeborne community means you've called the rocky peaks and sharp cliffs of the mountainside home.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.DYmmr5CknLtHnwuj"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "ridgeborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "WHLA4qrdszXQHOuo",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!WHLA4qrdszXQHOuo"
+}

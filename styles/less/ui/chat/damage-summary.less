@@ -1,0 +1,126 @@
+@import '../../utils/colors.less';
+
+.daggerheart.chat-sidebar.theme-light,
+#interface.theme-light {
+    .daggerheart.chat.damage-summary .token-target-container {
+        &:hover {
+            background: @dark-blue-10;
+        }
+
+        header {
+            .actor-name {
+                color: @dark;
+            }
+
+            &::after {
+                background: @dark-blue;
+            }
+        }
+    }
+}
+
+.daggerheart.chat.damage-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0;
+
+    .token-target-container {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        transition: all 0.3s ease;
+        border-radius: 6px;
+
+        &.clickable {
+            cursor: pointer;
+
+            &:hover {
+                background: @golden-10;
+            }
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+            position: relative;
+
+            img {
+                width: 32px;
+                height: 32px;
+                padding: 0;
+                border-radius: 50%;
+            }
+
+            .token-header-data {
+                padding: 4px 8px 4px;
+                display: flex;
+                flex-direction: column;
+
+                .actor-name {
+                    margin: 0;
+                    color: @beige;
+                    font-size: var(--font-size-18);
+                }
+
+                .token-resistance-container {
+                    width: fit-content;
+                    border: 1px solid currentColor;
+                    border-radius: 4px;
+                    padding: 3px 5px;
+                    text-transform: uppercase;
+                    font-weight: 600;
+
+                    &.resistant {
+                        color: @resistance-color-border;
+                        background-color: @resistance-color-bg;
+                    }
+
+                    &.immune {
+                        color: @chat-purple;
+                        background-color: @chat-purple-10;
+                    }
+                }
+            }
+
+            button.undo-damage-button {
+                --input-height: 1.5rem;
+                justify-self: right;
+                margin-left: auto;
+                width: var(--input-height);
+                pointer-events: auto;
+                font-size: var(--font-size-12);
+                background-color: unset;
+
+                &:not(:hover) {
+                    color: var(--beige, #efe6d8);
+                }
+            }
+        }
+
+        &.damage-reverted {
+            opacity: 0.5;
+            text-decoration: line-through;
+
+            .undo-damage-button {
+                display: none;
+            }
+        }
+
+        .damage-container {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            pointer-events: none;
+            list-style: disc;
+
+            .damage-row {
+                padding: 0 2px;
+                gap: 4px;
+            }
+        }
+    }
+}

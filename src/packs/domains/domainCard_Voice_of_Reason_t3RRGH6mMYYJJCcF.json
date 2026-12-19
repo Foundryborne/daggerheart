@@ -1,0 +1,127 @@
+{
+  "name": "Voice of Reason",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/splendor.png",
+  "type": "domainCard",
+  "folder": "8ZfL09F8MiOEUzzw",
+  "system": {
+    "description": "<p>You speak with an unmatched power and authority. You have advantage on action rolls to de-escalate violent situations or convince someone to follow your lead.</p><p>Additionally, you're emboldened in moments of duress. When all of your Stress slots are marked, you gain a +1 bonus to your Proficiency for damage rolls.</p>",
+    "domain": "splendor",
+    "recallCost": 1,
+    "level": 3,
+    "type": "ability",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "actions": {},
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "t3RRGH6mMYYJJCcF",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Advantage",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.advantageSources",
+            "type": "add",
+            "value": "De-escalate violent situations.",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.advantageSources",
+            "type": "add",
+            "value": "Convince someone to follow your lead.",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "_id": "qWDojebJXMPIP629",
+      "img": "icons/skills/social/diplomacy-handshake.webp",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You have advantage on action rolls to de-escalate violent situations or convince someone to follow your lead.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!t3RRGH6mMYYJJCcF.qWDojebJXMPIP629"
+    },
+    {
+      "name": "Emboldened (activate manually)",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.proficiency",
+            "type": "add",
+            "value": "+1",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "_id": "i5dnpOxTtWV1J46k",
+      "img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>When all of your Stress slots are marked, you gain a +1 bonus to your Proficiency for damage rolls.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!t3RRGH6mMYYJJCcF.i5dnpOxTtWV1J46k"
+    }
+  ],
+  "_key": "!items!t3RRGH6mMYYJJCcF"
+}

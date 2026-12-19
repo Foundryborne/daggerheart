@@ -1,0 +1,82 @@
+{
+  "folder": null,
+  "name": "Bard",
+  "type": "class",
+  "img": "icons/tools/instruments/harp-red.webp",
+  "system": {
+    "description": "<p>Bards are the most charismatic people in all the realms. Members of this class are masters of captivation and specialize in a variety of performance types, including singing, playing musical instruments, weaving tales, or telling jokes. Whether performing for an audience or speaking to an individual, bards thrive in social situations. Members of this profession bond and train at schools or guilds, but a current of egotism runs through those of the bardic persuasion. While they may be the most likely class to bring people together, a bard of ill temper can just as easily tear a party apart.</p>",
+    "domains": [
+      "grace",
+      "codex"
+    ],
+    "classItems": [],
+    "hitPoints": 5,
+    "evasion": 10,
+    "features": [
+      {
+        "type": "hope",
+        "item": "Compendium.daggerheart.classes.Item.N9E5skDDK2VgvohR"
+      },
+      {
+        "type": "class",
+        "item": "Compendium.daggerheart.classes.Item.PydiMnNCKpd44SGS"
+      }
+    ],
+    "inventory": {
+      "take": [
+        "Compendium.daggerheart.classes.Item.hMST9iizQP1yz0MG",
+        "Compendium.daggerheart.classes.Item.uoG5iq09mxJPXfmk",
+        "Compendium.daggerheart.classes.Item.zqeXrJTd1geX73Pw"
+      ],
+      "choiceA": [
+        "Compendium.daggerheart.consumables.Item.tPfKtKRRjv8qdSqy",
+        "Compendium.daggerheart.consumables.Item.b6vGSPFWOlzZZDLO"
+      ],
+      "choiceB": [
+        "Compendium.daggerheart.classes.Item.Bvr6wjf44EvCdidC",
+        "Compendium.daggerheart.classes.Item.XGWVVkHlVrF5fGm6"
+      ]
+    },
+    "characterGuide": {
+      "suggestedTraits": {
+        "agility": 0,
+        "strength": -1,
+        "finesse": 1,
+        "instinct": 0,
+        "presence": 2,
+        "knowledge": 1
+      },
+      "suggestedPrimaryWeapon": "Compendium.daggerheart.weapons.Item.zkAgEW6zMkRZalEm",
+      "suggestedSecondaryWeapon": "Compendium.daggerheart.weapons.Item.wKklDxs5nkzILNp4",
+      "suggestedArmor": "Compendium.daggerheart.armors.Item.yJFp1bfpecDcStVK"
+    },
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "backgroundQuestions": [
+      "Who from your community taught you to have such confidence in yourself?",
+      "You were in love once. Who did you adore, and how did they hurt you?",
+      "You've always looked up to another bard. Who are they, and why do you idolize them?"
+    ],
+    "connections": [
+      "What made you realize we were going to be such good friends?",
+      "What do I do that annoys you?",
+      "Why do you grab my hand at night?"
+    ],
+    "gmNotes": "",
+    "levelupOptionTiers": {
+      "2": {},
+      "3": {},
+      "4": {}
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_id": "vegl3bFOq3pcFTWT",
+  "sort": 300000,
+  "_key": "!items!vegl3bFOq3pcFTWT"
+}

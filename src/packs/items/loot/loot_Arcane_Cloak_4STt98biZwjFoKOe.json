@@ -1,0 +1,23 @@
+{
+  "name": "Arcane Cloak",
+  "type": "loot",
+  "_id": "4STt98biZwjFoKOe",
+  "img": "icons/equipment/back/cloak-layered-green-brown.webp",
+  "system": {
+    "description": "<p>A creature with a Spellcast trait wearing this cloak can adjust its color, texture, and size at will.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!4STt98biZwjFoKOe"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Wildborne",
+  "img": "icons/environment/wilderness/tree-oak.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of a wildborne community means you lived deep within the forest.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.TQ1AIQjndC4mYmmU"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "wildborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "CRJ5pzJj4FjCtIlx",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!CRJ5pzJj4FjCtIlx"
+}

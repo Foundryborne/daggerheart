@@ -1,0 +1,26 @@
+{
+  "folder": "IIW7boHWq1QoYwOQ",
+  "name": "Fueled by Fear",
+  "type": "feature",
+  "_id": "hNqLf3zEfKRzSbvq",
+  "img": "icons/magic/symbols/rune-sigil-hook-white-red.webp",
+  "system": {
+    "description": "<p>The extra magic damage from your \"Face Your Fear\" feature increases to <strong>2d10</strong>.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!hNqLf3zEfKRzSbvq"
+}

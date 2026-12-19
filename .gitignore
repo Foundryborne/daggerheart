@@ -1,0 +1,9 @@
+.vscode
+.env
+node_modules
+/packs
+Build
+build
+foundry
+styles/daggerheart.css
+styles/daggerheart.css.map

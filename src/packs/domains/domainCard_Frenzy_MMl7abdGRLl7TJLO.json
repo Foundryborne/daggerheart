@@ -1,0 +1,133 @@
+{
+  "name": "Frenzy",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+  "type": "domainCard",
+  "folder": "me7ywrVh38j6T8Sm",
+  "system": {
+    "description": "<p>Once per long rest, you can go into a <em>Frenzy</em> until there are no more adversaries within sight.</p><p>While <em>Frenzied</em>, you can't use Armor Slots, and you gain a +10 bonus to your damage rolls and a +8 bonus to your Severe damage threshold.</p>",
+    "domain": "blade",
+    "recallCost": 3,
+    "level": 8,
+    "type": "ability",
+    "actions": {
+      "xEpwnkNppHe3aoEs": {
+        "type": "effect",
+        "_id": "xEpwnkNppHe3aoEs",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "longRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "1POoAgObPOWDpUco",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Frenzy",
+        "img": "icons/magic/fire/projectile-wave-yellow.webp",
+        "range": "self",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "MMl7abdGRLl7TJLO",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Frenzy",
+      "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+      "transfer": false,
+      "_id": "1POoAgObPOWDpUco",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damageThresholds.severe",
+            "value": 8,
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.rules.damageReduction.disabledArmor",
+            "value": 1,
+            "priority": null,
+            "type": "override",
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.damage.bonus",
+            "value": 10,
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "type": "temporary",
+          "description": "<p>Until there are no more adversaries within sight.</p>"
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Once per long rest, you can go into a <em>Frenzy</em> until there are no more adversaries within sight.</p><p>While <em>Frenzied</em>, you can't use Armor Slots, and you gain a +10 bonus to your damage rolls and a +8 bonus to your Severe damage threshold.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!MMl7abdGRLl7TJLO.1POoAgObPOWDpUco"
+    }
+  ],
+  "_key": "!items!MMl7abdGRLl7TJLO"
+}

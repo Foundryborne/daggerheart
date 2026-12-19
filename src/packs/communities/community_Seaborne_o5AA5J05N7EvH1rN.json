@@ -1,0 +1,25 @@
+{
+  "name": "Seaborne",
+  "img": "icons/environment/settlement/ship.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of a seaborne community means you lived on or near a large body of water.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.07x6Qe6qMzDw2xN4"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "seaborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "o5AA5J05N7EvH1rN",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!o5AA5J05N7EvH1rN"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Dwarf",
+  "img": "icons/equipment/head/helm-norman-engraved.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Dwarves are most easily recognized as short humanoids with square frames, dense musculature, and thick hair.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.S0Ww7pYOSREt8qKg"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.0RN0baBxh95GT1cm"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "dwarf",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "pDt6fI6otv2E2odf",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!pDt6fI6otv2E2odf"
+}

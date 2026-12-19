@@ -1,0 +1,25 @@
+{
+  "name": "Orderborne",
+  "img": "icons/environment/people/infantry-army.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of an orderborne community means you're from a collective that focuses on discipline or faith, and you uphold a set of principles that reflect your experience there.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.7aXWdH3gzaYREK0X"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "orderborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "TY2TejenASXtS484",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!TY2TejenASXtS484"
+}

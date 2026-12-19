@@ -1,0 +1,70 @@
+{
+  "name": "Redirect",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/bone.png",
+  "type": "domainCard",
+  "folder": "3e8kCsLzLxiACJDb",
+  "system": {
+    "description": "<p>When an attack made against you from beyond Melee range fails, roll a number of <strong>d6s</strong> equal to your Proficiency. If any roll a 6, you can <strong>mark a Stress</strong> to redirect the attack to damage an adversary within Very Close range instead.</p>",
+    "domain": "bone",
+    "recallCost": 1,
+    "level": 4,
+    "type": "ability",
+    "actions": {
+      "DRluINMGyhCR84ok": {
+        "type": "effect",
+        "_id": "DRluINMGyhCR84ok",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark Stress",
+        "img": "icons/skills/melee/sword-twirl-orange.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "faU0XkJCbar69PiN",
+  "sort": 3500000,
+  "effects": [],
+  "_key": "!items!faU0XkJCbar69PiN"
+}

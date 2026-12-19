@@ -1,0 +1,56 @@
+{
+  "folder": "KA1VSGslxkbvVeMp",
+  "name": "Dedicated",
+  "type": "feature",
+  "_id": "7aXWdH3gzaYREK0X",
+  "img": "icons/environment/people/cleric-orange.webp",
+  "system": {
+    "description": "<p>Record three sayings or values your upbringing instilled in you. Once per rest, when you describe how you're embodying one of these principles through your current action, you can roll a d20 as your Hope Die</p>",
+    "resource": null,
+    "actions": {
+      "ZBVqSlsDUKf8uGrI": {
+        "type": "effect",
+        "_id": "ZBVqSlsDUKf8uGrI",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/environment/people/cleric-orange.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "flags": {},
+  "sort": 0,
+  "_key": "!items!7aXWdH3gzaYREK0X"
+}

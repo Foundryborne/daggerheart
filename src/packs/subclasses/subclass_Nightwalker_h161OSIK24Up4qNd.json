@@ -1,0 +1,47 @@
+{
+  "folder": "36dtJE1CPjPt76pP",
+  "name": "Nightwalker",
+  "type": "subclass",
+  "_id": "h161OSIK24Up4qNd",
+  "img": "icons/magic/control/buff-flight-wings-blue.webp",
+  "system": {
+    "description": "<p>Play the Nightwalker if you want to manipulate shadows to maneuver through the environment.</p>",
+    "spellcastingTrait": "finesse",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.hAwTXjhyphiE3aeW"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.frBTtNMX9Y2gkuPz"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.uByM34yQlw38yf1V"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.EY7Eo6hNGppVL3dR"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.iyIg1VLwO8C6jvFZ"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.CvHlkHZfpMiCz5uT",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!h161OSIK24Up4qNd"
+}

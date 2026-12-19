@@ -1,0 +1,85 @@
+{
+  "name": "Plant Dominion",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+  "type": "domainCard",
+  "folder": "R5afi5bhq9ccnYY2",
+  "system": {
+    "description": "<p>Make a <strong>Spellcast Roll (18)</strong>. Once per long rest on a success, you reshape the natural world, changing the surrounding plant life anywhere within Far range of you. For example, you can grow trees instantly, clear a path through dense vines, or create a wall of roots.</p>",
+    "domain": "sage",
+    "recallCost": 1,
+    "level": 9,
+    "type": "spell",
+    "actions": {
+      "7yUMXSJVnDBB25jP": {
+        "type": "attack",
+        "_id": "7yUMXSJVnDBB25jP",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "longRest",
+          "consumeOnSuccess": true
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": 18,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Reshape Natural World",
+        "img": "icons/magic/nature/tree-elm-roots-brown.webp",
+        "range": "far",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "9a6xP5pxhVvdugk9",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!9a6xP5pxhVvdugk9"
+}

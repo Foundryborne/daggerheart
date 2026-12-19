@@ -1,0 +1,93 @@
+{
+  "folder": "KA1VSGslxkbvVeMp",
+  "name": "Scoundrel",
+  "type": "feature",
+  "_id": "ZmEuBdL0JrvuA8le",
+  "img": "icons/equipment/head/hood-cloth-teal-gold.webp",
+  "system": {
+    "description": "<p>You have advantage on rolls to negotiate with criminals, detect lies, or find a safe place to hide.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Scoundrel",
+      "type": "base",
+      "_id": "snkYmZ22Q8HHLY9M",
+      "img": "icons/equipment/head/hood-cloth-teal-gold.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "system.advantageSources",
+            "type": "add",
+            "value": "Negotiate with criminals",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.advantageSources",
+            "type": "add",
+            "value": "Detect lies",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.advantageSources",
+            "type": "add",
+            "value": "Find a safe place to hide",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "type": "",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You have advantage on rolls to negotiate with criminals, detect lies, or find a safe place to hide.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!ZmEuBdL0JrvuA8le.snkYmZ22Q8HHLY9M"
+    }
+  ],
+  "flags": {},
+  "sort": 0,
+  "_key": "!items!ZmEuBdL0JrvuA8le"
+}

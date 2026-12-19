@@ -1,0 +1,34 @@
+<section
+    class='tab {{tabs.biography.cssClass}} {{tabs.biography.id}}'
+    data-tab='{{tabs.biography.id}}'
+    data-group='{{tabs.biography.group}}'
+>
+    <div class="items-section">
+        <div class="characteristics-section flexrow">
+            <div class="input">
+                <span>{{localize 'DAGGERHEART.ACTORS.Character.pronouns'}}</span>
+                {{formInput systemFields.biography.fields.characteristics.fields.pronouns value=source.system.biography.characteristics.pronouns enriched=source.system.biography.characteristics.pronouns localize=true toggled=true}}
+            </div>
+
+            <div class="input">
+                <span>{{localize 'DAGGERHEART.ACTORS.Character.age'}}</span>
+                {{formInput systemFields.biography.fields.characteristics.fields.age value=source.system.biography.characteristics.age enriched=source.system.biography.characteristics.age localize=true toggled=true}}
+            </div>
+
+            <div class="input">
+                <span>{{localize 'DAGGERHEART.ACTORS.Character.faith'}}</span>
+                {{formInput systemFields.biography.fields.characteristics.fields.faith value=source.system.biography.characteristics.faith enriched=source.system.biography.characteristics.faith localize=true toggled=true}}
+            </div>
+        </div>
+
+        <fieldset class="glassy biography-section">
+            <legend>{{localize 'DAGGERHEART.ACTORS.Character.story.backgroundTitle'}}</legend>
+            {{formInput background.field value=background.value enriched=background.enriched toggled=true}}
+        </fieldset>
+
+        <fieldset class="glassy biography-section">
+            <legend>{{localize 'DAGGERHEART.ACTORS.Character.story.connectionsTitle'}}</legend>
+            {{formInput connections.field value=connections.value enriched=connections.enriched toggled=true}}
+        </fieldset>
+    </div>
+</section>

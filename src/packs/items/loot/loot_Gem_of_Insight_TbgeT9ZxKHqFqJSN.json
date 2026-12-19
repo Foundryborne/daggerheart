@@ -1,0 +1,23 @@
+{
+  "name": "Gem of Insight",
+  "type": "loot",
+  "_id": "TbgeT9ZxKHqFqJSN",
+  "img": "icons/commodities/gems/gem-rough-cushion-blue.webp",
+  "system": {
+    "description": "<p>You can attach this gem to a weapon, allowing you to use your Instinct when making an attack with that weapon.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!TbgeT9ZxKHqFqJSN"
+}

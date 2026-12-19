@@ -1,0 +1,26 @@
+{
+  "folder": "t8AkyVM60h7WuLOD",
+  "name": "Have No Fear",
+  "type": "feature",
+  "_id": "8TH6h6a36h09mf6d",
+  "img": "icons/magic/unholy/silhouette-light-fire-blue.webp",
+  "system": {
+    "description": "<p>The extra magic damage from your \"Face Your Fear\" feature increases to <strong>3d10</strong>.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!8TH6h6a36h09mf6d"
+}

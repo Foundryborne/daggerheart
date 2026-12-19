@@ -1,0 +1,39 @@
+{
+  "folder": "0DMzpFZB8A6vwpRX",
+  "name": "Troubadour",
+  "type": "subclass",
+  "img": "icons/tools/instruments/harp-gold-glowing.webp",
+  "system": {
+    "description": "<p>Play the Troubadour if you want to play music to bolster your allies.</p>",
+    "spellcastingTrait": "presence",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.99U7YWNCxFZHCiT0"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.ZFkCz8XV1EtMoJ1w"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.kn2t409o0FDFQieo"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.vegl3bFOq3pcFTWT",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "flags": {},
+  "_id": "ld8MIvk0xVJydSBz",
+  "sort": 100000,
+  "_key": "!items!ld8MIvk0xVJydSBz"
+}

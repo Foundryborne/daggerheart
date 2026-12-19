@@ -1,0 +1,82 @@
+{
+  "name": "Ranger",
+  "type": "class",
+  "_id": "BTyfve69LKqoOi9S",
+  "img": "icons/weapons/bows/shortbow-recurve-yellow-blue.webp",
+  "system": {
+    "description": "<p>Rangers are highly skilled hunters who, despite their martial abilities, rarely lend their skills to an army. Through mastery of the body and a deep understanding of the wilderness, rangers become sly tacticians, pursuing their quarry with cunning and patience. Many rangers track and fight alongside an animal companion with whom they've forged a powerful spiritual bond. By honing their skills in the wild, rangers become expert trackers, as likely to ensnare their foes in a trap as they are to assail them head-on.</p>",
+    "domains": [
+      "bone",
+      "sage"
+    ],
+    "classItems": [],
+    "hitPoints": 6,
+    "evasion": 12,
+    "features": [
+      {
+        "type": "hope",
+        "item": "Compendium.daggerheart.classes.Item.2Cyb9ZeuAesf5Sb3"
+      },
+      {
+        "type": "class",
+        "item": "Compendium.daggerheart.classes.Item.ncLx2P8BOUtrAD38"
+      }
+    ],
+    "inventory": {
+      "take": [
+        "Compendium.daggerheart.classes.Item.hMST9iizQP1yz0MG",
+        "Compendium.daggerheart.classes.Item.uoG5iq09mxJPXfmk",
+        "Compendium.daggerheart.classes.Item.zqeXrJTd1geX73Pw"
+      ],
+      "choiceA": [
+        "Compendium.daggerheart.consumables.Item.tPfKtKRRjv8qdSqy",
+        "Compendium.daggerheart.consumables.Item.b6vGSPFWOlzZZDLO"
+      ],
+      "choiceB": [
+        "Compendium.daggerheart.classes.Item.eslejbiZRH6ODh9U",
+        "Compendium.daggerheart.classes.Item.8k76EgktQXFWHf8r"
+      ]
+    },
+    "characterGuide": {
+      "suggestedTraits": {
+        "agility": 2,
+        "strength": 0,
+        "finesse": 1,
+        "instinct": 1,
+        "presence": -1,
+        "knowledge": 0
+      },
+      "suggestedPrimaryWeapon": "Compendium.daggerheart.weapons.Item.p9tdjQr2AZP19RYm",
+      "suggestedSecondaryWeapon": null,
+      "suggestedArmor": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
+    },
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "backgroundQuestions": [
+      "A terrible creature hurt your community, and you've vowed to hunt them down. What are they, and what unique trail or sign do they leave behind?",
+      "Your first kill almost killed you, too. What was it, and what part of you was never the same after that event?",
+      "You've traveled many dangerous lands, but what is the one place you refuse to go?"
+    ],
+    "connections": [
+      "What friendly competition do we have?",
+      "Why do you act differently when we're alone than when others are around?",
+      "What threat have you asked me to watch for, and why are you worried about it?"
+    ],
+    "gmNotes": "",
+    "levelupOptionTiers": {
+      "2": {},
+      "3": {},
+      "4": {}
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 712500,
+  "flags": {},
+  "_key": "!items!BTyfve69LKqoOi9S"
+}

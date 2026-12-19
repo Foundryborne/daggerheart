@@ -1,0 +1,26 @@
+{
+  "folder": "D1rRX2AQ9wzVOsKy",
+  "name": "Companion",
+  "type": "feature",
+  "_id": "MBFXxIEwc0Dl4kJg",
+  "img": "icons/creatures/mammals/deer-antlers-blue.webp",
+  "system": {
+    "description": "<p>You have an animal companion of your choice (at the GM's discretion). They stay by your side unless you tell them otherwise. Take the Ranger Companion sheet. When you level up your character, choose a level-up option for your companion from this sheet as well.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!MBFXxIEwc0Dl4kJg"
+}

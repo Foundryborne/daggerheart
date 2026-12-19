@@ -1,0 +1,61 @@
+{
+  "name": "Share the Burden",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/grace.png",
+  "type": "domainCard",
+  "folder": "VgADdqYn9nS9G1Us",
+  "system": {
+    "description": "<p>Once per rest, take on the Stress from a willing creature within Melee range. The target describes what intimate knowledge or emotions telepathically leak from their mind in this moment between you. Transfer any number of their marked Stress to you, then gain a Hope for each Stress transferred.</p>",
+    "domain": "grace",
+    "recallCost": 0,
+    "level": 6,
+    "type": "spell",
+    "actions": {
+      "MjSx44ovuKBGVKGs": {
+        "type": "effect",
+        "_id": "MjSx44ovuKBGVKGs",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Take Stress",
+        "img": "systems/daggerheart/assets/icons/domains/domain-card/grace.png",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "8nRle10pw1HO8QVu",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!8nRle10pw1HO8QVu"
+}

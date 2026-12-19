@@ -1,0 +1,65 @@
+{
+  "folder": "Ih9KaoVY4bhZPjsn",
+  "name": "Heart of a Poet",
+  "type": "feature",
+  "img": "icons/magic/life/heart-hand-gold-green.webp",
+  "system": {
+    "description": "<p>After you make an action roll to impress, persuade, or offend someone, you can spend a Hope to add a d4 to the roll.</p>",
+    "resource": null,
+    "actions": {
+      "pHSfMDmfVQSgqk39": {
+        "type": "effect",
+        "_id": "pHSfMDmfVQSgqk39",
+        "systemPath": "actions",
+        "description": "<p>After you make an action roll to impress, persuade, or offend someone, you can spend a Hope to add a [[/r d4]] to the roll.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Spend Hope",
+        "img": "icons/commodities/currency/coin-embossed-ruby-gold.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "flags": {},
+  "_id": "Ce0sn0kqAw3PFe0k",
+  "sort": 200000,
+  "_key": "!items!Ce0sn0kqAw3PFe0k"
+}

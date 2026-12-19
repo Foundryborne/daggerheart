@@ -1,0 +1,149 @@
+{
+  "name": "Mythic Aerial Hunter",
+  "type": "beastform",
+  "img": "icons/creatures/reptiles/dragon-winged-blue.webp",
+  "system": {
+    "beastformType": "normal",
+    "tier": 4,
+    "tokenImg": "icons/creatures/reptiles/dragon-winged-blue.webp",
+    "tokenRingImg": "icons/creatures/reptiles/dragon-winged-blue.webp",
+    "tokenSize": {
+      "height": null,
+      "width": null,
+      "size": "gargantuan",
+      "scale": 1,
+      "depth": null
+    },
+    "mainTrait": "finesse",
+    "advantageOn": {
+      "wqIBmWSIbwwJdB07": {
+        "value": "Attack"
+      },
+      "wUjIM4ohI1309Qmy": {
+        "value": "Deceive"
+      },
+      "7YTz0VSytRCmpn3Y": {
+        "value": "Locate"
+      },
+      "YyyzVE5FOevDKvAP": {
+        "value": "Navigate"
+      }
+    },
+    "features": [
+      "Compendium.daggerheart.beastforms.Item.TME5cvuTk0TW3yiJ",
+      "Compendium.daggerheart.beastforms.Item.QQtQ77tos8ijTHag"
+    ],
+    "evolved": {
+      "mainTraitBonus": 0,
+      "damageBonus": 0,
+      "evasionBonus": 0,
+      "increaseDamageDice": 0
+    },
+    "hybrid": {
+      "beastformOptions": 2,
+      "advantages": 2,
+      "features": 2
+    },
+    "examples": "Dragon, Pterodactyl, Roc, Wyvern, etc.",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    }
+  },
+  "effects": [
+    {
+      "type": "beastform",
+      "name": "Beastform Transformation",
+      "img": "icons/creatures/abilities/paw-print-pair-purple.webp",
+      "_id": "hnKnaOaswWJdaYmf",
+      "system": {
+        "characterTokenData": {
+          "tokenImg": null,
+          "tokenRingImg": "icons/svg/mystery-man.svg",
+          "tokenSize": {
+            "height": 1,
+            "width": 1,
+            "scale": 1
+          },
+          "usesDynamicToken": false
+        },
+        "advantageOn": {},
+        "featureIds": [],
+        "effectIds": [],
+        "changes": [
+          {
+            "key": "system.traits.finesse.value",
+            "type": "add",
+            "value": 3,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.evasion",
+            "type": "add",
+            "value": 4,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "type": "standardAttack",
+            "phase": "initial",
+            "value": {
+              "name": "DAGGERHEART.ITEMS.Beastform.attackName",
+              "damageTypes": [
+                "physical"
+              ],
+              "attackRange": "melee",
+              "trait": "finesse",
+              "damageFormula": "@profd10 + 11",
+              "img": "icons/creatures/claws/claw-scaled-red.webp"
+            },
+            "priority": 0
+          }
+        ],
+        "duration": {
+          "type": "",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!jV6EuEacyQlHW4SN.hnKnaOaswWJdaYmf"
+    }
+  ],
+  "folder": "UQEr5SAm2Z1Aih1S",
+  "flags": {},
+  "_id": "jV6EuEacyQlHW4SN",
+  "sort": 200000,
+  "_key": "!items!jV6EuEacyQlHW4SN"
+}

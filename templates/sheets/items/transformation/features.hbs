@@ -1,0 +1,21 @@
+<section
+    class='tab {{tabs.features.cssClass}} {{tabs.features.id}}'
+    data-tab='{{tabs.features.id}}'
+    data-group='{{tabs.features.group}}'
+>
+    <fieldset class="two-columns" spellcheck="false">
+        <legend>{{localize "DAGGERHEART.GENERAL.Tabs.settings"}}</legend>
+        <span data-tooltip="{{systemFields.loreReference.hint}}">{{systemFields.loreReference.label}}</span>
+        {{formInput systemFields.loreReference value=(coalesce source.system.loreReference "")}}
+    </fieldset>
+    <fieldset class="drop-section">
+        <legend>{{localize "DAGGERHEART.GENERAL.features"}}</legend>
+        <div class="feature-list">
+            {{#each features as |feature|}}
+                {{> 'systems/daggerheart/templates/sheets/global/partials/feature-section-item.hbs' type='class' feature=feature}}
+            {{else}}
+                <div class="drag-area">{{localize "DAGGERHEART.GENERAL.missingDragDropThing" thing=(localize "TYPES.Item.feature")}}</div>
+            {{/each}}
+        </div>
+    </fieldset>
+</section>

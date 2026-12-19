@@ -1,0 +1,107 @@
+{
+  "name": "Preservation Blast",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/arcana.png",
+  "type": "domainCard",
+  "folder": "1e5Sn8OXxEQ57GSD",
+  "system": {
+    "description": "<p>Make a <strong>Spellcast Roll</strong> against all targets within Melee range. Targets you succeed against are forced back to Far range and take <strong>d8+3</strong> magic damage using your Spellcast trait.</p>",
+    "domain": "arcana",
+    "recallCost": 2,
+    "level": 4,
+    "type": "spell",
+    "actions": {
+      "QiUrqjOnvkzIymzC": {
+        "type": "attack",
+        "_id": "QiUrqjOnvkzIymzC",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": {
+            "resultBased": false,
+            "value": {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "multiplier": "cast",
+              "dice": "d8",
+              "bonus": 3,
+              "flatMultiplier": 1
+            },
+            "applyTo": "hitPoints",
+            "type": [
+              "magical"
+            ],
+            "base": false,
+            "valueAlt": null,
+            "includeBase": false,
+            "direct": false,
+            "fullRestore": false,
+            "itemId": null
+          },
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Cast",
+        "img": "icons/magic/air/air-pressure-shield-blue.webp",
+        "range": "melee",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "1p1cOmbnRd5CoKBp",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!1p1cOmbnRd5CoKBp"
+}

@@ -1,0 +1,71 @@
+{
+  "folder": "dSAccOl5ccgXPyje",
+  "name": "Nimble",
+  "type": "feature",
+  "_id": "3lNqft3LmOlEIEkw",
+  "img": "icons/skills/movement/arrows-up-trio-red.webp",
+  "system": {
+    "description": "<p>Gain a permanent +1 bonus to your Evasion at character creation.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Nimble",
+      "type": "base",
+      "_id": "zaxVYqKzUYDJ3SDq",
+      "img": "icons/skills/movement/arrows-up-trio-red.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "system.evasion",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Gain a permanent +1 bonus to your Evasion at character creation.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!3lNqft3LmOlEIEkw.zaxVYqKzUYDJ3SDq"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!3lNqft3LmOlEIEkw"
+}

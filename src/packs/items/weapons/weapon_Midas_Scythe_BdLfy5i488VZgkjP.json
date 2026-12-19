@@ -1,0 +1,223 @@
+{
+  "folder": "UNDVQEo6UtTuueNQ",
+  "name": "Midas Scythe",
+  "type": "weapon",
+  "_id": "BdLfy5i488VZgkjP",
+  "img": "icons/weapons/sickles/scythe-bone-green-fire.webp",
+  "system": {
+    "description": "",
+    "actions": {
+      "A6lC0N6hQhqFTqCx": {
+        "type": "effect",
+        "chatDisplay": true,
+        "name": "Greedy",
+        "description": "Spend a handful of gold to gain a +1 bonus to your Proficiency on a damage roll.",
+        "img": "icons/commodities/currency/coins-crown-stack-gold.webp",
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "effects": [
+          {
+            "_id": "zkfYb3BZcBjQJ9Bw",
+            "onSave": false
+          }
+        ],
+        "_id": "A6lC0N6hQhqFTqCx",
+        "systemPath": "actions",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": null,
+          "recovery": null,
+          "consumeOnSuccess": false
+        }
+      }
+    },
+    "tier": 4,
+    "equipped": false,
+    "secondary": false,
+    "burden": "twoHanded",
+    "attack": {
+      "name": "Attack",
+      "img": "icons/skills/melee/blood-slash-foam-red.webp",
+      "_id": "B2LewQYZb9Jhl4A6",
+      "baseAction": true,
+      "systemPath": "attack",
+      "type": "attack",
+      "range": "melee",
+      "target": {
+        "type": "any",
+        "amount": 1
+      },
+      "roll": {
+        "trait": "knowledge",
+        "type": "attack",
+        "difficulty": null,
+        "bonus": null,
+        "advState": "neutral",
+        "diceRolling": {
+          "multiplier": "prof",
+          "flatMultiplier": 1,
+          "dice": "d6",
+          "compare": null,
+          "treshold": null
+        },
+        "useDefault": false
+      },
+      "damage": {
+        "main": {
+          "value": {
+            "dice": "d10",
+            "bonus": 9,
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            }
+          },
+          "type": [
+            "magical"
+          ],
+          "applyTo": "hitPoints",
+          "resultBased": false,
+          "valueAlt": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "bonus": null,
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            }
+          },
+          "base": false,
+          "includeBase": false,
+          "direct": false,
+          "fullRestore": false,
+          "itemId": null
+        },
+        "resources": {}
+      },
+      "description": "",
+      "chatDisplay": false,
+      "actionType": "action",
+      "cost": [],
+      "uses": {
+        "value": null,
+        "max": null,
+        "recovery": null,
+        "consumeOnSuccess": false
+      },
+      "effects": [],
+      "save": {
+        "trait": null,
+        "difficulty": null,
+        "damageMod": "none"
+      },
+      "originItem": {
+        "type": "itemCollection"
+      },
+      "triggers": [],
+      "areas": []
+    },
+    "rules": {
+      "attack": {
+        "roll": {
+          "trait": null
+        }
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "greedy": {
+        "value": "greedy",
+        "effectIds": [
+          "zkfYb3BZcBjQJ9Bw"
+        ],
+        "actionIds": [
+          "A6lC0N6hQhqFTqCx"
+        ],
+        "config": {}
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "Greed",
+      "description": "<p>Spend a handful of gold to gain a +1 bonus to your Proficiency on a damage roll.</p>",
+      "img": "icons/commodities/currency/coins-crown-stack-gold.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "system.proficiency",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "conditionals": [
+          {
+            "type": "weaponRestriction",
+            "weaponType": "sameWeapon"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "transfer": false,
+      "_id": "zkfYb3BZcBjQJ9Bw",
+      "type": "base",
+      "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!items.effects!BdLfy5i488VZgkjP.zkfYb3BZcBjQJ9Bw"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!BdLfy5i488VZgkjP"
+}

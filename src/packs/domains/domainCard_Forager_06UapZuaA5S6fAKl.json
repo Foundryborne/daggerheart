@@ -1,0 +1,320 @@
+{
+  "name": "Forager",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+  "type": "domainCard",
+  "folder": "u5Lq2kfC8LlDAGDC",
+  "system": {
+    "description": "<p>As an additional downtime move you can choose, roll a d6 to see what you forage. Work with the GM to describe it and add it to your inventory as a consumable. Your party can carry up to five foraged consumables at a time.</p><ol><li><p>A unique food (Clear 2 Stress)</p></li><li><p>A beautiful relic (Gain 2 Hope)</p></li><li><p>An arcane rune (+2 to a Spellcast Roll)</p></li><li>A healing vial (Clear 2 Hit Points)</li><li>A luck charm (Reroll any die)</li><li>Choose one of the options above.</li></ol>",
+    "domain": "sage",
+    "recallCost": 1,
+    "level": 6,
+    "type": "ability",
+    "actions": {
+      "bOjFayylsEZmRhmX": {
+        "type": "healing",
+        "_id": "bOjFayylsEZmRhmX",
+        "systemPath": "actions",
+        "description": "<ol><li><p>A unique food (Clear 2 Stress)</p></li></ol>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {
+            "stress": {
+              "value": {
+                "custom": {
+                  "enabled": true,
+                  "formula": "2"
+                },
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null
+              },
+              "applyTo": "stress",
+              "base": false,
+              "resultBased": false,
+              "valueAlt": null,
+              "fullRestore": false,
+              "itemId": null
+            }
+          }
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "name": "1. Unique Food (Stress)",
+        "img": "icons/consumables/fruit/apple-ripe-red.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "gNjJLRtEvKB9SCS2": {
+        "type": "healing",
+        "_id": "gNjJLRtEvKB9SCS2",
+        "systemPath": "actions",
+        "description": "<ol start=\"2\"><li><p>A beautiful relic (Gain 2 Hope)</p></li></ol>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {
+            "hope": {
+              "value": {
+                "custom": {
+                  "enabled": true,
+                  "formula": "2"
+                },
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null
+              },
+              "applyTo": "hope",
+              "base": false,
+              "resultBased": false,
+              "valueAlt": null,
+              "fullRestore": false,
+              "itemId": null
+            }
+          }
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "name": "2. Beautiful Relic (Hope)",
+        "img": "icons/commodities/gems/gem-faceted-octagon-yellow.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "mZGaBlk8JBcXVCrw": {
+        "type": "effect",
+        "_id": "mZGaBlk8JBcXVCrw",
+        "systemPath": "actions",
+        "description": "<ol start=\"3\"><li><p>An arcane rune (+2 to a Spellcast Roll)</p></li></ol>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "cTf5gEem5Gt4fLS4",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "3. Arcane Rune (Spellcast Roll)",
+        "img": "icons/magic/symbols/runes-carved-stone-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "8RE4q25nr2SJii0W": {
+        "type": "healing",
+        "_id": "8RE4q25nr2SJii0W",
+        "systemPath": "actions",
+        "description": "<ol start=\"4\"><li><p>A healing vial (Clear 2 Hit Points)</p></li></ol>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {
+            "hitPoints": {
+              "value": {
+                "custom": {
+                  "enabled": true,
+                  "formula": "2"
+                },
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null
+              },
+              "applyTo": "hitPoints",
+              "base": false,
+              "resultBased": false,
+              "valueAlt": null,
+              "fullRestore": false,
+              "itemId": null
+            }
+          }
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "name": "4. Healing Vial (HP)",
+        "img": "icons/consumables/potions/bottle-bulb-corked-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "06UapZuaA5S6fAKl",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Arcane Rune",
+      "img": "icons/magic/symbols/runes-carved-stone-green.webp",
+      "transfer": false,
+      "_id": "cTf5gEem5Gt4fLS4",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.roll.bonus",
+            "type": "add",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "spellcast"
+            ],
+            "traits": []
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>+2 to a Spellcast Roll</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!06UapZuaA5S6fAKl.cTf5gEem5Gt4fLS4"
+    }
+  ],
+  "_key": "!items!06UapZuaA5S6fAKl"
+}

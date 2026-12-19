@@ -1,0 +1,26 @@
+{
+  "folder": "SwEjiVLbnXT2x9Lz",
+  "name": "Prestidigitation",
+  "type": "feature",
+  "_id": "SG2uw8h5YuwDviCn",
+  "img": "icons/weapons/staves/broom-yellow-purple.webp",
+  "system": {
+    "description": "<p>You can perform harmless, subtle magical effects at will. For example, you can change an object's color, create a smell, light a candle, cause a tiny object to f loat, illuminate a room, or repair a small object.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!SG2uw8h5YuwDviCn"
+}

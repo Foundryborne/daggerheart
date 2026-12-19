@@ -1,0 +1,61 @@
+{
+  "name": "Scramble",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+  "type": "domainCard",
+  "folder": "wWL9mV6i2EGX5xHS",
+  "system": {
+    "description": "<p>Once per rest, when a creature within Melee range would deal damage to you, you can avoid the attack and safely move out of Melee range of the enemy.</p>",
+    "domain": "blade",
+    "recallCost": 1,
+    "level": 3,
+    "type": "ability",
+    "actions": {
+      "lcEmS1XXO5wH54cQ": {
+        "type": "effect",
+        "_id": "lcEmS1XXO5wH54cQ",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Avoid",
+        "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+        "range": "melee",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "5bBU9jWHOuOY12lR",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!5bBU9jWHOuOY12lR"
+}

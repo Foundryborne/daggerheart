@@ -1,0 +1,65 @@
+{
+  "name": "Agile",
+  "type": "feature",
+  "img": "icons/skills/movement/arrow-upward-yellow.webp",
+  "system": {
+    "description": "<p>Your movement is silent, and you can <strong>spend a Hope</strong> to move up to Far range without rolling.</p>",
+    "resource": null,
+    "actions": {
+      "4yQ56hSL5LBkzrV6": {
+        "type": "effect",
+        "_id": "4yQ56hSL5LBkzrV6",
+        "systemPath": "actions",
+        "description": "<p><strong>Spend a Hope</strong> to move up to Far range without rolling.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Spend Hope",
+        "img": "icons/skills/movement/arrow-upward-yellow.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "xLS5YT1B6yeCiNTg",
+  "sort": 2700000,
+  "_key": "!items!xLS5YT1B6yeCiNTg"
+}

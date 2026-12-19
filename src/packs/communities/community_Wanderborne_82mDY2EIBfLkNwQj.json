@@ -1,0 +1,25 @@
+{
+  "name": "Wanderborne",
+  "img": "icons/environment/settlement/wagon.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of a wanderborne community means you've lived as a nomad, forgoing a permanent home and experiencing a wide variety of cultures.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.2RSrQouA2zEJ5Xee"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "wanderborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "82mDY2EIBfLkNwQj",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!82mDY2EIBfLkNwQj"
+}

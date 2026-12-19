@@ -1,0 +1,62 @@
+<header class='adversary-header-sheet'>
+    <line-div></line-div>
+    <div class="name-row">
+        <h1
+            class="input actor-name"
+            contenteditable="plaintext-only"
+            data-property="name"
+            placeholder="{{localize "DAGGERHEART.GENERAL.actorName"}}"
+            autocomplete="off"
+            spellcheck="false"
+        >{{source.name}}</h1>
+    </div>
+    <div class="tags">
+        <div class="tag">
+            <span>
+                {{localize (concat 'DAGGERHEART.GENERAL.Tiers.' source.system.tier)}}
+            </span>
+        </div>
+        <div class="tag">
+            <span>{{adversaryType}}</span>
+        </div>
+        {{#each adversarySubTypes}}
+            <div class="tag {{cssClass}}">
+                <span>{{label}}</span>
+            </div>
+        {{/each}}
+        {{#if (eq source.system.type 'horde')}}
+            <div class="tag">
+                <span>{{source.system.typeData.hordeHP}}</span>
+                <span>/{{localize "DAGGERHEART.GENERAL.HitPoints.short"}}</span>
+            </div>
+        {{/if}}
+        <div class="tag" data-tooltip="DAGGERHEART.UI.Tooltip.tokenSize">
+            <i class="fa-solid fa-circle-user"></i>
+            {{#unless (eq source.system.size 'custom')}}
+                <span>{{localize (concat "DAGGERHEART.CONFIG.TokenSize." source.system.size)}}</span>
+            {{else}}
+                <span>{{source.prototypeToken.width}}x{{source.prototypeToken.height}}</span>
+            {{/unless}}
+        </div>
+    </div>
+    <line-div></line-div>
+    <div class="adversary-info">
+        <span class="description">
+            <i>{{{description}}}</i>
+            {{#if colossusAdjacentParts}}
+                <span><strong>{{localize "DAGGERHEART.ACTORS.Adversary.colossus.adjacentSegments"}}</strong>: {{colossusAdjacentParts}}</span>
+            {{/if}}
+        </span>
+        {{#if source.system.motivesAndTactics}}
+            <span class="motives-and-tatics">
+                <b>{{localize 'DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label'}}: </b>{{{source.system.motivesAndTactics}}}
+            </span>
+        {{/if}}
+    </div>
+
+    {{#> 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs'}}
+        <button type="button" data-action="openSettings" data-tooltip-text="{{localize "DAGGERHEART.UI.Tooltip.openSheetSettings"}}">
+            <i class="fa-solid fa-wrench"></i>
+        </button>
+    {{/ 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs'}}
+</header>

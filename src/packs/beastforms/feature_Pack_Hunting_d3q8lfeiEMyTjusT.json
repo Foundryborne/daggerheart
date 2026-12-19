@@ -1,0 +1,26 @@
+{
+  "name": "Pack Hunting",
+  "type": "feature",
+  "img": "icons/creatures/abilities/wolf-howl-moon-purple.webp",
+  "system": {
+    "description": "<p>When you succeed on an attack against the same target as an ally who acts immediately before you, add a <strong>d8</strong> to your damage roll.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "d3q8lfeiEMyTjusT",
+  "sort": 1800000,
+  "_key": "!items!d3q8lfeiEMyTjusT"
+}

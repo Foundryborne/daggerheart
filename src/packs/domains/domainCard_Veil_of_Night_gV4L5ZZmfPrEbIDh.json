@@ -1,0 +1,146 @@
+{
+  "name": "Veil of Night",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/midnight.png",
+  "type": "domainCard",
+  "folder": "hoDIPBzwYPxiSXGU",
+  "system": {
+    "description": "<p>Make a <strong>Spellcast Roll</strong><strong> (13)</strong>. On a success, you can create a temporary curtain of darkness between two points within Far range. Only you can see through this darkness. You're considered <em>Hidden</em> to adversaries on the other side of the veil, and you have advantage on attacks you make through the darkness. The veil remains until you cast another spell.</p>",
+    "domain": "midnight",
+    "recallCost": 1,
+    "level": 3,
+    "type": "spell",
+    "actions": {
+      "br6UQ0toK4ZYpP2s": {
+        "type": "attack",
+        "_id": "br6UQ0toK4ZYpP2s",
+        "systemPath": "actions",
+        "description": "<p>Make a <strong>Spellcast Roll</strong> (13). On a success, you can create a temporary curtain of darkness between two points within Far range. Only you can see through this darkness. You're considered <em>Hidden</em> to adversaries on the other side of the veil, and you have advantage on attacks you make through the darkness. The veil remains until you cast another spell.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "effects": [
+          {
+            "_id": "eSfBBZ7IP8qirLu7",
+            "onSave": false
+          }
+        ],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": 13,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Cast",
+        "img": "icons/magic/unholy/barrier-shield-glowing-pink.webp",
+        "range": "self",
+        "areas": [
+          {
+            "name": "Veil of Night",
+            "type": "placed",
+            "shape": "line",
+            "size": "far",
+            "effects": [],
+            "hasHole": false
+          }
+        ],
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "gV4L5ZZmfPrEbIDh",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Veiled",
+      "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+      "transfer": false,
+      "_id": "eSfBBZ7IP8qirLu7",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.advantageSources",
+            "value": "Attack rolls you make through the darkness",
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "hidden"
+      ],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!gV4L5ZZmfPrEbIDh.eSfBBZ7IP8qirLu7"
+    }
+  ],
+  "_key": "!items!gV4L5ZZmfPrEbIDh"
+}

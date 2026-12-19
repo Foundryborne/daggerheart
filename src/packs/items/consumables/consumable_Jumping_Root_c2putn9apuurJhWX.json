@@ -1,0 +1,63 @@
+{
+  "name": "Jumping Root",
+  "type": "consumable",
+  "_id": "c2putn9apuurJhWX",
+  "img": "icons/consumables/plants/dried-bundle-wrapped-stems-sticks-brown.webp",
+  "system": {
+    "description": "<p>Eat this root to leap up to Far range once without needing to roll.</p>",
+    "quantity": 1,
+    "actions": {
+      "TT4jzve7o2ykPcQO": {
+        "type": "effect",
+        "_id": "TT4jzve7o2ykPcQO",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "c2putn9apuurJhWX",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Eat",
+        "img": "icons/consumables/plants/dried-bundle-wrapped-stems-sticks-brown.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6900000,
+  "flags": {},
+  "_key": "!items!c2putn9apuurJhWX"
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Disintegration Wave",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/codex.png",
+  "type": "domainCard",
+  "folder": "KwZYrsSUYnHiNtPl",
+  "system": {
+    "description": "<p>Make a <strong>Spellcast Roll (18)</strong>. Once per long rest on a success, the GM tells you which adversaries within Far range have a Difficulty of 18 or lower. <strong>Mark a Stress</strong> for each one you wish to hit with this spell. They are killed and can't come back to life by any means.</p>",
+    "domain": "codex",
+    "recallCost": 4,
+    "level": 9,
+    "type": "spell",
+    "actions": {
+      "38A4Q7WVvGCFlRpc": {
+        "type": "attack",
+        "_id": "38A4Q7WVvGCFlRpc",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "longRest",
+          "consumeOnSuccess": true
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": 18,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Spellcast Roll",
+        "img": "icons/magic/light/beam-rays-teal-large.webp",
+        "range": "far",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "resource": null,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "kja5qvh4rdeDBB96",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!kja5qvh4rdeDBB96"
+}

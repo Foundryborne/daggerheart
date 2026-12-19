@@ -1,0 +1,32 @@
+{
+  "name": "Clank",
+  "img": "icons/creatures/magical/construct-golem-stone-blue.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Clanks are sentient mechanical beings built from a variety of materials, including metal, wood, and stone.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.g6I4tRUQNgL4vZ6H"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.2xlqKOkDxWHbuj4t"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "clank",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "ed8BoLR4SHOpeV00",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!ed8BoLR4SHOpeV00"
+}

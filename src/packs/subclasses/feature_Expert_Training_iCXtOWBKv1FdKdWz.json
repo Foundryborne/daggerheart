@@ -1,0 +1,71 @@
+{
+  "folder": "bv1Sw5FYWaS572v3",
+  "name": "Expert Training",
+  "type": "feature",
+  "_id": "iCXtOWBKv1FdKdWz",
+  "img": "icons/creatures/mammals/dog-husky-white-blue.webp",
+  "system": {
+    "description": "<p>Choose an additional level-up option for your companion.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Expert Training",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.companionData.levelupChoices",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "_id": "rknTONvaUDZ2Yz1W",
+      "img": "icons/creatures/mammals/dog-husky-white-blue.webp",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Choose an additional level-up option for your companion.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!iCXtOWBKv1FdKdWz.rknTONvaUDZ2Yz1W"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!iCXtOWBKv1FdKdWz"
+}

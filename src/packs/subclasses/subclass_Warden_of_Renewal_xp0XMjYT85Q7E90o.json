@@ -1,0 +1,47 @@
+{
+  "name": "Warden of Renewal",
+  "type": "subclass",
+  "_id": "xp0XMjYT85Q7E90o",
+  "img": "icons/magic/nature/leaf-juggle-humanoid-green.webp",
+  "system": {
+    "description": "<p>Play the Warden of Renewal if you want to use powerful magic to heal your party.</p>",
+    "spellcastingTrait": "instinct",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.etaQ01yGJhBLDUqZ"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.KRyrbSLVGreIOTZe"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.oLO3VjGkMcK1uvB9"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.2F1bUFY80oce97C9"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.Jdktv5p1K2PfgxrT"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.ZNwUTCyGCEcidZFv",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": "AZWrSJzGXltzQhAJ",
+  "sort": 200000,
+  "flags": {},
+  "_key": "!items!xp0XMjYT85Q7E90o"
+}

@@ -1,0 +1,83 @@
+{
+  "name": "Fortified Armor",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+  "type": "domainCard",
+  "folder": "yalAnCU3SndrYImF",
+  "system": {
+    "description": "<p>While you are wearing armor, gain a +2 bonus to your damage thresholds.</p>",
+    "domain": "blade",
+    "recallCost": 0,
+    "level": 4,
+    "type": "ability",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "actions": {},
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "oVa49lI107eZILZr",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Fortified Armor",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damageThresholds.major",
+            "type": "add",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.damageThresholds.severe",
+            "type": "add",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "_id": "jx8KWAdyoPV2hV0s",
+      "img": "icons/equipment/chest/breastplate-helmet-metal.webp",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!oVa49lI107eZILZr.jx8KWAdyoPV2hV0s"
+    }
+  ],
+  "_key": "!items!oVa49lI107eZILZr"
+}

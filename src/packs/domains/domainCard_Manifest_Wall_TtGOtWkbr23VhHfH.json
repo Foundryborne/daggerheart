@@ -1,0 +1,103 @@
+{
+  "name": "Manifest Wall",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/codex.png",
+  "type": "domainCard",
+  "folder": "pDtffkb0SMv1O8pL",
+  "system": {
+    "description": "<p>Make a <strong>Spellcast Roll (15)</strong>. Once per rest on a success, <strong>spend a Hope</strong> to create a temporary magical wall between two points within Far range. It can be up to 50 feet high and form at any angle. Creatures or objects in its path are shunted to a side of your choice. The wall stays up until your next rest or you cast Manifest Wall again.</p>",
+    "domain": "codex",
+    "recallCost": 2,
+    "level": 5,
+    "type": "spell",
+    "actions": {
+      "nFzMCrW7wuXCCmJW": {
+        "type": "attack",
+        "_id": "nFzMCrW7wuXCCmJW",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "consumeOnSuccess": true,
+            "scalable": false,
+            "key": "hope",
+            "value": 1,
+            "step": null,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": true
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": 15,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Spend Hope",
+        "img": "icons/magic/symbols/ring-circle-smoke-blue.webp",
+        "range": "",
+        "areas": [
+          {
+            "name": "Manifest Wall",
+            "type": "placed",
+            "shape": "line",
+            "size": "far",
+            "effects": [],
+            "hasHole": false
+          }
+        ],
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "TtGOtWkbr23VhHfH",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!TtGOtWkbr23VhHfH"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Elf",
+  "img": "icons/weapons/ammunition/arrows-fletching.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Elves are typically tall humanoids with pointed ears and acutely attuned senses.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.0NSPSuB8KSEYTJIP"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.TfolXWFG2W2hx6sK"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "elf",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "q2l6g3Ssa04K84GO",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!q2l6g3Ssa04K84GO"
+}

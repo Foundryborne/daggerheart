@@ -1,0 +1,32 @@
+{
+  "name": "Drakona",
+  "img": "icons/creatures/reptiles/dragon-horned-blue.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Drakona resemble wingless dragons in humanoid form and possess a powerful elemental breath.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.u8ZhV962rNmUlzkp"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.sRaE3CgkgjBF1UpV"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "drakona",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "VLeOEqkLS0RbF0tB",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!VLeOEqkLS0RbF0tB"
+}

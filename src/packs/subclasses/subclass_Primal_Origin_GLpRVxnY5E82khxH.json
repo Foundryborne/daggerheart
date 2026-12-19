@@ -1,0 +1,39 @@
+{
+  "folder": "F0mW5ofdyyfE2hHo",
+  "name": "Primal Origin",
+  "type": "subclass",
+  "_id": "GLpRVxnY5E82khxH",
+  "img": "icons/magic/fire/flame-burning-hand-purple.webp",
+  "system": {
+    "description": "<p>Play the Primal Origin if you want to extend the versatility of your spells in powerful ways.</p>",
+    "spellcastingTrait": "instinct",
+    "features": [
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.yA4MKQ1tbKFiJoDB"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.4pVBN8cuKePI423V"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.UNg4eyNfEQrMdD7G"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.DchOzHcWIJE9FKcR",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!GLpRVxnY5E82khxH"
+}

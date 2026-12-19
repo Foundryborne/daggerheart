@@ -1,0 +1,26 @@
+{
+  "folder": "fJQhss1obELmJ7cK",
+  "name": "Regenerative Reach",
+  "type": "feature",
+  "_id": "oLO3VjGkMcK1uvB9",
+  "img": "icons/magic/nature/root-vines-entwined-leaves.webp",
+  "system": {
+    "description": "<p>You can target creatures within Very Close range with your \"Regeneration\" feature.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 200000,
+  "flags": {},
+  "_key": "!items!oLO3VjGkMcK1uvB9"
+}

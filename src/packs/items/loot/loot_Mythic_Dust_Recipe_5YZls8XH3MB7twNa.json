@@ -1,0 +1,23 @@
+{
+  "name": "Mythic Dust Recipe",
+  "type": "loot",
+  "_id": "5YZls8XH3MB7twNa",
+  "img": "icons/sundries/scrolls/scroll-bound-green.webp",
+  "system": {
+    "description": "<p>As a downtime move, you can use a handful of fine gold dust to craft Mythic Dust.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!5YZls8XH3MB7twNa"
+}

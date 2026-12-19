@@ -1,0 +1,112 @@
+{
+  "name": "Breaking Blow",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/bone.png",
+  "type": "domainCard",
+  "folder": "n7pgTBYSItMzCX0s",
+  "system": {
+    "description": "<p>When you make a successful attack, you can <strong>mark a Stress</strong> to make the next successful attack against that same target deal an extra <strong>2d12</strong> damage.</p>",
+    "domain": "bone",
+    "recallCost": 3,
+    "level": 8,
+    "type": "ability",
+    "actions": {
+      "aL83OMkU7hSQRlOA": {
+        "type": "effect",
+        "_id": "aL83OMkU7hSQRlOA",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "ETIeXRAib3DFBHpX",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": 1
+        },
+        "name": "Mark Stress",
+        "img": "icons/skills/wounds/bone-broken-knee-beam.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "8UANBgSdhMZ0sqfO",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Breaking Blow",
+      "img": "icons/skills/wounds/bone-broken-knee-beam.webp",
+      "transfer": false,
+      "_id": "ETIeXRAib3DFBHpX",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>The next successful attack against this target deals an extra <strong>2d12</strong> damage.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!8UANBgSdhMZ0sqfO.ETIeXRAib3DFBHpX"
+    }
+  ],
+  "_key": "!items!8UANBgSdhMZ0sqfO"
+}

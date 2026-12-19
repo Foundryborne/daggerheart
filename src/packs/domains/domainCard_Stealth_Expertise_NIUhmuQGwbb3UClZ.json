@@ -1,0 +1,70 @@
+{
+  "name": "Stealth Expertise",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/midnight.png",
+  "type": "domainCard",
+  "folder": "WTdOLLkQyPdg0KWU",
+  "system": {
+    "description": "<p>When you roll with Fear while attempting to move unnoticed through a dangerous area, you can <strong>mark a Stress</strong> to roll with Hope instead.</p><p>If an ally within Close range is also attempting to move unnoticed and rolls with Fear, you can <strong>mark a Stress</strong> to change their result to a roll with Hope.</p>",
+    "domain": "midnight",
+    "recallCost": 0,
+    "level": 4,
+    "type": "ability",
+    "actions": {
+      "Auocpi3okFJyXRS5": {
+        "type": "effect",
+        "_id": "Auocpi3okFJyXRS5",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Change Fear to Hope",
+        "img": "icons/commodities/gems/gem-faceted-octagon-yellow.webp",
+        "range": "close",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "NIUhmuQGwbb3UClZ",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!NIUhmuQGwbb3UClZ"
+}

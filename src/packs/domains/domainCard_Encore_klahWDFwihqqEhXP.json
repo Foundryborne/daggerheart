@@ -1,0 +1,85 @@
+{
+  "name": "Encore",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/grace.png",
+  "type": "domainCard",
+  "folder": "wdhWWqWlPiBxtsvr",
+  "system": {
+    "description": "<p>When an ally within Close range deals damage to an adversary, you can make a <strong>Spellcast Roll</strong> against that same target. On a success, you deal the same damage to the target that your ally dealt. If your Spellcast Roll succeeds with Fear, place this card in your vault.</p>",
+    "domain": "grace",
+    "recallCost": 1,
+    "level": 10,
+    "type": "spell",
+    "actions": {
+      "raz0BnldcCkMrKfn": {
+        "type": "attack",
+        "_id": "raz0BnldcCkMrKfn",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Repeat Attack",
+        "img": "icons/magic/light/explosion-impact-purple.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "klahWDFwihqqEhXP",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!klahWDFwihqqEhXP"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Fragile",
+  "type": "feature",
+  "img": "icons/magic/life/heart-pink.webp",
+  "system": {
+    "description": "<p>When you take Major or greater damage, you drop out of Beastform.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "QFg1hNCEoKVDd9Zo",
+  "sort": 2500000,
+  "_key": "!items!QFg1hNCEoKVDd9Zo"
+}

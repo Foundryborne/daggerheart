@@ -1,0 +1,113 @@
+{
+  "name": "Morphing Clay",
+  "type": "consumable",
+  "_id": "f1NHVSIHJJCIOaBl",
+  "img": "icons/commodities/stone/ore-chunk-brown.webp",
+  "system": {
+    "description": "<p>You can spend a Hope to use this clay, altering your face enough to make you unrecognizable until your next rest.</p>",
+    "quantity": 1,
+    "actions": {
+      "S4wEG1RzfLNtvcg7": {
+        "type": "effect",
+        "_id": "S4wEG1RzfLNtvcg7",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "f1NHVSIHJJCIOaBl",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "rMno0zO5Cbwlu4zn",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/commodities/stone/ore-chunk-brown.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Morphing Clay",
+      "img": "icons/commodities/stone/ore-chunk-brown.webp",
+      "transfer": false,
+      "_id": "rMno0zO5Cbwlu4zn",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "type": "shortRest",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Your face is unrecognizable until your next rest.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!f1NHVSIHJJCIOaBl.rMno0zO5Cbwlu4zn"
+    }
+  ],
+  "folder": null,
+  "sort": 8100000,
+  "flags": {},
+  "_key": "!items!f1NHVSIHJJCIOaBl"
+}

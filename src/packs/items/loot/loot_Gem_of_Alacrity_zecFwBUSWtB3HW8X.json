@@ -1,0 +1,23 @@
+{
+  "name": "Gem of Alacrity",
+  "type": "loot",
+  "_id": "zecFwBUSWtB3HW8X",
+  "img": "icons/commodities/gems/gem-rough-ball-purple.webp",
+  "system": {
+    "description": "<p>You can attach this gem to a weapon, allowing you to use your Agility when making an attack with that weapon.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!zecFwBUSWtB3HW8X"
+}

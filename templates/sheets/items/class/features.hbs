@@ -1,0 +1,55 @@
+<section
+    class='tab {{tabs.features.cssClass}} {{tabs.features.id}}'
+    data-tab='{{tabs.features.id}}'
+    data-group='{{tabs.features.group}}'
+>
+    <div class="two-columns even">
+        <fieldset class="drop-section hope-feature" data-type='hope'>
+            <legend>{{localize "DAGGERHEART.ITEMS.Class.hopeFeatures"}}</legend>
+            <div class="feature-list">
+                {{#each hopeFeatures as |feature|}}
+                    {{> 'systems/daggerheart/templates/sheets/global/partials/feature-section-item.hbs' type='hope' feature=feature}}
+                {{else}}
+                    <div class="drag-area">{{localize "DAGGERHEART.GENERAL.missingDragDropThing" thing=(localize "TYPES.Item.feature")}}</div>
+                {{/each}}
+            </div>
+        </fieldset>
+
+        <fieldset class="drop-section class-feature" data-type='class'>
+            <legend>{{localize "DAGGERHEART.ITEMS.Class.classFeatures"}}</legend>
+            <div class="feature-list">
+                {{#each classFeatures as |feature|}}
+                    {{> 'systems/daggerheart/templates/sheets/global/partials/feature-section-item.hbs' type='class' feature=feature}}
+                {{else}}
+                    <div class="drag-area">{{localize "DAGGERHEART.GENERAL.missingDragDropThing" thing=(localize "TYPES.Item.feature")}}</div>
+                {{/each}}
+            </div>
+        </fieldset>
+    </div>
+
+    {{#unless (eq document.parent.type 'character')}}
+        <fieldset>
+            <legend>{{localize "TYPES.Item.subclass"}}</legend>
+            <div class="feature-list">
+                {{#each subclasses as |subclass index|}}
+                    <li class='feature-item'>
+                        <div class='feature-line'>
+                            <img class='image' src='{{subclass.img}}' />
+                            <span>{{subclass.name}}</span>
+                            <div class='controls'>
+                                <a
+                                    class='effect-control'
+                                    data-action='editDoc'
+                                    data-item-uuid={{subclass.uuid}}
+                                    data-tooltip='{{localize "DAGGERHEART.UI.Tooltip.openItemWorld"}}'
+                                >
+                                    <i class="fa-solid fa-globe" inert></i>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                {{/each}}
+            </div>
+        </fieldset>
+    {{/unless}}
+</section>

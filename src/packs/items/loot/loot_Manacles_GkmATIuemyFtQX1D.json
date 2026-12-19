@@ -1,0 +1,23 @@
+{
+  "name": "Manacles",
+  "type": "loot",
+  "_id": "GkmATIuemyFtQX1D",
+  "img": "icons/sundries/survival/cuffs-shackles-steel.webp",
+  "system": {
+    "description": "<p>This pair of locking cuffs comes with a key.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!GkmATIuemyFtQX1D"
+}

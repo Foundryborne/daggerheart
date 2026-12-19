@@ -1,0 +1,32 @@
+{
+  "name": "Ribbet",
+  "img": "icons/creatures/amphibians/bullfrog-glass-teal.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Ribbets resemble anthropomorphic frogs with protruding eyes and webbed hands and feet.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.GVhmLouGq9GWCsN8"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.oWbdlh51ajn1Q5kL"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "ribbet",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "HwOoBKXOL9Tf5j85",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!HwOoBKXOL9Tf5j85"
+}

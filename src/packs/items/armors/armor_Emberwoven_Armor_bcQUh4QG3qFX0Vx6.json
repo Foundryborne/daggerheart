@@ -1,0 +1,44 @@
+{
+  "folder": "Hbjp64XzuyJs2hOs",
+  "name": "Emberwoven Armor",
+  "type": "armor",
+  "_id": "bcQUh4QG3qFX0Vx6",
+  "img": "icons/equipment/chest/breastplate-layered-gilded-orange.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 6
+    },
+    "description": "",
+    "actions": {},
+    "tier": 4,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 13,
+      "severe": 36
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "burning": {
+        "value": "burning",
+        "effectIds": [],
+        "actionIds": [
+          "L8mHf4A8SylyxsMH"
+        ],
+        "config": {}
+      }
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!bcQUh4QG3qFX0Vx6"
+}

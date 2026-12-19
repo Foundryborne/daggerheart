@@ -1,0 +1,32 @@
+{
+  "name": "Galapa",
+  "img": "icons/creatures/reptiles/turtle-shell-glowing-green.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Galapa resemble anthropomorphic turtles with large, domed shells into which they can retract.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.A6a87OWA3tx16g9V"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.UFR67BUOhNGLFyg9"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "galapa",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "eZNG5Iv0yfbHs5CO",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!eZNG5Iv0yfbHs5CO"
+}

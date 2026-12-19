@@ -1,0 +1,146 @@
+{
+  "name": "Pouncing Predator",
+  "type": "beastform",
+  "img": "icons/creatures/abilities/cougar-roar-rush-orange.webp",
+  "system": {
+    "beastformType": "normal",
+    "tier": 2,
+    "tokenImg": "icons/creatures/abilities/cougar-roar-rush-orange.webp",
+    "tokenRingImg": "icons/creatures/abilities/cougar-roar-rush-orange.webp",
+    "tokenSize": {
+      "height": null,
+      "width": null,
+      "size": "medium",
+      "scale": 1,
+      "depth": null
+    },
+    "mainTrait": "instinct",
+    "advantageOn": {
+      "q5bjThxdJ1JAuX2r": {
+        "value": "Attack"
+      },
+      "paOxE0DUkqKYVbss": {
+        "value": "Climb"
+      },
+      "nDnJf1tiImA6ryyy": {
+        "value": "Sneak"
+      }
+    },
+    "features": [
+      "Compendium.daggerheart.beastforms.Item.GhHsSHOa509cwCvr",
+      "Compendium.daggerheart.beastforms.Item.0ey4kM9ssj2otHvb"
+    ],
+    "evolved": {
+      "mainTraitBonus": 0,
+      "damageBonus": 0,
+      "evasionBonus": 0,
+      "increaseDamageDice": 0
+    },
+    "hybrid": {
+      "beastformOptions": 2,
+      "advantages": 2,
+      "features": 2
+    },
+    "examples": "Cheetah, Lion, Panther, etc.",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    }
+  },
+  "effects": [
+    {
+      "type": "beastform",
+      "name": "Beastform Transformation",
+      "img": "icons/creatures/abilities/paw-print-pair-purple.webp",
+      "_id": "GSmW6nJ3kyIoEK2H",
+      "system": {
+        "characterTokenData": {
+          "tokenImg": null,
+          "tokenRingImg": "icons/svg/mystery-man.svg",
+          "tokenSize": {
+            "height": 1,
+            "width": 1,
+            "scale": 1
+          },
+          "usesDynamicToken": false
+        },
+        "advantageOn": {},
+        "featureIds": [],
+        "effectIds": [],
+        "changes": [
+          {
+            "key": "system.traits.instinct.value",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.evasion",
+            "type": "add",
+            "value": 3,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "type": "standardAttack",
+            "phase": "initial",
+            "value": {
+              "name": "DAGGERHEART.ITEMS.Beastform.attackName",
+              "damageTypes": [
+                "physical"
+              ],
+              "attackRange": "melee",
+              "trait": "instinct",
+              "damageFormula": "@profd8 + 6",
+              "img": "icons/creatures/claws/claw-straight-orange.webp"
+            },
+            "priority": 0
+          }
+        ],
+        "duration": {
+          "type": "",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!33oFSZ1PwFqInHPe.GSmW6nJ3kyIoEK2H"
+    }
+  ],
+  "folder": "Rd30i5G7Pg0HtEUT",
+  "flags": {},
+  "_id": "33oFSZ1PwFqInHPe",
+  "sort": 0,
+  "_key": "!items!33oFSZ1PwFqInHPe"
+}

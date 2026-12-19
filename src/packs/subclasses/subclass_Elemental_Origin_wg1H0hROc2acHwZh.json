@@ -1,0 +1,39 @@
+{
+  "folder": "F0mW5ofdyyfE2hHo",
+  "name": "Elemental Origin",
+  "type": "subclass",
+  "_id": "wg1H0hROc2acHwZh",
+  "img": "icons/magic/water/orb-water-ice-pink.webp",
+  "system": {
+    "description": "<p>Play the Elemental Origin if you want to channel raw magic to take the shape of a particular element</p>",
+    "spellcastingTrait": "instinct",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.dPcqKN5NeDkjB1HW"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.TnuLBtHQGbqyzn82"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.th6HZwEFnVBjUtqm"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.DchOzHcWIJE9FKcR",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!wg1H0hROc2acHwZh"
+}

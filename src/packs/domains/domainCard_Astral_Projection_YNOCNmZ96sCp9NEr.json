@@ -1,0 +1,70 @@
+{
+  "name": "Astral Projection",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/grace.png",
+  "type": "domainCard",
+  "folder": "7O1tTswJMNdPgLsx",
+  "system": {
+    "description": "<p>Once per long rest, <strong>mark a Stress</strong> to create a projected copy of yourself that can appear anywhere you've been before.</p><p>You can see and hear through the projection as though it were you and affect the world as though you were there. A creature investigating the projection can tell it's of magical origin. This effect lasts until your next rest or your projection takes any damage.</p>",
+    "domain": "grace",
+    "recallCost": 0,
+    "level": 8,
+    "type": "spell",
+    "actions": {
+      "jhEOXtmSiwm4AX1R": {
+        "type": "effect",
+        "_id": "jhEOXtmSiwm4AX1R",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "longRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Project",
+        "img": "icons/magic/perception/orb-crystal-ball-scrying.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "YNOCNmZ96sCp9NEr",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!YNOCNmZ96sCp9NEr"
+}

@@ -1,0 +1,209 @@
+.application.sheet.daggerheart.dh-style.active-effect-config {
+    .custom-duration-section {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow: hidden;
+        height: 0;
+        transition: height ease-in-out 0.3s;
+
+        &.visible {
+            height: auto;
+        }
+    }
+
+    .duration-description {
+        height: 0;
+        overflow: hidden;
+        transition: height ease-in-out 0.3s;
+
+        &.visible {
+            height: 100px;
+        }
+    }
+
+    .column-delete-icon {
+        margin-top: 16px;
+    }
+
+    fieldset.standard-form,
+    fieldset .standard-form {
+        gap: 10px;
+        .form-group label {
+            font-weight: normal;
+        }
+    }
+
+    .tab.conditionals {
+        gap: var(--spacer-4);
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+
+        .conditional-container {
+            display: flex;
+            gap: 4px;
+            width: 100%;
+            padding-top: var(--spacer-12);
+
+            .conditional-inner-container {
+                display: flex;
+                gap: 4px;
+                width: 100%;
+
+                .form-group {
+                    display: block;
+                    
+                    multi-select {
+                        min-height: 34px;
+                        height: -webkit-fill-available;
+                    }
+
+                    label {
+                        line-height: normal;
+                        color: inherit;
+                        white-space: nowrap;
+                    }
+                }
+            }
+        }
+
+        .add-conditional {
+            width: 100%;
+            display: flex;
+            justify-content: end;
+            margin-top: 1rem;
+            gap: var(--spacer-8);
+            select {
+                flex: 0 1 fit-content;
+            }
+        }
+    }
+
+    .tab.changes {
+        gap: 0;
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+
+        .basic-changes {
+            header,
+            ol[data-changes] {
+                grid-template-columns: 1fr 7rem 7rem 4rem 2ch;
+            }
+            .controls {
+                text-align: end;
+            }
+        }
+
+        header {
+            div {
+                text-align: center;
+            }
+        }
+
+        .armor-change-container {
+            .damage-thresholds-container {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+
+                .damage-threshold-title {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+
+                    &::before,
+                    &::after {
+                        content: '';
+                        flex: 1;
+                        height: 2px;
+                    }
+
+                    &::before {
+                        background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, light-dark(@dark-blue, @golden) 100%);
+                    }
+
+                    &::after {
+                        background: linear-gradient(90deg, light-dark(@dark-blue, @golden) 0%, rgba(0, 0, 0, 0) 100%);
+                    }
+
+                    span {
+                        font-size: var(--font-size-18);
+                    }
+                }
+
+                .form-group {
+                    flex-direction: column;
+                    gap: 0;
+
+                    label {
+                        color: inherit;
+                        line-height: 16px;
+                    }
+                }
+            }
+        }
+
+        .typed-change-container {
+            display: flex;
+            flex-direction: column;
+
+            .one-column {
+                width: 100%;
+            }
+
+            .two-columns {
+                width: 100%;
+            }
+
+            .form-group {
+                display: block;
+            }
+
+            label {
+                line-height: normal;
+                color: inherit;
+            }
+
+            file-picker {
+                input {
+                    &:hover {
+                        outline: none;
+                        background: inherit;
+                    }
+                }
+            }
+        }
+
+        .add-change {
+            width: 100%;
+            display: flex;
+            justify-content: end;
+            margin-top: 1rem;
+            gap: var(--spacer-8);
+            select {
+                flex: 0 1 fit-content;
+            }
+        }
+    }
+
+    .item-info {
+        h3 {
+            position: relative;
+            display: flex;
+            align-items: center;
+
+            &[data-action]:hover::after {
+                content: '\f35d';
+                font-family: var(--fa-family, var(--fa-style-family, "Font Awesome 7 Pro"));
+                position: absolute;
+                left: 100%;
+                margin-left: 0.5rem;
+                color: var(--color-text-emphatic);
+                font-size: var(--font-size-12);
+            }
+        }
+    }
+}

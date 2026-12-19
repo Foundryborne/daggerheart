@@ -1,0 +1,23 @@
+{
+  "name": "Gem of Might",
+  "type": "loot",
+  "_id": "rtSInNPc4B3ChBUZ",
+  "img": "icons/commodities/gems/gem-rough-brilliant-green.webp",
+  "system": {
+    "description": "<p>You can attach this gem to a weapon, allowing you to use your Strength when making an attack with that weapon.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!rtSInNPc4B3ChBUZ"
+}

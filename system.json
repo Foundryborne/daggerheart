@@ -1,0 +1,339 @@
+{
+    "id": "daggerheart",
+    "title": "Daggerheart",
+    "description": "The official implementation of the Daggerheart system on Foundry VTT",
+    "version": "2.13.6",
+    "compatibility": {
+        "minimum": "14.364",
+        "verified": "14.371",
+        "maximum": "14"
+    },
+    "url": "https://github.com/Foundryborne/daggerheart",
+    "manifest": "https://raw.githubusercontent.com/Foundryborne/daggerheart/v14/system.json",
+    "download": "https://github.com/Foundryborne/daggerheart/releases/download/2.13.6/system.zip",
+    "authors": [
+        {
+            "name": "WBHarry"
+        },
+        {
+            "name": "Supe",
+            "url": "https://github.com/CarlosFdez",
+            "discord": "supe"
+        },
+        {
+            "name": "cptn-cosmo",
+            "url": "https://github.com/cptn-cosmo",
+            "email": "cptncosmo@gmail.com",
+            "discord": "cptn_cosmo"
+        },
+        {
+            "name": "Ikraik",
+            "url": "https://github.com/ikraik",
+            "email": "ikraik0.0gaming@gmail.com",
+            "discord": "ikraik"
+        },
+        {
+            "name": "IrkTheImp"
+        },
+        {
+            "name": "jacobwojoski"
+        },
+        {
+            "name": "moliloo",
+            "url": "https://github.com/moliloo",
+            "email": "molilofl@gmail.com",
+            "discord": "molilo"
+        },
+        {
+            "name": "Mysteryusy"
+        },
+        {
+            "name": "JimCanE"
+        },
+        {
+            "name": "Po0lp"
+        },
+        {
+            "name": "JoaquinP",
+            "url": "https://github.com/joaquinpereyra98",
+            "email": "joaquinpereyra98@gmail.com",
+            "discord": "joaquinp98"
+        },
+        {
+            "name": "chrisryan10",
+            "discord": "lazjen"
+        },
+        {
+            "name": "nsalyzyn",
+            "url": "https://github.com/nsalyzyn",
+            "email": "nsalyzyn@gmail.com",
+            "discord": "nsalyzyn"
+        }
+    ],
+    "esmodules": ["build/daggerheart.js"],
+    "styles": ["styles/daggerheart.css"],
+    "packs": [
+        {
+            "name": "classes",
+            "label": "Classes",
+            "system": "daggerheart",
+            "path": "packs/classes.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "subclasses",
+            "label": "Subclasses",
+            "system": "daggerheart",
+            "path": "packs/subclasses.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "domains",
+            "label": "Domains",
+            "system": "daggerheart",
+            "path": "packs/domains.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "ancestries",
+            "label": "Ancestry",
+            "system": "daggerheart",
+            "path": "packs/ancestries.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "communities",
+            "label": "Communities",
+            "system": "daggerheart",
+            "path": "packs/communities.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "weapons",
+            "label": "Weapons",
+            "system": "daggerheart",
+            "path": "packs/items/weapons.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "armors",
+            "label": "Armors",
+            "system": "daggerheart",
+            "path": "packs/items/armors.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "consumables",
+            "label": "Consumables",
+            "system": "daggerheart",
+            "path": "packs/items/consumables.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "loot",
+            "label": "Items",
+            "system": "daggerheart",
+            "path": "packs/items/loot.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "adversaries",
+            "label": "Adversaries",
+            "system": "daggerheart",
+            "path": "packs/adversaries.db",
+            "type": "Actor",
+            "private": false,
+            "ownership":{
+                "GAMEMASTER": "OWNER",
+                "ASSISTANT": "OWNER",
+                "TRUSTED": "NONE",
+                "PLAYER":"NONE"
+            },
+            "flags": {}
+        },
+        {
+            "name": "environments",
+            "label": "Environments",
+            "system": "daggerheart",
+            "path": "packs/environments.db",
+            "type": "Actor",
+            "private": false,
+            "ownership":{
+                "GAMEMASTER": "OWNER",
+                "ASSISTANT": "OWNER",
+                "TRUSTED": "NONE",
+                "PLAYER":"NONE"
+            },
+            "flags": {}
+        },
+        {
+            "name": "journals",
+            "label": "Journals",
+            "system": "daggerheart",
+            "path": "packs/journals.db",
+            "type": "JournalEntry",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "rolltables",
+            "label": "Rolltables",
+            "system": "daggerheart",
+            "path": "packs/rolltables.db",
+            "type": "RollTable",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "beastforms",
+            "label": "Beastforms",
+            "system": "daggerheart",
+            "path": "packs/beastforms.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        },
+        {
+            "name": "transformations",
+            "label": "Transformations",
+            "system": "daggerheart",
+            "path": "packs/transformations.db",
+            "type": "Item",
+            "private": false,
+            "flags": {}
+        }
+    ],
+    "packFolders": [
+        {
+            "name": "Daggerheart SRD",
+            "sorting": "m",
+            "color": "#08718c",
+            "packs": ["adversaries", "environments", "journals", "rolltables"],
+            "folders": [
+                {
+                    "name": "Character Options",
+                    "sorting": "m",
+                    "color": "#000000",
+                    "packs": ["ancestries", "communities", "classes", "subclasses", "domains", "beastforms", "transformations"]
+                },
+                {
+                    "name": "Items",
+                    "sorting": "m",
+                    "color": "#000000",
+                    "packs": ["armors", "weapons", "consumables", "loot"]
+                }
+            ]
+        }
+    ],
+    "languages": [
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        }
+    ],
+    "socket": true,
+    "initiative": "1d20",
+    "grid": {
+        "distance": 5,
+        "units": "feet"
+    },
+    "documentTypes": {
+        "Actor": {
+            "character": {
+                "htmlFields": ["biography.background", "biography.connections"]
+            },
+            "companion": {},
+            "adversary": {
+                "htmlFields": ["notes", "description"]
+            },
+            "npc": {
+                "htmlFields": ["notes"]
+            },
+            "environment": {
+                "htmlFields": ["notes", "description"]
+            },
+            "party": {
+                "htmlFields": ["notes", "description"]
+            }
+        },
+        "Item": {
+            "ancestry": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "community": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "class": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "subclass": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "feature": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "domainCard": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "loot": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "consumable": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "weapon": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "armor": {
+                "htmlFields": ["description", "gmNotes"]
+            },
+            "beastform": {},
+            "transformation": {  
+                "htmlFields": ["description", "gmNotes", "questions"]
+            }
+        },
+        "ActiveEffect": {
+            "beastform": {}
+        },
+        "Combat": {
+            "combat": {}
+        },
+        "ChatMessage": {
+            "dualityRoll": {},
+            "fateRoll": {},
+            "adversaryRoll": {},
+            "damageRoll": {},
+            "abilityUse": {},
+            "tagTeam": {},
+            "systemMessage": {}
+        }
+    },
+    "background": "systems/daggerheart/assets/DaggerheartCoreCover.webp",
+    "primaryTokenAttribute": "resources.hitPoints",
+    "secondaryTokenAttribute": "resources.stress",
+    "flags": {
+        "hotReload": {
+            "extensions": ["css", "hbs", "json"],
+            "paths": ["styles/daggerheart.css", "templates", "lang"]
+        }
+    }
+}

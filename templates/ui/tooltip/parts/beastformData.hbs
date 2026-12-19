@@ -1,0 +1,51 @@
+<div class="beastform-tooltip-data">
+    {{#if description}}
+        <div class="tooltip-description dh-card-description">{{{description}}}</div>
+    {{/if}}
+
+    {{#with item.system.beastformAttackData}}
+        {{#if this.traitBonus}}
+        <div class="tags">
+            <div class="tag">
+                <span>{{localize "DAGGERHEART.ITEMS.Beastform.mainTrait"}} {{this.trait}}</span>
+            </div>
+            <div class="tag">
+                <span>{{localize "DAGGERHEART.ITEMS.Beastform.traitBonus"}} {{this.traitBonus}}</span>
+            </div>
+            <div class="tag">
+                <span>{{localize "DAGGERHEART.GENERAL.evasion"}} {{this.evasionBonus}}</span>
+            </div>
+            <div class="tag">
+                <span>{{localize "DAGGERHEART.GENERAL.damage"}} {{this.damage}} <i class="fa-solid fa-hand-fist"></i></span>
+            </div>
+        </div>
+        {{/if}}
+    {{/with}}
+
+    {{#unless (or (eq item.system.beastformType 'evolved') (eq item.system.beastformType 'hybrid'))}}
+        <h2 class="tooltip-title">{{localize "DAGGERHEART.ITEMS.Beastform.FIELDS.advantageOn.label"}}</h2>
+        <div class="tags advantages">
+            {{#each item.system.advantageOn as | chip |}}
+                <div class="tag">
+                    <span>{{ifThen chip.value chip.value chip}}</span>
+                </div>
+            {{/each}}
+        </div>
+    {{/unless}}
+
+    {{#with item.system.features as |features|}}
+        {{#if (gt features.length 0)}}
+            <h2 class="tooltip-title">{{localize "DAGGERHEART.GENERAL.features"}}</h2>
+        {{/if}}
+        <div class="features">
+            {{#each features as |feature|}}
+                {{#with (ifThen ../isAction feature (ifThen feature.item feature.item feature))}}
+                    <div class="feature">
+                        <strong class="name">{{localize this.name}}:</strong>
+                        {{{localize (ifThen this.enrichedDescription this.enrichedDescription this.system.enrichedDescription)}}}
+                    </div>
+                {{/with}}
+            {{/each}}
+        </div>
+    {{/with}}
+</div>

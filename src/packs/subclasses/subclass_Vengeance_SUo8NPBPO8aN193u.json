@@ -1,0 +1,43 @@
+{
+  "folder": "WMlU3baiUdMgfuak",
+  "name": "Vengeance",
+  "type": "subclass",
+  "_id": "SUo8NPBPO8aN193u",
+  "img": "icons/magic/unholy/silhouette-evil-horned-giant.webp",
+  "system": {
+    "description": "<p>Play the Vengeance if you want to strike down enemies who harm you or your allies.</p>",
+    "spellcastingTrait": null,
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.xPWFvGvtUjIcqgJq"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.oNfA5F9cKwNR7joq"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.k7vvMJtEcxMWUUrW"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.DPKmipNRlSAMs2Cg"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.nRAyoC0fOzXPDa4z",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!SUo8NPBPO8aN193u"
+}

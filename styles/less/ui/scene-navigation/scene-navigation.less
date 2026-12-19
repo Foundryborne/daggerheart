@@ -1,0 +1,45 @@
+#ui-left #ui-left-column-2 {
+    .scene-wrapper {
+        display: flex;
+        gap: 2px;
+        height: var(--control-size);
+
+        > ul {
+            margin: 0;
+            padding: 0;
+        }
+
+        .scene-environment {
+            padding: 0;
+
+            img {
+                border-radius: 4px;
+            }
+        }
+    }
+
+    .scene {
+        justify-content: center;
+        align-content: center;
+        background: var(--control-bg-color);
+        border: 1px solid var(--control-border-color);
+        border-radius: 4px;
+        color: var(--control-icon-color);
+        pointer-events: all;
+        transition:
+            border 0.25s,
+            color 0.25s;
+        text-shadow: none;
+        max-width: 18vw;
+    }
+
+    #scene-navigation-viewed {
+        .scene {
+            flex: 1;
+        }
+    }
+
+    #scene-navigation-active:empty {
+        display: none;
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Minor Stamina Potion Recipe",
+  "type": "loot",
+  "_id": "1TLpFsp3PLDsqoTw",
+  "img": "icons/sundries/scrolls/scroll-bound-green.webp",
+  "system": {
+    "description": "<p>As a downtime move, you can use the bone of a creature to craft a Minor Stamina Potion.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!1TLpFsp3PLDsqoTw"
+}

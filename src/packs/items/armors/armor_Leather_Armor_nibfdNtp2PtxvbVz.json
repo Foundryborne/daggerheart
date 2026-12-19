@@ -1,0 +1,35 @@
+{
+  "folder": "h4QgrovjVZ1oee7O",
+  "name": "Leather Armor",
+  "type": "armor",
+  "_id": "nibfdNtp2PtxvbVz",
+  "img": "icons/equipment/chest/breastplate-layered-leather-brown.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 3
+    },
+    "description": "",
+    "actions": {},
+    "tier": 1,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 6,
+      "severe": 13
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {}
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!nibfdNtp2PtxvbVz"
+}

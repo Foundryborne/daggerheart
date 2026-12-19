@@ -1,0 +1,85 @@
+{
+  "folder": "G0anvImB7zZBUe8a",
+  "name": "Arcane Charge",
+  "type": "feature",
+  "_id": "yA4MKQ1tbKFiJoDB",
+  "img": "icons/magic/unholy/barrier-fire-pink.webp",
+  "system": {
+    "description": "<p>You can gather magical energy to enhance your capabilities. When you take magic damage, you become Charged. Alternatively, you can spend 2 Hope to become Charged. When you successfully make an attack that deals magic damage while Charged, you can clear your Charge to either gain a +10 bonus to the damage roll or gain a +3 bonus to the Difficulty of a reaction roll the spell causes the target to make. You stop being Charged at your next long rest.</p>",
+    "resource": {
+      "type": "simple",
+      "value": 0,
+      "max": "",
+      "icon": "",
+      "recovery": null,
+      "diceStates": {},
+      "dieFaces": "d4",
+      "progression": "increasing"
+    },
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Charged",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.bonus",
+            "type": "add",
+            "value": 10,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "damageType",
+            "damageType": "magical"
+          }
+        ]
+      },
+      "_id": "z49V45ir45HGHOBB",
+      "img": "icons/magic/unholy/strike-hand-glow-pink.webp",
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>When you successfully make an attack that deals magic damage while Charged, you can clear your Charge to either gain a +10 bonus to the damage roll or gain a +3 bonus to the Difficulty of a reaction roll the spell causes the target to make. You stop being Charged at your next long rest.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!yA4MKQ1tbKFiJoDB.z49V45ir45HGHOBB"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!yA4MKQ1tbKFiJoDB"
+}

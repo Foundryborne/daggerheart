@@ -1,0 +1,106 @@
+{
+  "folder": "DO1MpBfTgnAblNNz",
+  "name": "Act of Reprisal",
+  "type": "feature",
+  "_id": "k7vvMJtEcxMWUUrW",
+  "img": "icons/skills/targeting/crosshair-arrowhead-blue.webp",
+  "system": {
+    "description": "<p>When an adversary damages an ally within Melee range, you gain a +1 bonus to your Proficiency for the next successful attack you make against that adversary.</p>",
+    "resource": null,
+    "actions": {
+      "yalzg4VRmZvakshJ": {
+        "type": "effect",
+        "_id": "yalzg4VRmZvakshJ",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "9Uo0yOYGn3vandPp",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Mark Adversary",
+        "img": "icons/skills/targeting/crosshair-arrowhead-blue.webp",
+        "range": "melee",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Act of Reprisal",
+      "img": "icons/skills/targeting/crosshair-arrowhead-blue.webp",
+      "transfer": false,
+      "_id": "9Uo0yOYGn3vandPp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "type": "temporary",
+          "description": "<p>Until the next successful attack you make against that adversary.</p>"
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!k7vvMJtEcxMWUUrW.9Uo0yOYGn3vandPp"
+    }
+  ],
+  "sort": 400000,
+  "flags": {},
+  "_key": "!items!k7vvMJtEcxMWUUrW"
+}

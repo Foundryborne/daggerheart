@@ -1,0 +1,46 @@
+<section
+    class='tab {{tabs.details.cssClass}} {{tabs.details.id}}'
+    data-tab='{{tabs.details.id}}'
+    data-group='{{tabs.details.group}}'
+>
+    <fieldset class="one-column">
+        <legend>{{localize 'DAGGERHEART.GENERAL.basics'}}</legend>
+        <div class="nest-inputs">
+            {{formGroup systemFields.tier value=document._source.system.tier localize=true}}
+            {{formGroup systemFields.type value=document._source.system.type localize=true}}
+            {{#if (eq document._source.system.typeData.type 'horde')}}
+                {{formGroup typeDataFields.hordeHP value=document._source.system.typeData.hordeHP name="system.typeData.hordeHP" label=(localize "DAGGERHEART.ACTORS.Adversary.horderHp")}}
+            {{/if}}
+            {{#if (eq document._source.system.typeData.type 'colossus')}}
+                {{formGroup typeDataFields.role value=document._source.system.typeData.role name="system.typeData.role" localize=true}}
+            {{/if}}
+            {{formGroup systemFields.size value=document._source.system.size label=(localize "DAGGERHEART.GENERAL.tokenSize") localize=true}}
+        </div>
+        {{#if availableSubTypes}}
+            <div class="form-group">
+                <label>{{localize "DAGGERHEART.ACTORS.Adversary.FIELDS.subTypes.label"}}</label>
+                <div class="form-fields">
+                    <input class="sub-types-input" name="system.subTypes" value="{{@root.selectedSubTypes}}" />
+                </div>
+            </div>
+        {{/if}}
+        {{formField systemFields.description value=document._source.system.description label=(localize "DAGGERHEART.ACTORS.Adversary.FIELDS.description.label")}}
+        {{formField systemFields.motivesAndTactics value=document._source.system.motivesAndTactics label=(localize "DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label")}}
+    </fieldset>
+
+    <fieldset class="one-column">
+        <legend>{{localize "DAGGERHEART.ACTORS.Adversary.stats"}}</legend>
+        <div class="nest-inputs">
+            {{formGroup systemFields.difficulty value=document._source.system.difficulty localize=true}}
+            {{#unless (eq document.system.typeData.role "part")}}
+                {{formGroup systemFields.damageThresholds.fields.major value=document._source.system.damageThresholds.major}}
+                {{formGroup systemFields.damageThresholds.fields.severe value=document._source.system.damageThresholds.severe}}
+            {{/unless}}
+        </div>
+        <div class="nest-inputs">
+            {{#each resources as |resource|}}
+                {{formGroup resource.field value=resource.value name=resource.name}}
+            {{/each}}
+        </div>
+    </fieldset>
+</section>

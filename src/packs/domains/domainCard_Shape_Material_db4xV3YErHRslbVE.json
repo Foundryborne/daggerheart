@@ -1,0 +1,70 @@
+{
+  "name": "Shape Material",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/splendor.png",
+  "type": "domainCard",
+  "folder": "Jbw6Teaha6So9tym",
+  "system": {
+    "description": "<p><strong>Spend a Hope</strong> to shape a section of natural material you're touching (such as stone, ice, or wood) to suit your purpose. The area of the material can be no larger than you. For example, you can form a rudimentary tool or create a door.</p><p>You can only affect the material within Close range of where you're touching it.</p>",
+    "domain": "splendor",
+    "recallCost": 1,
+    "level": 5,
+    "type": "spell",
+    "actions": {
+      "TQ830KcZOKCdTFuD": {
+        "type": "effect",
+        "_id": "TQ830KcZOKCdTFuD",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Shape",
+        "img": "icons/commodities/stone/geode-raw-white.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "db4xV3YErHRslbVE",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!db4xV3YErHRslbVE"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Infinite Bag",
+  "type": "loot",
+  "_id": "Iedjw1LVWEozVh0J",
+  "img": "icons/containers/bags/pack-engraved-leather-blue.webp",
+  "system": {
+    "description": "<p>When you store items in this bag, they are kept in a pocket dimension that never runs out of space. You can retrieve an item at any time.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!Iedjw1LVWEozVh0J"
+}

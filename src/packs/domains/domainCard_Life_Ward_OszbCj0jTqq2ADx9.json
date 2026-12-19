@@ -1,0 +1,120 @@
+{
+  "name": "Life Ward",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/splendor.png",
+  "type": "domainCard",
+  "folder": "vAZKNDtAafd7HDWV",
+  "system": {
+    "description": "<p><strong>Spend 3 </strong><strong>Hope</strong> and choose an ally within Close range. They are marked with a glowing sigil of protection. When this ally would make a death move, they clear a Hit Point instead.</p><p>This effect ends when it saves the target from a death move, you cast Life Ward on another target, or you take a long rest.</p>",
+    "domain": "splendor",
+    "recallCost": 1,
+    "level": 4,
+    "type": "spell",
+    "actions": {
+      "i99aNWZqVC8PHAIx": {
+        "type": "effect",
+        "_id": "i99aNWZqVC8PHAIx",
+        "systemPath": "actions",
+        "description": "<p><strong>Spend 3 Hope</strong> and choose an ally within Close range. They are marked with a glowing sigil of protection. When this ally would make a death move, they clear a Hit Point instead.</p><p>This effect ends when it saves the target from a death move, you cast Life Ward on another target, or you take a long rest.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 3,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "E7Ou4OMEy3TeK1Gf",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Mark with Sigil",
+        "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "OszbCj0jTqq2ADx9",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Life Ward",
+      "img": "systems/daggerheart/assets/icons/domains/domain-card/splendor.png",
+      "transfer": false,
+      "_id": "E7Ou4OMEy3TeK1Gf",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "type": "longRest",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Marked with a glowing sigil of protection. When this ally would make a death move, they clear a Hit Point instead.</p><p>This effect ends when it saves the target from a death move, you cast Life Ward on another target, or you take a long rest.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!OszbCj0jTqq2ADx9.E7Ou4OMEy3TeK1Gf"
+    }
+  ],
+  "_key": "!items!OszbCj0jTqq2ADx9"
+}

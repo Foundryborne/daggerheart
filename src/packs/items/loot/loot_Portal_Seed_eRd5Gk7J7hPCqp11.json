@@ -1,0 +1,23 @@
+{
+  "name": "Portal Seed",
+  "type": "loot",
+  "_id": "eRd5Gk7J7hPCqp11",
+  "img": "icons/commodities/treasure/egg-ornate-green-gold.webp",
+  "system": {
+    "description": "<p>You can plant this seed in the ground to grow a portal in that spot. The portal is ready to use in 24 hours. You can use this portal to travel to any other location where you planted a portal seed. A portal can be destroyed by dealing any amount of magic damage to it.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!eRd5Gk7J7hPCqp11"
+}

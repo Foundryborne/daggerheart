@@ -1,0 +1,44 @@
+{
+  "folder": "hLn0v6ov6KuFgptu",
+  "name": "Rosewild Armor",
+  "type": "armor",
+  "_id": "tN8kAeBvNKM3EBFo",
+  "img": "icons/equipment/chest/breastplate-banded-leather-purple.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 5
+    },
+    "description": "",
+    "actions": {},
+    "tier": 2,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 11,
+      "severe": 23
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "hopeful": {
+        "value": "hopeful",
+        "effectIds": [],
+        "actionIds": [
+          "QRTnCYxJfuJHdnyV"
+        ],
+        "config": {}
+      }
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!tN8kAeBvNKM3EBFo"
+}

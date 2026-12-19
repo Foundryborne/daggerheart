@@ -1,0 +1,65 @@
+{
+  "name": "Warning Hiss",
+  "type": "feature",
+  "img": "icons/creatures/reptiles/snake-fangs-bite-green-yellow.webp",
+  "system": {
+    "description": "<p><strong>Mark a Stress</strong> to force any number of targets within Melee range to move back to Very Close range.</p>",
+    "resource": null,
+    "actions": {
+      "D9YmUP1aeiCzNxcC": {
+        "type": "effect",
+        "_id": "D9YmUP1aeiCzNxcC",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": null,
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": null,
+          "amount": null
+        },
+        "name": "Mark Stress",
+        "img": "icons/creatures/reptiles/snake-fangs-bite-green-yellow.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "cTlqpQZPy5TvdDAT",
+  "sort": 1200000,
+  "_key": "!items!cTlqpQZPy5TvdDAT"
+}

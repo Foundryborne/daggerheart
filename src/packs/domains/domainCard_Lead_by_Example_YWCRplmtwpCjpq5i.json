@@ -1,0 +1,112 @@
+{
+  "name": "Lead by Example",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/valor.png",
+  "type": "domainCard",
+  "folder": "8DOVMjTtZFKtwX4p",
+  "system": {
+    "description": "<p>When you deal damage to an adversary, you can <strong>mark a Stress</strong> and describe how you encourage your allies. The next PC to make an attack against that adversary can clear a Stress or gain a Hope.</p>",
+    "domain": "valor",
+    "recallCost": 3,
+    "level": 9,
+    "type": "ability",
+    "actions": {
+      "h5j4TcmhwtAhPScT": {
+        "type": "effect",
+        "_id": "h5j4TcmhwtAhPScT",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "BbBs2XYXMsLwkHKh",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": 1
+        },
+        "name": "Mark Stress",
+        "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "YWCRplmtwpCjpq5i",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Lead by Example",
+      "img": "icons/magic/control/buff-flight-wings-runes-purple.webp",
+      "transfer": false,
+      "_id": "BbBs2XYXMsLwkHKh",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>The next PC to make an attack against that adversary can clear a Stress or gain a Hope.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!YWCRplmtwpCjpq5i.BbBs2XYXMsLwkHKh"
+    }
+  ],
+  "_key": "!items!YWCRplmtwpCjpq5i"
+}

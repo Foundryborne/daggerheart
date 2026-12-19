@@ -1,0 +1,70 @@
+{
+  "name": "Support Tank",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/valor.png",
+  "type": "domainCard",
+  "folder": "cOZgzLQRGNnBzsHT",
+  "system": {
+    "description": "<p>When an ally within Close range fails a roll, you can <strong>spend 2 Hope</strong> to allow them to reroll either their Hope or Fear Die.</p>",
+    "domain": "valor",
+    "recallCost": 2,
+    "level": 4,
+    "type": "ability",
+    "actions": {
+      "YEzqOIIV4HqzCKx4": {
+        "type": "effect",
+        "_id": "YEzqOIIV4HqzCKx4",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 2,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "friendly",
+          "amount": 1
+        },
+        "name": "Spend Hope",
+        "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+        "range": "close",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "stId5syX7YpP2JGz",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!stId5syX7YpP2JGz"
+}

@@ -1,0 +1,118 @@
+{
+  "name": "Improved Grindletooth Venom",
+  "type": "consumable",
+  "_id": "BqBWXXe9T07AMV4u",
+  "img": "icons/consumables/potions/potion-jar-corked-labeled-poison-skull-green.webp",
+  "system": {
+    "description": "<p>You can apply this venom to a weapon that deals physical damage to add a d8 to your next damage roll with that weapon.</p>",
+    "quantity": 1,
+    "actions": {
+      "KhZ4WVT9cLA1a1y8": {
+        "type": "effect",
+        "_id": "KhZ4WVT9cLA1a1y8",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "BqBWXXe9T07AMV4u",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "P7tbNjq58bQ9R1Cc",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Apply",
+        "img": "icons/consumables/potions/potion-jar-corked-labeled-poison-skull-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Improved Grindletooth Venom",
+      "img": "icons/consumables/potions/potion-jar-corked-labeled-poison-skull-green.webp",
+      "transfer": false,
+      "_id": "P7tbNjq58bQ9R1Cc",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.dice",
+            "type": "add",
+            "value": "1d8",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "damageType",
+            "damageType": "physical"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You deal 1d8 additional physical damage on your next damage roll with the weapon the venom was applied to.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!BqBWXXe9T07AMV4u.P7tbNjq58bQ9R1Cc"
+    }
+  ],
+  "folder": null,
+  "sort": 2400000,
+  "flags": {},
+  "_key": "!items!BqBWXXe9T07AMV4u"
+}

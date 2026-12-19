@@ -1,0 +1,78 @@
+{
+  "folder": "PD8T5cWuSzaoPdl5",
+  "name": "Undaunted",
+  "type": "feature",
+  "_id": "866b2jjyzXP8nPRQ",
+  "img": "icons/skills/melee/shield-block-gray-yellow.webp",
+  "system": {
+    "description": "<p>Gain a permanent +3 bonus to your damage thresholds.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Undaunted",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damageThresholds.severe",
+            "type": "add",
+            "value": 3,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.damageThresholds.major",
+            "type": "add",
+            "value": 3,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "_id": "zggFRaerHCj1e5F5",
+      "img": "icons/skills/melee/shield-block-gray-yellow.webp",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Gain a permanent +3 bonus to your damage thresholds.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!866b2jjyzXP8nPRQ.zggFRaerHCj1e5F5"
+    }
+  ],
+  "sort": 200000,
+  "flags": {},
+  "_key": "!items!866b2jjyzXP8nPRQ"
+}

@@ -1,0 +1,24 @@
+@import '../../../utils/colors.less';
+@import '../../../utils/fonts.less';
+@import '../../../utils/mixin.less';
+
+.appTheme({
+    &.party {
+        background-image: url('../assets/parchments/dh-parchment-dark.png');
+    }
+}, {
+    &.sheet.actor.dh-style.party {
+        background: url('../assets/parchments/dh-parchment-light.png');
+
+        .tab .actions-section .active-action {
+            animation: glow-dark 0.75s infinite alternate;
+        }
+    }
+});
+
+.application.sheet.daggerheart.actor.dh-style.party {
+    .tab.active {
+        display: flex;
+        flex-direction: column;
+    }
+}

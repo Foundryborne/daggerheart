@@ -1,0 +1,43 @@
+{
+  "folder": "ArVAtkgkm5bYpKHL",
+  "name": "Wayfinder",
+  "type": "subclass",
+  "_id": "zsUglcU4NgZ8tNgZ",
+  "img": "icons/environment/wilderness/mine-interior-dungeon-door.webp",
+  "system": {
+    "description": "<p>Play the Wayfinder if you want to hunt your prey and strike with deadly force.</p>",
+    "spellcastingTrait": "agility",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.Qny2J3R35bvC0Cey"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.uPPBOpoulUmSLlzr"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.Cjtc43V3IzAmfIFG"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.lwH3E0Zyf4gbVOd0"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.BTyfve69LKqoOi9S",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!zsUglcU4NgZ8tNgZ"
+}

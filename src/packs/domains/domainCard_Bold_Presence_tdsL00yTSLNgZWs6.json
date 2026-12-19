@@ -1,0 +1,165 @@
+{
+  "name": "Bold Presence",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/valor.png",
+  "type": "domainCard",
+  "folder": "pk4xXE8D3vTawrqj",
+  "system": {
+    "description": "<p>When you make a Presence Roll, you can <strong>spend a Hope</strong> to add your Strength to the roll.</p><p>Additionally, once per rest when you would gain a condition, you can describe how your bold presence aids you in the situation and avoid gaining the condition.</p>",
+    "domain": "valor",
+    "recallCost": 0,
+    "level": 2,
+    "type": "ability",
+    "actions": {
+      "GYXo5c2OYS3v1UBA": {
+        "type": "effect",
+        "_id": "GYXo5c2OYS3v1UBA",
+        "systemPath": "actions",
+        "description": "<p>When you make a Presence Roll, you can <strong>spend a Hope</strong> to add your Strength to the roll.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "2XEYhuAcRGTtqvED",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Spend Hope",
+        "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+        "range": "self",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "OdRTXMOXhZFiZHES": {
+        "type": "effect",
+        "_id": "OdRTXMOXhZFiZHES",
+        "systemPath": "actions",
+        "description": "<p>Additionally, once per rest when you would gain a condition, you can describe how your bold presence aids you in the situation and avoid gaining the condition.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Avoid Condition",
+        "img": "icons/skills/wounds/blood-cells-disease-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "tdsL00yTSLNgZWs6",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Bold Presence",
+      "img": "icons/magic/holy/barrier-shield-winged-blue.webp",
+      "transfer": false,
+      "_id": "2XEYhuAcRGTtqvED",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.roll.bonus",
+            "type": "add",
+            "value": "@system.traits.strength.value",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [],
+            "traits": [
+              "presence"
+            ]
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Add your Strength to the presence roll.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!tdsL00yTSLNgZWs6.2XEYhuAcRGTtqvED"
+    }
+  ],
+  "_key": "!items!tdsL00yTSLNgZWs6"
+}

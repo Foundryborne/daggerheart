@@ -1,0 +1,23 @@
+{
+  "name": "Vial of Darksmoke Recipe",
+  "type": "loot",
+  "_id": "MhCo8i0cRXzdnXbA",
+  "img": "icons/sundries/scrolls/scroll-bound-black-brown.webp",
+  "system": {
+    "description": "<p>As a downtime move, you can mark a Stress to craft a Vial of Darksmoke.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!MhCo8i0cRXzdnXbA"
+}

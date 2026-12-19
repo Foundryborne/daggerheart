@@ -1,0 +1,159 @@
+@import '../../utils/colors.less';
+@import '../../utils/fonts.less';
+@import '../../utils/spacing.less';
+
+.daggerheart.chat-sidebar.theme-light,
+#interface.theme-light {
+    .daggerheart.chat.domain-card {
+        .domain-card-move .domain-card-header {
+            .domain-label {
+                .title {
+                    color: @dark-blue;
+                }
+
+                .tags .tag {
+                    background: @dark-15;
+                    border: 1px solid @dark;
+                    color: @dark;
+                }
+            }
+
+            .fa-chevron-down {
+                color: @dark-blue;
+            }
+        }
+
+        &:has(.description) .domain-card-move .domain-card-header {
+            border-bottom: 1px solid @dark-blue;
+            &:hover {
+                background: @dark-blue-10;
+            }
+        }
+
+        .description {
+            color: @dark;
+        }
+    }
+}
+
+.daggerheart.chat {
+    &.domain-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            mask-image: linear-gradient(0deg, transparent 0%, black 4px, black calc(100% - 4px), transparent 100%);
+            object-fit: cover; // backwards compat, this used to be the img
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        details[open] {
+            .fa-chevron-down {
+                transform: rotate(180deg);
+                transition: all 0.3s ease;
+            }
+        }
+
+        .domain-card-move {
+            width: 100%;
+
+            .fa-chevron-down {
+                transition: all 0.3s ease;
+                margin-left: auto;
+            }
+
+            .domain-card-header {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                margin: 4px 4px 8px 4px;
+                gap: 5px;
+                min-height: 2rem;
+
+                .domain-label {
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
+                    gap: 5px;
+
+                    .title {
+                        font: 700 var(--font-size-20)/1 @font-subtitle;
+                        color: @golden;
+                        text-box: trim-both cap alphabetic;
+                        padding-top: 4px;
+                    }
+
+                    .tags {
+                        display: flex;
+                        gap: 4px;
+                        flex-wrap: wrap;
+
+                        .tag {
+                            display: flex;
+                            flex-direction: row;
+                            justify-content: center;
+                            align-items: center;
+                            padding: 3px 5px;
+                            font-size: var(--font-size-12);
+
+                            background: @beige-15;
+                            border: 1px solid @beige;
+                            color: @beige;
+                            border-radius: 3px;
+                        }
+                    }
+                }
+
+                .fa-chevron-down {
+                    text-box: trim-both cap alphabetic;
+                }
+            }
+        }
+
+        &:has(.description) .domain-card-move .domain-card-header {
+            border-bottom: 1px solid @golden;
+            padding-bottom: 5px;
+            &:hover {
+                background: @golden-10;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+        }
+
+        .description {
+            padding: 0;
+            margin: 8px 4px;
+            .typography();
+        }
+
+        .ability-card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            width: 100%;
+            padding: 0;
+
+            button {
+                height: 32px;
+                flex: 1 1 calc(50% - 5px);
+
+                &:nth-last-child(1):nth-child(odd) {
+                    flex-basis: 100%;
+                }
+            }
+
+            .ability-card-action-cost {
+                margin: auto;
+                font-size: 1.5em;
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Orc",
+  "img": "icons/commodities/bones/horn-drinking-white.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Orcs are humanoids most easily recognized by their square features and boar-like tusks that protrude from their lower jaw.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.60o3cKUZzxO9EDQF"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.YhxD1ujZpftPu19w"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "orc",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "D1RbUsRV9HpTrPuF",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!D1RbUsRV9HpTrPuF"
+}

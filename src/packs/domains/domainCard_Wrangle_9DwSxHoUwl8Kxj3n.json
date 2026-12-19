@@ -1,0 +1,94 @@
+{
+  "name": "Wrangle",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/bone.png",
+  "type": "domainCard",
+  "folder": "n7pgTBYSItMzCX0s",
+  "system": {
+    "description": "<p>Make an Agility Roll against all targets within Close range.<strong> Spend a Hope</strong> to move targets you succeed against, and any willing allies within Close range, to another point within Close range.</p>",
+    "domain": "bone",
+    "recallCost": 1,
+    "level": 8,
+    "type": "ability",
+    "actions": {
+      "XKY0LJYmvuILmNNU": {
+        "type": "attack",
+        "_id": "XKY0LJYmvuILmNNU",
+        "systemPath": "actions",
+        "description": "<p>Make an Agility Roll against all targets within Close range.<strong> Spend a Hope</strong> to move targets you succeed against, and any willing allies within Close range, to another point within Close range.</p><p>@Template[type:emanation|range:c]</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "trait",
+          "trait": "agility",
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Agility Roll",
+        "img": "icons/skills/melee/sword-engraved-glow-purple.webp",
+        "range": "close",
+        "areas": [
+          {
+            "name": "Wrangle",
+            "type": "placed",
+            "shape": "emanation",
+            "size": "close",
+            "effects": [],
+            "hasHole": false
+          }
+        ],
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "9DwSxHoUwl8Kxj3n",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!9DwSxHoUwl8Kxj3n"
+}

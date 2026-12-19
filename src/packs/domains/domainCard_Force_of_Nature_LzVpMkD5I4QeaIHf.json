@@ -1,0 +1,165 @@
+{
+  "name": "Force of Nature",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/sage.png",
+  "type": "domainCard",
+  "folder": "pPzU9WOQNv3ckO1w",
+  "system": {
+    "description": "<p><strong>Mark a Stress</strong> to transform into a hulking nature spirit, gaining the following benefits:</p><ul><li class=\"vertical-card-list\"><p>When you succeed on an attack or Spellcast Roll, gain a +10 bonus to the damage roll.</p></li><li class=\"vertical-card-list\"><p>When you deal enough damage to defeat a creature within Close range, you absorb them and clear an Armor Slot.</p></li><li class=\"vertical-card-list\"><p>You can't be <em>Restrained</em>.</p></li></ul><p>Before you make an action roll, you must <strong>spend a Hope</strong>. If you can't, you revert to your normal form.</p>",
+    "domain": "sage",
+    "recallCost": 2,
+    "level": 10,
+    "type": "spell",
+    "actions": {
+      "Yf4L0fo5vq4dIZFM": {
+        "type": "effect",
+        "_id": "Yf4L0fo5vq4dIZFM",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "ptBC882plZW39Ld9",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Transform",
+        "img": "icons/magic/nature/elemental-plant-humanoid.webp",
+        "range": "self",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "1rLoYS90AZizJujS": {
+        "type": "effect",
+        "_id": "1rLoYS90AZizJujS",
+        "systemPath": "actions",
+        "description": "<p>Before you make an action roll, you must <strong>spend a Hope</strong>. If you can't, you revert to your normal form.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Spend Hope for Action",
+        "img": "icons/commodities/gems/gem-faceted-octagon-yellow.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "LzVpMkD5I4QeaIHf",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Force of Nature",
+      "img": "icons/magic/nature/elemental-plant-humanoid.webp",
+      "transfer": false,
+      "_id": "ptBC882plZW39Ld9",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rules.conditionImmunities.restrained",
+            "type": "override",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.damage.bonus",
+            "type": "add",
+            "value": 10,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<ul><li><p>When you succeed on an attack or Spellcast Roll, gain a +10 bonus to the damage roll.</p></li><li><p>When you deal enough damage to defeat a creature within Close range, you absorb them and clear an Armor Slot.</p></li><li><p>You can't be <em>Restrained</em>.</p></li><li><p>Before you make an action roll, you must spend a Hope. If you can't, you revert to your normal form.</p></li></ul>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!LzVpMkD5I4QeaIHf.ptBC882plZW39Ld9"
+    }
+  ],
+  "_key": "!items!LzVpMkD5I4QeaIHf"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Highborne",
+  "img": "icons/environment/settlement/palast.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of a highborne community means you're accustomed to a life of elegance, opulence, and prestige within the upper echelons of society.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.C7NR6qRatawZusmg"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "highborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "DVw2mOCHB8i0XeBz",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!DVw2mOCHB8i0XeBz"
+}

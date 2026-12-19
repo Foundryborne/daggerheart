@@ -1,0 +1,343 @@
+{
+  "folder": "QFWUKG7xwO5bJyln",
+  "name": "Elemental Dominion",
+  "type": "feature",
+  "_id": "EFUJHrkTuyv8uA9l",
+  "img": "icons/magic/nature/meteorite-purple.webp",
+  "system": {
+    "description": "<p>You further embody your element. While Channeling, you gain the following benefit:</p><ul><li><p><strong>Fire</strong>: You gain a +1 bonus to your Proficiency for attacks and spells that deal damage.</p></li><li><p><strong>Earth</strong>: When you would mark Hit Points, roll a d6 per Hit Point marked. For each result of 6, reduce the number of Hit Points you mark by 1.</p></li><li><p><strong>Water</strong>: When an attack against you succeeds, you can mark a Stress to make the attacker temporarily Vulnerable.</p></li><li><p><strong>Air</strong>: You gain a +1 bonus to your Evasion and can fly</p></li></ul>",
+    "resource": null,
+    "actions": {
+      "ofdSzqY7IfAy5ayv": {
+        "type": "effect",
+        "_id": "ofdSzqY7IfAy5ayv",
+        "systemPath": "actions",
+        "description": "<p>You gain a +1 bonus to your Proficiency for attacks and spells that deal damage.</p>",
+        "chatDisplay": false,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "FoBFRSXRfGa1zkiX",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Fire",
+        "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "knGm3snaplWYDaue": {
+        "type": "effect",
+        "_id": "knGm3snaplWYDaue",
+        "systemPath": "actions",
+        "description": "<p>When you would mark Hit Points, roll a d6 per Hit Point marked. For each result of 6, reduce the number of Hit Points you mark by 1.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "p5FoUb4JKQFP405d",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Earth",
+        "img": "icons/magic/earth/strike-fist-stone.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "MocaqHUdyVwH0ZFu": {
+        "type": "effect",
+        "_id": "MocaqHUdyVwH0ZFu",
+        "systemPath": "actions",
+        "description": "<p>When an attack against you succeeds, you can mark a Stress to make the attacker temporarily Vulnerable.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "bGwFZZT4juuaIRmZ",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Water",
+        "img": "icons/magic/water/heart-ice-freeze.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "AQMNJRmVyhJTSCfR": {
+        "type": "effect",
+        "_id": "AQMNJRmVyhJTSCfR",
+        "systemPath": "actions",
+        "description": "<p>You gain a +1 bonus to your Evasion and can fly.</p>",
+        "chatDisplay": false,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "edF2zvvlcGf54r2n",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Air",
+        "img": "icons/magic/air/air-smoke-casting.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Elemental Dominion (Fire)",
+      "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+      "transfer": false,
+      "_id": "FoBFRSXRfGa1zkiX",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.proficiency",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You gain a +1 bonus to your Proficiency for attacks and spells that deal damage.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!EFUJHrkTuyv8uA9l.FoBFRSXRfGa1zkiX"
+    },
+    {
+      "name": "Elemental Dominion (Water)",
+      "img": "icons/magic/water/heart-ice-freeze.webp",
+      "transfer": false,
+      "_id": "bGwFZZT4juuaIRmZ",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "type": "temporary",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>When an attack against you succeeds, you can mark a Stress to make the attacker temporarily Vulnerable.</p>",
+      "tint": "#ffffff",
+      "statuses": [
+        "vulnerable"
+      ],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!EFUJHrkTuyv8uA9l.bGwFZZT4juuaIRmZ"
+    },
+    {
+      "name": "Elemental Dominion (Air)",
+      "img": "icons/magic/air/air-smoke-casting.webp",
+      "transfer": false,
+      "_id": "edF2zvvlcGf54r2n",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.evasion",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You gain a +1 bonus to your Evasion and can fly</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!EFUJHrkTuyv8uA9l.edF2zvvlcGf54r2n"
+    },
+    {
+      "name": "Elemental Dominion (Earth)",
+      "img": "icons/magic/earth/strike-fist-stone.webp",
+      "transfer": false,
+      "_id": "p5FoUb4JKQFP405d",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!EFUJHrkTuyv8uA9l.p5FoUb4JKQFP405d"
+    }
+  ],
+  "sort": 300000,
+  "flags": {},
+  "_key": "!items!EFUJHrkTuyv8uA9l"
+}

@@ -1,0 +1,26 @@
+{
+  "folder": "GzNP2ejA3XoGSDRu",
+  "name": "Wildtouch",
+  "type": "feature",
+  "_id": "fqSdfUYUK9QUcVE4",
+  "img": "icons/magic/nature/beam-hand-leaves-green.webp",
+  "system": {
+    "description": "<p>You can perform harmless, subtle effects that involve nature—such as causing a flower to rapidly grow, summoning a slight gust of wind, or starting a campfire— at will.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 300000,
+  "flags": {},
+  "_key": "!items!fqSdfUYUK9QUcVE4"
+}

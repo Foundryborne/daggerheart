@@ -1,0 +1,103 @@
+{
+  "name": "Floating Eye",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/arcana.png",
+  "type": "domainCard",
+  "folder": "u8Yz2hUTaF3N2fFT",
+  "system": {
+    "description": "<p><strong>Spend a </strong><strong>Hope</strong> to create a single, small floating orb that you can move anywhere within Very Far range. While this spell is active, you can see through the orb as though you're looking out from its position. You can transition between using your own senses and seeing through the orb freely. If the orb takes damage or moves out of range, the spell ends.</p>",
+    "domain": "arcana",
+    "recallCost": 0,
+    "level": 2,
+    "type": "spell",
+    "actions": {
+      "pO8E1Bf4GDAU0efI": {
+        "type": "effect",
+        "_id": "pO8E1Bf4GDAU0efI",
+        "systemPath": "actions",
+        "description": "<p>Spend a <strong>Hope</strong> to create a single, small floating orb that you can move anywhere within Very Far range. While this spell is active, you can see through the orb as though you're looking out from its position. You can transition between using your own senses and seeing through the orb freely. If the orb takes damage or moves out of range, the spell ends.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "ahKlKAc9TuGgx9Zm",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Create Orb",
+        "img": "icons/magic/perception/eye-tendrils-web-purple.webp",
+        "range": "veryFar",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "wOQLu7nLMQ7v6Ogw",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Floating Eye",
+      "img": "icons/magic/perception/eye-tendrils-web-purple.webp",
+      "transfer": false,
+      "_id": "ahKlKAc9TuGgx9Zm",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>While this spell is active, you can see through the orb as though you're looking out from its position. You can transition between using your own senses and seeing through the orb freely. If the orb takes damage or moves out of range, the spell ends.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!wOQLu7nLMQ7v6Ogw.ahKlKAc9TuGgx9Zm"
+    }
+  ],
+  "_key": "!items!wOQLu7nLMQ7v6Ogw"
+}

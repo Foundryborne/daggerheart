@@ -1,0 +1,51 @@
+{
+  "folder": "Bb9SLVpYHGBrOB59",
+  "name": "School Of Knowledge",
+  "type": "subclass",
+  "_id": "qqQlgCqhOivUFoQn",
+  "img": "icons/sundries/books/book-tooled-blue-yellow.webp",
+  "system": {
+    "description": "<p>Play the School of Knowledge if you want a keen understanding of the world around you.</p>",
+    "spellcastingTrait": "knowledge",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.YS52ZGdce605wNVT"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.v511C6GMShsBblah"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.0wCctRupJAv5hTuE"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.HzPa5U0EQhDfFTqW"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.2A0HBDxGc4gEARou"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.w1BwNKxbQOSizLmZ"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.5LwX4m8ziY3F1ZGC",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!qqQlgCqhOivUFoQn"
+}

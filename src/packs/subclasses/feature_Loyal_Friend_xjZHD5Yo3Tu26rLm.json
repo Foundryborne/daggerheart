@@ -1,0 +1,56 @@
+{
+  "folder": "vIdORiocrNibqNFF",
+  "name": "Loyal Friend",
+  "type": "feature",
+  "_id": "xjZHD5Yo3Tu26rLm",
+  "img": "icons/creatures/mammals/humanoid-wolf-dog-blue.webp",
+  "system": {
+    "description": "<p>Once per long rest, when the damage from an attack would mark your companion's last Stress or your last Hit Point and you're within Close range of each other, you or your companion can rush to the other's side and take that damage instead.</p>",
+    "resource": null,
+    "actions": {
+      "Z82YQzYWo4eektMa": {
+        "type": "effect",
+        "_id": "Z82YQzYWo4eektMa",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "longRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Rush",
+        "img": "icons/creatures/mammals/humanoid-wolf-dog-blue.webp",
+        "range": "close",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!xjZHD5Yo3Tu26rLm"
+}

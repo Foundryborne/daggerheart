@@ -1,0 +1,26 @@
+{
+  "folder": "dSAccOl5ccgXPyje",
+  "name": "Surefooted",
+  "type": "feature",
+  "_id": "YsJticxv8OFndd4D",
+  "img": "icons/skills/movement/feet-bladed-boots-fire.webp",
+  "system": {
+    "description": "<p>You ignore disadvantage on Agility Rolls.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!YsJticxv8OFndd4D"
+}

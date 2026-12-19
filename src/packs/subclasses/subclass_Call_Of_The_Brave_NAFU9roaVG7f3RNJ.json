@@ -1,0 +1,43 @@
+{
+  "folder": "aTyhcJgENR9uI7u4",
+  "name": "Call Of The Brave",
+  "type": "subclass",
+  "_id": "NAFU9roaVG7f3RNJ",
+  "img": "icons/magic/life/heart-cross-strong-flame-purple-orange.webp",
+  "system": {
+    "description": "<p>Play the Call of the Brave if you want to use the might of your enemies to fuel your own power.</p>",
+    "spellcastingTrait": null,
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.o5j2vjXU8NicYlXx"
+      },
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.qqb5acyUSl1sCpWW"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.dcutk8RVOJ2sEkO1"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.dArl2cxKIEGTicXU"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.xCUWwJz4WSthvLfy",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!NAFU9roaVG7f3RNJ"
+}

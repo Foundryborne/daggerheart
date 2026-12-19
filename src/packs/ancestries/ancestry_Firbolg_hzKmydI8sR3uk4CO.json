@@ -1,0 +1,32 @@
+{
+  "name": "Firbolg",
+  "img": "icons/commodities/leather/fur-blue.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Firbolgs are bovine humanoids typically recognized by their broad noses and long, drooping ears.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.AA2CZlJSWW8GPhrR"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.G5pE8FW94V1W9jJx"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "firbolg",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "hzKmydI8sR3uk4CO",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!hzKmydI8sR3uk4CO"
+}

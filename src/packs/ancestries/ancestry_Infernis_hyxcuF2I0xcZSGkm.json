@@ -1,0 +1,32 @@
+{
+  "name": "Infernis",
+  "img": "icons/creatures/unholy/demon-female-succubus-orange.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Infernis are humanoids who possess sharp canine teeth, pointed ears, and horns. They are the descendants of demons from the Circles Below.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.IlWvn5kCqCBMuUJn"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.i92lYjDhVB0LyPid"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "infernis",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "hyxcuF2I0xcZSGkm",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!hyxcuF2I0xcZSGkm"
+}

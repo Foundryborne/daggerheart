@@ -1,0 +1,23 @@
+{
+  "name": "Minor Health Potion Recipe",
+  "type": "loot",
+  "_id": "PQxvxAVBbkt0TleC",
+  "img": "icons/sundries/scrolls/scroll-bound-red.webp",
+  "system": {
+    "description": "<p>As a downtime move, you can use a vial of blood to craft a Minor Health Potion.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!PQxvxAVBbkt0TleC"
+}

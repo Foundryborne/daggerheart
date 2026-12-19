@@ -1,0 +1,63 @@
+{
+  "name": "Mirror of Marigold",
+  "type": "consumable",
+  "_id": "UFQVwgYOUZ88UxcH",
+  "img": "icons/commodities/treasure/token-silver-blue.webp",
+  "system": {
+    "description": "<p>When you take damage, you can spend a Hope to negate that damage, after which the mirror shatters.</p>",
+    "quantity": 1,
+    "actions": {
+      "EPN43cQmNC97cCw9": {
+        "type": "effect",
+        "_id": "EPN43cQmNC97cCw9",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "UFQVwgYOUZ88UxcH",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/commodities/treasure/token-silver-blue.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5400000,
+  "flags": {},
+  "_key": "!items!UFQVwgYOUZ88UxcH"
+}

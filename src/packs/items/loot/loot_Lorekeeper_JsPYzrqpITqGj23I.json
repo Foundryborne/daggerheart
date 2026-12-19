@@ -1,0 +1,23 @@
+{
+  "name": "Lorekeeper",
+  "type": "loot",
+  "_id": "JsPYzrqpITqGj23I",
+  "img": "icons/sundries/books/book-backed-wood-tan.webp",
+  "system": {
+    "description": "<p>You can store the name and details of up to three hostile creatures inside this book. You gain a +1 bonus to action rolls against those creatures.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!JsPYzrqpITqGj23I"
+}

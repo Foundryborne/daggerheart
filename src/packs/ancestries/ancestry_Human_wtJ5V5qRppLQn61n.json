@@ -1,0 +1,32 @@
+{
+  "name": "Human",
+  "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Humans are most easily recognized by their dexterous hands, rounded ears, and bodies built for endurance.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.HMXNJZ7ynzajR2KT"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.BNofV1UC4ZbdFTkb"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "human",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "wtJ5V5qRppLQn61n",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!wtJ5V5qRppLQn61n"
+}

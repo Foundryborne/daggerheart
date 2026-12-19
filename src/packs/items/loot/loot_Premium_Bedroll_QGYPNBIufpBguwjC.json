@@ -1,0 +1,72 @@
+{
+  "name": "Premium Bedroll",
+  "type": "loot",
+  "_id": "QGYPNBIufpBguwjC",
+  "img": "icons/sundries/survival/bedroll-blue-red.webp",
+  "system": {
+    "description": "<p>During downtime, you automatically clear a Stress.</p>",
+    "quantity": 1,
+    "actions": {
+      "Xe0zhVbSzZLgX1nC": {
+        "type": "healing",
+        "_id": "Xe0zhVbSzZLgX1nC",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": "above",
+            "treshold": 1
+          },
+          "useDefault": false
+        },
+        "name": "Take a nap",
+        "img": "icons/sundries/survival/bedroll-blue-red.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": [],
+        "damage": {
+          "main": null,
+          "resources": {}
+        }
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!QGYPNBIufpBguwjC"
+}

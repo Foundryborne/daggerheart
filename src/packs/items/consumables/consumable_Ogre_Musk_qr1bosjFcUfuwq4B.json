@@ -1,0 +1,113 @@
+{
+  "name": "Ogre Musk",
+  "type": "consumable",
+  "_id": "qr1bosjFcUfuwq4B",
+  "img": "icons/commodities/materials/slime-thick-green.webp",
+  "system": {
+    "description": "<p>You can use this musk to prevent anyone from tracking you by mundane or magical means until your next rest.</p>",
+    "quantity": 1,
+    "actions": {
+      "t0vgSnAuIcj7IevQ": {
+        "type": "effect",
+        "_id": "t0vgSnAuIcj7IevQ",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "qr1bosjFcUfuwq4B",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "n73d0J4oMCBIPWHN",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/commodities/materials/slime-thick-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Ogre Musk",
+      "img": "icons/commodities/materials/slime-thick-green.webp",
+      "transfer": false,
+      "_id": "n73d0J4oMCBIPWHN",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "type": "shortRest",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You cannot be tracked by mundane or magical means until your next rest.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!qr1bosjFcUfuwq4B.n73d0J4oMCBIPWHN"
+    }
+  ],
+  "folder": null,
+  "sort": 10200000,
+  "flags": {},
+  "_key": "!items!qr1bosjFcUfuwq4B"
+}

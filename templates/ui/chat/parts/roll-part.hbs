@@ -1,0 +1,114 @@
+<div class="roll-part roll-section">
+    <div class="roll-part-content">
+        <div class="roll-result-container">
+            <span class="roll-result-value">{{roll.total}}</span>
+            <span class="roll-result-desc">
+                {{#if roll.isCritical}}
+                    <span>{{localize "DAGGERHEART.GENERAL.criticalShort"}}</span>
+                {{else}}
+                    {{#if (and roll.dHope (not (eq roll.options.actionType "reaction")))}}
+                        <span>{{localize "DAGGERHEART.GENERAL.withThing" thing=roll.totalLabel}}</span>
+                    {{/if}}
+                {{/if}}
+            </span>
+        </div>
+        {{#if roll.options.roll.difficulty}}
+            <span class="roll-difficulty{{#unless roll.options.roll.success}} is-miss{{/unless}}">
+                {{localize "DAGGERHEART.GENERAL.difficulty"}} {{roll.options.roll.difficulty}}
+            </span>
+        {{/if}}
+    </div>
+    {{#unless isPrivate}}
+    <div class="dice-roll" data-action="expandRoll">
+        <div class="roll-part-header"><div><span>{{localize "DAGGERHEART.GENERAL.formula"}}</span></div></div>
+        <div class="roll-part-content dice-result">
+            <div class="dice-tooltip" data-tooltip="{{@root.rollTooltip}}">
+                <div class="wrapper">
+                    <div class="roll-dice">
+                        {{#if roll.fateDie}}
+                            {{#if (eq roll.fateDie "Hope")}}
+                                <div class="roll-die">
+                                    <label>{{localize "DAGGERHEART.GENERAL.hope"}}</label>
+                                    <div class="dice {{roll.dHope.denomination}} color-hope" data-die-index="0" data-type="hope">
+                                         {{roll.dHope.total}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                            {{#if (eq roll.fateDie "Fear")}}
+                                <div class="roll-die">
+                                    <label>{{localize "DAGGERHEART.GENERAL.fear"}}</label>
+                                    <div class="dice {{roll.dFear.denomination}} color-fear" data-die-index="0" data-type="fear">
+                                         {{roll.dFear.total}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                        {{else}}
+                            {{#if roll.dHope}}
+                                <div class="roll-die">
+                                    <label>{{localize "DAGGERHEART.GENERAL.hope"}}</label>
+                                    <div class="dice {{roll.dHope.denomination}} color-hope reroll-button" data-die-index="0" data-type="hope" data-tooltip="{{localize "DAGGERHEART.GENERAL.rerollThing" thing=(localize "DAGGERHEART.GENERAL.hope")}}">
+                                        {{#if roll.dHope.isRerolled}}<i class="fa-solid fa-dice dice-rerolled" data-tooltip="{{localize "DAGGERHEART.GENERAL.rerolled"}}"></i>{{/if}}
+                                        {{roll.dHope.total}}
+                                    </div>
+                                </div>
+                                <div class="roll-die has-plus">
+                                    <label>{{localize "DAGGERHEART.GENERAL.fear"}}</label>
+                                    <div class="dice {{roll.dFear.denomination}} color-fear reroll-button" data-die-index="1" data-type="fear" style="--svg-folder: 'fear';" data-tooltip="{{localize "DAGGERHEART.GENERAL.rerollThing" thing=(localize "DAGGERHEART.GENERAL.fear")}}">
+                                        {{#if roll.dFear.isRerolled}}<i class="fa-solid fa-dice dice-rerolled" data-tooltip="{{localize "DAGGERHEART.GENERAL.rerolled"}}"></i>{{/if}}
+                                        {{roll.dFear.total}}
+                                    </div>
+                                </div>
+                                {{#if roll.dAdvantage}}
+                                    <div class="roll-die has-plus">
+                                        <label>{{localize "DAGGERHEART.GENERAL.Advantage.short"}}</label>
+                                        <div class="dice {{roll.dAdvantage.denomination}} color-adv">{{roll.dAdvantage.total}}</div>
+                                    </div>
+                                {{else if roll.dDisadvantage}}
+                                    <div class="roll-die has-minus">
+                                        <label>{{localize "DAGGERHEART.GENERAL.Disadvantage.short"}}</label>
+                                        <div class="dice {{roll.dDisadvantage.denomination}} color-dis">{{roll.dDisadvantage.total}}</div>
+                                    </div>
+                                {{/if}}
+                                {{#if roll.rally.dice}}
+                                    <div class="roll-die has-plus">
+                                        <label>{{localize "DAGGERHEART.CLASS.Feature.short"}}</label>
+                                        <div class="dice {{roll.rally.dice}}">{{roll.rally.value}}</div>
+                                    </div>
+                                {{/if}}
+                                {{#each roll.extraDice}}
+                                    <div class="roll-die has-plus">
+                                        <label></label>
+                                        <div class="dice {{this.denomination}}">{{this.total}}</div>
+                                    </div>
+                                {{/each}}
+                            {{else}}
+                                {{#each roll.dice as |dice|}}
+                                    {{#each results as |dieResult|}}
+                                        <div class="roll-die {{#unless (or @../first discarded)}} has-plus{{/unless}}">
+                                            <div class="
+                                                dice 
+                                                {{coalesce dieResult.denomination dice.denomination}}
+                                                {{#if discarded}} discarded{{else}}{{#if (and @../first ../../roll.advantage.type)}}{{#if (eq ../../roll.advantage.type 1)}} color-adv{{else}} color-dis{{/if}}{{/if}}{{#if success}} color-adv{{/if}}{{/if}}
+                                            ">
+                                                {{result}}
+                                            </div>
+                                        </div>
+                                    {{/each}}
+                                {{/each}}
+                            {{/if}}
+                        {{/if}}
+                    </div>
+                </div>
+                {{#if roll.fate}}
+                {{else}}
+                    <div class="roll-formula">{{roll.formula}}</div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+    {{/unless}}
+</div>
+{{!-- 
+{{#*inline "rollTooltip"}}
+    {{> "systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs" modifiers}}
+{{/inline}} --}}

@@ -1,0 +1,70 @@
+{
+  "name": "Divination",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/splendor.png",
+  "type": "domainCard",
+  "folder": "vAZKNDtAafd7HDWV",
+  "system": {
+    "description": "<p>Once per long rest, <strong>spend 3 Hope</strong> to reach out to the forces beyond and ask one \"yes or no\" question about an event, person, place, or situation in the near future. For a moment, the present falls away and you see the answer before you.</p>",
+    "domain": "splendor",
+    "recallCost": 1,
+    "level": 4,
+    "type": "spell",
+    "actions": {
+      "wKwNncd5XKH312Lz": {
+        "type": "effect",
+        "_id": "wKwNncd5XKH312Lz",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 3,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "longRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Ask one Question",
+        "img": "icons/skills/trades/academics-astronomy-navigation-blue.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "K8oFepK24UVsAX8B",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!K8oFepK24UVsAX8B"
+}

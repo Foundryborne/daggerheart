@@ -1,0 +1,63 @@
+{
+  "name": "Replication Parchment",
+  "type": "consumable",
+  "_id": "yJkwz4AP6yhGo8Vj",
+  "img": "icons/sundries/scrolls/scroll-worn-beige.webp",
+  "system": {
+    "description": "<p>By touching this piece of parchment to another, you can perfectly copy the second parchment's contents. Once used, this parchment becomes mundane paper.</p>",
+    "quantity": 1,
+    "actions": {
+      "j5gIVHXvcGu7PEZZ": {
+        "type": "effect",
+        "_id": "j5gIVHXvcGu7PEZZ",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "yJkwz4AP6yhGo8Vj",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/sundries/scrolls/scroll-worn-beige.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11500000,
+  "flags": {},
+  "_key": "!items!yJkwz4AP6yhGo8Vj"
+}

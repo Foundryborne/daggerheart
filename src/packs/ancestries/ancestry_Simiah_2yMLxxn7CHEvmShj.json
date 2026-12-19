@@ -1,0 +1,32 @@
+{
+  "name": "Simiah",
+  "img": "icons/magic/nature/tree-bare-glow-yellow.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Simiah resemble anthropomorphic monkeys and apes with long limbs and prehensile feet.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.soQvPL0MrTLLcc31"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.3lNqft3LmOlEIEkw"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "simiah",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "2yMLxxn7CHEvmShj",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!2yMLxxn7CHEvmShj"
+}

@@ -1,0 +1,44 @@
+{
+  "folder": "hLn0v6ov6KuFgptu",
+  "name": "Harrowbone Armor",
+  "type": "armor",
+  "_id": "dvyQeUVRLc9y6rnt",
+  "img": "icons/equipment/chest/breastplate-gorget-steel.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 4
+    },
+    "description": "",
+    "actions": {},
+    "tier": 2,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 9,
+      "severe": 21
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "resilient": {
+        "value": "resilient",
+        "effectIds": [],
+        "actionIds": [
+          "IzM88FIxQ35P5VB2"
+        ],
+        "config": {}
+      }
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!dvyQeUVRLc9y6rnt"
+}

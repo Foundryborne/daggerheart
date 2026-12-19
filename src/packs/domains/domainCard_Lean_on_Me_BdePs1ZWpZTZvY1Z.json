@@ -1,0 +1,99 @@
+{
+  "name": "Lean on Me",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/valor.png",
+  "type": "domainCard",
+  "folder": "Oo9EkkF7CDD3QZEG",
+  "system": {
+    "description": "<p>Once per long rest, when you console or inspire an ally who failed an action roll, you can both clear 2 Stress.</p>",
+    "domain": "valor",
+    "recallCost": 1,
+    "level": 3,
+    "type": "ability",
+    "actions": {
+      "ByT4FdZX9YSLmKcL": {
+        "type": "healing",
+        "_id": "ByT4FdZX9YSLmKcL",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "longRest",
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {
+            "stress": {
+              "value": {
+                "custom": {
+                  "enabled": true,
+                  "formula": "2"
+                },
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null
+              },
+              "applyTo": "stress",
+              "base": false,
+              "resultBased": false,
+              "valueAlt": null,
+              "fullRestore": false,
+              "itemId": null
+            }
+          }
+        },
+        "target": {
+          "type": "friendly",
+          "amount": 1
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "name": "Healing",
+        "img": "icons/magic/life/heart-cross-strong-purple-orange.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "BdePs1ZWpZTZvY1Z",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!BdePs1ZWpZTZvY1Z"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Homing Compasses",
+  "type": "loot",
+  "_id": "yrAGYlDyoe4OYl7d",
+  "img": "icons/tools/navigation/compass-worn-copper.webp",
+  "system": {
+    "description": "<p>These two compasses point toward each other no matter how far apart they are.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!yrAGYlDyoe4OYl7d"
+}

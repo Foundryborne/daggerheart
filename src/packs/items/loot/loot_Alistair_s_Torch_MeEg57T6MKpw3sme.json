@@ -1,0 +1,23 @@
+{
+  "name": "Alistair's Torch",
+  "type": "loot",
+  "_id": "MeEg57T6MKpw3sme",
+  "img": "icons/sundries/lights/torch-brown-lit.webp",
+  "system": {
+    "description": "<p>You can light this magic torch at will. The flame's light fills a much larger space than it should, enough to illuminate a cave bright as day.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!MeEg57T6MKpw3sme"
+}

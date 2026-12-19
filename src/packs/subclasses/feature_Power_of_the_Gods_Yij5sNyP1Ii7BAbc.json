@@ -1,0 +1,26 @@
+{
+  "folder": "gdnQftNWn4kxnew9",
+  "name": "Power of the Gods",
+  "type": "feature",
+  "_id": "Yij5sNyP1Ii7BAbc",
+  "img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+  "system": {
+    "description": "<p>While flying, you deal an extra 1d12 damage instead of 1d8 from your \"Wings of Light\" feature.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!Yij5sNyP1Ii7BAbc"
+}

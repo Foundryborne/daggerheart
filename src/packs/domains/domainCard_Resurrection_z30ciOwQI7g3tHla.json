@@ -1,0 +1,138 @@
+{
+  "name": "Resurrection",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/splendor.png",
+  "type": "domainCard",
+  "folder": "nZr2hsu6Q6TlFXQn",
+  "system": {
+    "description": "<p>Make a <strong>Spellcast Roll</strong><strong> (20)</strong>. On a success, restore one creature who has been dead no longer than 100 years to full strength. Then roll a <strong>d6</strong>. On a result of 5 or lower, place this card in your vault permanently.</p><p>On a failure, you can't cast Resurrection again for a week.</p>",
+    "domain": "splendor",
+    "recallCost": 2,
+    "level": 10,
+    "type": "spell",
+    "actions": {
+      "znSDInMjOlFZn7Vp": {
+        "type": "attack",
+        "_id": "znSDInMjOlFZn7Vp",
+        "systemPath": "actions",
+        "description": "<p>Make a <strong>Spellcast Roll (20)</strong>. On a success, restore one creature who has been dead no longer than 100 years to full strength.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": 20,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Cast",
+        "img": "icons/magic/light/explosion-beam-impact-silhouette.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "NurXUfoPDSVptejR": {
+        "type": "attack",
+        "_id": "NurXUfoPDSVptejR",
+        "systemPath": "actions",
+        "description": "<p>Then roll a <strong>d6</strong>. On a result of 5 or lower, place this card in your vault permanently. On a failure, you can't cast Resurrection again for a week.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "diceSet",
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "flat",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Keep Card",
+        "img": "icons/sundries/gaming/dice-runed-brown.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "z30ciOwQI7g3tHla",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!z30ciOwQI7g3tHla"
+}

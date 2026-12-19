@@ -1,0 +1,202 @@
+// Theme sidebar backgrounds
+.appTheme({
+    .slot-value .slot-bar {
+        background: @dark-blue;
+    }     
+}, {
+    .slot-value .slot-bar {
+        background-image: url('../assets/parchments/dh-parchment-light.png');
+    }   
+});
+
+/** Pips styling, can exist standalone even without a slot-value */
+.slot-bar {
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid @color-border;
+    border-radius: 6px;
+    z-index: 1;
+    color: @pip-on-color;
+    width: fit-content;
+    min-height: 22px;
+    flex-wrap: wrap;
+
+    .slot {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .slot:not(:has(i)) {
+        width: 15px;
+        height: 10px;
+        border: 1px solid @pip-off-color-border;
+        background: @pip-off-color;
+        border-radius: 3px;
+
+        &.large {
+            width: 20px;
+        }
+
+        &.filled {
+            background: @pip-on-color;
+            border-color: @pip-on-color-border;
+        }
+    }
+
+    &.armor .slot {
+        font-size: var(--font-size-12);
+        .fa-shield-halved {
+            color: rgb(from @pip-off-color r g b / max(alpha, 0.25));
+        }
+    }
+
+    .empty-slot {
+        width: 15px;
+        height: 10px;
+    }
+}
+
+.slot-value {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+    color: @beige;
+
+    .slot-label {
+        display: flex;
+        align-items: center;
+        color: @sidebar-status-color-label;
+        background: @sidebar-status-color-bg;
+        padding: 0 5px;
+        width: fit-content;
+        font-weight: bold;
+        border-radius: 0px 0px 5px 5px;
+        font-size: var(--font-size-12);
+
+        .label {
+            padding-right: 5px;
+        }
+
+        .value {
+            padding-left: 6px;
+            border-left: 1px solid light-dark(@beige, @dark-golden);
+        }
+    }
+}
+
+.status-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+
+    .status-value {
+        position: relative;
+        display: flex;
+        padding: 0 5px;
+        font-size: 1.5rem;
+        align-items: center;
+        width: 100px;
+        height: 40px;
+        justify-content: center;
+        text-align: center;
+        z-index: 2;
+        color: @beige;
+
+        > * {
+            z-index: 1;
+        }
+
+        input[type='number'] {
+            background: transparent;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: none;
+            outline: 2px solid transparent;
+            color: @beige;
+
+            &.bar-input {
+                padding: 0;
+                color: @beige;
+                backdrop-filter: none;
+                background: transparent;
+                transition: all 0.3s ease;
+
+                &:hover,
+                &:focus {
+                    background: @semi-transparent-dark-blue;
+                    backdrop-filter: blur(9.5px);
+                }
+            }
+        }
+
+        .bar-label {
+            width: 40px;
+        }
+    }
+    .progress-bar {
+        position: absolute;
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 1px solid @color-border;
+        border-radius: 6px;
+        z-index: 0;
+        background: @dark-blue;
+        color: var(--beige, #efe6d8);
+
+        &::-webkit-progress-bar {
+            border: none;
+            background: @dark-blue;
+            border-radius: 6px;
+        }
+        &::-webkit-progress-value {
+            background: @gradient-hp;
+            border-radius: 6px;
+        }
+        &.stress-color::-webkit-progress-value {
+            background: @gradient-stress;
+            border-radius: 6px;
+        }
+        &::-moz-progress-bar {
+            background: @gradient-hp;
+            border-radius: 6px;
+        }
+        &.stress-color::-moz-progress-bar {
+            background: @gradient-stress;
+            border-radius: 6px;
+        }
+    }
+    .status-label {
+        position: relative;
+        height: 22px;
+        width: 79px;
+        background: @sidebar-status-color-bg;
+
+        &.pointy {
+            clip-path: path('M0 0H79L74 16.5L39 22L4 16.5L0 0Z');
+            margin-bottom: -2px; // compensate for pointy bottom so spacing feels more "right"
+        }
+
+        h4 {
+            font-weight: bold;
+            text-align: center;
+            line-height: 18px;
+            color: @sidebar-status-color-label;
+        }
+    }
+}
+
+// Overrides for sidebar usage.
+aside[data-application-part="sidebar"] .resources-section .slot-bar {
+    display: grid;
+    grid-template-columns: repeat(6, min-content);
+    grid-auto-flow: row;
+}

@@ -1,0 +1,35 @@
+{
+  "folder": "hLn0v6ov6KuFgptu",
+  "name": "Improved Leather Armor",
+  "type": "armor",
+  "_id": "t91M61pSCMKStTNt",
+  "img": "icons/equipment/chest/breastplate-banded-simple-leather-brown.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 4
+    },
+    "description": "",
+    "actions": {},
+    "tier": 2,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 9,
+      "severe": 20
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {}
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!t91M61pSCMKStTNt"
+}

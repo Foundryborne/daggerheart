@@ -1,0 +1,37 @@
+<div class="daggerheart chat domain-card">
+    <div class="card-img dh-card-header" >
+        <img src="{{item.img}}" />
+    </div>
+    <details class="domain-card-move">
+        <summary class="domain-card-header">
+            <div class="domain-label">
+                <div class="title">{{item.name}}</div>
+                {{#if item.tags}}
+                    <div class="tags">
+                        {{#each item.tags as |tag|}}
+                            <div class="tag">{{tag}}</div>
+                        {{/each}}
+                    </div>
+                {{/if}}
+            </div>
+            {{#if description}}
+                <i class="fa-solid fa-chevron-down"></i>
+            {{/if}}
+        </summary>
+        {{#if description}}
+            <div class="description">{{{description}}}</div>
+        {{/if}}
+    </details>
+    <footer class="ability-card-footer">
+        {{#each actions as |action|}}
+            <button class="ability-use-button" id="{{action.id}}">
+                <span>{{action.name}}</span>
+            </button>
+            {{#if (eq action.systemPath "attack")}}
+                <button class="ability-use-button" id="{{action.id}}" data-direct-damage="true">
+                    <span>{{localize "DAGGERHEART.GENERAL.damage"}}</span>
+                </button>
+            {{/if}}
+        {{/each}}
+    </footer>
+</div>

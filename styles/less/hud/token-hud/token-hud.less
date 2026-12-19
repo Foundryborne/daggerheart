@@ -1,0 +1,72 @@
+.theme-light .daggerheart.placeable-hud {
+    .status-effects {
+        .effect-control {
+            filter: none;
+            background: var(--dark-blue-90);
+        }
+
+        .effect-control-container {
+            .effect-control {
+                filter: none;
+                background: var(--dark-blue-90);
+            }
+
+            .effect-control-disabled-marker {
+                color: @red;
+            }
+        }
+    }
+}
+
+.daggerheart.placeable-hud {
+    .col.right {
+        .palette {
+            .palette-category-title {
+                grid-column: span var(--effect-columns);
+                font-weight: bold;
+                color: @color-text-emphatic;
+            }
+        }
+    }
+
+    .clown-car img {
+        transition: 0.5s;
+
+        &.flipped {
+            transform: scaleX(-1);
+        }
+    }
+
+    .status-effects {
+        // TODO: Remove when the issue https://github.com/foundryvtt/foundryvtt/issues/14410 is resolved and Foundry handles it cleanly themselves.
+        grid-template-rows: min-content;
+
+        .effect-control-container {
+            position: relative;
+
+            .effect-control-disabled-marker {
+                position: absolute;
+                height: 100%;
+                width: 100%;
+                top: -1px;
+                left: 1px;
+                color: @medium-red;
+                font-weight: 700;
+                font-size: 2.1em;
+                rotate: 29deg;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .effect-locked {
+                position: absolute;
+                bottom: 2px;
+                left: 11.5px;
+                font-size: 12px;
+                color: @golden;
+                filter: drop-shadow(0 0 3px black);
+            }
+        }
+    }
+}

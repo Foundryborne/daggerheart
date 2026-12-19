@@ -1,0 +1,77 @@
+{
+  "name": "Skeleton Key",
+  "type": "loot",
+  "_id": "edkNgwy4xghZreBa",
+  "img": "icons/sundries/misc/key-ornate-iron-black.webp",
+  "system": {
+    "description": "<p>When you use this key to open a locked door, you gain advantage on the Finesse Roll.</p>",
+    "quantity": 1,
+    "actions": {
+      "lV6W9M1CX6N8jSpt": {
+        "type": "attack",
+        "_id": "lV6W9M1CX6N8jSpt",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": null,
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "trait",
+          "trait": "finesse",
+          "difficulty": null,
+          "bonus": null,
+          "advState": "advantage",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": "above",
+            "treshold": 1
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Use Key",
+        "img": "icons/sundries/misc/key-ornate-iron-black.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!edkNgwy4xghZreBa"
+}

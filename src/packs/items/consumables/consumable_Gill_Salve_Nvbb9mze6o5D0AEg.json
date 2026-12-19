@@ -1,0 +1,105 @@
+{
+  "name": "Gill Salve",
+  "type": "consumable",
+  "_id": "Nvbb9mze6o5D0AEg",
+  "img": "icons/commodities/materials/bowl-powder-blue.webp",
+  "system": {
+    "description": "<p>You can apply this salve to your neck to breathe underwater for a number of minutes equal to your level.</p>",
+    "quantity": 1,
+    "actions": {
+      "57IIcyhEs2ByoENx": {
+        "type": "effect",
+        "_id": "57IIcyhEs2ByoENx",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "Nvbb9mze6o5D0AEg",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "5rL9CY5GO9SJcEZq",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Apply",
+        "img": "icons/commodities/materials/bowl-powder-blue.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Gill Salve",
+      "img": "icons/commodities/materials/bowl-powder-blue.webp",
+      "transfer": false,
+      "_id": "5rL9CY5GO9SJcEZq",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You can apply this salve to your neck to breathe underwater for a number of minutes equal to your level.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!Nvbb9mze6o5D0AEg.5rL9CY5GO9SJcEZq"
+    }
+  ],
+  "folder": null,
+  "sort": 4300000,
+  "flags": {},
+  "_key": "!items!Nvbb9mze6o5D0AEg"
+}

@@ -1,0 +1,120 @@
+{
+  "name": "Deft Deceiver",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/grace.png",
+  "type": "domainCard",
+  "folder": "nVCKcZkcoEivYJaF",
+  "system": {
+    "description": "<p><strong>Spend a Hope</strong> to gain advantage on a roll to deceive or trick someone into believing a lie you tell them</p>",
+    "domain": "grace",
+    "recallCost": 0,
+    "level": 1,
+    "type": "ability",
+    "actions": {
+      "8upofDpPl8wqSl77": {
+        "type": "effect",
+        "_id": "8upofDpPl8wqSl77",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "qtHDKXJ1pH8Cu7by",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Gain Advantage",
+        "img": "icons/magic/life/heart-pink.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "38znCh6kHTkaPwYi",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Deft Deceiver",
+      "img": "icons/magic/life/heart-pink.webp",
+      "transfer": false,
+      "_id": "qtHDKXJ1pH8Cu7by",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.advantageSources",
+            "type": "add",
+            "value": "Deceive or trick someone into believing a lie you told them",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Gain advantage on a roll to deceive or trick someone into believing a lie you tell them.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!38znCh6kHTkaPwYi.qtHDKXJ1pH8Cu7by"
+    }
+  ],
+  "_key": "!items!38znCh6kHTkaPwYi"
+}

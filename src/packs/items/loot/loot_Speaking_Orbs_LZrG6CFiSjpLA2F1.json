@@ -1,0 +1,23 @@
+{
+  "name": "Speaking Orbs",
+  "type": "loot",
+  "_id": "LZrG6CFiSjpLA2F1",
+  "img": "icons/commodities/materials/glass-orb-blue-gold.webp",
+  "system": {
+    "description": "<p>This pair of orbs allows any creatures holding them to communicate with each other across any distance.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!LZrG6CFiSjpLA2F1"
+}

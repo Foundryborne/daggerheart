@@ -1,0 +1,98 @@
+{
+  "name": "Piercing Arrows",
+  "type": "loot",
+  "_id": "I63LTFD6GXHgyGpR",
+  "img": "icons/weapons/ammunition/arrow-broadhead-glowing-orange.webp",
+  "system": {
+    "description": "<p>Three times per rest when you succeed on an attack with one of these arrows, you can add your Proficiency to the damage roll.</p>",
+    "quantity": 1,
+    "actions": {
+      "DW5AqEM0F8XaUqpn": {
+        "type": "effect",
+        "_id": "DW5AqEM0F8XaUqpn",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "3",
+          "recovery": "shortRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/weapons/ammunition/arrow-broadhead-glowing-orange.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Piercing Arrows",
+      "type": "base",
+      "_id": "lRfqfbwlfxzPbE6U",
+      "img": "icons/weapons/ammunition/arrow-broadhead-glowing-orange.webp",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.bonus",
+            "type": "add",
+            "value": "@system.proficiency",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Add your Proficiency to the damage roll of this attack.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!I63LTFD6GXHgyGpR.lRfqfbwlfxzPbE6U"
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!I63LTFD6GXHgyGpR"
+}

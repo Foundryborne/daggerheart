@@ -1,0 +1,55 @@
+<div>
+    <h2>{{localize "DAGGERHEART.APPLICATIONS.DaggerheartMenu.title"}}</h2>
+    
+    <fieldset>
+        <legend>{{localize "DAGGERHEART.APPLICATIONS.DaggerheartMenu.refreshFeatures"}}</legend>
+
+        <div class="menu-options-container">
+            <div class="menu-options-inner-container">
+                {{#each refreshables as |type key|}}
+                    <div class="option-chip {{#if type.selected}}selected{{/if}}" data-action="selectRefreshable" data-type="{{key}}">
+                        {{#if type.selected}}
+                            <span><i class="fa-solid fa-circle"></i></span>
+                        {{else}}
+                            <span><i class="fa-regular fa-circle"></i></span>
+                        {{/if}}
+                        <span>{{type.label}}</span>
+                    </div>
+
+                {{/each}}
+            </div>
+            <button data-action="refreshActors" {{disabled disableRefresh}}>{{localize "DAGGERHEART.GENERAL.refresh"}}</button>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>{{localize "DAGGERHEART.APPLICATIONS.DaggerheartMenu.gmRestMenu"}}</legend>
+
+        <div class="menu-options-container">
+            <div class="menu-options-inner-container">
+                <button data-action="rollDowntimeFear" data-type="short">{{localize "DAGGERHEART.APPLICATIONS.Downtime.shortRest.title"}}</button>
+                <button data-action="rollDowntimeFear" data-type="long">{{localize "DAGGERHEART.APPLICATIONS.Downtime.longRest.title"}}</button>
+                <button data-action="rollDowntimeFear" data-type="extended" class="full-length">{{localize "DAGGERHEART.APPLICATIONS.Downtime.extendedDowntime.title"}}</button>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>{{localize "DAGGERHEART.APPLICATIONS.DaggerheartMenu.fallingAndCollision"}}</legend>
+
+        <div class="menu-options-container">
+            <div class="menu-options-inner-container">
+                {{#each fallAndCollision as |data key|}}
+                    <button data-action="createFallCollisionDamage" data-key="{{key}}">
+                        {{localize data.label}}
+                    </button>
+                {{/each}}
+            </div>
+        </div>
+    </fieldset>
+
+    <button data-action="showEffectChangePaths">
+        <i class="fa-solid fa-scroll"></i>
+        {{localize "DAGGERHEART.APPLICATIONS.DaggerheartMenu.activeEffectPathViewer"}}
+    </button>
+</div>

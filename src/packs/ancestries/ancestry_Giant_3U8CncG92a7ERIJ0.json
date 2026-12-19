@@ -1,0 +1,32 @@
+{
+  "name": "Giant",
+  "img": "icons/creatures/magical/construct-iron-stomping-yellow.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Giants are towering humanoids with broad shoulders, long arms, and one to three eyes.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.tXWEMdLXafUSZTbK"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.WRs2jvwM0STmkWIW"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "giant",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "3U8CncG92a7ERIJ0",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!3U8CncG92a7ERIJ0"
+}

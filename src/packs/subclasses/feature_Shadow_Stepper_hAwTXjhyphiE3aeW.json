@@ -1,0 +1,107 @@
+{
+  "folder": "eykEGWrxYWGmwPDM",
+  "name": "Shadow Stepper",
+  "type": "feature",
+  "_id": "hAwTXjhyphiE3aeW",
+  "img": "icons/magic/unholy/projectile-smoke-trail-pink.webp",
+  "system": {
+    "description": "<p>You can move from shadow to shadow. When you move into an area of darkness or a shadow cast by another creature or object, you can mark a Stress to disappear from where you are and reappear inside another shadow within Far range. When you reappear, you are Cloaked.</p>",
+    "resource": null,
+    "actions": {
+      "g1VIG6VjYKkm11qJ": {
+        "type": "effect",
+        "_id": "g1VIG6VjYKkm11qJ",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "RYri0b9z5kq74U5n",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Mark Stress",
+        "img": "icons/magic/unholy/projectile-smoke-trail-pink.webp",
+        "range": "far",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [
+    {
+      "name": "Shadow Stepper: Cloaked",
+      "img": "icons/magic/unholy/projectile-smoke-trail-pink.webp",
+      "transfer": false,
+      "_id": "RYri0b9z5kq74U5n",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You can move from shadow to shadow. When you move into an area of darkness or a shadow cast by another creature or object, you can mark a Stress to disappear from where you are and reappear inside another shadow within Far range. When you reappear, you are Cloaked.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!hAwTXjhyphiE3aeW.RYri0b9z5kq74U5n"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!hAwTXjhyphiE3aeW"
+}

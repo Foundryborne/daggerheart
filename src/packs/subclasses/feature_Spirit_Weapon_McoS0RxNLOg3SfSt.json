@@ -1,0 +1,65 @@
+{
+  "folder": "nVfL09Rh27H0aAqS",
+  "name": "Spirit Weapon",
+  "type": "feature",
+  "_id": "McoS0RxNLOg3SfSt",
+  "img": "icons/weapons/swords/sword-winged-pink.webp",
+  "system": {
+    "description": "<p>When you have an equipped weapon with a range of Melee or Very Close, it can fly from your hand to attack an adversary within Close range and then return to you. You can <strong>mark a Stress</strong> to target an additional adversary within range with the same attack roll.</p>",
+    "resource": null,
+    "actions": {
+      "TDvWFqAxu7V33UIC": {
+        "type": "effect",
+        "_id": "TDvWFqAxu7V33UIC",
+        "systemPath": "actions",
+        "description": "<p>You can mark a Stress to target an additional adversary within range with the same attack roll.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "consumeOnSuccess": false,
+            "itemId": null
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Target Additional Adversary",
+        "img": "icons/weapons/swords/sword-winged-pink.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!McoS0RxNLOg3SfSt"
+}

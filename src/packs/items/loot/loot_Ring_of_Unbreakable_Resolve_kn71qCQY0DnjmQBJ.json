@@ -1,0 +1,62 @@
+{
+  "name": "Ring of Unbreakable Resolve",
+  "type": "loot",
+  "_id": "kn71qCQY0DnjmQBJ",
+  "img": "icons/equipment/finger/ring-faceted-gold-teal.webp",
+  "system": {
+    "description": "<p>Once per session, when the GM spends a Fear, you can spend 4 Hope to cancel the effects of that spent Fear.</p>",
+    "quantity": 1,
+    "actions": {
+      "R92d0DSVEwmqNJhM": {
+        "type": "effect",
+        "_id": "R92d0DSVEwmqNJhM",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 4,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "session",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Use",
+        "img": "icons/equipment/finger/ring-faceted-gold-teal.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!kn71qCQY0DnjmQBJ"
+}

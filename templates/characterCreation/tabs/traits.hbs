@@ -1,0 +1,32 @@
+<section
+    class='tab {{tabs.traits.cssClass}} {{tabs.traits.id}}'
+    data-tab='{{tabs.traits.id}}'
+    data-group='{{tabs.traits.group}}'
+>
+   <div class="main-selections-container">
+        <fieldset class="section-container">
+            <legend>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.traitIncreases"}} {{traits.nrSelected}}/{{traits.nrTotal}}</legend>
+            <div class="traits-container">
+                <fieldset class="section-inner-container">
+                    <legend>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.suggestedTraits"}}</legend>
+                    <div class="suggested-traits-container">
+                        {{#each suggestedTraits}}
+                            <div class="suggested-trait-container">{{this}}</div>
+                        {{/each}}
+                    </div>
+                    <button type="button" class="action-button" data-action="useSuggestedTraits">{{localize "DAGGERHEART.GENERAL.use"}}</button>
+                </fieldset>
+                <div class="traits-inner-container">
+                    {{#each traits.values}}
+                        <div class="trait-container">
+                            <span>{{this.name}}</span>
+                            <select name="{{concat "traits." this.key ".value"}}" data-dtype="Number">
+                                {{selectOptions this.options selected=this.value valueAttr="key" labelAttr="value" blank=""}}
+                            </select>
+                        </div>
+                    {{/each}}
+                </div>
+            </div>
+        </fieldset>
+   </div>
+</section>

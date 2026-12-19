@@ -1,0 +1,89 @@
+{
+  "name": "Dripfang Poison",
+  "type": "consumable",
+  "_id": "eU8VpbWB2NHIL47n",
+  "img": "icons/consumables/potions/potion-jug-corked-skull-poison-brown-green.webp",
+  "system": {
+    "description": "<p>A creature who consumes this poison takes 8d10 direct magic damage.</p>",
+    "quantity": 1,
+    "actions": {
+      "F8CUhhCuZMnXVCrw": {
+        "type": "damage",
+        "_id": "F8CUhhCuZMnXVCrw",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "eU8VpbWB2NHIL47n",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": {
+            "value": {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "multiplier": "flat",
+              "flatMultiplier": 8,
+              "dice": "d10",
+              "bonus": null
+            },
+            "applyTo": "hitPoints",
+            "type": [
+              "magical"
+            ],
+            "base": false,
+            "resultBased": false,
+            "valueAlt": null,
+            "includeBase": false,
+            "direct": false,
+            "fullRestore": false,
+            "itemId": null
+          },
+          "resources": {}
+        },
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "effects": [],
+        "name": "Consume",
+        "img": "icons/consumables/potions/potion-jug-corked-skull-poison-brown-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7800000,
+  "flags": {},
+  "_key": "!items!eU8VpbWB2NHIL47n"
+}

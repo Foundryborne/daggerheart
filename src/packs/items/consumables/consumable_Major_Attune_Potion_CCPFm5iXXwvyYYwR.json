@@ -1,0 +1,113 @@
+{
+  "name": "Major Attune Potion",
+  "type": "consumable",
+  "_id": "CCPFm5iXXwvyYYwR",
+  "img": "icons/consumables/potions/bottle-round-corked-pink.webp",
+  "system": {
+    "description": "<p>You gain a +1 bonus to your Instinct until your next rest.</p>",
+    "quantity": 1,
+    "actions": {
+      "zerWKpcBvtiaUfaw": {
+        "type": "effect",
+        "_id": "zerWKpcBvtiaUfaw",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "CCPFm5iXXwvyYYwR",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "v2EXGXbJaewaMxFC",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Drink",
+        "img": "icons/consumables/potions/bottle-round-corked-pink.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Major Attune Potion",
+      "img": "icons/consumables/potions/bottle-round-corked-pink.webp",
+      "transfer": false,
+      "_id": "v2EXGXbJaewaMxFC",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.instinct.value",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!CCPFm5iXXwvyYYwR.v2EXGXbJaewaMxFC"
+    }
+  ],
+  "folder": null,
+  "sort": 2500000,
+  "flags": {},
+  "_key": "!items!CCPFm5iXXwvyYYwR"
+}

@@ -1,0 +1,148 @@
+{
+  "name": "Armorer",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/valor.png",
+  "type": "domainCard",
+  "folder": "XDSp0FdiYDVO0tfw",
+  "system": {
+    "description": "<p>While you're wearing armor, gain a +1 bonus to your Armor Score.</p><p>During a rest, when you choose to repair your armor as a downtime move, your allies also clear an Armor Slot.</p>",
+    "domain": "valor",
+    "recallCost": 1,
+    "level": 5,
+    "type": "ability",
+    "actions": {
+      "Z864RtY6fR5Cnrx9": {
+        "type": "healing",
+        "_id": "Z864RtY6fR5Cnrx9",
+        "systemPath": "actions",
+        "description": "<p>During a rest, when you choose to repair your armor as a downtime move, your allies also clear an Armor Slot.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {
+            "armor": {
+              "value": {
+                "custom": {
+                  "enabled": true,
+                  "formula": "1"
+                },
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "bonus": null
+              },
+              "applyTo": "armor",
+              "base": false,
+              "resultBased": false,
+              "valueAlt": null,
+              "fullRestore": false,
+              "itemId": null
+            }
+          }
+        },
+        "target": {
+          "type": "friendly",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "name": "Repair Armor",
+        "img": "icons/tools/hand/hammer-and-nail.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "cy8GjBPGc9w9RaGO",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Armorer",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "armor",
+            "phase": "initial",
+            "priority": 20,
+            "value": {
+              "max": "1",
+              "interaction": "active",
+              "current": 0,
+              "damageThresholds": null
+            }
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "_id": "tJw2JIPcT9hEMRXg",
+      "img": "icons/tools/hand/hammer-and-nail.webp",
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>While you're wearing armor, gain a +1 bonus to your Armor Score.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!cy8GjBPGc9w9RaGO.tJw2JIPcT9hEMRXg"
+    }
+  ],
+  "_key": "!items!cy8GjBPGc9w9RaGO"
+}

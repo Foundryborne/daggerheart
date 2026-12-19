@@ -1,0 +1,23 @@
+{
+  "name": "Flickerfly Pendant",
+  "type": "loot",
+  "_id": "9VKYSBQxN9XFWlAm",
+  "img": "icons/equipment/neck/choker-rough-green.webp",
+  "system": {
+    "description": "<p>While you carry this pendant, your weapons with a Melee range that deal physical damage have a gossamer sheen and can attack targets within Very Close range.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!9VKYSBQxN9XFWlAm"
+}

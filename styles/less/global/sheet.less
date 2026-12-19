@@ -1,0 +1,81 @@
+@import '../utils/colors.less';
+@import '../utils/fonts.less';
+@import '../utils/mixin.less';
+
+// Theme handling
+.appTheme({
+    background: @dark-blue-c0;
+    backdrop-filter: blur(7px);
+}, {
+    background: url('../assets/parchments/dh-parchment-light.png') no-repeat center;
+});
+
+body.game:is(.performance-low, .noblur) {
+    .themed.theme-dark .application.daggerheart.sheet.dh-style,
+    .themed.theme-dark.application.daggerheart.sheet.dh-style,
+    &.theme-dark .application.daggerheart {
+        background: @dark-blue;
+    }
+}
+
+.application.sheet.dh-style {
+    border-radius: 10px;
+
+    // Window header styles
+    .window-header {
+        position: absolute;
+        width: 100%;
+        height: var(--header-height);
+        background: transparent;
+        border-bottom: none;
+        justify-content: end;
+
+        h1 {
+            color: light-dark(@dark-blue, @beige);
+            font-family: @font-body;
+        }
+
+        button {
+            background: var(--dh-window-button-color-bg);
+            color: var(--dh-window-button-color-text);
+            border: 1px solid light-dark(@dark-blue, transparent);
+            padding: 0;
+
+            &:hover {
+                border-color: light-dark(@dark-blue, @golden);
+                color: @color-text-emphatic;
+            }
+        }
+    }
+
+    // Window content transitions
+    .window-content {
+        padding: 0;
+        position: relative;
+        min-height: -webkit-fill-available;
+        transition: opacity 0.3s ease;
+        padding-bottom: 16px;
+
+        .tab {
+            padding: 0 10px;
+        }
+    }
+
+    // Minimized states
+    &.minimized .window-content {
+        opacity: 0;
+        transition-duration: 0.1s;
+    }
+
+    &:not(.minimized) {
+        .window-title,
+        .window-icon {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .window-content {
+            opacity: 1;
+        }
+    }
+}

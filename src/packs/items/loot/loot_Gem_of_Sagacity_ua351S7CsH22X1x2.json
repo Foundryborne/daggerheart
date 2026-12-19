@@ -1,0 +1,23 @@
+{
+  "name": "Gem of Sagacity",
+  "type": "loot",
+  "_id": "ua351S7CsH22X1x2",
+  "img": "icons/commodities/gems/gem-rough-cushion-purple.webp",
+  "system": {
+    "description": "<p>You can attach this gem to a weapon, allowing you to use your Knowledge when making an attack with that weapon.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!ua351S7CsH22X1x2"
+}

@@ -1,0 +1,56 @@
+{
+  "folder": "IIW7boHWq1QoYwOQ",
+  "name": "Perfect Recall",
+  "type": "feature",
+  "_id": "HzPa5U0EQhDfFTqW",
+  "img": "icons/magic/perception/third-eye-blue-red.webp",
+  "system": {
+    "description": "<p>Once per rest, when you recall a domain card in your vault, you can reduce its Recall Cost by 1.</p>",
+    "resource": null,
+    "actions": {
+      "rFZj0ZsnJCc0PS3h": {
+        "type": "effect",
+        "_id": "rFZj0ZsnJCc0PS3h",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Recall",
+        "img": "icons/magic/perception/third-eye-blue-red.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!HzPa5U0EQhDfFTqW"
+}

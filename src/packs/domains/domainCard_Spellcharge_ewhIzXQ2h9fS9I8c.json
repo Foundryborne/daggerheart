@@ -1,0 +1,79 @@
+{
+  "name": "Spellcharge",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/midnight.png",
+  "type": "domainCard",
+  "folder": "taM81THa8h6Bv2Xa",
+  "system": {
+    "description": "<p>When you take magic damage, place tokens equal to the number of Hit Points you marked on this card. You can store a number of tokens equal to your Spellcast trait.</p><p>When you make a successful attack against a target, you can spend any number of tokens to add a <strong>d6</strong> for each token spent to your damage roll.</p>",
+    "domain": "midnight",
+    "recallCost": 1,
+    "level": 8,
+    "type": "spell",
+    "resource": {
+      "type": "simple",
+      "value": 0,
+      "max": "@cast",
+      "icon": "",
+      "recovery": null,
+      "progression": "increasing",
+      "diceStates": {},
+      "dieFaces": "d4"
+    },
+    "actions": {
+      "jCgZ0yCoIhSAVEw3": {
+        "type": "effect",
+        "_id": "jCgZ0yCoIhSAVEw3",
+        "systemPath": "actions",
+        "description": "<p>When you make a successful attack against a target, you can spend any number of tokens to add a d6 for each token spent to your damage roll.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "resource",
+            "itemId": "ewhIzXQ2h9fS9I8c",
+            "value": 1,
+            "scalable": true,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Spend Tokens",
+        "img": "icons/commodities/gems/gem-faceted-diamond-blue.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "ewhIzXQ2h9fS9I8c",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!ewhIzXQ2h9fS9I8c"
+}

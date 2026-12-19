@@ -1,0 +1,120 @@
+{
+  "name": "Specter of the Dark",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/midnight.png",
+  "type": "domainCard",
+  "folder": "8qr1Y2tW3vLwNZOg",
+  "system": {
+    "description": "<p><strong>Mark a Stress</strong> to become <em>Spectral </em>until you make an action roll targeting another creature. While <em>Spectral</em>, you're immune to physical damage and can float and pass through solid objects. Other creatures can still see you while you're in this form.</p>",
+    "domain": "midnight",
+    "recallCost": 1,
+    "level": 10,
+    "type": "spell",
+    "actions": {
+      "K91pB8O1ak8fikUj": {
+        "type": "effect",
+        "_id": "K91pB8O1ak8fikUj",
+        "systemPath": "actions",
+        "description": "<p>Mark a <strong>Stress</strong> to become Spectral until you make an action roll targeting another creature. While Spectral, you're immune to physical damage and can float and pass through solid objects. Other creatures can still see you while you're in this form.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "stress",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "d9bZJl0yZnvOe2f3",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Become Spectral",
+        "img": "icons/magic/unholy/silhouette-light-fire-blue.webp",
+        "range": "self",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "iQhgqmLwhcSTYnvr",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Spectral",
+      "img": "icons/magic/unholy/silhouette-light-fire-blue.webp",
+      "transfer": false,
+      "_id": "d9bZJl0yZnvOe2f3",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.resistance.physical.immunity",
+            "type": "override",
+            "value": true,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!iQhgqmLwhcSTYnvr.d9bZJl0yZnvOe2f3"
+    }
+  ],
+  "_key": "!items!iQhgqmLwhcSTYnvr"
+}

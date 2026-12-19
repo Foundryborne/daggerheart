@@ -1,0 +1,204 @@
+@import '../../utils/colors.less';
+@import '../../utils/fonts.less';
+
+.theme-light .daggerheart.application.dh-style.countdown-edit {
+    background-image: url('../assets/parchments/dh-parchment-light.png');
+}
+
+.daggerheart.application.dh-style.countdown-edit {
+    color: light-dark(@dark, @beige);
+    background-image: url('../assets/parchments/dh-parchment-dark.png');
+
+    .edit-container {
+        display: flex;
+        flex-direction: column;
+
+        .dialog-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 0;
+
+            .hide-tools {
+                white-space: nowrap;
+                flex-wrap: nowrap;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+        }
+
+        .edit-content {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: 500px;
+
+            .countdown-category {
+                padding-right: 0.5rem;
+                padding-left: 0.5rem;
+
+                legend {
+                    margin-left: 0.25rem;
+                    margin-right: 0.25rem;
+
+                    a {
+                        padding: 8px;
+                        margin: -8px;
+                    }
+                }
+            }
+
+            .countdowns-container {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+
+                .countdown-edit-outer-container {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 8px;
+                    padding: 4px;
+                    border-radius: 6px;
+
+                    &.editing {
+                        background: light-dark(@dark-blue-10, @beige-15);
+                    }
+
+                    .countdown-edit-container {
+                        width: 100%;
+                        display: grid;
+                        grid-template-columns: 48px 1fr 72px;
+                        align-items: center;
+                        gap: 8px;
+
+                        img {
+                            width: 52px;
+                            height: 52px;
+                            border-radius: 6px;
+                        }
+
+                        .countdown-edit-text {
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: center;
+                            gap: 8px;
+
+                            .countdown-edit-subtext {
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+
+                                .countdown-edit-sub-tag {
+                                    padding: 3px 5px;
+                                    font-size: var(--font-size-12);
+                                    font: @font-body;
+
+                                    background: light-dark(@dark-15, @beige-15);
+                                    border: 1px solid light-dark(@dark, @beige);
+                                    border-radius: 3px;
+                                }
+
+                                .countdown-edit-loop {
+                                    position: relative;
+
+                                    .loop-marker {
+                                        position: absolute;
+                                        top: -4px;
+                                        font-size: 10px;
+                                    }
+                                }
+                            }
+                        }
+
+                        .countdown-edit-tools {
+                            display: flex;
+                            gap: 8px;
+
+                            &.same-row {
+                                margin-top: 17.5px;
+                            }
+
+                            a {
+                                font-size: 16px;
+                            }
+                        }
+                    }
+                }
+
+                .countdown-edit-row-container {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    .countdown-edit-subrow {
+                        display: flex;
+                        gap: 8px;
+                    }
+                }
+
+                .countdown-edit-input {
+                    position: relative;
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 2px;
+
+                    &.type-input {
+                        min-width: 140px;
+                    }
+
+                    &.looping-input {
+                        min-width: 120px;
+                    }
+
+                    &.tiny {
+                        flex: 0;
+
+                        label {
+                            white-space: nowrap;
+                        }
+
+                        input {
+                            min-width: 2.5rem;
+                        }
+                    }
+
+                    .countdown-random-input {
+                        padding-right: var(--input-height);
+                    }
+
+                    .countdown-random-button {
+                        position: absolute;
+                        right: 0px;
+                        bottom: 0px;
+                        border-radius: 0 6px 6px 0;
+                        height: var(--input-height);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 0 8px;
+
+                        &[disabled] {
+                            opacity: 0.5;
+                        }
+
+                        i {
+                            font-size: 18px;
+                        }
+                    }
+
+                    input,
+                    select {
+                        background: light-dark(@beige, @dark-blue);
+                        color: light-dark(@dark, @beige);
+                    }
+                }
+            }
+        }
+    }
+}

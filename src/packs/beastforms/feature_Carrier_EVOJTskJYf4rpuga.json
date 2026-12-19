@@ -1,0 +1,26 @@
+{
+  "name": "Carrier",
+  "type": "feature",
+  "img": "icons/environment/people/cavalry-heavy.webp",
+  "system": {
+    "description": "<p>You can carry up to two willing allies with you when you move.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "EVOJTskJYf4rpuga",
+  "sort": 900000,
+  "_key": "!items!EVOJTskJYf4rpuga"
+}

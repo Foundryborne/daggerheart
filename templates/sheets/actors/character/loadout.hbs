@@ -1,0 +1,77 @@
+<section class='tab {{tabs.loadout.cssClass}} {{tabs.loadout.id}}' data-tab='{{tabs.loadout.id}}'
+    data-group='{{tabs.loadout.group}}'>
+    <div class="search-section">
+        <div class="search-bar">
+            <div class="icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <input type="search" name="search" class="search-loadout" placeholder="{{localize "DAGGERHEART.GENERAL.searchPlaceholder"}}">
+        </div>
+        <a class="filter-button">
+            <i class="fa-solid fa-filter"></i>
+        </a>
+        <button type="button" class="btn-toggle-view" data-action="toggleLoadoutView" data-value="{{not cardView}}">
+            <span class="{{ifThen cardView '' 'list-active'}} list-icon">
+                <i class="fa-solid fa-bars"></i>
+            </span>
+            <span class="{{ifThen cardView 'grid-active' ''}} grid-icon">
+                <i class="fa-solid fa-grip"></i>
+            </span>
+        </button>
+    </div>
+
+    <div class="items-section">
+        {{#if cardView}}
+            {{> cardList
+                title="DAGGERHEART.GENERAL.Tabs.loadout"
+                collection=document.system.domainCards.loadout
+                inVault=false
+            }}
+            {{> cardList
+                title="DAGGERHEART.GENERAL.Tabs.vault"
+                collection=document.system.domainCards.vault
+                inVault=true
+            }}
+        {{else}}
+            {{> 'daggerheart.inventory-items'
+                title='DAGGERHEART.GENERAL.Tabs.loadout'
+                type='domainCard'
+                collection=document.system.domainCards.loadout
+                canCreate=@root.editable
+                inVault=false
+                isUsable=@root.editable
+                showActions=true
+            }}
+            {{> 'daggerheart.inventory-items'
+                title='DAGGERHEART.GENERAL.Tabs.vault'
+                type='domainCard'
+                collection=document.system.domainCards.vault
+                canCreate=@root.editable
+                inVault=true
+                isUsable=@root.editable
+                showActions=true
+            }}
+        {{/if}}
+    </div>
+</section>
+
+{{#*inline "cardList"}}
+    <fieldset class="glassy drop-section" data-in-vault="{{inVault}}">
+        <legend>
+            {{localize title}}
+            {{#if @root.editable}}
+                <a data-action="addNewItem" data-document-class="Item" data-type="domainCard" data-tooltip="{{localize "DOCUMENT.Create"}}">
+                    <i class="fa-solid fa-plus icon-button"></i>
+                </a>
+            {{/if}}
+        </legend>
+        <ul class="card-list">
+            {{#each collection as |item|}}
+                {{> 'systems/daggerheart/templates/sheets/global/partials/domain-card-item.hbs'
+                    item=item
+                    type='domainCard'
+                }}
+            {{/each}}
+        </ul>
+    </fieldset>
+{{/inline}}

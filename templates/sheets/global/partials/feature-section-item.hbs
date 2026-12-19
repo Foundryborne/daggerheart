@@ -1,0 +1,23 @@
+<li class='feature-item' data-item-uuid="{{coalesce uuid feature.uuid}}" {{#if feature}}data-item=id="{{feature._id}}"{{/if}} data-type="{{type}}">
+    <div class='feature-line'>
+        {{#if feature}}
+            <img class='image' src='{{feature.img}}' />
+            <span>{{feature.name}}</span>
+        {{else}}
+            <i class="fa-solid fa-link-slash hint image-icon" inert></i>
+            <span class="hint">{{localize "DAGGERHEART.GENERAL.missingX" x=(localize "TYPES.Item.feature")}}</span>
+        {{/if}}
+        {{#unless hideContrals}}
+        <div class='controls'>
+            {{#if feature}}
+                <a class='effect-control' data-action='editDoc' data-tooltip="DAGGERHEART.UI.Tooltip.openItemWorld">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+            {{/if}}
+            <a class='effect-control' data-action='deleteFeature' data-tooltip="CONTROLS.CommonDelete">
+                <i class='fas fa-trash'></i>
+            </a>
+        </div>
+        {{/unless}}
+    </div>
+</li>

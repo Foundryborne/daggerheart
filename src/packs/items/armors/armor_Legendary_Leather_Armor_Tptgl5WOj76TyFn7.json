@@ -1,0 +1,35 @@
+{
+  "folder": "Hbjp64XzuyJs2hOs",
+  "name": "Legendary Leather Armor",
+  "type": "armor",
+  "_id": "Tptgl5WOj76TyFn7",
+  "img": "icons/equipment/chest/breastplate-layered-gilded-black.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 6
+    },
+    "description": "",
+    "actions": {},
+    "tier": 4,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 13,
+      "severe": 36
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {}
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!Tptgl5WOj76TyFn7"
+}

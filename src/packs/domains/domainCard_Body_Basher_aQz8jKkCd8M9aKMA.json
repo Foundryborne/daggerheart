@@ -1,0 +1,85 @@
+{
+  "name": "Body Basher",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/valor.png",
+  "type": "domainCard",
+  "folder": "pk4xXE8D3vTawrqj",
+  "system": {
+    "description": "<p>You use the full force of your body in a fight. On a successful attack using a weapon with a Melee range, gain a bonus to your damage roll equal to your Strength.</p>",
+    "domain": "valor",
+    "recallCost": 1,
+    "level": 2,
+    "type": "ability",
+    "resource": null,
+    "actions": {},
+    "inVault": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "effects": [
+    {
+      "name": "Body Basher",
+      "type": "base",
+      "_id": "8uOMyEczlY2OrKau",
+      "img": "icons/skills/melee/hand-grip-staff-teal.webp",
+      "system": {
+        "rangeDependence": {
+          "type": "withinRange",
+          "target": "hostile",
+          "range": "melee"
+        },
+        "changes": [
+          {
+            "key": "system.bonuses.damage.bonus",
+            "type": "add",
+            "value": "@system.traits.strength.value",
+            "priority": 21,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "weaponRestriction",
+            "weaponType": "anyWeapon"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>On a successful attack using a weapon with a Melee range, gain a bonus to your damage roll equal to your Strength.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!aQz8jKkCd8M9aKMA.8uOMyEczlY2OrKau"
+    }
+  ],
+  "_id": "aQz8jKkCd8M9aKMA",
+  "sort": 0,
+  "_key": "!items!aQz8jKkCd8M9aKMA"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Piper Whistle",
+  "type": "loot",
+  "_id": "v4PIoCCEjeE3acys",
+  "img": "icons/tools/instruments/pipe-flue-tan.webp",
+  "system": {
+    "description": "<p>This handcrafted whistle has a distinctive sound. When you blow this whistle, its piercing tone can be heard within a 1-mile radius.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!v4PIoCCEjeE3acys"
+}

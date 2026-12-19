@@ -1,0 +1,26 @@
+{
+  "folder": "bwENCQMM1EMqEk45",
+  "name": "Maestro",
+  "type": "feature",
+  "img": "icons/weapons/wands/wand-star-white.webp",
+  "system": {
+    "description": "<p>Your rallying songs steel the courage of those who listen. When you give a <strong>Rally Die</strong> to an ally, they can <strong>gain a Hope</strong> or <strong>clear a Stress</strong>.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "flags": {},
+  "_id": "ZFkCz8XV1EtMoJ1w",
+  "sort": 200000,
+  "_key": "!items!ZFkCz8XV1EtMoJ1w"
+}

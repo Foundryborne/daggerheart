@@ -1,0 +1,23 @@
+{{#each items}}
+    <div class="item-container" data-item-uuid="{{uuid}}" draggable="true">
+        <div class="item-header">
+            <div class="item-info" {{#if @root.viewSheet}}data-action="viewSheet"{{else}}data-action="expandContent"{{/if}}>
+                <img src="{{img}}" data-key="img" data-item-key="img" class="item-list-img" {{#if (and uuid @root.tooltipType)}}data-tooltip="#{{@root.tooltipType}}#{{uuid}}"{{/if}} {{#if (eq type "subclass")}}data-rank="foundation"{{/if}}>
+                <span data-item-key="name" class="item-list-name">{{name}}</span>
+                {{#each ../menu.data.columns}}
+                    <span data-key="{{key}}" data-item-key="{{key}}">
+                        {{~#with (@root.formatLabel ../this this) as | label |}}{{{label}}}{{/with~}}
+                    </span>
+                {{/each}}
+            </div>
+        </div>
+        {{#unless viewSheet}}
+            <div class="item-desc extensible">
+                <span class="wrapper">
+                    {{{system.enrichedTags}}}
+                    {{{system.enrichedDescription}}}
+                </span>
+            </div>
+        {{/unless}}
+    </div>
+{{/each}}

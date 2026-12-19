@@ -1,0 +1,110 @@
+{
+  "name": "Hopekeeper Locket",
+  "type": "loot",
+  "_id": "9DcFR75tsnBYIp6Z",
+  "img": "icons/equipment/neck/amulet-round-engraved-spiral-gold.webp",
+  "system": {
+    "description": "<p>During a long rest, if you have 6 Hope, you can spend a Hope to imbue this locket with your bountiful resolve.</p><p>When you have 0 Hope, you can use the locket to immediately gain a Hope. The locket must be re-imbued before it can be used this way again.</p>",
+    "quantity": 1,
+    "actions": {
+      "iwDm6P1ABr7vojGr": {
+        "type": "effect",
+        "_id": "iwDm6P1ABr7vojGr",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": null,
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Imbue",
+        "img": "icons/equipment/neck/amulet-round-engraved-spiral-gold.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "xof31iSNIfxhbZH9": {
+        "type": "healing",
+        "_id": "xof31iSNIfxhbZH9",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": null,
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": null,
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": "above",
+            "treshold": 1
+          },
+          "useDefault": false
+        },
+        "name": "Use",
+        "img": "icons/equipment/neck/amulet-round-engraved-spiral-gold.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": [],
+        "damage": {
+          "main": null,
+          "resources": {}
+        }
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!9DcFR75tsnBYIp6Z"
+}

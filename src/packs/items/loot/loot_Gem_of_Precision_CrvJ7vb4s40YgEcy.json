@@ -1,0 +1,23 @@
+{
+  "name": "Gem of Precision",
+  "type": "loot",
+  "_id": "CrvJ7vb4s40YgEcy",
+  "img": "icons/commodities/gems/gem-rough-cushion-green.webp",
+  "system": {
+    "description": "<p>You can attach this gem to a weapon, allowing you to use your Finesse when making an attack with that weapon.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!CrvJ7vb4s40YgEcy"
+}

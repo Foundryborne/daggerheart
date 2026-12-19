@@ -1,0 +1,165 @@
+{
+  "name": "Thought Delver",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/grace.png",
+  "type": "domainCard",
+  "folder": "6gA7SmNIblkMaYgr",
+  "system": {
+    "description": "<p>You can peek into the minds of others. <strong>Spend a Hope</strong> to read the vague surface thoughts of a target within Far range. Make a<strong> Spellcast Roll </strong>against the target to delve for deeper, more hidden thoughts.</p><p>On a roll with Fear, the target might, at the GM's discretion, become aware that you're reading their thoughts.</p>",
+    "domain": "grace",
+    "recallCost": 2,
+    "level": 5,
+    "type": "spell",
+    "actions": {
+      "7ilDNYo2nfRZF1cj": {
+        "type": "effect",
+        "_id": "7ilDNYo2nfRZF1cj",
+        "systemPath": "actions",
+        "description": "<p>You can peek into the minds of others. <strong>Spend a Hope</strong> to read the vague surface thoughts of a target within Far range.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "key": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "obbNjDhwN60YhH1s",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Read Surface Thoughts",
+        "img": "icons/magic/control/hypnosis-mesmerism-watch.webp",
+        "range": "far",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      },
+      "nuYCkANsYDtZJO6f": {
+        "type": "attack",
+        "_id": "nuYCkANsYDtZJO6f",
+        "systemPath": "actions",
+        "description": "<p>Make a<strong> Spellcast Roll </strong>against the target to delve for deeper, more hidden thoughts. On a roll with Fear, the target might, at the GM's discretion, become aware that you're reading their thoughts.</p>",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "spellcast",
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "prof",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
+        "name": "Delve Deeper",
+        "img": "icons/magic/control/fear-fright-shadow-monster-purple.webp",
+        "range": "far",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "B4choj481tqajWb9",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Mind Read",
+      "img": "icons/magic/control/hypnosis-mesmerism-watch.webp",
+      "transfer": false,
+      "_id": "obbNjDhwN60YhH1s",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Read the vague surface thoughts of a target within Far range. Make a <strong>Spellcast Roll</strong> against the target to delve for deeper, more hidden thoughts.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!B4choj481tqajWb9.obbNjDhwN60YhH1s"
+    }
+  ],
+  "_key": "!items!B4choj481tqajWb9"
+}

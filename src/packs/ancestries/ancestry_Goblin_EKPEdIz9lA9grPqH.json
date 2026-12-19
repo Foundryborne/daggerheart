@@ -1,0 +1,32 @@
+{
+  "name": "Goblin",
+  "img": "icons/magic/symbols/arrowhead-green.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Goblins are small humanoids easily recognizable by their large eyes and massive membranous ears.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.YsJticxv8OFndd4D"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.AXqcoxnRoWBbbKpK"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "goblin",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "EKPEdIz9lA9grPqH",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!EKPEdIz9lA9grPqH"
+}

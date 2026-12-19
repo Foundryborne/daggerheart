@@ -1,0 +1,93 @@
+{
+  "folder": "rkSdPu86ybLz6aKF",
+  "name": "Spiked Plate Armor",
+  "type": "armor",
+  "_id": "QjwsIhXKqnlvRBMv",
+  "img": "icons/equipment/chest/breastplate-banded-steel-studded.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 5
+    },
+    "description": "",
+    "actions": {},
+    "tier": 3,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 10,
+      "severe": 25
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "sharp": {
+        "value": "sharp",
+        "effectIds": [
+          "V8CcTcVAIxHq8KNd"
+        ],
+        "actionIds": [],
+        "config": {}
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "Sharp",
+      "description": "On a successful attack against a target within Melee range, add a d4 to the damage roll.",
+      "img": "icons/magic/defensive/shield-barrier-glowing-triangle-green.webp",
+      "_id": "V8CcTcVAIxHq8KNd",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.dice",
+            "type": "add",
+            "value": "1d4",
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "weaponRestriction",
+            "weaponType": "anyWeapon"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!QjwsIhXKqnlvRBMv.V8CcTcVAIxHq8KNd"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!QjwsIhXKqnlvRBMv"
+}

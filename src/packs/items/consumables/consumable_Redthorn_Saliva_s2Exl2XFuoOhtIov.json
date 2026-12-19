@@ -1,0 +1,118 @@
+{
+  "name": "Redthorn Saliva",
+  "type": "consumable",
+  "_id": "s2Exl2XFuoOhtIov",
+  "img": "icons/commodities/materials/slime-thick-blue.webp",
+  "system": {
+    "description": "<p>You can apply this saliva to a weapon that deals physical damage to add a d12 to your next damage roll with that weapon.</p>",
+    "quantity": 1,
+    "actions": {
+      "kOU2DpAIHvQsFY5A": {
+        "type": "effect",
+        "_id": "kOU2DpAIHvQsFY5A",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "s2Exl2XFuoOhtIov",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "tWf00ezdpxQQLuZ1",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Apply",
+        "img": "icons/commodities/materials/slime-thick-blue.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Redthorn Saliva",
+      "img": "icons/commodities/materials/slime-thick-blue.webp",
+      "transfer": false,
+      "_id": "tWf00ezdpxQQLuZ1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.damage.dice",
+            "type": "add",
+            "value": "1d12",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "damageType",
+            "damageType": "physical"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You deal 1d12 additional physical damage on your next damage roll with the weapon the saliva was applied to.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!s2Exl2XFuoOhtIov.tWf00ezdpxQQLuZ1"
+    }
+  ],
+  "folder": null,
+  "sort": 10300000,
+  "flags": {},
+  "_key": "!items!s2Exl2XFuoOhtIov"
+}

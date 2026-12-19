@@ -1,0 +1,57 @@
+<section>
+    {{formGroup
+    fields.useResourcePips
+    value=setting.useResourcePips
+    localize=true}}
+    {{formGroup
+    fields.displayFear
+    value=setting.displayFear
+    localize=true}}
+    {{formGroup
+    fields.fearPosition
+    value=setting.fearPosition
+    localize=true}}
+    {{formGroup
+    fields.displayCountdownUI
+    value=setting.displayCountdownUI
+    localize=true}}
+    {{formGroup
+    fields.showGenericStatusEffects
+    value=setting.showGenericStatusEffects
+    localize=true}}
+    {{formGroup
+    fields.showTokenDistance
+    value=setting.showTokenDistance
+    localize=true}}
+    {{formGroup
+    fields.tooltipCardTheme
+    value=setting.tooltipCardTheme
+    localize=true}}
+
+    <fieldset>
+        <legend>{{localize 'DAGGERHEART.SETTINGS.Appearance.FIELDS.expandedTitle'}}</legend>
+        {{formGroup
+        fields.extendCharacterDescriptions
+        value=setting.extendCharacterDescriptions
+        localize=true}}
+        {{formGroup
+        fields.extendAdversaryDescriptions
+        value=setting.extendAdversaryDescriptions
+        localize=true}}
+        {{formGroup
+        fields.extendEnvironmentDescriptions
+        value=setting.extendEnvironmentDescriptions
+        localize=true}}
+        {{formGroup
+        fields.extendItemDescriptions
+        value=setting.extendItemDescriptions
+        localize=true}}
+    </fieldset>
+
+    <fieldset>
+        <legend>{{localize 'DAGGERHEART.SETTINGS.Appearance.FIELDS.expandRollMessage.title'}}</legend>
+        {{formGroup fields.expandRollMessage.fields.desc value=setting.expandRollMessage.desc localize=true}}
+        {{formGroup fields.expandRollMessage.fields.roll value=setting.expandRollMessage.roll localize=true}}
+        {{formGroup fields.expandRollMessage.fields.damage value=setting.expandRollMessage.damage localize=true}}
+    </fieldset>
+</section>

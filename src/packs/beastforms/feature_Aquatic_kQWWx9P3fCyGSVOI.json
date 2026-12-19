@@ -1,0 +1,26 @@
+{
+  "name": "Aquatic",
+  "type": "feature",
+  "img": "icons/magic/water/bubbles-air-water-light.webp",
+  "system": {
+    "description": "<p>You can breathe and move naturally underwater.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "folder": "uU8bIoZvXge0rLaU",
+  "flags": {},
+  "_id": "kQWWx9P3fCyGSVOI",
+  "sort": 2100000,
+  "_key": "!items!kQWWx9P3fCyGSVOI"
+}

@@ -1,0 +1,88 @@
+{
+  "folder": "Hbjp64XzuyJs2hOs",
+  "name": "Full Fortified Armor",
+  "type": "armor",
+  "_id": "7emTSt6nhZuTlvt5",
+  "img": "icons/equipment/chest/breastplate-layered-steel.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 4
+    },
+    "description": "",
+    "actions": {},
+    "tier": 4,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 15,
+      "severe": 40
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "fortified": {
+        "value": "fortified",
+        "effectIds": [
+          "QIefVb73cm9gYju8"
+        ],
+        "actionIds": [],
+        "config": {}
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "Fortified",
+      "description": "When you mark an Armor Slot, you reduce the severity of an attack by two thresholds instead of one.",
+      "img": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+      "_id": "QIefVb73cm9gYju8",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rules.damageReduction.increasePerArmorMark",
+            "type": "override",
+            "value": 2,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!7emTSt6nhZuTlvt5.QIefVb73cm9gYju8"
+    }
+  ],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!7emTSt6nhZuTlvt5"
+}

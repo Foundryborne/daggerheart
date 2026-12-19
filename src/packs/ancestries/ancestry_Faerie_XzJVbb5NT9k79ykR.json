@@ -1,0 +1,32 @@
+{
+  "name": "Faerie",
+  "img": "icons/magic/nature/leaf-drip-light-green.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Faeries are winged humanoid creatures with insectile features.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.U6iFjZgLYawlOlQZ"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.WquAjoOcso8lwySW"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "faerie",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "XzJVbb5NT9k79ykR",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!XzJVbb5NT9k79ykR"
+}

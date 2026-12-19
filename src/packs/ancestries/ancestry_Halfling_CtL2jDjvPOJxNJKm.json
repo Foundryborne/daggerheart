@@ -1,0 +1,32 @@
+{
+  "name": "Halfling",
+  "img": "icons/tools/navigation/compass-brass-blue-red.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Halflings are small humanoids with large hairy feet and prominent rounded ears.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.8O6SQQMxKWr430QA"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.e2Cu6exxtvfQzc1e"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "halfling",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "CtL2jDjvPOJxNJKm",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!CtL2jDjvPOJxNJKm"
+}

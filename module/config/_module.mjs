@@ -1,0 +1,16 @@
+export * as actionConfig from './actionConfig.mjs';
+export * as actorConfig from './actorConfig.mjs';
+export * as domainConfig from './domainConfig.mjs';
+export * as effectConfig from './effectConfig.mjs';
+export * as encounterConfig from './encounterConfig.mjs';
+export * as flagsConfig from './flagsConfig.mjs';
+export * as generalConfig from './generalConfig.mjs';
+export * as hooksConfig from './hooksConfig.mjs';
+export * as itemConfig from './itemConfig.mjs';
+export * as settingsConfig from './settingsConfig.mjs';
+export * as systemConfig from './system.mjs';
+export * as itemBrowserConfig from './itemBrowserConfig.mjs';
+export * as triggerConfig from './triggerConfig.mjs';
+export * as resourceConfig from './resourceConfig.mjs';
+export * as lookupConfig from './lookupConfig.mjs';
+export * as dsnConfig from './dsnConfig.mjs';

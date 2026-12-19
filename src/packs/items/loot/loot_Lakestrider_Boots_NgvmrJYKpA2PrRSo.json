@@ -1,0 +1,23 @@
+{
+  "name": "Lakestrider Boots",
+  "type": "loot",
+  "_id": "NgvmrJYKpA2PrRSo",
+  "img": "icons/equipment/feet/shoes-collared-leather-blue.webp",
+  "system": {
+    "description": "<p>You can walk on the surface of water as if it were soft ground.</p>",
+    "quantity": 1,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!NgvmrJYKpA2PrRSo"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Slyborne",
+  "img": "icons/environment/settlement/city-night-spire.webp",
+  "type": "community",
+  "folder": null,
+  "system": {
+    "description": "<p>Being part of a slyborne community means you come from a group that operates outside the law, including all manner of criminals, grifters, and con artists.</p>",
+    "features": [
+      "Compendium.daggerheart.communities.Item.ZmEuBdL0JrvuA8le"
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "slyborne",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "rGwCPMqZtky7SE6d",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!rGwCPMqZtky7SE6d"
+}

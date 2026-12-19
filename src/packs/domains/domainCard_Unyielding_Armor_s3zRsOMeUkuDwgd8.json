@@ -1,0 +1,31 @@
+{
+  "name": "Unyielding Armor",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/valor.png",
+  "type": "domainCard",
+  "folder": "D1MFCYakdFIKDmcD",
+  "system": {
+    "description": "<p>When you would mark an Armor Slot, roll a number of <strong>d6s</strong> equal to your Proficiency. If any roll a 6, reduce the severity by one threshold without marking an Armor Slot.</p>",
+    "domain": "valor",
+    "recallCost": 1,
+    "level": 10,
+    "type": "ability",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "actions": {},
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "s3zRsOMeUkuDwgd8",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!s3zRsOMeUkuDwgd8"
+}

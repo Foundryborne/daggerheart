@@ -1,0 +1,26 @@
+{
+  "folder": "IIW7boHWq1QoYwOQ",
+  "name": "Accomplished",
+  "type": "feature",
+  "_id": "0wCctRupJAv5hTuE",
+  "img": "icons/sundries/scrolls/scroll-writing-orange-black.webp",
+  "system": {
+    "description": "<p>Take an additional domain card of your level or lower from a domain you have access to.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!0wCctRupJAv5hTuE"
+}

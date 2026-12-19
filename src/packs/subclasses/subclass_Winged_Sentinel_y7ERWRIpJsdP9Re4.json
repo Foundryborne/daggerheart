@@ -1,0 +1,43 @@
+{
+  "folder": "RZOEu0ZYQNPs6O2c",
+  "name": "Winged Sentinel",
+  "type": "subclass",
+  "_id": "y7ERWRIpJsdP9Re4",
+  "img": "icons/magic/holy/angel-winged-humanoid-blue.webp",
+  "system": {
+    "description": "<p>Play the Winged Sentinel if you want to take flight and strike crushing blows from the sky.</p>",
+    "spellcastingTrait": "strength",
+    "features": [
+      {
+        "type": "foundation",
+        "item": "Compendium.daggerheart.subclasses.Item.KkQH0tYhagIqe2MT"
+      },
+      {
+        "type": "specialization",
+        "item": "Compendium.daggerheart.subclasses.Item.tyGB6wRKjYdIBK1i"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.fefLgx6kcYWusjBb"
+      },
+      {
+        "type": "mastery",
+        "item": "Compendium.daggerheart.subclasses.Item.Yij5sNyP1Ii7BAbc"
+      }
+    ],
+    "featureState": 1,
+    "isMulticlass": false,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "linkedClass": "Compendium.daggerheart.classes.Item.5ZnlJ5bEoyOTkUJv",
+    "gmNotes": ""
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!y7ERWRIpJsdP9Re4"
+}

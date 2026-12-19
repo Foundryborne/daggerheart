@@ -1,0 +1,32 @@
+{
+  "name": "Fungril",
+  "img": "icons/commodities/biological/suckers-green.webp",
+  "type": "ancestry",
+  "folder": null,
+  "system": {
+    "description": "<p>Fungril resemble humanoid mushrooms.</p>",
+    "features": [
+      {
+        "type": "primary",
+        "item": "Compendium.daggerheart.ancestries.Item.9tmeXm623hl4Qnws"
+      },
+      {
+        "type": "secondary",
+        "item": "Compendium.daggerheart.ancestries.Item.WuwXH2r2uM9sDJtj"
+      }
+    ],
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "loreReference": "fungril",
+    "gmNotes": ""
+  },
+  "flags": {},
+  "_id": "J1hX7nBBc5jQiHli",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!J1hX7nBBc5jQiHli"
+}

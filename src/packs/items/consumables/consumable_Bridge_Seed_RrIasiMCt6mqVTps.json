@@ -1,0 +1,63 @@
+{
+  "name": "Bridge Seed",
+  "type": "consumable",
+  "_id": "RrIasiMCt6mqVTps",
+  "img": "icons/consumables/plants/leaf-old-dried-curled-green.webp",
+  "system": {
+    "description": "<p>Thick vines grow from your location to a point of your choice within Far range, allowing you to climb up or across them. The vines dissipate on your next short rest.</p>",
+    "quantity": 1,
+    "actions": {
+      "dk7fhkfA4m5lqNWB": {
+        "type": "effect",
+        "_id": "dk7fhkfA4m5lqNWB",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "RrIasiMCt6mqVTps",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [],
+        "target": {
+          "type": "any",
+          "amount": null
+        },
+        "name": "Plant",
+        "img": "icons/consumables/plants/leaf-old-dried-curled-green.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5200000,
+  "flags": {},
+  "_key": "!items!RrIasiMCt6mqVTps"
+}

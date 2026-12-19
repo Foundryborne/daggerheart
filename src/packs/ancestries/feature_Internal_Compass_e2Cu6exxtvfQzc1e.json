@@ -1,0 +1,26 @@
+{
+  "folder": "dSAccOl5ccgXPyje",
+  "name": "Internal Compass",
+  "type": "feature",
+  "_id": "e2Cu6exxtvfQzc1e",
+  "img": "icons/tools/navigation/compass-worn-copper.webp",
+  "system": {
+    "description": "<p>When you roll a 1 on your Hope Die, you can reroll it.</p>",
+    "resource": null,
+    "actions": {},
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "granter": null,
+    "featureForm": "passive",
+    "actorResources": []
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!e2Cu6exxtvfQzc1e"
+}

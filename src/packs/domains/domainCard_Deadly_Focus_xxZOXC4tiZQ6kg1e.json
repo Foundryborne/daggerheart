@@ -1,0 +1,111 @@
+{
+  "name": "Deadly Focus",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+  "type": "domainCard",
+  "folder": "yalAnCU3SndrYImF",
+  "system": {
+    "description": "<p>Once per rest, you can apply all your focus toward a target of your choice. Until you attack another creature, you defeat the target, or the battle ends, gain a +1 bonus to your Proficiency.</p>",
+    "domain": "blade",
+    "recallCost": 2,
+    "level": 4,
+    "type": "ability",
+    "actions": {
+      "xdNbP1ggDxpXZ1HP": {
+        "type": "effect",
+        "_id": "xdNbP1ggDxpXZ1HP",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [],
+        "uses": {
+          "value": null,
+          "max": "1",
+          "recovery": "shortRest",
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "TFWiAUDCfGaax5MU",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "self",
+          "amount": 1
+        },
+        "name": "Focus",
+        "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
+        "range": "self",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "xxZOXC4tiZQ6kg1e",
+  "sort": 3400000,
+  "effects": [
+    {
+      "name": "Deadly Focus",
+      "img": "icons/skills/targeting/crosshair-pointed-orange.webp",
+      "transfer": false,
+      "_id": "TFWiAUDCfGaax5MU",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.proficiency",
+            "type": "add",
+            "value": 1,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Until you attack another creature, you defeat the target, or the battle ends, gain a +1 bonus to your Proficiency.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!xxZOXC4tiZQ6kg1e.TFWiAUDCfGaax5MU"
+    }
+  ],
+  "_key": "!items!xxZOXC4tiZQ6kg1e"
+}

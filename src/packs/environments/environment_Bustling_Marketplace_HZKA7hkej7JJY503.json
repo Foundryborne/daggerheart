@@ -1,0 +1,339 @@
+{
+  "name": "Bustling Marketplace",
+  "img": "systems/daggerheart/assets/icons/documents/actors/forest.svg",
+  "type": "environment",
+  "folder": "GQ0VnOLrKBIHR6Us",
+  "system": {
+    "potentialAdversaries": {
+      "4rGNjVN6eT9xjsAa": {
+        "label": "Guards",
+        "adversaries": [
+          "Compendium.daggerheart.adversaries.Actor.B4LZcGuBAHzyVdzy",
+          "Compendium.daggerheart.adversaries.Actor.mK3A5FTx6k8iPU3F"
+        ]
+      },
+      "ucd2xJvPBS43bybO": {
+        "label": "Other",
+        "adversaries": [
+          "Compendium.daggerheart.adversaries.Actor.niBpVU7yeo5ccskE",
+          "Compendium.daggerheart.adversaries.Actor.Al3w2CgjfdT3p9ma"
+        ]
+      }
+    },
+    "notes": "",
+    "difficulty": 10,
+    "tier": 1,
+    "description": "<p>The economic heart of the settlement, with local artisans, traveling merchants, and patrons across social classes.</p>",
+    "type": "social",
+    "impulses": "Buy low, and sell high, tempt and tantalize with wares from near and far",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    }
+  },
+  "flags": {},
+  "_id": "HZKA7hkej7JJY503",
+  "sort": 3400000,
+  "prototypeToken": {
+    "name": "Bustling Marketplace",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/daggerheart/assets/icons/documents/actors/forest.svg",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "resources.hitPoints"
+    },
+    "bar2": {
+      "attribute": "resources.stress"
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "depth": 1
+  },
+  "items": [
+    {
+      "name": "Tip the Scales",
+      "type": "feature",
+      "system": {
+        "description": "<p>PCs can gain advantage on a Presence Roll by offering a handful of gold as part of the interaction.</p><section id=\"secret-SkvXxhBWKBtYdJaq\" class=\"secret\"><p><em>Will any coin be accepted or only local currency? How overt are the PCs in offering this bribe?</em></p></section>",
+        "resource": null,
+        "actions": {},
+        "attribution": {},
+        "gmNotes": "",
+        "featureForm": "passive",
+        "granter": null,
+        "actorResources": []
+      },
+      "_id": "w8YmhoWPGc66Wrx3",
+      "img": "icons/commodities/currency/coins-assorted-mix-copper-silver-gold.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!actors.items!HZKA7hkej7JJY503.w8YmhoWPGc66Wrx3"
+    },
+    {
+      "name": "Unexpected Find",
+      "type": "feature",
+      "system": {
+        "description": "<p>Reveal to the PCs that one of the merchants has something they want or need, such as food from their home, a rare book, magical components, a dubious treasure map, or a magical key.</p><section id=\"secret-vuqosTt63aXllb93\" class=\"secret\"><p><em>What cost beyond gold will the merchant ask for in exchange for this rarity?</em></p></section>",
+        "resource": null,
+        "actions": {},
+        "featureForm": "action",
+        "attribution": {},
+        "gmNotes": "",
+        "granter": null,
+        "actorResources": []
+      },
+      "_id": "60uDqt9omFifZ7xd",
+      "img": "icons/commodities/treasure/brooch-jeweled-pink.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!actors.items!HZKA7hkej7JJY503.60uDqt9omFifZ7xd"
+    },
+    {
+      "name": "Sticky Fingers",
+      "type": "feature",
+      "system": {
+        "description": "<p>A thief tries to steal something from a PC. The PC must succeed on an Instinct Roll to notice the thief or lose an item of the GM's choice as the thief escapes to a Close distance. To retrieve the stolen item, the PCs must complete a <em>Progress Countdown (6)</em> to chase down the thief before the thief completes a <em>Consequence Countdown (4)</em> and escapes to their hideout.</p><section class=\"secret\" id=\"secret-UHBqg2AqmIAxgB15\"><p><em>What drove this person to pickpocketing? Where is the thief's hideout and how has it avoided notice?</em></p></section>",
+        "resource": null,
+        "actions": {
+          "GMy6OcMQnNJDDmtV": {
+            "type": "attack",
+            "_id": "GMy6OcMQnNJDDmtV",
+            "systemPath": "actions",
+            "description": "<p>A thief tries to steal something from a PC. The PC must succeed on an Instinct Roll to notice the thief or lose an item of the GM's choice as the thief escapes to a Close distance.</p>",
+            "chatDisplay": true,
+            "actionType": "action",
+            "cost": [],
+            "uses": {
+              "value": null,
+              "max": "",
+              "recovery": null,
+              "consumeOnSuccess": false
+            },
+            "damage": {
+              "main": null,
+              "resources": {}
+            },
+            "target": {
+              "type": "any",
+              "amount": null
+            },
+            "effects": [],
+            "roll": {
+              "type": null,
+              "trait": null,
+              "difficulty": null,
+              "bonus": null,
+              "advState": "neutral",
+              "diceRolling": {
+                "multiplier": "prof",
+                "flatMultiplier": 1,
+                "dice": "d6",
+                "compare": null,
+                "treshold": null
+              },
+              "useDefault": false
+            },
+            "save": {
+              "trait": "instinct",
+              "difficulty": null,
+              "damageMod": "none"
+            },
+            "name": "Roll Save",
+            "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+            "range": "",
+            "baseAction": false,
+            "originItem": {
+              "type": "itemCollection"
+            },
+            "triggers": [],
+            "areas": []
+          },
+          "L2TFexCvxvuCOCXe": {
+            "type": "countdown",
+            "_id": "L2TFexCvxvuCOCXe",
+            "systemPath": "actions",
+            "description": "",
+            "chatDisplay": false,
+            "originItem": {
+              "type": "itemCollection"
+            },
+            "actionType": "action",
+            "cost": [],
+            "uses": {
+              "value": null,
+              "max": "",
+              "recovery": null,
+              "consumeOnSuccess": false
+            },
+            "countdown": [
+              {
+                "name": "Chase Thief",
+                "type": "encounter",
+                "img": "icons/skills/movement/feet-winged-boots-brown.webp",
+                "progress": {
+                  "looping": "noLooping",
+                  "type": "custom",
+                  "start": 1,
+                  "startFormula": "6",
+                  "current": 1
+                },
+                "ownership": {},
+                "hidden": null
+              },
+              {
+                "name": "Escape To Hideout",
+                "type": "encounter",
+                "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+                "progress": {
+                  "looping": "noLooping",
+                  "type": "custom",
+                  "start": 1,
+                  "startFormula": "4",
+                  "current": 1
+                },
+                "ownership": {},
+                "hidden": null
+              }
+            ],
+            "name": "Start Countdowns",
+            "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+            "range": "",
+            "baseAction": false,
+            "triggers": [],
+            "areas": []
+          }
+        },
+        "featureForm": "action",
+        "attribution": {},
+        "gmNotes": "",
+        "granter": null,
+        "actorResources": []
+      },
+      "_id": "56qjiKMoN6S9riI6",
+      "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!actors.items!HZKA7hkej7JJY503.56qjiKMoN6S9riI6"
+    },
+    {
+      "name": "Crowd Closes In",
+      "type": "feature",
+      "system": {
+        "description": "<p>When one of the PCs splits from the group, the crowds shift and cut them off  from the party.</p><section id=\"secret-JECVv19GdEo8ngkq\" class=\"secret\"><p><em>Where does the crowd's movement carry them? How do they feel about being alone but surrounded?</em></p></section>",
+        "resource": null,
+        "actions": {},
+        "featureForm": "reaction",
+        "attribution": {},
+        "gmNotes": "",
+        "granter": null,
+        "actorResources": []
+      },
+      "_id": "l2FzZpR2reVmlkdp",
+      "img": "icons/skills/movement/arrow-upward-blue.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!actors.items!HZKA7hkej7JJY503.l2FzZpR2reVmlkdp"
+    }
+  ],
+  "effects": [],
+  "_key": "!actors!HZKA7hkej7JJY503"
+}

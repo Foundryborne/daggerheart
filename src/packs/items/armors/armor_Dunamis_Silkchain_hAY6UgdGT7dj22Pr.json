@@ -1,0 +1,44 @@
+{
+  "folder": "Hbjp64XzuyJs2hOs",
+  "name": "Dunamis Silkchain",
+  "type": "armor",
+  "_id": "hAY6UgdGT7dj22Pr",
+  "img": "icons/equipment/chest/robe-layered-red.webp",
+  "system": {
+    "armor": {
+      "current": 0,
+      "max": 7
+    },
+    "description": "",
+    "actions": {},
+    "tier": 4,
+    "equipped": false,
+    "baseThresholds": {
+      "major": 13,
+      "severe": 36
+    },
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "quantity": 1,
+    "itemFeatures": {
+      "timeslowing": {
+        "value": "timeslowing",
+        "effectIds": [],
+        "actionIds": [
+          "8PD5JQuS05IA6HJT"
+        ],
+        "config": {}
+      }
+    }
+  },
+  "effects": [],
+  "sort": 0,
+  "flags": {},
+  "_key": "!items!hAY6UgdGT7dj22Pr"
+}

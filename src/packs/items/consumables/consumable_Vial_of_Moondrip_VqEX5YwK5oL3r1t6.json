@@ -1,0 +1,113 @@
+{
+  "name": "Vial of Moondrip",
+  "type": "consumable",
+  "_id": "VqEX5YwK5oL3r1t6",
+  "img": "icons/consumables/potions/bottle-ornate-bat-teal.webp",
+  "system": {
+    "description": "<p>When you drink the contents of this vial, you can see in total darkness until your next rest.</p>",
+    "quantity": 1,
+    "actions": {
+      "6Ny75zR1b8I8Ycsb": {
+        "type": "effect",
+        "_id": "6Ny75zR1b8I8Ycsb",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "quantity",
+            "value": 1,
+            "itemId": "VqEX5YwK5oL3r1t6",
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "effects": [
+          {
+            "_id": "548KAUPcSbQLsivh",
+            "onSave": false
+          }
+        ],
+        "target": {
+          "type": "",
+          "amount": null
+        },
+        "name": "Drink",
+        "img": "icons/consumables/potions/bottle-ornate-bat-teal.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": []
+      }
+    },
+    "consumeOnUse": true,
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": ""
+  },
+  "effects": [
+    {
+      "name": "Vial of Moondrip",
+      "img": "icons/consumables/potions/bottle-ornate-bat-teal.webp",
+      "transfer": false,
+      "_id": "548KAUPcSbQLsivh",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "duration": {
+          "type": "shortRest",
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You can see in total darkness until your next rest.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!VqEX5YwK5oL3r1t6.548KAUPcSbQLsivh"
+    }
+  ],
+  "folder": null,
+  "sort": 5800000,
+  "flags": {},
+  "_key": "!items!VqEX5YwK5oL3r1t6"
+}

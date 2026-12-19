@@ -1,0 +1,31 @@
+{
+  "name": "Not Good Enough",
+  "img": "systems/daggerheart/assets/icons/domains/domain-card/blade.png",
+  "type": "domainCard",
+  "folder": "9Xc6KzNyjDtTGZkp",
+  "system": {
+    "description": "<p>When you roll your damage dice, you can reroll any 1s or 2s.</p>",
+    "domain": "blade",
+    "recallCost": 1,
+    "level": 1,
+    "type": "ability",
+    "attribution": {
+      "source": "Daggerheart Core Rulebook",
+      "page": null,
+      "artist": "",
+      "srd": true
+    },
+    "gmNotes": "",
+    "resource": null,
+    "actions": {},
+    "inVault": false,
+    "vaultActive": false,
+    "loadoutIgnore": false,
+    "domainTouched": null
+  },
+  "flags": {},
+  "_id": "xheQZOIYp0ERQhT9",
+  "sort": 3400000,
+  "effects": [],
+  "_key": "!items!xheQZOIYp0ERQhT9"
+}
