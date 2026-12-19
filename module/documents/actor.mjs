@@ -4,7 +4,6 @@ import DHFeature from '../data/item/feature.mjs';
 import { createScrollText, damageKeyToNumber, getDamageKey, createShallowProxy, pick, itemIsIdentical, convertDamageToThreshold } from '../helpers/utils.mjs';
 import DhCompanionLevelUp from '../applications/levelup/companionLevelup.mjs';
 import { ResourceUpdateMap } from '../data/actor/resource-update-map.mjs';
-import { abilities } from '../config/actorConfig.mjs';
 import { DHDamageData } from '../data/fields/action/damageField.mjs';
 
 import { MoveContext } from '../data/action/move-context.mjs';
@@ -742,11 +741,7 @@ export default class DhActor extends Actor {
     }
 
     async rollTrait(trait, options = {}) {
-        const abilityLabel = game.i18n.localize(abilities[trait].label);
         const config = await MoveContext.build({
-            title: _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                ability: abilityLabel
-            }),
             headerTitle: `${game.i18n.localize('DAGGERHEART.GENERAL.dualityRoll')}: ${this.name}`,
             roll: {
                 type: 'trait',
