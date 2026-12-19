@@ -1,11 +1,14 @@
-export default class TagManager extends Map { 
+export default class TagManager {
+    /** @type {Map<string, Record<string, { label: string }>>} */
+    #tags = new Map();
+
     /**
      * Retrieve all tags from a given category
      * @param {string} category 
      * @returns { [identifier: string]: { label: string } }
      */
-    fetchCategory(category) {
-        return this.get(category);
+    getCategory(category) {
+        return this.#tags.get(category);
     }
 
     /**
@@ -29,14 +32,14 @@ export default class TagManager extends Map {
      */
     registerActorTags(category, actor) {
         const tags = actor.system.tags;
-        const categoryData = this.get(category);
+        const categoryData = this.#tags.get(category);
         const data = categoryData ?? {};
 
         for (const [identifier, tag] of Object.entries(tags ?? {})) {
             data[identifier] = { label: tag.label };
         }
 
-        this.set(category, data);
+        this.#tags.set(category, data);
     }
 
     /**
@@ -63,13 +66,13 @@ export default class TagManager extends Map {
             updateIdentifiers(index);
         }
 
-        const data = this.get(category);
+        const data = this.#tags.get(category);
         for (const identifier in identifiersToRemove) {
             if (!identifiersToRemove[identifier]) continue;
             delete data[identifier];
         }
 
-        this.set('adversary', data);
+        this.#tags.set('adversary', data);
     }
 
     /**
@@ -143,7 +146,7 @@ export default class TagManager extends Map {
 
         const category = actor.type;
         const pools = actor.system.featurePools;
-        const categoryData = this.get(category);
+        const categoryData = this.#tags.get(category);
 
         if (!categoryData || !pools?.length) return;
 

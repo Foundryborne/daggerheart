@@ -55,7 +55,7 @@ export default class FeatureSheet extends DHBaseItemSheet {
         if (element) {
             tagifyElement(
                 element, 
-                game.system.tagManager.fetchCategory('adversary'), 
+                game.system.tagManager.getCategory('adversary'), 
                 this.#onUpdatePoolTags.bind(this)
             );
         }

@@ -121,6 +121,7 @@ declare module '@client/packages/system.mjs' {
             dice: typeof dice,
             fields: typeof fields
         };
+        tagManager: data.TagManager;
         /** 
          * Various cached versions of settings that are reassigned in the handleChange handlers.
          * Using these avoids the data model re-validated and re-initializing 

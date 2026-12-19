@@ -72,7 +72,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         if (element) {
             tagifyElement(
                 element, 
-                game.system.tagManager.fetchCategory('adversary'), 
+                game.system.tagManager.getCategory('adversary'), 
                 this.#onUpdateAdversaryTags.bind(this), 
                 { enforceWhitelist: false }
             );
