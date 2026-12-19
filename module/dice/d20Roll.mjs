@@ -18,7 +18,9 @@ export default class D20Roll extends DHRoll {
     static DefaultDialog = D20RollDialog;
 
     get title() {
-        return game.i18n.localize('DAGGERHEART.GENERAL.d20Roll');
+        return _loc(
+            `DAGGERHEART.GENERAL.Roll.${this.options?.actionType === 'reaction' ? 'reaction' : 'action'}`
+        );
     }
 
     get d20() {

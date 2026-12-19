@@ -87,11 +87,10 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
 
                 const { value: fateType, label: fateTypeLabel } = fateTypeData;
                 const target = getCommandTarget({ allowNull: true });
-                const title = flavor ?? game.i18n.localize('DAGGERHEART.GENERAL.fateRoll');
 
                 enrichedFateRoll({
                     target,
-                    title,
+                    title: flavor,
                     label: fateTypeLabel,
                     fateType
                 });
