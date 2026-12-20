@@ -144,6 +144,7 @@ Hooks.once('init', () => {
         fields
     };
 
+    game.system.tagManager = new data.TagManager();
     game.system.registeredTriggers = new game.system.api.data.RegisteredTriggers();
 
     const { DocumentSheetConfig } = foundry.applications.apps;

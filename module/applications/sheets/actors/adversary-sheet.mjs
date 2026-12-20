@@ -9,6 +9,12 @@ import { prepareFeatureData } from '../sheet-helpers.mjs';
 
 /** @extends {DHBaseActorSheet<DhActor<DhAdversary>>} */
 export default class AdversarySheet extends DHBaseActorSheet {
+    constructor(options) {
+        super(options);
+
+        game.system.tagManager.registerAllActorCategoryTags('adversary');
+    }
+
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
         classes: ['adversary'],
@@ -30,7 +36,9 @@ export default class AdversarySheet extends DHBaseActorSheet {
             toggleResourceDice: AdversarySheet.#toggleResourceDice,
             handleResourceDice: AdversarySheet.#handleResourceDice,
             advanceResourceDie: AdversarySheet.#advanceResourceDie,
-            placeColossiParts: AdversarySheet.#onPlaceColossiParts
+            placeColossiParts: AdversarySheet.#onPlaceColossiParts,
+            increasePoolValue: AdversarySheet.#onIncreasePoolValue,
+            decreasePoolValue: AdversarySheet.#onDecreasePoolValue
         },
         dragDrop: [
             {
@@ -152,7 +160,6 @@ export default class AdversarySheet extends DHBaseActorSheet {
             element.addEventListener('click', e => e.stopPropagation());
         }
 
-        
         htmlElement.querySelectorAll('.item-resource.die').forEach(element => {
             element.addEventListener('contextmenu', this.lowerResourceDie.bind(this));
         });
@@ -226,6 +233,16 @@ export default class AdversarySheet extends DHBaseActorSheet {
         const attackBonus = this.document.system.attack?.roll.bonus;
         context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
         
+        const token = this.document.token ?? this.document.getActiveTokens()?.[0];
+        const sceneActors = token?.scene.tokens.map(x => x.actor).filter(Boolean) ?? [];
+        context.adversaryTags = Object.entries(this.document.system.tags).reduce((acc, [key, tag]) => {
+            if (!this.document.isToken || sceneActors.some(x => x.system.featurePools.some(pool => pool.tag === key)))
+                acc.push(tag);
+
+            return acc;
+        }, []);
+        context.adversaryTagsDisabled = !this.document.isToken && !this.document.prototypeToken.actorLink;
+
         if (this.actor.system.type === 'colossus' && this.actor.system.typeData?.type === 'colossus') {
             context.colossusData = {
                 isFramework: this.actor.system.typeData?.role === 'framework',
@@ -350,6 +367,20 @@ export default class AdversarySheet extends DHBaseActorSheet {
         this.minimize();
         await this.document.system.typeData.placeParts({ missingParts });
         this.maximize();       
+    }
+
+    static async #onIncreasePoolValue(_, button) {
+        const { poolIdentifier } = button.dataset;
+
+        const prevValue = this.document.system.tags[poolIdentifier].pool;
+        await this.document.update({ [`system.tags.${poolIdentifier}.pool`]: prevValue + 1 });
+    }
+
+    static async #onDecreasePoolValue(_, button) {
+        const { poolIdentifier } = button.dataset;
+
+        const prevValue = this.document.system.tags[poolIdentifier].pool;
+        await this.document.update({ [`system.tags.${poolIdentifier}.pool`]: Math.max(prevValue - 1, 0) });
     }
 
     lowerResourceDie(event) {

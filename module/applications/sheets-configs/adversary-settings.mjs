@@ -68,6 +68,16 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
     _attachPartListeners(partId, htmlElement, options) {
         super._attachPartListeners(partId, htmlElement, options);
 
+        const element = htmlElement.querySelector('.adversary-tag-input');
+        if (element) {
+            tagifyElement(
+                element, 
+                game.system.tagManager.getCategory('adversary'), 
+                this.#onUpdateAdversaryTags.bind(this), 
+                { enforceWhitelist: false }
+            );
+        }
+
         if (partId === 'details') {
             const subTypeOptions = Object.values(CONFIG.DH.ACTOR.adversarySubTypes);
             if (subTypeOptions.length) {
@@ -86,6 +96,22 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
                 })
             }
         }
+    }
+
+    async #onUpdateAdversaryTags(options) {
+        const document = this.document;
+        const selectedTags = options.map(x => ({ identifier: x.name.slugify(), label: x.name }));
+        const toRemove = 
+            Object.keys(document._source.system.tags)
+                .filter(x => !selectedTags.some(t => t.identifier === x));
+        const toAdd = selectedTags.filter(t => !(t.identifier in document._source.system.tags)); 
+
+        await document.update({ 
+            'system.tags': {
+                ...Object.fromEntries(toAdd.map(t => [t.identifier, t])),
+                ...Object.fromEntries(toRemove.map(t => [t, _del]))
+            }
+        });
     }
 
     async #onUpdateSubTypes(options) {
@@ -152,6 +178,10 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         context = await super._preparePartContext(partId, context);
         const actor = this.actor;
         switch (partId) {
+            case 'details': {
+                context.adversaryTags = Object.keys(this.document.system.tags);
+                break;
+            }
             case 'colossus': {
                 const typeData = actor.system.typeData;
                 if (typeData?.type === 'colossus') {

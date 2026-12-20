@@ -460,12 +460,17 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
     async _onCreate(data, options, userId) {
         await super._onCreate(data, options, userId);
 
-        // If the created actor is a colossus framework part, link up any existing abandoned parts.
         const actor = this.actor;
+        // If the created actor is a colossus framework part, link up any existing abandoned parts.
         const isColossus = actor?.type === 'adversary' && actor.system.type === 'colossus';
         if (isColossus && actor.system.typeData?.role === 'framework') {
             actor.system.typeData.handleAbandonedParts(actor, this)
         }
+        // If the created actor has tags, sync their values with the canvas state
+        if (actor?.system.tags)
+            game.system.tagManager.syncNewAdversaryPools(actor);
+
+        game.system.tagManager.refreshPoolActors(this);
     }
 
     /** @inheritdoc */
@@ -517,5 +522,10 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         if (this.actor && !this.actor.prototypeToken?.actorLink) {
             game.system.registeredTriggers.unregisterItemTriggers(this.actor.items);
         }
+    }
+
+    _onDelete(options, userId) {
+        super._onDelete(options, userId);
+        game.system.tagManager.refreshPoolActors(this);
     }
 }

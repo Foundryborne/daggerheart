@@ -1,9 +1,16 @@
+import { tagifyElement } from '../../../helpers/utils.mjs';
 import DHBaseItemSheet from '../api/base-item.mjs';
 
 /** @import { DHFeature } from '../../../data/item/_module.mjs'; */
 
 /** @extends {DHBaseItemSheet<DhItem<DHFeature>>} */
 export default class FeatureSheet extends DHBaseItemSheet {
+    constructor(options) {
+        super(options);
+
+        game.system.tagManager.registerAllActorCategoryTags('adversary');
+    }
+
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
         classes: ['feature']
@@ -40,6 +47,20 @@ export default class FeatureSheet extends DHBaseItemSheet {
         }
     };
 
+    /**@inheritdoc */
+    _attachPartListeners(partId, htmlElement, options) {
+        super._attachPartListeners(partId, htmlElement, options);
+
+        const element = htmlElement.querySelector('.pool-tag-input');
+        if (element) {
+            tagifyElement(
+                element, 
+                game.system.tagManager.getCategory('adversary'), 
+                this.#onUpdatePoolTags.bind(this)
+            );
+        }
+    }
+
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
         context.featureFormChoices = CONFIG.DH.ITEM.featureForm;
@@ -52,7 +73,20 @@ export default class FeatureSheet extends DHBaseItemSheet {
         };
 
         context.featureActorResources = CONFIG.DH.RESOURCE.optionalResources;
-        
+        context.pools = this.document.system.pools.map(x => x.tag);
+
         return context;
+    }
+
+    async #onUpdatePoolTags(options) {
+        const document = this.document;
+        const remaining = document.system.pools.filter(x => options.some(o => o.value === x.tag));
+        const newPools = options
+            .filter(o => !document.system.pools.some(x => x.tag === o.value))
+            .map(x => ({ tag: x.value }));
+
+        await document.update({ 
+            'system.pools': [...remaining, ...newPools]
+        });
     }
 }
