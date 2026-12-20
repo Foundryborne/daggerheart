@@ -236,9 +236,8 @@ export default class AdversarySheet extends DHBaseActorSheet {
         const token = this.document.token ?? this.document.getActiveTokens()?.[0];
         const sceneActors = token?.scene.tokens.map(x => x.actor).filter(Boolean) ?? [];
         context.adversaryTags = Object.entries(this.document.system.tags).reduce((acc, [key, tag]) => {
-            if (!this.document.isToken || sceneActors.some(x => x.system.featurePools.some(pool => pool.tag === key)))
+            if ([this.actor, ...sceneActors].some(x => x.system.featurePools.some(pool => pool.tag === key)))
                 acc.push(tag);
-
             return acc;
         }, []);
         context.adversaryTagsDisabled = !this.document.isToken && !this.document.prototypeToken.actorLink;
