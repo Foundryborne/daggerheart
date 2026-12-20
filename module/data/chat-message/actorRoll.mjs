@@ -3,6 +3,7 @@ import { triggerChatRollFx } from '../../helpers/utils.mjs';
 import { ChatDamageData } from './chatDamageData.mjs';
 import DhBaseChatData from './base.mjs';
 import { emitGMCreate, emitGMUpdate, GMUpdateEvent } from '../../systemRegistration/socket.mjs';
+import { getChatTargetData } from './helpers.mjs';
 
 const fields = foundry.data.fields;
 
@@ -16,7 +17,7 @@ export const originItemField = () =>
         actionIndex: new fields.StringField()
     });
 
-export default class DHActorRoll extends DhBaseChatData {
+export default class DhActorRoll extends DhBaseChatData {
     constructor(data, options) {
         super(data, options);
 
@@ -43,7 +44,10 @@ export default class DHActorRoll extends DhBaseChatData {
                     name: new fields.StringField({}),
                     img: new fields.StringField({}),
                     difficulty: new fields.NumberField({ integer: true, nullable: true }),
-                    evasion: new fields.NumberField({ integer: true })
+                    evasion: new fields.NumberField({ integer: true }),
+                    resistant: new fields.BooleanField(),
+                    immune: new fields.BooleanField(),
+                    damageTakenMultiplier: new fields.NumberField()
                 })
             ),
             targetSaves: new fields.TypedObjectField(new fields.SchemaField({
@@ -119,9 +123,9 @@ export default class DHActorRoll extends DhBaseChatData {
     }
 
     get currentHitTargets() {
-        if (!this.hasRoll || this.targeting.usingSelect) return this._getCurrentTargets();
+        if (!this.hasRoll || this.targeting.usingSelect) return this.targets;
 
-        return this._getCurrentTargets().filter(x => x.hitResult.success)
+        return this.targets.filter(x => x.hitResult.success)
     }
 
     get hasUnfinishedSaves() {
@@ -216,48 +220,19 @@ export default class DHActorRoll extends DhBaseChatData {
     /**
      * Get the target data for the current targets of the roll. 
      * This will either be the initial targets, or the currently selected tokens depending on which tab the GM has open.
-     * @returns {TargetData[]}
+     * @returns {import('./_types').TargetData[]}
      */
     _getCurrentTargets() {
-        const getCommonData = data => {
-            const actor = data.actorId ? foundry.utils.fromUuidSync(data.actorId) : null;
-            const toHitNumber = data.difficulty || data.evasion;
-            const hitSuccessfull = this.targeting.usingSelect ? true :
-                ((toHitNumber === null || !this.roll) ? false : 
-                    (this.roll.isCritical || this.roll.total >= toHitNumber));
-
-            const saveData = this.targetSaves[data.id];
-            const saveSuccessfull = (saveData === undefined || this.targeting.usingSelect) ? false : 
-                saveData.isCritical || 
-                (saveData.value >= (this.action.save.difficulty ?? this.action.actor?.baseSaveDifficulty));
-            const hasResistData = this.hasDamage && this.damage?.main && actor;
-            const resistData = hasResistData ? 
-                actor.getDamageTotalModifications(this.damage.main.options.damageTypes, this.action) : null;
-
-            return {
-                ...data,
-                hitResult: this.hasRoll ? { success: hitSuccessfull } : null,
-                saveResult: saveData ? { success: saveSuccessfull } : null,
-                resistant: Boolean(resistData?.resistant),
-                immune: Boolean(resistData?.immune),
-                damageTakenMultiplier: resistData?.damageTakenMultiplier 
-            }
-        }
-
-        if (!this.targeting.usingSelect) return this.targets.map(getCommonData);
+        // if (!this.targeting.usingSelect) return [...this.targets];
 
         return (canvas.tokens?.controlled ?? [])
             .filter(t => t.actor?.metadata.targetable)
-            .map(token => ({
-                id: token.id,
-                actorId: token.document.actor?.uuid,
-                _actorId: token.document.actor?.id,
-                name: token.document.prototype?.name ?? token.document.name,
-                img: token.document.actor?.img ?? token.document.texture.src,
-                difficulty: token.document.actor?.system.difficulty,
-                evasion: token.document.actor?.system.evasion
-            }))
-            .map(getCommonData);
+            .map(t => getChatTargetData(t, this))
+            .map(data => ({ 
+                ...data,
+                hitResult: { success: true },
+                saveResult: { success: true }
+            }));
     }
 
     /**
@@ -353,9 +328,26 @@ export default class DHActorRoll extends DhBaseChatData {
     }
 
     prepareDerivedData() {
+        super.prepareDerivedData();
         this.canViewSecret = this.parent.speakerActor?.testUserPermission(game.user, 'OBSERVER');
         this.canButtonApply = game.user.isGM; //temp
         this.isGM = game.user.isGM; //temp
+
+        // Fill in extra target data
+        for (const data of this.targets) {
+            const toHitNumber = data.difficulty || data.evasion;
+            const hitSuccessfull = this.targeting.usingSelect ? true :
+                ((toHitNumber === null || !this.roll) ? false : 
+                    (this.roll.isCritical || this.roll.total >= toHitNumber));
+
+            const saveData = this.targetSaves[data.id];
+            const saveSuccessful = (saveData === undefined || this.targeting.usingSelect) ? false : 
+                saveData.isCritical || 
+                (saveData.value >= (this.action.save.difficulty ?? this.action.actor?.baseSaveDifficulty));
+            
+            data.hitResult = this.hasRoll ? { success: hitSuccessfull } : null;
+            data.saveResult = saveData ? { success: saveSuccessful } : null;
+        }
     }
 
     static migrateData(source) {

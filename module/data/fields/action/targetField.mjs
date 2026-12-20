@@ -43,12 +43,7 @@ export default class TargetField extends fields.SchemaField {
                 if (this.target.amount && targets.length > this.target.amount) targets = [];
             }
         }
-        config.targets = targets.map(t => TargetField.formatTarget.call(this, t, config.roll));
-        const hasTargets = TargetField.checkTargets.call(this, this.target.amount, config.targets);
-        if (config.dialog.configure === false && !hasTargets) {
-            ui.notifications.warn('Too many targets selected for that actions.');
-            return hasTargets;
-        }
+        config.targets = targets;
     }
 
     /**
@@ -67,18 +62,6 @@ export default class TargetField extends fields.SchemaField {
     }
 
     /**
-     * Check if the number of selected targets respect the amount set in the Action.
-     * NOT YET IMPLEMENTED. Will be with Target Picker.
-     * @param {number} amount   Max amount of targets configured in the action.
-     * @param {*[]} targets     Array of targeted tokens.
-     * @returns {boolean}       If the amount of targeted tokens does not exceed action configured one.
-     */
-    static checkTargets(amount, targets) {
-        return true;
-        // return !amount || (targets.length > amount);
-    }
-
-    /**
      * Compare 2 Actors disposition between each other
      * @param {*} actor         First actor document.
      * @param {*} target        Second actor document.
@@ -92,22 +75,5 @@ export default class TargetField extends fields.SchemaField {
             (type === CONFIG.DH.GENERAL.targetTypes.friendly.id && actorDisposition === targetDisposition) ||
             (type === CONFIG.DH.GENERAL.targetTypes.hostile.id && actorDisposition + targetDisposition === 0)
         );
-    }
-
-    /**
-     * Format actor to useful datas for Action roll workflow.
-     * @param {*} token     Token object to format.
-     * @returns {*}         Formatted Actor.
-     */
-    static formatTarget(token) {
-        return {
-            id: token.id,
-            actorId: token.actor.uuid,
-            name: token.name,
-            img: token.actor.img,
-            difficulty: token.actor.system.difficulty,
-            evasion: token.actor.system.evasion,
-            saveResult: { success: false }
-        };
     }
 }

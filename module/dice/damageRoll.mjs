@@ -1,6 +1,7 @@
 import DamageDialog from '../applications/dialogs/damageDialog.mjs';
 import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { ChatDamageData } from '../data/chat-message/chatDamageData.mjs';
+import { getChatActorProps } from '../data/chat-message/helpers.mjs';
 import { getCritDamageBonus, triggerChatRollFx } from '../helpers/utils.mjs';
 import DHRoll from './dhRoll.mjs';
 
@@ -103,11 +104,22 @@ export default class DamageRoll extends DHRoll {
         }
 
         if (config.source?.message) {
-            chatMessage.update({ 'system.damage': {
-                ...config.damage.toObject(),
-                main: config.damage.main,
-                resources: config.damage.resources
-            }});
+            chatMessage.update({ 
+                system: {
+                    damage: {
+                        ...config.damage.toObject(),
+                        main: config.damage.main,
+                        resources: config.damage.resources
+                    },
+                    targets: chatMessage.system.targets?.map(t =>
+                        foundry.utils.mergeObject(
+                            t,
+                            getChatActorProps(fromUuidSync(t.actorId), config),
+                            { inplace: false }
+                        )
+                    )
+                }
+            });
         }
 
         return config;
