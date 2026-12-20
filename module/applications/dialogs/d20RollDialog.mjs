@@ -92,11 +92,14 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
         context.selectedEffects = this.selectedEffects;
 
         if (this.config.costs.length) {
+            // todo: move label construction to config
             context.costs = this.config.costs.map(x => ({
                 ...x,
-                label: x.itemId ? this.action.parent.parent.name
-                    : x.isTag ? this.action.actor.system.tags[x.key]?.label
-                        : game.i18n.localize(getAllResources()[x.key].label)
+                label: x.itemId 
+                    ? this.config.item.name
+                    : x.isTag 
+                        ? this.config.actor.system.tags[x.key]?.label
+                        : _loc(getAllResources()[x.key].label)
             }));
             context.canRoll = this.config.testSufficientResources();
         }
