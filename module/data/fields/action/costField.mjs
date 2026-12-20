@@ -80,7 +80,7 @@ export default class CostField extends fields.ArrayField {
         
         const itemResources = {};
         const tagResources = {};
-        for (let cost of costs) {
+        for (const cost of costs) {
             if (cost.itemId) {
                 itemResources[cost.key] = CostField.getItemIdCostResource.bind(this)(cost);
             }
