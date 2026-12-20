@@ -15,6 +15,7 @@ export default class CostField extends fields.ArrayField {
                 initial: 'hope'
             }),
             itemId: new fields.StringField({ nullable: true, initial: null }),
+            isTag: new fields.BooleanField({ initial: false }),
             value: new fields.NumberField({ nullable: true, initial: 1, min: 0 }),
             scalable: new fields.BooleanField({ initial: false }),
             step: new fields.NumberField({ nullable: true, initial: null }),
@@ -76,16 +77,22 @@ export default class CostField extends fields.ArrayField {
         const actorResources = foundry.utils.deepClone(this.actor.system.resources);
         if (this.actor.system.partner)
             actorResources.hope = foundry.utils.deepClone(this.actor.system.partner.system.resources.hope);
+        
         const itemResources = {};
-        for (let itemResource of costs) {
-            if (itemResource.itemId) {
-                itemResources[itemResource.key] = CostField.getItemIdCostResource.bind(this)(itemResource);
+        const tagResources = {};
+        for (const cost of costs) {
+            if (cost.itemId) {
+                itemResources[cost.key] = CostField.getItemIdCostResource.bind(this)(cost);
+            }
+            if (cost.isTag) {
+                tagResources[cost.key] = CostField.getTagIdCostResource.bind(this)(cost);
             }
         }
 
         return {
             ...actorResources,
-            ...itemResources
+            ...itemResources,
+            ...tagResources
         };
     }
 
@@ -104,6 +111,11 @@ export default class CostField extends fields.ArrayField {
             default:
                 return { value: 0, max: 0 };
         }
+    }
+
+    static getTagIdCostResource(tagResource) {
+        const tag = this.actor.system.tags[tagResource.key];
+        return { value: tag.pool, max: 0 };
     }
 
     static getItemIdCostUpdate(r) {

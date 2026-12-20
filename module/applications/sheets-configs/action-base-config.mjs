@@ -300,6 +300,13 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             };
         }
 
+        for (const [identifier, tag] of Object.entries(this.action.actor?.system.tags ?? {})) {
+            options[identifier] = {
+                label: tag.label,
+                group: 'Pools'
+            };
+        }
+
         return options;
     }
 
@@ -331,6 +338,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
                 const dataValues = data ? Object.values(data) : [];
                 for (var value of dataValues) {
                     value.itemId = itemAbilityCostKeys.includes(value.key) ? this.action.parent.parent.id : null;
+                    value.isTag = Boolean(this.action.actor?.system.tags[value.key]);
                 }
 
                 if (dataValues.length) foundry.utils.setProperty(submitData, keyPath, dataValues);

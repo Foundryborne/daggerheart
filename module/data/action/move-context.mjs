@@ -346,7 +346,11 @@ export class MoveContext {
                 value: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
                 max: game.system.settings.homebrew.maxFear,
                 reversed: false
-            }
+            },
+            ...Object.entries(actor.system.tags ?? {}).reduce((acc, [identifier, tag]) => {
+                acc[identifier] = { value: tag.pool, isTag: true };
+                return acc;
+            }, {})
         };
 
         // Include item costs
@@ -378,7 +382,8 @@ export class MoveContext {
                         key: c.key,
                         value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
                         target: resource.target,
-                        itemId: resource.itemId
+                        itemId: resource.itemId,
+                        isTag: Boolean(resource.isTag)
                     });
                 }
 

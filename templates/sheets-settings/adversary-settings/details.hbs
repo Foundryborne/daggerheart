@@ -24,6 +24,12 @@
                 </div>
             </div>
         {{/if}}
+        <div class="form-group">
+            <label>{{localize "DAGGERHEART.GENERAL.tag.plural"}}</label>
+            <div class="form-fields">
+                <input class="adversary-tag-input" value="{{adversaryTags}}" />
+            </div>
+        </div>
         {{formField systemFields.description value=document._source.system.description label=(localize "DAGGERHEART.ACTORS.Adversary.FIELDS.description.label")}}
         {{formField systemFields.motivesAndTactics value=document._source.system.motivesAndTactics label=(localize "DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label")}}
     </fieldset>
@@ -43,11 +49,4 @@
             {{/each}}
         </div>
     </fieldset>
-
-    <div class="form-group">
-        <label>{{localize "DAGGERHEART.GENERAL.tag.plural"}}</label>
-        <div class="form-fields">
-            <input class="adversary-tag-input" value="{{adversaryTags}}" />
-        </div>
-    </div>
 </section>
