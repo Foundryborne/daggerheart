@@ -1,5 +1,5 @@
 import { omit } from '../../../helpers/functional.mjs';
-import { nestedReplaceFormulaData, parseTermsFromSimpleFormula, resolveNearestDocument } from '../../../helpers/utils.mjs';
+import { nestedReplaceFormulaData, resolveNearestDocument } from '../../../helpers/utils.mjs';
 import FormulaField from '../../fields/formulaField.mjs';
 
 const DIE_SIZES = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20'];
@@ -87,30 +87,9 @@ export default class BonusChange extends foundry.abstract.DataModel {
     }
 
     getFormula({ rollData, adjustments = [] } = {}) {
+        if (this.value.multiplier === 'custom') return; // bonus adjustments do not work on custom bonuses
+
         const DhActiveEffect = CONFIG.ActiveEffect.documentClass;
-
-        let baseMultiplier;
-        let baseDice;
-        let baseBonus;
-
-        let custom = this.value.multiplier === 'custom' ? nestedReplaceFormulaData(this.value.custom, rollData) : null;
-        if (custom && !adjustments.length) {
-            return custom;
-        } else if (custom) {
-            if (!/(\d*d\d+)\s*(\+\/-)?\s*(\d+)?/.test(custom)) {
-                const uuid = this.effect.uuid;
-                console.warn(`Unexpected issue trying to apply adjustments to bonus (id ${this.identifier}) in effect ${uuid}. Only simple formulas are modifiable`)
-                return custom;
-            }
-            const data = parseTermsFromSimpleFormula(custom);
-            baseMultiplier = Math.max(...data.map(d => d.diceQuantity));
-            baseDice = `d${Math.max(...data.map(d => d.faces))}`;
-            baseBonus = Math.max(...data.map(d => d.bonus));
-        } else {
-            baseMultiplier = this.#saferEval(this.value.multiplier === 'flat' ? this.value.flatMultiplier : `@${this.value.multiplier}`, { rollData });
-            baseDice = nestedReplaceFormulaData(this.value.dice, rollData);
-            baseBonus = this.value.bonus ? nestedReplaceFormulaData(this.value.bonus, rollData) : 0
-        }
 
         // Get multiplier, but run through adjustments
         const field = new foundry.data.fields.NumberField();
@@ -119,14 +98,14 @@ export default class BonusChange extends foundry.abstract.DataModel {
             const change = { ...adjustment, ...adjustment.change, type: adjustment.change.mode };
             change.value = DhActiveEffect.getChangeValue(this, change, effect);
             return field.applyChange(multiplier, {}, change);
-        }, baseMultiplier);
+        }, this.#saferEval(this.value.multiplier === 'flat' ? this.value.flatMultiplier : `@${this.value.multiplier}`, { rollData }));
 
         // Get dice, but run through adjustments
         const dice = adjustments.filter(a => a.change.type === 'dice').reduce((dice, adjustment) => {
             return this.#applyDiceAdjustment(dice, adjustment.change, rollData);
-        }, baseDice);
+        }, nestedReplaceFormulaData(this.value.dice, rollData));
 
-        const bonus = baseBonus; // todo: apply adjustments
+        const bonus = this.value.bonus ? nestedReplaceFormulaData(this.value.bonus, rollData) : 0;
 
         if (!multiplier || multiplier === '0') return String(bonus || 0);
         const finalDice = `${multiplier ?? 1}${dice}`;

@@ -76,7 +76,6 @@
             "phase": "initial",
             "priority": 20,
             "affects": "damage",
-            "identifier": null,
             "value": {
               "multiplier": "custom",
               "custom": "@tierd@system.rules.tokens.patronDie",

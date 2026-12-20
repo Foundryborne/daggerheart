@@ -83,7 +83,7 @@
     "tokens": [
       {
         "key": "patronDie",
-        "initialValue": "match(when(gte(@system.level, 5), 8), 6)"
+        "initialValue": "6 + min(1, floor(@system.level / 5)) * 2"
       }
     ]
   },
