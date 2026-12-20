@@ -47,7 +47,9 @@
               "flatMultiplier": 1
             },
             "applyTo": "hitPoints",
-            "type": [],
+            "type": [
+              "magical"
+            ],
             "base": false,
             "valueAlt": null,
             "includeBase": false,
