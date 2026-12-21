@@ -2132,6 +2132,37 @@ export const createWeaponFeatures = () => ({
             }
         ]
     },
+    piercing: {
+        label: 'DAGGERHEART.CONFIG.WeaponFeature.piercing.name',
+        description: 'DAGGERHEART.CONFIG.WeaponFeature.piercing.description',
+        effects: [
+            {
+                name: 'DAGGERHEART.CONFIG.WeaponFeature.piercing.effects.piercing.name',
+                description: 'DAGGERHEART.CONFIG.WeaponFeature.piercing.effects.piercing.description',
+                img: 'icons/skills/melee/strike-dagger-arcane-pink.webp',
+                system: {
+                    conditionals: [
+                        {
+                            type: 'weaponRestriction',
+                            weaponType: 'sameWeapon'    
+                        }
+                    ],
+                    changes: [
+                        {
+                            key: 'system.rules.attack.damage.lowerDamageThresholds.major',
+                            type: 'add',
+                            value: '2'
+                        },
+                        {
+                            key: 'system.rules.attack.damage.lowerDamageThresholds.severe',
+                            type: 'add',
+                            value: '2'
+                        }
+                    ]
+                }
+            }
+        ]
+    },
     otherwordly: {
         label: 'DAGGERHEART.CONFIG.WeaponFeature.otherwordly.name',
         description: 'DAGGERHEART.CONFIG.WeaponFeature.otherwordly.description',
