@@ -3264,6 +3264,20 @@
                 "reaction": "Reaction Roll"
             },
             "Rules": {
+                "attack": {
+                    "damage": {
+                        "lowerDamageThresholds": {
+                            "major": {  
+                                "label": "Decrease Target's Damage Thresholds On Attack: Major",
+                                "hint": "Damage dealt treats the target's Major threshold as having a penalty"
+                            },
+                            "severe": {  
+                                "label": "Decrease Target's Damage Thresholds On Attack: Severe",
+                                "hint": "Damage dealt treats the target's Major threshold as having a penalty"
+                            }
+                        }
+                    }
+                },
                 "conditionImmunities": {
                     "hidden": "Condition Immunity: Hidden",
                     "restrained": "Condition Immunity: Restrained",

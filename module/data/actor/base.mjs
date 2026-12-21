@@ -84,8 +84,20 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
                 hint: 'DAGGERHEART.GENERAL.Attack.hpDamageTakenMultiplier.hint'
             }),
             lowerDamageThresholds: new fields.SchemaField({
-                major: new fields.NumberField({ integer: true, nullable: false, initial: 0 }),
-                severe: new fields.NumberField({ integer: true, nullable: false, initial: 0 })
+                major: new fields.NumberField({ 
+                    integer: true, 
+                    nullable: false, 
+                    initial: 0, 
+                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.lowerDamageThresholds.major.label', 
+                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.lowerDamageThresholds.major.hint'
+                }),
+                severe: new fields.NumberField({ 
+                    integer: true, 
+                    nullable: false, 
+                    initial: 0, 
+                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.lowerDamageThresholds.severe.label', 
+                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.lowerDamageThresholds.severe.hint'
+                })
             }),
             ...(extendedData.attack?.damage ?? {})
         })
