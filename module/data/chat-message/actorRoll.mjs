@@ -248,6 +248,7 @@ export default class DhActorRoll extends DhBaseChatData {
                     const actor = token.actor;
                     return {
                         actorId: actor?.uuid,
+                        _actorId: token.document.actor?.id,
                         img: actor?.img,
                         id: token.id,
                         name: token.name,
