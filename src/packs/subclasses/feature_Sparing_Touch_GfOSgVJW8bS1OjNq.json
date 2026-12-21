@@ -10,7 +10,7 @@
       "type": "simple",
       "value": 1,
       "progression": "decreasing",
-      "max": "1",
+      "max": "@system.rules.variables.sparingTouch",
       "icon": "fa-solid fa-hands-praying",
       "recovery": "longRest",
       "diceStates": {},
@@ -179,7 +179,13 @@
     "gmNotes": "",
     "granter": null,
     "featureForm": "passive",
-    "actorResources": []
+    "actorResources": [],
+    "variables": [
+      {
+        "key": "sparingTouch",
+        "initialValue": "1"
+      }
+    ]
   },
   "effects": [],
   "sort": 0,
