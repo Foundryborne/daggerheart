@@ -23,6 +23,15 @@ export const registerDHSettings = () => {
     registerMenus();
     registerNonConfigSettings();
 
+    game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects, {
+        name: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.ShowGenericStatusEffects.name'),
+        label: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.ShowGenericStatusEffects.label'),
+        hint: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.ShowGenericStatusEffects.hint'),
+        scope: 'world',
+        config: true,
+        type: Boolean
+    });
+
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.SpotlightRequestQueue, {
         name: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.SpotlightRequestQueue.name'),
         label: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.SpotlightRequestQueue.label'),
