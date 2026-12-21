@@ -247,8 +247,7 @@ export default class DhActorRoll extends DhBaseChatData {
                 .map(t => getChatTargetData(t))
                 .map(data => ({ 
                     ...data,
-                    hitResult: { success: true },
-                    saveResult: { success: true }
+                    hitResult: { success: true }
                 }));
         }
     }
