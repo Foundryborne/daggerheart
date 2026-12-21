@@ -13,6 +13,7 @@ import { Migration_2_11_0_ProtectiveAttribution } from './migration-handlers/2_1
 import { Migration_2_12_9_Fungril } from './migration-handlers/2_12_9-fungril.mjs';
 import { Migration_2_13_0_Attribution } from './migration-handlers/2_13_0-attribution.mjs';
 import { Migration_2_14_0_ClassDescriptionShort } from './migration-handlers/2_14_0-class-description.mjs';
+import { Migration_2_14_0_FoundryStatus } from './migration-handlers/2_14_0-foundry-status.mjs';
 
 export async function runMigrations() {
     // All migrations here are meant for the active gm to run. 
@@ -358,7 +359,8 @@ export async function runMigrations() {
         new Migration_2_11_0_ProtectiveAttribution(),
         new Migration_2_12_9_Fungril(),
         new Migration_2_13_0_Attribution(),
-        new Migration_2_14_0_ClassDescriptionShort()
+        new Migration_2_14_0_ClassDescriptionShort(),
+        new Migration_2_14_0_FoundryStatus()
     ].filter(m => m.version && foundry.utils.isNewerVersion(m.version, lastMigrationVersion));
 
     for (const handler of migrations) {
