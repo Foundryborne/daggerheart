@@ -90,7 +90,7 @@ export class MoveContext {
         this.hasSave = Boolean(action?.hasSave);
         this.hasDamage = Boolean(action?.hasDamage || data.damageFormula);
         this.hasEffect = Boolean(action?.hasEffect);
-        this.hasTarget = data.hasTarget ?? Boolean(action?.hasTarget); // targetField sets it to true, even though the action has it to false TODO: can we check targets?
+        this.hasTarget = data.hasTarget ?? Boolean(action?.hasTarget) ?? data.targets?.length; // targetField sets it to true, even though the action has it to false TODO: can we check targets?
         this.hasHealing = Boolean(action?.hasHealing);
         this.onSave = action?.save?.damageMod;
         this.isDirect = false;
@@ -531,8 +531,8 @@ export class MoveContext {
 
     toJSON() {
         // MoveContext is pasted to roll.options. We don't want certain properties to get serialized in the roll
-        // We can't omit "data" yet until we reduce reliance on it
-        return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated']);
+        // In theory it should be possible to store target token uuids and restore in build, but we don't need that
+        return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated', 'targets']);
     }
 
     /** 

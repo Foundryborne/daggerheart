@@ -3423,6 +3423,7 @@
             "damage": "Damage",
             "damageModifier": "Base Modifier",
             "damageRoll": "Damage Roll",
+            "damageTakenMultiplier": "{damage}X Damage",
             "damageType": "Damage Type",
             "description": "Description",
             "difficulty": "Difficulty",
