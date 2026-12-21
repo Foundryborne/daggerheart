@@ -123,9 +123,8 @@ export default class DhActorRoll extends DhBaseChatData {
     }
 
     get currentHitTargets() {
-        if (!this.hasRoll || this.targeting.usingSelect) return this.targets;
-
-        return this.targets.filter(x => x.hitResult.success)
+        const targets = this._getCurrentTargets();
+        return !this.hasRoll || this.targeting.usingSelect ? targets : targets.filter(x => x.hitResult.success)
     }
 
     get hasUnfinishedSaves() {
