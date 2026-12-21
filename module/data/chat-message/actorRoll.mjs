@@ -230,7 +230,7 @@ export default class DhActorRoll extends DhBaseChatData {
                     : (this.roll.isCritical || this.roll.total >= toHitNumber));
 
                 const saveData = this.targetSaves[data.id];
-                const targetSave = this.action.save.difficulty ?? this.action.actor?.baseSaveDifficulty;
+                const targetSave = this.action?.save?.difficulty ?? this.action?.actor?.baseSaveDifficulty;
                 const saveSuccessful = saveData?.isCritical || (saveData && saveData.value >= targetSave);
                 
                 return {
