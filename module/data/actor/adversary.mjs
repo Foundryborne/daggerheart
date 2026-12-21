@@ -110,7 +110,11 @@ export default class DhpAdversary extends DhCreature {
             bonuses: new fields.SchemaField({
                 roll: bonusField('DAGGERHEART.GENERAL.roll'),
                 damage: bonusField('DAGGERHEART.GENERAL.damage')
-            }, { persisted: false })
+            }, { persisted: false }),
+            tags: new fields.TypedObjectField(new fields.SchemaField({
+                label: new fields.StringField({ nullable: false }),
+                pool: new fields.NumberField({ initial: 0, min: 0 })
+            }))
         };
     }
 
@@ -132,6 +136,10 @@ export default class DhpAdversary extends DhCreature {
 
     get features() {
         return this.parent.items.filter(x => x.type === 'feature');
+    }
+
+    get featurePools() {
+        return this.features.flatMap(x => x.system.pools);
     }
 
     isItemValid(source) {
@@ -211,6 +219,7 @@ export default class DhpAdversary extends DhCreature {
     /** @inheritdoc */
     prepareBaseData() {
         super.prepareBaseData();
+
         if (this.attack) {
             this.attack.roll.isStandardAttack = true;
         }
@@ -362,6 +371,15 @@ export default class DhpAdversary extends DhCreature {
     /** @inheritdoc */
     _onUpdate(changes, options, userId) {
         super._onUpdate(changes, options, userId);
+
+        if (changes.system?.tags) {
+            const deletedTags = Object.entries(changes.system.tags)
+                .filter(([_, t]) => t instanceof foundry.data.operators.ForcedDeletion)
+                .map(([k, _]) => k);
+            game.system.tagManager.registerActorTags('adversary', this.parent);
+            game.system.tagManager.cleanTags('adversary', deletedTags);
+            game.system.tagManager.syncAdversaryPools(this.parent);
+        }
 
         if (game.user.id === userId && changes.system?.type && !options?.isRefresh) {
             const existingHordeFeature = 

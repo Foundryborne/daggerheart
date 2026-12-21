@@ -85,7 +85,7 @@ export const chunkify = (array, chunkSize, mappingFunc) => {
 };
 
 export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}) => {
-    const { maxTags } = tagifyOptions;
+    const { maxTags, ...restTagifyOptions } = tagifyOptions;
     const options = Array.isArray(baseOptions)
         ? baseOptions
         : Object.keys(baseOptions).map(optionKey => ({
@@ -131,7 +131,8 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
                     </div>
                 </tag>`;
             }
-        }
+        },
+        ...restTagifyOptions
     });
 
     tagifyElement.on('add', event => {

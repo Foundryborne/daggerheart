@@ -300,6 +300,13 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             };
         }
 
+        for (const [identifier, tag] of Object.entries(this.action.actor?.system.tags ?? {})) {
+            options[identifier] = {
+                label: tag.label,
+                group: 'Pools'
+            };
+        }
+
         return options;
     }
 

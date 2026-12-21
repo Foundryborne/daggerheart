@@ -6,6 +6,7 @@ export { default as CompendiumBrowserSettings } from './compendiumBrowserSetting
 export { default as TagTeamData, MemberData } from './tagTeamData.mjs';
 export { default as GroupRollData } from './groupRollData.mjs';
 export { default as SpotlightTracker } from './spotlightTracker.mjs';
+export { default as TagManager } from './tagManager.mjs';
 
 export * as countdowns from './countdowns.mjs';
 export * as actions from './action/_module.mjs';

@@ -140,7 +140,13 @@
     "disadvantageSources": [],
     "notes": "",
     "criticalThreshold": 20,
-    "typeData": null
+    "typeData": null,
+    "tags": {
+      "guahalan": {
+        "label": "Guahalan",
+        "pool": 0
+      }
+    }
   },
   "items": [
     {
@@ -152,9 +158,53 @@
         "attribution": {},
         "gmNotes": "",
         "resource": null,
-        "actions": {},
+        "actions": {
+          "DvYfnE2JbJGsSmWH": {
+            "type": "effect",
+            "_id": "DvYfnE2JbJGsSmWH",
+            "systemPath": "actions",
+            "baseAction": false,
+            "description": "",
+            "chatDisplay": true,
+            "originItem": {
+              "type": "itemCollection"
+            },
+            "actionType": "action",
+            "triggers": [],
+            "areas": [],
+            "cost": [
+              {
+                "scalable": false,
+                "key": "guahalan",
+                "value": 1,
+                "itemId": null,
+                "isTag": true,
+                "step": null,
+                "consumeOnSuccess": false
+              }
+            ],
+            "uses": {
+              "value": null,
+              "max": "",
+              "recovery": null,
+              "consumeOnSuccess": false
+            },
+            "effects": [],
+            "target": {
+              "type": "any",
+              "amount": null
+            },
+            "name": "Spend Token",
+            "range": ""
+          }
+        },
         "granter": null,
-        "actorResources": []
+        "actorResources": [],
+        "pools": [
+          {
+            "tag": "guahalan"
+          }
+        ]
       },
       "_id": "YAEDgiRcxB9Y5Xpv",
       "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
