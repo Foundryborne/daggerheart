@@ -94,12 +94,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         id: 'character-creation-{id}',
         tag: 'form',
         classes: ['daggerheart', 'dialog', 'dh-style', 'character-creation'],
-        position: { width: 'auto', height: 'auto' },
+        position: { width: '1250', height: '850' },
         window: {
-            icon: 'fa-solid fa-wand-magic-sparkles',
-            positioned: false,
-            resizable: false,
-            minimizable: true
+            icon: 'fa-solid fa-wand-magic-sparkles'
         },
         actions: {
             useSuggestedTraits: this.#onUseSuggestedTraits,
@@ -250,6 +247,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         this.tabGroups.setup = this.tabGroups.setup ?? 'class';
         const context = await super._prepareContext(_options);
         context.config = CONFIG.DH;
+        context.domains = CONFIG.DH.DOMAIN.allDomains();
         await this.setup.initialize();
 
         context.tabs = this._getTabs(this.constructor.TABS);
@@ -324,6 +322,32 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         context.mixedFeatures = this.setup.mixedFeatures;
 
         context.formatLabel = this.formatLabel;
+
+        const prepareAncestryData = async ancestry => {
+            const primaryFeature = await fromUuid(ancestry?.system?.primaryFeature);
+            const secondaryFeature = await fromUuid(ancestry?.system?.secondaryFeature);
+            return {
+                ...(ancestry ?? {}),
+                compendium: 'ancestries',
+                primaryFeature,
+                secondaryFeature,
+                loreReferencePath: CONFIG.DH.lore.ancestry[ancestry?.system?.loreReference]
+            };
+        }
+
+        context.primaryAncestry = await prepareAncestryData(this.setup.ancestry);
+        context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
+
+        context.community = this.setup.community;
+
+        context.domainCards = this.setup.domainCards;
+
+        context.selectedEquipment = {
+            armor: this.equipment.armor,
+            primaryWeapon: this.equipment.primaryWeapon,
+            secondaryWeapon: this.equipment.secondaryWeapon,
+            choices: this.setup.equipment.inventory
+        }
 
         return context;
     }
