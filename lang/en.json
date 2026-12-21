@@ -3850,9 +3850,6 @@
                     "displayCountdownUI": {
                         "label": "Display Countdown UI"
                     },
-                    "showGenericStatusEffects": {
-                        "label": "Show Foundry Status Effects"
-                    },
                     "showTokenDistance": {
                         "label": "Show Token Distance on Highlight",
                         "choices": {
@@ -4200,6 +4197,11 @@
                     "hint": "Apply variant rules from the Daggerheart system",
                     "name": "Variant Rules",
                     "actionTokens": "Action Tokens"
+                },
+                "ShowGenericStatusEffects": {
+                    "name": "Show Foundry Status Effects",
+                    "label": "Show Foundry Status Effects",
+                    "hint": "Adds the generic foundry status effects to the canvas token status select"
                 },
                 "SpotlightRequestQueue": {
                     "name": "Spotlight Request Queue",
