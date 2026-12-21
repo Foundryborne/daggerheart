@@ -272,8 +272,8 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 partContext.isItemEffect = partContext.isItemEffect || this.options.isSetting;
                 const useGeneric = game.settings.get(
                     CONFIG.DH.id,
-                    CONFIG.DH.SETTINGS.gameSettings.appearance
-                ).showGenericStatusEffects;
+                    CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects
+                );
                 if (!useGeneric) {
                     partContext.statuses = Object.values(CONFIG.DH.GENERAL.conditions()).map(status => ({
                         value: status.id,

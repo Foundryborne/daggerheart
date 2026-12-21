@@ -47,7 +47,6 @@ export default class DhAppearance extends foundry.abstract.DataModel {
                 nullable: false,
                 initial: 'always'
             }),
-            showGenericStatusEffects: new BooleanField({ initial: true }),
             tooltipCardTheme: new StringField({
                 required: true,
                 nullable: false, 

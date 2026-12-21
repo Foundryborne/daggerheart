@@ -64,6 +64,13 @@
             "value": 1,
             "priority": null,
             "phase": "initial"
+          },
+          {
+            "key": "system.rules.attack.damage.hpDamageTakenMultiplier",
+            "type": "multiply",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
           }
         ],
         "duration": {
@@ -73,7 +80,13 @@
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": [],
-        "conditionals": []
+        "conditionals": [
+          {
+            "type": "damageType",
+            "damageType": "magical",
+            "role": "origin"
+          }
+        ]
       },
       "_id": "4G5m6sQQ3npqoK77",
       "img": "icons/magic/death/undead-ghost-scream-teal.webp",

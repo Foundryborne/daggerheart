@@ -52,8 +52,9 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
 
         const useGeneric = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.appearance
-        ).showGenericStatusEffects;
+            CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects
+        );
+
         context.genericStatusEffects = useGeneric
             ? Object.keys(context.statusEffects).reduce((acc, key) => {
                 const effect = context.statusEffects[key];

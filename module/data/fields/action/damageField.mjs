@@ -113,9 +113,10 @@ export default class DamageField extends fields.SchemaField {
             else {
                 const configDamage = config.damage.clone();
                 configDamage.main &&= configDamage.main.toJSON();
+
                 if (configDamage.main) {
-                    const takenMultiplier = actor.system.rules?.attack?.damage?.hpDamageTakenMultiplier;
-                    configDamage.main.total = Math.ceil(config.damage.main.total * takenMultiplier);
+                    if (target.damageTakenMultiplier) 
+                        configDamage.main.total = Math.ceil(config.damage.main.total * target.damageTakenMultiplier);
 
                     if (config.onSave) {
                         const onSaveData = CONFIG.DH.ACTIONS.damageOnSave[config.onSave];
@@ -136,14 +137,13 @@ export default class DamageField extends fields.SchemaField {
                         .then(updates => { 
                             if (!updates?.length) return;
 
-                            const resistanceData = actor.getResistanceStatus(
-                                configDamage.main?.options.damageTypes ?? []);
                             const tokenData = {
                                 id: token.id, 
                                 name: token.prototype?.name ?? token.name, 
                                 img: token.texture.src,
-                                resistant: resistanceData?.resistant,
-                                immune: resistanceData?.immune
+                                resistant: target.resistant,
+                                immune: target.immune,
+                                damageTakenMultiplier: target.damageTakenMultiplier
                             };
                             
                             targetDamage.push({
