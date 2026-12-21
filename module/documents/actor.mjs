@@ -340,8 +340,7 @@ export default class DhActor extends Actor {
      * Get wether the actor is resistant or immune to damage carrying certain damageTypes.
      * An actor has to be resistant or immune to -all- related damageTypes for it to count.
      * @param {string[]} damageTypes 
-     * @param {Action} action
-     * @returns { resistant: bool, immune: bool }
+     * @param {DHBaseAction} action
      */
     getDamageTotalModifications(damageTypes = [], action) {
         let resistant = null;
