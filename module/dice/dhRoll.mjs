@@ -2,6 +2,7 @@ import D20RollDialog from '../applications/dialogs/d20RollDialog.mjs';
 import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { getAllResourceLabels, triggerChatRollFx } from '../helpers/utils.mjs';
 import BaseRoll from './baseRoll.mjs';
+import { getChatTargetData } from '../data/chat-message/helpers.mjs';
 
 export default class DHRoll extends BaseRoll {
     baseTerms = [];
@@ -173,7 +174,8 @@ export default class DHRoll extends BaseRoll {
             speaker: cls.getSpeaker({ actor }),
             sound: config.flags.mute ? null : CONFIG.sounds.dice,
             system: { 
-                ...foundry.utils.deepClone(config), 
+                ...foundry.utils.deepClone(config),
+                targets: config.targets?.map(t => getChatTargetData(t, config)),
                 actionDescription,
                 reloadCheckValue: reloadResult.rollValue,
                 successConsumed: config.roll?.success

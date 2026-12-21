@@ -265,13 +265,13 @@ export default class DhActor extends Actor {
 
     /**
      * Makes a clone for the actor with only ActiveEffects that pass their conditionals applied.
-     * @param {BaseAction} action The action relevant to needing the data
+     * @param {BaseAction | MoveContext} action The action relevant to needing the data
      * @param {object} options
      * @param {"origin" | "target"} options.role whether to evaluate conditionals as the origin or as the target
      * @returns {DhActor}
      */
-    getActionClone(action, { role = 'origin' } = {}) {
-        const rollData = (action ?? this).getRollData();
+    getActionClone(moveOrAction, { role = 'origin' } = {}) {
+        const rollData = (moveOrAction ?? this).getRollData();
         /** @param {DhActiveEffect} effect */
         const effectFilter = effect => {
             const conditionalRollPassed = effect.system.testConditionals(rollData, { 
