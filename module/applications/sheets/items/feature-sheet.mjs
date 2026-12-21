@@ -15,8 +15,8 @@ export default class FeatureSheet extends DHBaseItemSheet {
     static DEFAULT_OPTIONS = {
         classes: ['feature'],
         actions: {
-            addPropertyToken: this.#onAddPropertyToken,
-            removePropertyToken: this.#onRemovePropertyToken
+            addPropertyVariable: this.#onAddPropertyVariable,
+            removePropertyVariable: this.#onRemovePropertyVariable
         }
     };
 
@@ -95,16 +95,16 @@ export default class FeatureSheet extends DHBaseItemSheet {
     }
     
     /** @this FeatureSheet */
-    static #onAddPropertyToken() {
-        const newTokens = foundry.utils.deepClone(this.item._source.system.tokens);
-        this.item.update({ 'system.tokens': [...newTokens, { key: 'propertyName' }]});
+    static #onAddPropertyVariable() {
+        const newVariables = foundry.utils.deepClone(this.item._source.system.variables);
+        this.item.update({ 'system.variables': [...newVariables, { key: 'propertyName' }]});
     }
 
     /** @this FeatureSheet */
-    static #onRemovePropertyToken(event) {
+    static #onRemovePropertyVariable(event) {
         const idx = event.target.closest('[data-idx]')?.dataset.idx;
-        const newTokens = foundry.utils.deepClone(this.item._source.system.tokens);
-        newTokens.splice(Number(idx), 1);
-        this.item.update({ 'system.tokens': newTokens });
+        const newVariables = foundry.utils.deepClone(this.item._source.system.variables);
+        newVariables.splice(Number(idx), 1);
+        this.item.update({ 'system.variables': newVariables });
     }
 }

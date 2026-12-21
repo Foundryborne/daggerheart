@@ -47,7 +47,7 @@ export default class DHFeature extends BaseDataItem {
             pools: new fields.ArrayField(new fields.SchemaField({
                 tag: new fields.StringField({ nullable: false })
             })),
-            tokens: new fields.ArrayField(
+            variables: new fields.ArrayField(
                 new fields.SchemaField({
                     key: new fields.StringField({ required: true, blank: false }),
                     initialValue: new fields.StringField({ required: true, initial: '0' })
@@ -62,15 +62,15 @@ export default class DHFeature extends BaseDataItem {
 
         // Include tokens in actor data
         const actor = this.actor;
-        if (actor && actor.system?.rules?.tokens) {
+        if (actor && actor.system?.rules?.variables) {
             const rollData = this.getRollData();
-            for (const token of this.tokens) {
-                const value = Roll.replaceFormulaData(token.initialValue, rollData);
+            for (const variable of this.variables) {
+                const value = Roll.replaceFormulaData(variable.initialValue, rollData);
                 try {
-                    actor.system.rules.tokens[token.key] = Roll.safeEval(value);
+                    actor.system.rules.variables[variable.key] = Roll.safeEval(value);
                 } catch (ex) {
                     console.warn(ex);
-                    actor.system.rules.tokens[token.key] = value;
+                    actor.system.rules.variables[variable.key] = value;
                 }
             }
         }

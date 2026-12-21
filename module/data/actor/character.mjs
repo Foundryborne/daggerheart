@@ -292,7 +292,7 @@ export default class DhCharacter extends DhCreature {
                         hint: 'DAGGERHEART.ACTORS.Character.comboDieIndex.hint'
                     })
                 }),
-                tokens: new fields.TypedObjectField(new fields.StringField())
+                variables: new fields.TypedObjectField(new fields.StringField())
             }, { persisted: false }),
             /** Accumulated armor score from all sources */
             armorScore: new fields.SchemaField({

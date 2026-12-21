@@ -64,7 +64,7 @@
             "dice": "d6",
             "compare": null,
             "treshold": null,
-            "custom": "d@system.rules.tokens.patronDie"
+            "custom": "d@system.rules.variables.patronDie"
           },
           "useDefault": false
         },
@@ -80,7 +80,7 @@
     "featureForm": "passive",
     "granter": null,
     "actorResources": [],
-    "tokens": [
+    "variables": [
       {
         "key": "patronDie",
         "initialValue": "6 + min(1, floor(@system.level / 5)) * 2"

@@ -78,7 +78,7 @@
             "affects": "damage",
             "value": {
               "multiplier": "custom",
-              "custom": "@tierd@system.rules.tokens.patronDie",
+              "custom": "@tierd@system.rules.variables.patronDie",
               "flatMultiplier": "0",
               "dice": "d6",
               "bonus": "0"
