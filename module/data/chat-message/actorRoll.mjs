@@ -241,9 +241,11 @@ export default class DhActorRoll extends DhBaseChatData {
                 }
             });
         } else {
+            // Return what's selected. We do not pass the chat message here to avoid making actor clones during rendering
+            // Remember that this happens for every chat message in the entire log
             return (canvas.tokens?.controlled ?? [])
                 .filter(t => t.actor?.metadata.targetable)
-                .map(t => getChatTargetData(t, this))
+                .map(t => getChatTargetData(t))
                 .map(data => ({ 
                     ...data,
                     hitResult: { success: true },
@@ -610,7 +612,10 @@ export default class DhActorRoll extends DhBaseChatData {
     async onSelectedToTargets(event) {
         event.stopPropagation();
         // Update the targets and ensure that we swap to the targets tab
-        if (!(await this.parent.update({ 'system.targets': this._getCurrentTargets() }))) {
+        const newTargets = (canvas.tokens?.controlled ?? [])
+            .filter(t => t.actor?.metadata.targetable)
+            .map(t => getChatTargetData(t, this));
+        if (!(await this.parent.update({ 'system.targets': newTargets }))) {
             this.updateTargetHTML({ tab: 'targets' });
         }
     }

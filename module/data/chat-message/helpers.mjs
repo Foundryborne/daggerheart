@@ -16,7 +16,7 @@ export function getChatTargetData(token, options) {
     };
 }
 
-export function getChatActorProps(actor, { hasDamage, damage, action }) {
+export function getChatActorProps(actor, { hasDamage, damage, action } = {}) {
     if (!actor) return {};
 
     const difficulty = actor?.system.difficulty;
