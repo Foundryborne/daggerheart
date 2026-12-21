@@ -3786,7 +3786,11 @@
                 "evolutionFeature": "Evolution Feature",
                 "evolutionLocked": "Features with an evolution action must be of evolution type",
                 "actorResources": "Actor Resources",
-                "adversaryPools": "Adversary Pools"
+                "adversaryPools": "Adversary Pools",
+                "characterVariables": "Character Variables",
+                "characterVariablesTooltip": "Variables are defined values that are added to characters and then used by other features",
+                "variableProperty": "Property",
+                "variableInitialValue": "Initial Value"
             },
             "Item": {
                 "FIELDS": {

@@ -1,5 +1,6 @@
 import { omit } from '../../../helpers/functional.mjs';
 import { nestedReplaceFormulaData, resolveNearestDocument } from '../../../helpers/utils.mjs';
+import FormulaField from '../../fields/formulaField.mjs';
 
 const DIE_SIZES = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20'];
 
@@ -39,12 +40,16 @@ export default class BonusChange extends foundry.abstract.DataModel {
             }),
             value: new fields.SchemaField({
                 multiplier: new fields.StringField({
-                    choices: omit(CONFIG.DH.GENERAL.multiplierTypes, ['cost']),
+                    choices: {
+                        ...omit(CONFIG.DH.GENERAL.multiplierTypes, ['scale']),
+                        custom: 'DAGGERHEART.GENERAL.custom'
+                    },
                     initial: 'flat',
                     label: 'DAGGERHEART.ACTIONS.Config.damage.multiplier',
                     nullable: false,
                     required: true
                 }),
+                custom: new FormulaField({ label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.custom' }),
                 flatMultiplier: new fields.StringField({
                     nullable: false,
                     blank: false,
@@ -81,7 +86,9 @@ export default class BonusChange extends foundry.abstract.DataModel {
         this.identifier ??= resolveNearestDocument(this, ActiveEffect)?.name?.slugify();
     }
 
-    getFormula({ rollData, adjustments } = []) {
+    getFormula({ rollData, adjustments = [] } = {}) {
+        if (this.value.multiplier === 'custom') return; // bonus adjustments do not work on custom bonuses
+
         const DhActiveEffect = CONFIG.ActiveEffect.documentClass;
 
         // Get multiplier, but run through adjustments
@@ -111,7 +118,7 @@ export default class BonusChange extends foundry.abstract.DataModel {
         try {
             return Roll.safeEval(expression);
         } catch {
-            return 0
+            return 0;
         }
     }
 

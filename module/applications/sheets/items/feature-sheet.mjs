@@ -13,7 +13,11 @@ export default class FeatureSheet extends DHBaseItemSheet {
 
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
-        classes: ['feature']
+        classes: ['feature'],
+        actions: {
+            addPropertyVariable: this.#onAddPropertyVariable,
+            removePropertyVariable: this.#onRemovePropertyVariable
+        }
     };
 
     /** @inheritdoc */
@@ -88,5 +92,19 @@ export default class FeatureSheet extends DHBaseItemSheet {
         await document.update({ 
             'system.pools': [...remaining, ...newPools]
         });
+    }
+    
+    /** @this FeatureSheet */
+    static #onAddPropertyVariable() {
+        const newVariables = foundry.utils.deepClone(this.item._source.system.variables);
+        this.item.update({ 'system.variables': [...newVariables, { key: 'propertyName' }]});
+    }
+
+    /** @this FeatureSheet */
+    static #onRemovePropertyVariable(event) {
+        const idx = event.target.closest('[data-idx]')?.dataset.idx;
+        const newVariables = foundry.utils.deepClone(this.item._source.system.variables);
+        newVariables.splice(Number(idx), 1);
+        this.item.update({ 'system.variables': newVariables });
     }
 }
