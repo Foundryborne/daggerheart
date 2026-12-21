@@ -244,11 +244,16 @@ export default class DhActorRoll extends DhBaseChatData {
             // Remember that this happens for every chat message in the entire log
             return (canvas.tokens?.controlled ?? [])
                 .filter(t => t.actor?.metadata.targetable)
-                .map(t => getChatTargetData(t))
-                .map(data => ({ 
-                    ...data,
-                    hitResult: { success: true }
-                }));
+                .map(token => {
+                    const actor = token.actor;
+                    return {
+                        actorId: actor?.uuid,
+                        img: actor?.img,
+                        id: token.id,
+                        name: token.name,
+                        hitResult: { success: true }
+                    }
+                });
         }
     }
 

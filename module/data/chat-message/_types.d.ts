@@ -5,15 +5,15 @@ export interface TargetData {
     actorId: string;
     name: string;
     img: string;
-    difficulty: number;
-    evasion: number;
-    resistant: boolean;
-    immune: boolean;
-    damageTakenMultiplier: number;
+    difficulty?: number;
+    evasion?: number;
+    resistant?: boolean;
+    immune?: boolean;
+    damageTakenMultiplier?: number;
 
     // The below are added during data prep
-    hitResult: { success: boolean } | null;
-    saveResult: { success: boolean } | null;
+    hitResult?: { success: boolean } | null;
+    saveResult?: { success: boolean } | null;
 }
 
 declare module './base.mjs' {
