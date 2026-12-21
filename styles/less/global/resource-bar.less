@@ -1,15 +1,21 @@
+// Base theming for the resource bars and main stat numbers (both pips and non-pips).
+// * Anything that starts with slot- is for pips
+// * Anything that starts with status- is for non-pips
+// * slot-section is the wrapper element for each slot
+// * status-section or status-number is the wrapper element for number based ones
+
 // Theme sidebar backgrounds
 .appTheme({
-    .slot-value .slot-bar {
+    .slot-section .slot-bar {
         background: @dark-blue;
     }     
 }, {
-    .slot-value .slot-bar {
+    .slot-section .slot-bar {
         background-image: url('../assets/parchments/dh-parchment-light.png');
     }   
 });
 
-/** Pips styling, can exist standalone even without a slot-value */
+/** Standalone pips styling, can exist standalone even without a slot-section */
 .slot-bar {
     display: flex;
     gap: 4px;
@@ -17,7 +23,7 @@
     border: 1px solid @color-border;
     border-radius: 6px;
     z-index: 1;
-    color: @color-text-emphatic;
+    color: @pip-on-color;
     width: fit-content;
     min-height: 22px;
     flex-wrap: wrap;
@@ -30,8 +36,8 @@
     .slot:not(:has(i)) {
         width: 15px;
         height: 10px;
-        border: 1px solid @color-border;
-        background: light-dark(@dark-blue-10, @golden-10);
+        border: 1px solid @pip-off-color-border;
+        background: @pip-off-color;
         border-radius: 3px;
 
         &.large {
@@ -39,14 +45,15 @@
         }
 
         &.filled {
-            background: light-dark(@dark-blue, @golden);
+            background: @pip-on-color;
+            border-color: @pip-on-color-border;
         }
     }
 
     &.armor .slot {
         font-size: var(--font-size-12);
         .fa-shield-halved {
-            color: light-dark(@dark-blue-40, @golden-40);
+            color: rgb(from @pip-off-color r g b / max(alpha, 0.25));
         }
     }
 
@@ -56,7 +63,8 @@
     }
 }
 
-.slot-value {
+/** Main pips style */
+.slot-section {
     display: flex;
     flex-direction: column;
     font-size: 1.5rem;
@@ -69,8 +77,8 @@
     .slot-label {
         display: flex;
         align-items: center;
-        color: light-dark(@beige, @dark-blue);
-        background: light-dark(@dark-blue, @golden);
+        color: @sidebar-status-color-label;
+        background: @sidebar-status-color-bg;
         padding: 0 5px;
         width: fit-content;
         font-weight: bold;
@@ -88,24 +96,55 @@
     }
 }
 
-.status-bar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
+/** Variant horizontal pips, overrides base styles */
+.slot-section:where(.horizontal) {
+    flex-direction: row;    
+    align-items: stretch;
+    justify-content: unset;
 
+    .slot-label {
+        border-radius: 6px 0px 0px 6px;
+        padding: 0 4px;
+        .value {
+            font-variant-numeric: tabular-nums;
+            border: unset;
+            padding: 0;
+            .current {
+                display: inline-block;
+                text-align: end;
+                width: 2ch;
+            }
+            .max {
+                display: inline-block;
+                text-align: start;
+                width: 2ch;
+            }
+        }
+        .label {
+            padding: 0;
+        }
+    }
+    
+    .slot-bar {
+        align-items: center;
+        border-radius: 0 6px 6px 0;
+        padding: 2px 5px;
+        width: fit-content;     
+    }
+}
+
+/** Main non-pips style */
+.status-section,
+.status-number {
     .status-value {
         position: relative;
         display: flex;
-        padding: 0 5px;
-        font-size: 1.5rem;
+        border: 1px solid @sidebar-status-color-bg;
         align-items: center;
-        width: 100px;
-        height: 40px;
         justify-content: center;
+        overflow: hidden;
         text-align: center;
         z-index: 2;
-        color: @beige;
 
         > * {
             z-index: 1;
@@ -123,7 +162,6 @@
 
             &.bar-input {
                 padding: 0;
-                color: @beige;
                 backdrop-filter: none;
                 background: transparent;
                 transition: all 0.3s ease;
@@ -139,45 +177,68 @@
         .bar-label {
             width: 40px;
         }
+
+        // Because of the progress bar color, these are forced dark mode
+        &:has(.progress-bar) {
+            color: @beige;
+            background: @dark-blue;
+        }
     }
+        
     .progress-bar {
         position: absolute;
         appearance: none;
         width: 100%;
         height: 100%;
-        border: 1px solid @color-border;
-        border-radius: 6px;
-        z-index: 0;
-        background: @dark-blue;
-        color: var(--beige, #efe6d8);
+        background: transparent;
+        border: none;
 
         &::-webkit-progress-bar {
             border: none;
             background: @dark-blue;
-            border-radius: 6px;
         }
         &::-webkit-progress-value {
             background: @gradient-hp;
-            border-radius: 6px;
         }
         &.stress-color::-webkit-progress-value {
             background: @gradient-stress;
-            border-radius: 6px;
         }
         &::-moz-progress-bar {
             background: @gradient-hp;
-            border-radius: 6px;
         }
         &.stress-color::-moz-progress-bar {
             background: @gradient-stress;
-            border-radius: 6px;
         }
     }
+
+    .status-label {
+        background: @sidebar-status-color-bg;
+        color: @sidebar-status-color-label;
+        h4 {
+            color: inherit;
+        }
+    }
+}
+
+.status-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+
+    .status-value {
+        padding: 0 5px;
+        font-size: 1.5rem;
+        width: 100px;
+        height: 40px;
+        border-radius: 6px;
+        color: @beige;
+    }
+
     .status-label {
         position: relative;
         height: 22px;
         width: 79px;
-        background: light-dark(@dark-blue, @golden);
 
         &.pointy {
             clip-path: path('M0 0H79L74 16.5L39 22L4 16.5L0 0Z');
@@ -188,8 +249,16 @@
             font-weight: bold;
             text-align: center;
             line-height: 18px;
-            color: light-dark(@beige, @dark-blue);
+            color: @sidebar-status-color-label;
         }
+    }
+}
+
+.status-number {
+    .status-value {
+        background: light-dark(transparent, @dark-blue);
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
     }
 }
 

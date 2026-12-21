@@ -119,8 +119,9 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD H&F",
-      "page": null
+      "source": "Daggerheart: Hope & Fear",
+      "page": null,
+      "srd": true
     },
     "resistance": {
       "physical": {
@@ -139,7 +140,13 @@
     "disadvantageSources": [],
     "notes": "",
     "criticalThreshold": 20,
-    "typeData": null
+    "typeData": null,
+    "tags": {
+      "guahalan": {
+        "label": "Guahalan",
+        "pool": 0
+      }
+    }
   },
   "items": [
     {

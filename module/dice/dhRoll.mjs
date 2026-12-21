@@ -1,14 +1,30 @@
 import D20RollDialog from '../applications/dialogs/d20RollDialog.mjs';
+import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { getAllResourceLabels, triggerChatRollFx } from '../helpers/utils.mjs';
 import BaseRoll from './baseRoll.mjs';
+import { getChatTargetData } from '../data/chat-message/helpers.mjs';
 
 export default class DHRoll extends BaseRoll {
     baseTerms = [];
-    constructor(formula, data = {}, options = {}) {
-        super(formula, data, foundry.utils.mergeObject(options, { roll: [] }, { overwrite: false }));
-        options.bonusEffects = this.bonusEffectBuilder();
 
-        if (!this.data || !Object.keys(this.data).length) this.data = options.data;
+    /**
+     * Creates a new Daggerheart roll
+     * @param {string} formula 
+     * @param {object} data 
+     * @param {MoveContext | import('../data/action/_types').MoveContextParams} options 
+     */
+    constructor(formula, data = {}, options = {}) {
+        // @todo: Consider constructing a RollConfig here if its a plain object to guarantee certain properties
+        super(formula, data, foundry.utils.mergeObject(options, { roll: [] }, { overwrite: false }));
+        // Get bonus effects in the right form, though ensure the reference does not change if its already correct
+        const bonusEffects = options.bonusEffects;
+        this.bonusEffects = bonusEffects instanceof BonusEffectCollection 
+            ? bonusEffects
+            : new BonusEffectCollection(bonusEffects ?? {}, { type: 'roll' });
+
+        if (!this.data || !Object.keys(this.data).length) {
+            this.data = options.getRollData?.() ?? options.data ?? {};
+        }
     }
 
     get title() {
@@ -26,42 +42,54 @@ export default class DHRoll extends BaseRoll {
     static DefaultDialog = D20RollDialog;
 
     /**
-     * @param {Partial<RollConfig>} config
-     * @returns {Promise<RollConfig>}
+     * Creates the roll object as well as the chat message, and returns the context (not the roll).
+     * @param {MoveContext} config 
+     * @param {unknown} message 
+     * @returns {MoveContext}
      */
     static async build(config = {}, message = {}) {
+        // This is mostly likely a subclass. If its not, this is a dice pool, just roll as is
+        const cls = config.rollClass
+        if (cls && cls !== DHRoll) return cls.build(config, message);
+        
         const roll = await this.buildConfigure(config, message);
         if (!roll) return;
 
         if (config.skips?.createMessage) config.messageRoll = roll;
 
         if (config.evaluate !== false) {
-            await this.buildEvaluate(roll, config, message);
+            await roll.evaluate();
+            config.evaluated = roll;
         }
-        await this.buildPost(roll, config, message);
+        
+        for (const hook of config.hooks) {
+            if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
+        }
+
+        if (config.skips?.createMessage) {
+            await triggerChatRollFx([roll]);
+        } else if (!config.source?.message) {
+            config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
+            config.message = await this.toMessage(roll, config);
+        }
+
         return config;
     }
 
     static createRollInstance(config) {
-        return new this(config.roll.formula, config.data, config);
+        return new this(config.roll.formula, config.getRollData?.(), config);
     }
 
     /** 
-     * @param {Partial<RollConfig>} config 
-     * @returns {Promise<RollConfig>}
+     * @param {Partial<MoveContext>} config 
+     * @returns {Promise<MoveContext>}
+     * @protected
      */
     static async buildConfigure(config = {}, message = {}) {
         config.hooks = [...this.getHooks(), ''];
-        config.dialog ??= {};
-        config.damageOptions ??= {};
-
         for (const hook of config.hooks) {
             if (Hooks.call(`${CONFIG.DH.id}.preRoll${hook.capitalize()}`, config, message) === false) return null;
         }
-
-        this.applyKeybindings(config);
-
-        this.temporaryModifierBuilder(config);
 
         let roll = this.createRollInstance(config);
         if (config.dialog.configure !== false) {
@@ -80,58 +108,55 @@ export default class DHRoll extends BaseRoll {
         return roll;
     }
 
-    /** 
-     * Evaluates the roll and assigns roll data into the config. 
-     * This is only called if config.evaluate is not set to false
-     * @protected
-     */
-    static async buildEvaluate(roll, config = {}, message = {}) {
-        await roll.evaluate();
-        config.roll = {
-            ...roll.options.roll,
-            total: roll.total,
-            formula: roll.formula,
-            dice: roll.dice.map(d => ({
-                dice: d.denomination,
-                total: d.total,
-                formula: d.formula,
-                results: d.results
-            }))
-        };
+    static getRollBreakdownBaseTerms() {
+        return [];
     }
 
-    /** 
-     * Runs any post configuration events that need to happen towards the end, such as hooks and dice so nice 
-     * @protected
-     */
-    static async buildPost(roll, config, message) {
-        for (const hook of config.hooks) {
-            if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
+    static getRollBreakdown(roll, optionsData, action) {
+        const baseTerms = this.getRollBreakdownBaseTerms(action);
+        const modifiers = foundry.utils.deepClone(optionsData.modifiers) ?? [];
+
+        const rollBreakdown = [];
+        for (let i = 0; i < roll.terms.length; i++) {
+            if (!roll.terms[i].isDeterministic) continue;
+
+            const termTotal = roll.terms[i].total;
+            if (typeof termTotal === 'number') {
+                const value = (roll.terms[i - 1]?.operator === '-' ? -1 : 1) * termTotal;
+                let label = _loc('DAGGERHEART.GENERAL.customModifier');
+
+                const baseTermsIndex = baseTerms.findIndex(x => x.value === value);
+                const modifierIndex = modifiers.findIndex(x => x.value === value);
+                if (baseTermsIndex !== -1) {
+                    label = baseTerms[baseTermsIndex].label;
+                    baseTerms.splice(baseTermsIndex, 1);
+                } else if (modifierIndex !== -1){
+                    label = modifiers[modifierIndex].label;
+                    modifiers.splice(modifierIndex, 1);
+                }
+
+                rollBreakdown.push({ label, value });
+            }
         }
 
-        if (config.skips?.createMessage) {
-            await triggerChatRollFx([roll]);
-        } else if (!config.source?.message) {
-            config.message = await this.toMessage(roll, config);
-        }
+        return rollBreakdown;
     }
 
+    /**
+     * @param {DHRoll} roll 
+     * @param {MoveContext} config
+     */
     static async toMessage(roll, config) {
-        const item = config.data.parent?.items?.get?.(config.source.item) ?? null;
-        const actions = item ? [
-            ...item.system.actions,
-            ...(item.system.attack?.id === config.source.action ? [item.system.attack] : [])
-        ] : [];
-        const action = actions.find(x => x.id === config.source.action);
+        config = await game.system.api.data.actions.MoveContext.build(config);
+        const { actor, item, action } = config;
         let actionDescription = null;
         if (action?.chatDisplay) {
             actionDescription = action
                 ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(action.description, {
-                    relativeTo: config.data,
-                    rollData: config.data.getRollData?.() ?? {}
+                    relativeTo: config.actor,
+                    rollData: config.getRollData() // should this use roll.data instead?
                 })
                 : null;
-            config.actionChatMessageHandled = true;
         }
 
         const reloadSetting = game.system.settings.automation.reload;
@@ -141,22 +166,22 @@ export default class DHRoll extends BaseRoll {
             reloadSetting === CONFIG.DH.SETTINGS.reloadChoices.auto.id;
         const reloadResult = useReload ? await action?.handleReload?.() : {};
         
-        const cls = getDocumentClass('ChatMessage'),
-            msgData = {
-                type: this.messageType,
-                user: game.user.id,
-                title: roll.title,
-                speaker: cls.getSpeaker({ actor: roll.data?.parent }),
-                sound: config.mute ? null : CONFIG.sounds.dice,
-                system: { 
-                    ...foundry.utils.deepClone(config), 
-                    actionDescription,
-                    reloadCheckValue: reloadResult.rollValue 
-                },
-                rolls: [roll]
-            };
-
-        config.selectedMessageMode ??= game.settings.get('core', 'messageMode');
+        const cls = getDocumentClass('ChatMessage');
+        const msgData = {
+            type: this.messageType,
+            user: game.user.id,
+            title: roll.title,
+            speaker: cls.getSpeaker({ actor }),
+            sound: config.flags.mute ? null : CONFIG.sounds.dice,
+            system: { 
+                ...foundry.utils.deepClone(config),
+                targets: config.targets?.map(t => getChatTargetData(t, config)),
+                actionDescription,
+                reloadCheckValue: reloadResult.rollValue,
+                successConsumed: config.roll?.success
+            },
+            rolls: [roll]
+        };
 
         if (roll._evaluated) {
             const message = await cls.create(msgData, { messageMode: config.selectedMessageMode });
@@ -169,17 +194,55 @@ export default class DHRoll extends BaseRoll {
         } else return msgData;
     }
 
-    // TODO - Possibly remove this completly if actorRoll.renderHTML implementation can take over getting the chatData prepared.
     /** @inheritDoc */
-    async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false, ...options } = {}) {
-        if (!this._evaluated) return;
+    async _prepareChatRenderContext({ flavor, isPrivate = false, ...options } = {}) {
+        // todo: call _prepareChatRenderContext on damage rolls and then include them here
+        // then move the damage types and roll tooltip to damageRoll _prepareChatRenderContext so they can be encapsulated
+        // There are some quirks that have to be solved for this to be possible, for example:
+        // - on damage rolls without d20/duality, this.options.damageTypes is empty, but options.system.message.damage.main.options.damageTypes isn't    
+        let chatData = {};
+        if (isPrivate) {
+            chatData = {
+                user: game.user.id,
+                flavor: null,
+                title: '???',
+                roll: {
+                    total: '??'
+                },
+                hasRoll: true,
+                isPrivate
+            };
+        } else if (options.message) {
+            options.message.system.user = game.user.id;
+            options.message.system.allResourceLabels = getAllResourceLabels();
+            chatData = options.message?.system ?? {};
+        }
 
         const metagamingSettings = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Metagaming);
         const automationSettings = game.system.settings.automation;
-        const chatData = await this._prepareChatRenderContext({ flavor, isPrivate, ...options });
-        return foundry.applications.handlebars.renderTemplate(template, {
+
+        const rollTooltip = this.options.roll ?
+            await foundry.applications.handlebars.renderTemplate(
+                'systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs',
+                { modifiers: this.options.roll.breakdown }
+            ) : null;
+ 
+        const damageRollTooltip = chatData.damage?.main ? 
+            await foundry.applications.handlebars.renderTemplate(
+                'systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs',
+                { modifiers: chatData.damage.main.options.breakdown }
+            ) : null; 
+
+        return {
             roll: this,
             ...chatData,
+            rollTooltip,
+            damageRollTooltip,
+            damageTypes: chatData.damage?.main?.options?.damageTypes
+                ?.map(damageType => ({
+                    ...CONFIG.DH.GENERAL.damageTypes[damageType]
+                }))
+                .filter(Boolean),
             targetData: chatData.hasTarget ? {
                 currentTargets: chatData._getCurrentTargets(),
                 selectedTargetsData: chatData._getSelectedTargetsData()
@@ -191,32 +254,7 @@ export default class DHRoll extends BaseRoll {
             appliesEffects: chatData.appliesEffects,
             metagamingSettings,
             automationSettings
-        });
-    }
-
-    /** @inheritDoc */
-    async _prepareChatRenderContext({ flavor, isPrivate = false, ...options } = {}) {
-        if (isPrivate) {
-            return {
-                user: game.user.id,
-                flavor: null,
-                title: '???',
-                roll: {
-                    total: '??'
-                },
-                hasRoll: true,
-                isPrivate
-            };
-        } else {
-            options.message.system.user = game.user.id;
-            options.message.system.allResourceLabels = getAllResourceLabels();
-            return options.message.system;
         }
-    }
-
-    static applyKeybindings(config) {
-        if (config.event)
-            config.dialog.configure ??= !(config.event.shiftKey || config.event.altKey || config.event.ctrlKey);
     }
 
     static getHooks(hooks) {
@@ -227,7 +265,7 @@ export default class DHRoll extends BaseRoll {
         if (Array.isArray(modifier)) {
             return [
                 new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(modifier.join(' + '), this.options.data)
+                ...this.constructor.parse(modifier.join(' + '), this.data)
             ];
         } else if (Number.isNumeric(modifier)) {
             const numTerm = modifier < 0 ? '-' : '+';
@@ -239,13 +277,9 @@ export default class DHRoll extends BaseRoll {
             const numTerm = modifier < 0 ? '-' : '+';
             return [
                 new foundry.dice.terms.OperatorTerm({ operator: numTerm }),
-                ...this.constructor.parse(modifier, this.options.data)
+                ...this.constructor.parse(modifier, this.data)
             ];
         }
-    }
-
-    applyBaseBonus() {
-        return [];
     }
 
     addModifiers(roll) {
@@ -255,76 +289,14 @@ export default class DHRoll extends BaseRoll {
         });
     }
 
-    /**
-     * Sums the values of all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
-     * that match a given change.key partial path. Only for use on ActiveEffects.change with strictly numerical values.
-     * @param {string} path The full or partial effect.change key 
-     * @returns {number}
-     */
-    getTotalBonus(path) {
-        return Object.values(this.options.bonusEffects).reduce((acc, effect) => {
-            if (!effect.selected) return acc;
-            return acc + effect.changes.reduce((acc, change) => {
-                if (!change.key.includes(path)) return acc;
-                const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                    this.data,
-                    change,
-                    effect.origEffect
-                );
-                
-                return Number.isNumeric(changeValue) ? acc + changeValue : acc; 
-            }, 0);
-        }, 0);
-    }
-
-    /**
-     * Grabs all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
-     * that match a given change.key partial path.
-     * @param {string} path The full or partial effect.change key 
-     * @param {string} label The label to give the modifiers
-     * @returns {[{ label: string, value: any} ]}
-     */
-    getBonus(path, label) {
-        const modifiers = [];
-        for (const effect of Object.values(this.options.bonusEffects)) {
-            if (!effect.selected) continue;
-            for (const change of effect.changes) {
-                if (!change.key.includes(path)) continue;
-                
-                // TODO: We should handle override and all other modes. It'll have to be done in a different way
-                // as we cannot just go through each change and sum them up. We'll have to get the total value with
-                // overrides and everything considered.
-                if (!['add', 'subtract'].includes(change.type)) continue;
-
-                const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                    this.data,
-                    change,
-                    effect.origEffect
-                );
-                const typedValue = change.type === 'add' ? changeValue : -changeValue;
-                modifiers.push({ label: label, value: typedValue });
-            }
-        }
-
-        return modifiers;
-    }
-
     getFaces(faces) {
         return Number(faces.startsWith('d') ? faces.replace('d', '') : faces);
     }
 
+    // todo: convert to static method or move out, roll formulas should be immutable
     constructFormula(config) {
-        this.terms = Roll.parse(this.options.roll.formula, config.data);
-
-        this.options.roll.modifiers = this.applyBaseBonus();
-        this.addModifiers();
-
-        if (this.options.extraFormula) {
-            this.terms.push(
-                new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(this.options.extraFormula, this.options.data)
-            );
-        }
+        // This is normally handled by subclasses. If its here, its likely just a static dice pool
+        this.terms = Roll.parse(this.options.roll.formula, config.getRollData?.() ?? this.data);
         return (this._formula = this.constructor.getFormula(this.terms));
     }
 
@@ -346,46 +318,11 @@ export default class DHRoll extends BaseRoll {
         return modifierTotal;
     }
 
-    static temporaryModifierBuilder(config) {
-        return {};
-    }
-
-    bonusEffectBuilder() {
-        const changeKeys = this.getActionChangeKeys();
-        return (
-            // todo: improve safety. When used improperly, effects is a list of data, not active effects
-            // it can be worked around provisionarily by using getActionRelevantEffects()
-            this.options.effects?.reduce((acc, effect) => {
-                const item = this.options.data.parent?.items?.get?.(this.options.source.item) ?? null;
-                const actions = item ? [
-                    ...item.system.actions,
-                    ...(item.system.attack?.id === this.options.source.action ? [item.system.attack] : [])
-                ] : [];
-                const action = actions.find(x => x.id === this.options.source.action);
-
-                const rollData = action?.getRollData();
-                const conditionalsPassed = action && effect.system?.testConditionals?.(rollData, { phase: 'roll' });
-                // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
-                if (
-                    conditionalsPassed && 
-                    (effect.system.changes ?? []).some(x => changeKeys.some(key => x.key?.includes(key)))
-                ) {
-                    acc[effect.id] = {
-                        id: effect.id,
-                        name: effect.name,
-                        description: effect.description,
-                        changes: effect.system.changes,
-                        origEffect: effect,
-                        selected: !effect.disabled
-                    };
-                }
-
-                return acc;
-            }, {}) ?? []
-        );
-    }
-
-    getActionChangeKeys() {
-        return [];
+    /** @inheritdoc */
+    __prepareData(data) {
+        // Ensure certain data exists to prevent errors
+        data = super._prepareData(data) ?? {};
+        data.rules ??= {};
+        return data;
     }
 }

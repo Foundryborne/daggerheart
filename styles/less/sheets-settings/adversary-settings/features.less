@@ -1,7 +1,7 @@
 @import '../../utils/colors.less';
 @import '../../utils/fonts.less';
 
-.application.daggerheart.dh-style.dialog {
+.application.daggerheart.dh-style.dialog.adversary-settings {
     .tab.features {
         max-height: 450px;
         overflow-y: auto;
@@ -45,15 +45,9 @@
             }
         }
 
-        .features-dragger {
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
-            height: 40px;
-            margin-top: 10px;
-            border: 1px dashed light-dark(@dark-blue-50, @beige-50);
-            border-radius: 3px;
-            color: light-dark(@dark-blue-50, @beige-50);
+        .drag-area {
+            min-height: 40px;
+            margin-top: var(--spacer-8);
         }
     }
 }

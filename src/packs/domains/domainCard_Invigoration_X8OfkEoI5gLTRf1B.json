@@ -52,8 +52,8 @@
             "multiplier": "scale",
             "flatMultiplier": 1,
             "dice": "d6",
-            "compare": null,
-            "treshold": null
+            "compare": "equal",
+            "treshold": 6
           },
           "useDefault": false
         },
@@ -74,9 +74,10 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD",
+      "source": "Daggerheart Core Rulebook",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     },
     "gmNotes": "",
     "resource": null,

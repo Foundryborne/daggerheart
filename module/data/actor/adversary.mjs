@@ -5,6 +5,7 @@ import DhCreature from './creature.mjs';
 import { bonusField } from '../fields/actorField.mjs';
 import { getTierAdjustedAdversary } from './tierAdjustment.mjs';
 import { signedNumber } from '../../helpers/utils.mjs';
+import { updateSubTypes } from './helpers.mjs';
 
 export default class DhpAdversary extends DhCreature {
     static LOCALIZATION_PREFIXES = ['DAGGERHEART.ACTORS.Adversary'];
@@ -36,12 +37,17 @@ export default class DhpAdversary extends DhCreature {
                 choices: CONFIG.DH.ACTOR.allAdversaryTypes,
                 initial: CONFIG.DH.ACTOR.adversaryTypes.standard.id
             }),
+            subTypes: new fields.TypedObjectField(new fields.SchemaField({
+                value: new fields.StringField({ required: true, nullable: false }),
+                featureIds: new fields.ArrayField(new fields.StringField({ required: true })),
+                effectIds: new fields.ArrayField(new fields.StringField({ required: true }))
+            })),
             typeData: new fields.TypedSchemaField(CONFIG.DH.ACTOR.adversaryTypeModels, 
                 { nullable: true, initial: null }
             ),
             motivesAndTactics: new fields.StringField(),
             notes: new fields.HTMLField(),
-            difficulty: new fields.NumberField({ required: true, initial: 1, integer: true }),
+            difficulty: new fields.NumberField({ required: true, initial: 0, integer: true }),
             criticalThreshold: new fields.NumberField({
                 required: true,
                 integer: true,
@@ -54,14 +60,12 @@ export default class DhpAdversary extends DhCreature {
                 major: new fields.NumberField({
                     required: true,
                     initial: 0,
-                    integer: true,
-                    label: 'DAGGERHEART.GENERAL.DamageThresholds.majorThreshold'
+                    integer: true
                 }),
                 severe: new fields.NumberField({
                     required: true,
                     initial: 0,
-                    integer: true,
-                    label: 'DAGGERHEART.GENERAL.DamageThresholds.severeThreshold'
+                    integer: true
                 })
             }),
             rules: new fields.SchemaField({
@@ -106,7 +110,11 @@ export default class DhpAdversary extends DhCreature {
             bonuses: new fields.SchemaField({
                 roll: bonusField('DAGGERHEART.GENERAL.roll'),
                 damage: bonusField('DAGGERHEART.GENERAL.damage')
-            }, { persisted: false })
+            }, { persisted: false }),
+            tags: new fields.TypedObjectField(new fields.SchemaField({
+                label: new fields.StringField({ nullable: false }),
+                pool: new fields.NumberField({ initial: 0, min: 0 })
+            }))
         };
     }
 
@@ -128,6 +136,10 @@ export default class DhpAdversary extends DhCreature {
 
     get features() {
         return this.parent.items.filter(x => x.type === 'feature');
+    }
+
+    get featurePools() {
+        return this.features.flatMap(x => x.system.pools);
     }
 
     isItemValid(source) {
@@ -152,7 +164,7 @@ export default class DhpAdversary extends DhCreature {
     }
 
     /** @inheritdoc */
-    async _prepareEmbedContext(options) {
+    async _prepareEmbedContext(config, options) {
         const adversaryTypes = CONFIG.DH.ACTOR.allAdversaryTypes();
         const attack = this.attack ? {
             name: this.attack.name,
@@ -161,13 +173,43 @@ export default class DhpAdversary extends DhCreature {
             damage: this.attack.getDamageFormula()
         } : null;
 
+        const isColossusPart = 
+            this.type === CONFIG.DH.ACTOR.adversaryTypes.colossus.id && 
+            this.typeData?.role === 'part';
+        const colossusAdjacentParts = isColossusPart ? this.typeData.adjacentParts : null;
+
         return {
-            ...(await super._prepareEmbedContext(options)),
+            ...(await super._prepareEmbedContext(config, options)),
             actor: this.parent,
             type: _loc(adversaryTypes[this.type]?.label),
             attack,
-            experiences: Object.values(this.experiences).map(e => ({ name: e.name, value: signedNumber(e.value) }))
+            experiences: Object.values(this.experiences).map(e => ({ name: e.name, value: signedNumber(e.value) })),
+            colossusAdjacentParts
         }
+    }
+
+    /** 
+     * Get the specific actor image and tokenartwork for a specific adversary type
+     * @param {string} type 
+     * @returns {{ img: string, texture: { src: string } }}
+     */
+    static getTypeDefaultArtwork(type) {
+        const adversaryType = type ?? CONFIG.DH.ACTOR.adversaryTypes.standard.id;
+        const data = CONFIG.DH.ACTOR.allAdversaryTypes()[adversaryType].defaultImage;
+        return {
+            img: data.img,
+            texture: {
+                src: data.token,
+                scaleY: data.tokenScale,
+                scaleX: data.tokenScale
+            },
+            ring: {
+                subject: {
+                    texture: data.dynamicToken,
+                    scale: data.dynamicTokenScale
+                }
+            }
+        };
     }
 
     /* -------------------------------------------- */
@@ -177,6 +219,7 @@ export default class DhpAdversary extends DhCreature {
     /** @inheritdoc */
     prepareBaseData() {
         super.prepareBaseData();
+
         if (this.attack) {
             this.attack.roll.isStandardAttack = true;
         }
@@ -197,6 +240,8 @@ export default class DhpAdversary extends DhCreature {
                 }
             })
         }
+
+        this.typeData?.prepareBaseData?.();
     }
 
     /** @inheritdoc */
@@ -226,21 +271,115 @@ export default class DhpAdversary extends DhCreature {
     /*  Event Handlers                              */
     /* -------------------------------------------- */
 
-    /** @inheritdoc */
+    /**@inheritdoc */
+    async _preCreate(data, options, user) {
+        const allowed = await super._preCreate(data, options, user);
+        if (allowed === false) return;
+
+        const { img, texture, ring } = DhpAdversary.getTypeDefaultArtwork(this.type);
+        const shouldUpdateArtwork = (current, currentDefault) => {
+            return current === currentDefault || current === DhpAdversary.DEFAULT_ICON || !current;
+        } 
+
+        if (shouldUpdateArtwork(this.parent.img, img)) {
+            await this.parent.updateSource({ img });
+        }
+
+        const shouldUpdateToken = shouldUpdateArtwork(this.parent.prototypeToken.texture.src, texture.src);
+        if (shouldUpdateToken) {
+            await this.parent.prototypeToken.updateSource({
+                texture: {
+                    src: texture.src,
+                    scaleY: texture.scaleY,
+                    scaleX: texture.scaleX
+                }
+            });
+        }
+
+        if (
+            shouldUpdateToken && 
+            shouldUpdateArtwork(this.parent.prototypeToken.ring.subject.texture, ring.subject.texture)
+        ) {
+            await this.parent.prototypeToken.updateSource({
+                ring: {
+                    subject: {
+                        texture: ring.subject.texture,
+                        scale: ring.subject.scale
+                    }
+                }
+            });
+        }        
+
+        this.typeData?._preCreate?.(data, options, user);
+    }
+
+    _onCreate(data, options, userId) {
+        super._onCreate(data, options, userId);
+        this.typeData?._onCreate?.(data, options, userId);
+    }
+
+    /**@inheritdoc */
     async _preUpdate(changes, options, user) {
         const allowed = await super._preUpdate(changes, options, user);
         if (allowed === false) return false;
 
+        // If the adversary type has changed and this will change the type data, perform a full replace
         if (changes.system?.type && changes.system.type !== this.type) {
             const newType = CONFIG.DH.ACTOR.adversaryTypeModels[changes.system.type] ?? null;
             const newTypeData = newType ? (new newType()).toObject() : null;
-            changes.system.typeData = newTypeData;
+            changes.system.typeData = _replace(newTypeData);
+
+            if (!this.parent.isToken) {
+                const { img: currentDefaultImg, texture: currentDefaultTexture, ring: currentRing } = 
+                    this.parent.constructor.getDefaultArtwork(this.parent.toObject());
+                const { img: changedDefaultImg, texture: changedDefaultTexture, ring: changedRing } = 
+                    DhpAdversary.getTypeDefaultArtwork(changes.system.type);
+
+                const shouldUpdateArtwork = (current, currentDefault) => {
+                    return current === currentDefault || current === DhpAdversary.DEFAULT_ICON || !current;
+                } 
+
+                if (shouldUpdateArtwork(this.parent.img, currentDefaultImg)) {
+                    foundry.utils.setProperty(changes, 'img', changedDefaultImg);
+                }
+
+                const shouldUpdateToken = 
+                    shouldUpdateArtwork(this.parent.prototypeToken.texture.src, currentDefaultTexture.src);
+                if (shouldUpdateToken) {
+                    foundry.utils.setProperty(changes, 'prototypeToken.texture.src', changedDefaultTexture.src);
+                    foundry.utils.setProperty(changes, 'prototypeToken.texture.scaleY', changedDefaultTexture.scaleY);
+                    foundry.utils.setProperty(changes, 'prototypeToken.texture.scaleX', changedDefaultTexture.scaleX);
+                }
+
+                if (
+                    shouldUpdateToken && 
+                    shouldUpdateArtwork(this.parent.prototypeToken.ring.subject.texture, currentRing.subject.texture)
+                ) {
+                    foundry.utils.setProperty(changes, 'prototypeToken.ring.subject.texture', changedRing.subject.texture);
+                    foundry.utils.setProperty(changes, 'prototypeToken.ring.subject.scale', changedRing.subject.scale);
+                } 
+            }
+        } else if (this.typeData) {
+            await this.typeData._preUpdate?.(changes, options, user);
+        }
+
+        if (Object.keys(changes.system?.subTypes ?? {}).length) {
+            await updateSubTypes(this.parent, changes);
         }
     }
 
     /** @inheritdoc */
     _onUpdate(changes, options, userId) {
         super._onUpdate(changes, options, userId);
+
+        if (changes.system?.tags) {
+            const deletedTags = Object.entries(changes.system.tags)
+                .filter(([_, t]) => t instanceof foundry.data.operators.ForcedDeletion)
+                .map(([k, _]) => k);
+            game.system.tagManager.registerActorTags('adversary', this.parent);
+            game.system.tagManager.cleanTags('adversary', deletedTags);
+            game.system.tagManager.syncAdversaryPools(this.parent);
+        }
 
         if (game.user.id === userId && changes.system?.type && !options?.isRefresh) {
             const existingHordeFeature = 
@@ -288,5 +427,13 @@ export default class DhpAdversary extends DhCreature {
                 existingHordeFeature?.delete();
             }
         }
+
+        // Pass update to typeData, if it has any handling
+        this.typeData?._onUpdate?.(changes, options, userId);
+    }
+
+    _onDelete(options, userId) {
+        super._onDelete(options, userId);
+        this.typeData?._onDelete?.(options, userId);
     }
 }

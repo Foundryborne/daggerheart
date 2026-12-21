@@ -128,9 +128,10 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD",
+      "source": "Daggerheart Core Rulebook",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     },
     "gmNotes": "",
     "resource": null,
@@ -153,8 +154,8 @@
         "changes": [
           {
             "key": "system.difficulty",
-            "type": "add",
-            "value": "-@stack",
+            "type": "subtract",
+            "value": "@stacks",
             "priority": null,
             "phase": "initial"
           }

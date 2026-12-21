@@ -19,6 +19,11 @@
         <div class="tag">
             <span>{{adversaryType}}</span>
         </div>
+        {{#each adversarySubTypes}}
+            <div class="tag {{cssClass}}">
+                <span>{{label}}</span>
+            </div>
+        {{/each}}
         {{#if (eq source.system.type 'horde')}}
             <div class="tag">
                 <span>{{source.system.typeData.hordeHP}}</span>
@@ -38,10 +43,15 @@
     <div class="adversary-info">
         <span class="description">
             <i>{{{description}}}</i>
+            {{#if colossusAdjacentParts}}
+                <span><strong>{{localize "DAGGERHEART.ACTORS.Adversary.colossus.adjacentSegments"}}</strong>: {{colossusAdjacentParts}}</span>
+            {{/if}}
         </span>
-        <span class="motives-and-tatics">
-            <b>{{localize 'DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label'}}: </b>{{{source.system.motivesAndTactics}}}
-        </span>
+        {{#if source.system.motivesAndTactics}}
+            <span class="motives-and-tatics">
+                <b>{{localize 'DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label'}}: </b>{{{source.system.motivesAndTactics}}}
+            </span>
+        {{/if}}
     </div>
 
     {{#> 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs'}}

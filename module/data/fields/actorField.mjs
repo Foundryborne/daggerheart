@@ -74,9 +74,9 @@ class ResourcesField extends fields.TypedObjectField {
         if (name === this.element.name) return this.element_getField(path);
 
         const resources = CONFIG.DH.RESOURCE[this.actorType].all;
-        if (name in resources) {
+        if (name in resources || name === 'armor') {
             const field = this.element._getField(path);
-            field.label = resources[name].label;
+            field.label = name === 'armor' ? 'DAGGERHEART.GENERAL.armorSlots' : resources[name].label;
             return field;
         }
 

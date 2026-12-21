@@ -133,9 +133,10 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD",
+      "source": "Daggerheart Core Rulebook",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     },
     "size": "medium",
     "advantageSources": [],
@@ -350,7 +351,7 @@
                 "key": "system.rules.attack.damage.hpDamageTakenMultiplier",
                 "value": 2,
                 "priority": null,
-                "type": "override",
+                "type": "multiply",
                 "phase": "initial"
               }
             ],

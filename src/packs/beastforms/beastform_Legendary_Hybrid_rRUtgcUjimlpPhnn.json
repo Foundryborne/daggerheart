@@ -16,7 +16,9 @@
     },
     "mainTrait": "strength",
     "advantageOn": {},
-    "features": [],
+    "features": [
+      "Compendium.daggerheart.beastforms.Item.iT32YnMZVl0RjBMm"
+    ],
     "evolved": {
       "mainTraitBonus": 0,
       "damageBonus": 0,
@@ -29,11 +31,12 @@
       "features": 2,
       "maximumTier": 2
     },
-    "examples": "",
+    "examples": "Griffon, Sphinx, etc.",
     "attribution": {
-      "source": "Daggerheart SRD",
+      "source": "Daggerheart Core Rulebook",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     }
   },
   "effects": [

@@ -103,9 +103,10 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD",
+      "source": "Daggerheart Core Rulebook",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     },
     "gmNotes": "",
     "resource": null,
@@ -114,10 +115,7 @@
       "brutal": {
         "value": "brutal",
         "effectIds": [],
-        "actionIds": [
-          "oTuCXX7dCQYmabzi"
-        ],
-        "config": {}
+        "actionIds": []
       }
     }
   },

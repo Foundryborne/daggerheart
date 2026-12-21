@@ -81,28 +81,19 @@ export default class DHSummonField extends fields.SchemaField {
             this.actor.token.combatant.update({ actorId: actor.id, img: actor.prototypeToken.texture.src });
         }
 
-        const marks = { hitPoints: 0, stress: 0 };
-        if (!this.transform.resourceRefresh.hitPoints) {
-            marks.hitPoints = Math.min(
-                this.actor.system.resources.hitPoints.value,
-                token.actor.system.resources.hitPoints.max - 1
-            );
-        }
-        if (!this.transform.resourceRefresh.stress) {
-            marks.stress = Math.min(
-                this.actor.system.resources.stress.value,
-                token.actor.system.resources.stress.max - 1
-            );
-        }
-        if (marks.hitPoints || marks.stress) {
-            token.actor.update({
-                'system.resources': {
-                    hitPoints: { value: marks.hitPoints },
-                    stress: { value: marks.stress }
-                }
-            });
-        }
-
+        const { hitPoints, stress } = this.actor.system.resources;
+        const { hitPoints: transformHitPoints, stress: transformStress } = token.actor.system.resources;
+        const { hitPoints: refreshHP, stress: refreshStress } = this.transform.resourceRefresh;
+        const newHitPoints = refreshHP ? 0 : Math.min(hitPoints.value, transformHitPoints.max);
+        const newStress = refreshStress ? 0 : Math.min(stress.value, transformStress.max);
+        
+        token.actor.update({
+            'system.resources': {
+                hitPoints: { value: newHitPoints },
+                stress: { value: newStress }
+            }
+        });
+        
         const prevPosition = { ...this.actor.sheet.position };
         this.actor.sheet.close();
         token.actor.sheet.render({ force: true, position: prevPosition });

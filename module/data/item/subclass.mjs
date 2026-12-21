@@ -1,4 +1,4 @@
-import { fromUuids, getFeaturesHTMLData } from '../../helpers/utils.mjs';
+import { getFeaturesHTMLData } from '../../helpers/utils.mjs';
 import ItemLinkFields from '../fields/itemLinkFields.mjs';
 import BaseDataItem from './base.mjs';
 
@@ -40,14 +40,17 @@ export default class DHSubclass extends BaseDataItem {
 
     /* -------------------------------------------- */
 
+    /** @returns {string[]} */
     get foundationFeatures() {
         return this.features.filter(x => x.type === CONFIG.DH.ITEM.featureSubTypes.foundation).map(x => x.item);
     }
 
+    /** @returns {string[]} */
     get specializationFeatures() {
         return this.features.filter(x => x.type === CONFIG.DH.ITEM.featureSubTypes.specialization).map(x => x.item);
     }
 
+    /** @returns {string[]} */
     get masteryFeatures() {
         return this.features.filter(x => x.type === CONFIG.DH.ITEM.featureSubTypes.mastery).map(x => x.item);
     }
@@ -95,14 +98,21 @@ export default class DHSubclass extends BaseDataItem {
             ? game.i18n.localize(CONFIG.DH.ACTOR.abilities[this.spellcastingTrait].label)
             : null;
         
-        if (config.type === 'embed') {
-            // for now, tooltips do not show any specific version. Eventually we may want rank specific embeds via dataset params or something
+        if (['foundation', 'specialization', 'mastery'].includes(config.rank)) {
+            const features = await getFeaturesHTMLData(
+                config.rank === 'mastery' ? 
+                    this.masteryFeatures : config.rank === 'specialization'
+                        ? this.specializationFeatures
+                        : this.foundationFeatures
+            );
+            const description = await foundry.applications.handlebars.renderTemplate(
+                'systems/daggerheart/templates/sheets/items/description.hbs',
+                { features }
+            );
+            return { value: description };
+        } else if (config.type === 'embed') {
             return { value: baseDescription };
         } else {
-            // Preload all subclass features for acquisition from the cache
-            // todo: make feature acquisition async and replace feature helpers for methods
-            await fromUuids(this._source.features.map(f => f.item));
-
             const foundationFeatures = await getFeaturesHTMLData(this.foundationFeatures);
             const specializationFeatures = await getFeaturesHTMLData(this.specializationFeatures);
             const masteryFeatures = await getFeaturesHTMLData(this.masteryFeatures);
@@ -122,29 +132,27 @@ export default class DHSubclass extends BaseDataItem {
     }
 
     /** @inheritdoc */
-    async toEmbed(config = {}, options = {}) {
-        // Card styling has certain defaults designed for embedding
-        config.caption ??= false;
-        config.cite ??= false;
-        config.inline ??= true;
-
+    async _prepareEmbedContext(config = {}, options = {}) {
         const classItem = await fromUuid(this.linkedClass);
         const domains = CONFIG.DH.DOMAIN.allDomains();
         const classDomains = classItem?.system.domains?.slice(0, 2) ?? []; // 2 max for displays
+        const description = await this.getEnrichedDescription({ ...config, gmNotes: false, type: 'embed' });
+        const rank = ['foundation', 'specialization', 'mastery'].includes(config.rank) ? config.rank : null;
+        const rankLabel = rank ? _loc(`DAGGERHEART.ITEMS.Subclass.rank.${rank}`) : null;
 
-        const description = await this.getEnrichedDescription({ ...options, gmNotes: false, type: 'embed' });
-        const content = await foundry.applications.handlebars.renderTemplate(this.constructor.embedTemplate, {
+        const spellcastTrait = this.spellcastingTrait && rank === 'foundation'
+            ? game.i18n.localize(CONFIG.DH.ACTOR.abilities[this.spellcastingTrait].label)
+            : null;
+
+        return {
             item: this.parent,
             description,
             classItem,
+            rank,
+            rankLabel,
+            spellcastTrait,
             domain1: foundry.utils.mergeObject({ color: 'black' }, domains[classDomains[0]] ?? {}),
             domain2: foundry.utils.mergeObject({ color: 'black' }, domains[classDomains[1]] ?? domains[classDomains[0]] ?? {})
-        })
-        const container = document.createElement('div');
-        container.innerHTML = content;
-        if (['dark', 'light'].includes(config.theme)) {
-            container.children[0].classList.add('themed', `theme-${config.theme}`);
-        }
-        return container.children;
+        };
     }
 }

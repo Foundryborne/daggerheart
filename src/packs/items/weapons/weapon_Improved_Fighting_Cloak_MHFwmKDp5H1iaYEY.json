@@ -6,9 +6,10 @@
   "img": "icons/commodities/cloth/cloth-worn-leaf-green.webp",
   "system": {
     "attribution": {
-      "source": "Daggerheart SRD H&F",
+      "source": "Daggerheart: Hope & Fear",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     },
     "description": "",
     "gmNotes": "",
@@ -131,14 +132,14 @@
           {
             "key": "system.damageThresholds.major",
             "type": "add",
-            "value": "1 + @system.tier",
+            "value": "1 + @item.tier",
             "priority": null,
             "phase": "initial"
           },
           {
             "key": "system.damageThresholds.severe",
             "type": "add",
-            "value": "1 + @system.tier",
+            "value": "1 + @item.tier",
             "priority": null,
             "phase": "initial"
           }

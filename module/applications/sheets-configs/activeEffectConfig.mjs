@@ -1,4 +1,6 @@
 import autocomplete from 'autocompleter';
+import { pickBy } from '../../helpers/functional.mjs';
+import { changeTypes } from '../../data/activeEffect/_module.mjs';
 
 const { FormDataExtended } = foundry.applications.ux;
 export default class DhActiveEffectConfig extends foundry.applications.sheets.ActiveEffectConfig {
@@ -7,6 +9,13 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
 
         const actorType = this.document.actor?.type;
         this.changeChoices = DhActiveEffectConfig.getChangeChoices({ actorType });
+        this.damageReductionCostOptionKeys = Object.keys(pickBy(CONFIG.DH.GENERAL.healingTypes, (_, k) => [
+            'hitPoints',
+            'stress',
+            'hope',
+            'hope',
+            'armor'
+        ].includes(k)));
     }
 
     static DEFAULT_OPTIONS = {
@@ -16,7 +25,9 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             addConditional: DhActiveEffectConfig.#onAddConditional,
             removeConditional: DhActiveEffectConfig.#onRemoveConditional,
             addCustomChange: DhActiveEffectConfig.#onAddCustomChange,
-            removeCustomChange: DhActiveEffectConfig.#onRemoveCustomChange
+            removeCustomChange: DhActiveEffectConfig.#onRemoveCustomChange,
+            addDamageReductionCost: DhActiveEffectConfig.#onAddDamageReductionCost,
+            deleteDamageReductionCost: DhActiveEffectConfig.#onDeleteDamageReductionCost
         }
     };
 
@@ -138,7 +149,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
         super._attachPartListeners(partId, htmlElement, options);
         const changeChoices = this.changeChoices;
 
-        htmlElement.querySelectorAll('.effect-change-input').forEach(element => {
+        for (const element of htmlElement.querySelectorAll('.effect-change-input')) {
             autocomplete({
                 input: element,
                 fetch: function (text, update) {
@@ -184,20 +195,57 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 },
                 minLength: 0
             });
-        });
+            // Block submit from enter key in case it was autocomplete handling
+            // While autocompleter has a preventSubmit param, it doesn't seem to work here
+            element.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                }
+            })
+        }
 
+        // Generally hide flat multiplier if multiplier isn't set to flat
+        for (const formulaRow of htmlElement.querySelectorAll('.formula')) {
+            const multiplier = formulaRow.querySelector('.multiplier select');
+            const flatMultiplierContainer = formulaRow.querySelector('.flatMultiplier');
+            if (multiplier && flatMultiplierContainer) {
+                multiplier.addEventListener('change', () => {
+                    flatMultiplierContainer.hidden = multiplier.value !== 'flat';
+                });
+            }
+        }
+
+        // Add listeners for situations where we need to immediately submit
+        // todo: consider generalizing as some sort of data-submit-on-change property
         htmlElement.querySelector('.stacking-change-checkbox')
             ?.addEventListener('change', this.#onStackingChangeToggle.bind(this));
-
         htmlElement.querySelector('.range-dependence-change-checkbox')
             ?.addEventListener('change', this.#onRangeDependenceChangeToggle.bind(this));
-
         htmlElement.querySelector('.armor-damage-thresholds-checkbox')
             ?.addEventListener('change', this.#onArmorDamageThresholdToggle.bind(this));
+        for (const element of htmlElement.querySelectorAll('.bonus-adjustment-type-select')) {
+            element.addEventListener('change', this.#onBonusAdjustmentTypeChange.bind(this));
+        }
+
+        for (const bonusEl of htmlElement.querySelectorAll('fieldset[data-type=bonus]')) {
+            const affects = bonusEl.querySelector('.affects select');
+            const damageTypeArea = bonusEl.querySelector('.damageType');
+            const damageType = damageTypeArea.querySelector('select');
+            if (affects && damageTypeArea && damageType) {
+                affects.addEventListener('change', () => {
+                    damageTypeArea.hidden = affects.value === 'roll';
+                    if (affects.value === 'roll') {
+                        damageType.value = '';
+                    }
+                })
+            }
+        }
+
     }
 
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
+        context.nameSlug = this.document.name.slugify();
         context.systemFields = context.document.system.schema.fields;
 
         return context;
@@ -216,8 +264,8 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 partContext.isItemEffect = partContext.isItemEffect || this.options.isSetting;
                 const useGeneric = game.settings.get(
                     CONFIG.DH.id,
-                    CONFIG.DH.SETTINGS.gameSettings.appearance
-                ).showGenericStatusEffects;
+                    CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects
+                );
                 if (!useGeneric) {
                     partContext.statuses = Object.values(CONFIG.DH.GENERAL.conditions()).map(status => ({
                         value: status.id,
@@ -240,16 +288,45 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 partContext.conditionalOptions = CONFIG.DH.EFFECTS.conditionalTypes;
                 break;
             case 'changes':
-                const typedChanges = this.document.changes.reduce((acc, change, index) => {
-                    if (change.single) acc[change.type] = { ...change, index };
-
+                const typedChanges = (this.document._source.changes ?? []).reduce((acc, change, index) => {
+                    acc[change.type] ??= [];
+                    acc[change.type].push({ ...change, index });
                     return acc;
                 }, {});
                 partContext.changes = partContext.changes.filter(c => !!c);
                 partContext.typedChanges = typedChanges;
-                partContext.creatableTypes = ['armor', 'standardAttack']
-                    .filter(t => !typedChanges[t])
-                    .map(t => ({ value: t, label: _loc(CONFIG.DH.EFFECTS.customChangeTypes[t]?.label) }));
+                partContext.creatableTypes = Object.keys(changeTypes)
+                    .filter(t => !typedChanges[t] || !typedChanges[t][0].single)
+                    .map(t => ({ value: t, label: _loc(CONFIG.DH.EFFECTS.customChangeTypes[t]?.label) }))
+                    .sort((a, b) => a.label.localeCompare(b.label));
+                
+                partContext.damageReductions = this.document.changes.reduce((acc, x, index) => {
+                    if (x.type === 'damageReduction') {
+                        const baseCostOptions = this.damageReductionCostOptionKeys.reduce((acc, costKey) => {
+                            if (!x.value.costs.find(x => x.type === costKey)) {
+                                acc[costKey] = CONFIG.DH.GENERAL.healingTypes[costKey];
+                            }
+
+                            return acc;
+                        }, {});
+                        acc.push({
+                            ...x,
+                            changeIndex: index,
+                            value: {
+                                ...x.value,
+                                costs: x.value.costs.map(x => ({
+                                    ...x,
+                                    costOptions: { 
+                                        ...(x.type ? { [x.type]: CONFIG.DH.GENERAL.healingTypes[x.type]} : {}), 
+                                        ...baseCostOptions 
+                                    }
+                                })) 
+                            }
+                        });
+                    }
+
+                    return acc;
+                }, []);
                 break;
         }
 
@@ -289,6 +366,47 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
         } else {
             changes[index].value.damageThresholds = null;
         }
+
+        return this.submit({ updateData: { system: { changes } } });
+    }
+
+    // Trigger a submission with existing data, and include the bonus adjustment type change
+    #onBonusAdjustmentTypeChange(event) {
+        const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
+        const changes = Object.values(submitData.system?.changes ?? {});
+        const index = Number(event.target.dataset.index);
+        if (changes[index]) {
+            changes[index].change.type = event.target.value;
+        }
+        return this.submit({ updateData: { system: { changes } } });
+    }
+
+    static #onAddDamageReductionCost(event) {
+        const element = event.target.closest('[data-reduction-index]')
+        const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
+        const changes = Object.values(submitData.system?.changes ?? {});
+        const index = Number(element.dataset.reductionIndex);
+
+        changes[index].value.costs = changes[index].value.costs ? Object.values(changes[index].value.costs) : [];
+        const availableType = this.damageReductionCostOptionKeys
+            .find(x => !changes[index].value.costs.some(cost => cost.type === x));
+        if (!availableType) return;
+
+        changes[index].value.costs.push({ type: availableType, value: 1 });
+
+        return this.submit({ updateData: { system: { changes } } });
+    }
+
+    static #onDeleteDamageReductionCost(event) {
+        const { reductionIndex, costIndex } = 
+            event.target.closest('[data-reduction-index]').dataset;
+        
+        const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
+        const changes = Object.values(submitData.system?.changes ?? {});
+        const rIndex = Number(reductionIndex);
+        const cIndex = Number(costIndex);
+        changes[rIndex].value.costs = Object.values(changes[rIndex].value.costs);
+        changes[rIndex].value.costs.splice(cIndex, 1); 
 
         return this.submit({ updateData: { system: { changes } } });
     }
@@ -347,6 +465,15 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             const parent = event.target.closest('[data-index]');
             const comparator = CONFIG.DH.EFFECTS.conditionalComparators[event.target.value];
             parent.querySelector('.conditional-value').hidden = comparator.ignoresValue;
+        }
+
+        if (event.target.name.match('name')) {
+            for (const element of this.element.querySelectorAll('[data-placeholder-is-name]')) {
+                element.placeholder = event.target.value;
+            }
+            for (const element of this.element.querySelectorAll('[data-placeholder-is-name-slug]')) {
+                element.placeholder = event.target.value.slugify();
+            }
         }
     }
 

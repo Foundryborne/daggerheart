@@ -58,6 +58,15 @@ export default class WeaponSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
         const context = await super._prepareContext(options);
         context.source = this.document._source;
 
+        const attackDamage = this.document.system.attack?.damage.main;
+        if (attackDamage) {
+            const value = attackDamage.value;
+            const parts = value.custom.enabled ? [game.i18n.localize('DAGGERHEART.GENERAL.custom')] : [value.dice];
+            if (!value.custom.enabled && value.bonus) parts.push(value.bonus > 0 ? '+' : '-', Math.abs(value.bonus));
+            context.formula = parts.join(' ');
+            context.damageTypes = attackDamage.type.map(type => ({ ...CONFIG.DH.GENERAL.damageTypes[type] }));
+        }
+
         return context;
     }
 
@@ -65,6 +74,11 @@ export default class WeaponSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
     async _preparePartContext(partId, context) {
         await super._preparePartContext(partId, context);
         switch (partId) {
+            case 'header': {
+                const traits = CONFIG.DH.ACTIONS.rollTypeTraits;
+                context.weaponTraitLabel = _loc(traits[this.document.system.attack?.roll.trait]?.label ?? 'DAGGERHEART.GENERAL.none');
+                break;
+            }
             case 'settings': {
                 const weaponFeatures = CONFIG.DH.ITEM.allWeaponFeatures();
                 const featureIds = Object.keys(this.item._source.system.itemFeatures);
@@ -81,7 +95,7 @@ export default class WeaponSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
                 context.featureConfigs = context.features
                     .map(featureKey => {
                         const feature = weaponFeatures[featureKey];
-                        if (!feature.config) return null;
+                        if (!feature?.config) return null;
 
                         return {
                             label: _loc(feature.label),

@@ -4,6 +4,10 @@ import DaggerheartSheet from '../sheets/daggerheart-sheet.mjs';
 
 const { ApplicationV2 } = foundry.applications.api;
 export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) {
+    /**
+     * Creates a new DHActionBaseConfig
+     * @param {DHBaseAction} action 
+     */
     constructor(action) {
         super({});
 
@@ -13,12 +17,16 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         this.openTrigger = this.action.triggers.length > 0 ? 0 : null;
     }
 
+    get item() {
+        return this.action?.item;
+    }
+
     get title() {
         return `${game.i18n.localize('DAGGERHEART.GENERAL.Tabs.settings')}: ${this.action.name}`;
     }
 
-    get item() {
-        return this.action?.item;
+    get parentDocument() {
+        return this.action?.parentDocument;
     }
 
     static DEFAULT_OPTIONS = {
@@ -154,12 +162,12 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
     /** @inheritDoc */
     _onFirstRender(context, options) {
         super._onFirstRender(context, options);
-        if (this.item) this.item.apps[this.id] = this;
+        if (this.parentDocument) this.parentDocument.apps[this.id] = this;
     }
 
     /** @override */
     _onClose(options) {
-        if (this.item) delete this.item.apps[this.id];
+        if (this.parentDocument) delete this.parentDocument.apps[this.id];
         return super._onClose(options);
     }
 
@@ -292,6 +300,13 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             };
         }
 
+        for (const [identifier, tag] of Object.entries(this.action.actor?.system.tags ?? {})) {
+            options[identifier] = {
+                label: tag.label,
+                group: 'Pools'
+            };
+        }
+
         return options;
     }
 
@@ -323,6 +338,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
                 const dataValues = data ? Object.values(data) : [];
                 for (var value of dataValues) {
                     value.itemId = itemAbilityCostKeys.includes(value.key) ? this.action.parent.parent.id : null;
+                    value.isTag = Boolean(this.action.actor?.system.tags?.[value.key]);
                 }
 
                 if (dataValues.length) foundry.utils.setProperty(submitData, keyPath, dataValues);

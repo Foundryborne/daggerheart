@@ -20,7 +20,7 @@ import {
 import { placeables, DhTokenLayer } from './module/canvas/_module.mjs';
 import './node_modules/@yaireo/tagify/dist/tagify.css';
 import TokenManager from './module/documents/tokenManager.mjs';
-import { pick } from './module/helpers/utils.mjs';
+import { createHtmlElement, pick } from './module/helpers/utils.mjs';
 import { dhTriggers, dhColorsets, getDiceRoles } from './module/config/dsnConfig.mjs';
 import { createArmorFeatures, createWeaponFeatures } from './module/config/itemFeatures.mjs';
 
@@ -144,6 +144,7 @@ Hooks.once('init', () => {
         fields
     };
 
+    game.system.tagManager = new data.TagManager();
     game.system.registeredTriggers = new game.system.api.data.RegisteredTriggers();
 
     const { DocumentSheetConfig } = foundry.applications.apps;
@@ -292,14 +293,12 @@ Hooks.once('init', () => {
     RegisterHandlebarsHelpers.registerHelpers();
     handlebarsRegistration();
     
-    // Firefox can't handle mixed unit calcs until the nightly (158).
-    // That said, it may release without the fix (this happened on version 156 as well)
-    // Until we verify that its fine on the current release, we can't add the version check
+    // Firefox can't handle mixed unit calcs until 159
     const userAgent = navigator.userAgent ?? '';
     const firefoxVersionMatch = userAgent.match(/\bFirefox\/(\d+\.\d+)\b/);
     if (firefoxVersionMatch) {
-        // const version = Number(firefoxVersionMatch[1]);
-        document.body.classList.add('dh-old-firefox-cards');
+        const version = Number(firefoxVersionMatch[1]);
+        if (version < 159) document.body.classList.add('dh-old-firefox-cards');
     }
 });
 
@@ -333,10 +332,10 @@ Hooks.on('setup', () => {
     ];
 
     const damageThresholds = ['damageThresholds.major', 'damageThresholds.severe'];
-    const traits = Object.keys(game.system.api.data.actors.DhCharacter.schema.fields.traits.fields).map(
+    const traits = Object.keys(CONFIG.Actor.dataModels.character.schema.fields.traits.fields).map(
         trait => `traits.${trait}.value`
     );
-    const resistance = Object.values(game.system.api.data.actors.DhCharacter.schema.fields.resistance.fields).flatMap(
+    const resistance = Object.values(CONFIG.Actor.dataModels.character.schema.fields.resistance.fields).flatMap(
         type => Object.keys(type.fields).map(x => `resistance.${type.name}.${x}`)
     );
     const actorCommon = {
@@ -345,7 +344,7 @@ Hooks.on('setup', () => {
     };
     CONFIG.Actor.trackableAttributes = {
         character: {
-            bar: [...actorCommon.bar, 'resources.hitPoints', 'resources.hope'],
+            bar: [...actorCommon.bar, 'resources.hitPoints', 'resources.hope', 'resources.armor'],
             value: [
                 ...actorCommon.value,
                 ...traits,
@@ -371,6 +370,20 @@ Hooks.on('setup', () => {
 });
 
 Hooks.on('ready', async () => {
+    // Check for outdated modules. We don't use ui.notifications so that the notification sticks permanently
+    // Even the "permanent" flag isn't fully permanent, and a user might just click through and not read them
+    const checkedOutdatedIds = ['daggerheart-plus'];
+    const outOfDate = game.modules.filter(
+        m => m.active && checkedOutdatedIds.includes(m.id) && !foundry.utils.isNewerVersion(m.compatibility?.verified, '13.99999')
+    );
+    if (outOfDate.length) {
+        const modules = game.i18n.getListFormatter({ type: 'disjunction' }).format(outOfDate.map(m => m.title ?? m.id));
+        const element = document.getElementById('notifications');
+        const paragraph = createHtmlElement('p', { text: _loc('DAGGERHEART.UI.Notifications.outdatedModules', { modules })})
+        const notification = createHtmlElement('li', { className: 'notification error', html: paragraph });
+        element.append(notification);
+    }
+
     const appearanceSettings = game.settings.get(SYSTEM.id, SYSTEM.SETTINGS.gameSettings.appearance);
     const homebrewSettings = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew);
     ui.resources = new CONFIG.ui.resources();
@@ -411,6 +424,14 @@ Hooks.on('ready', async () => {
             ...homebrewSettings.toObject(true),
             domains: pick(homebrewSettings.domains, validKeys)
         });
+    }
+
+    // Register artist fields for compendium art. These are used in _preUpdate when changing images.
+    // First time application occurs in the applyCompendiumArt hook
+    for (const entry of game.compendiumArt.values()) {
+        if (entry.artist && entry.img?.startsWith('modules/')) {
+            CONFIG.DH.artistMap[entry.img] ||= entry.artist;
+        }
     }
 
     runMigrations();
@@ -621,5 +642,12 @@ Hooks.on('renderRollResolver', (document, html) => {
         if (!legend) continue;
         
         legend.childNodes[0].nodeValue = `${dualityLabel} `;
+    }
+});
+
+// Apply compendium art to new ones
+Hooks.on('applyCompendiumArt', (_cls, source, _pack, art) => {
+    if (art?.artist && source.system?.attribution) {
+        source.system.attribution.artist = art.artist;
     }
 });

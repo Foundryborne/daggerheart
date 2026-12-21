@@ -10,38 +10,40 @@
             {{> "systems/daggerheart/templates/sheets/global/partials/resource-bar.hbs" resource=resources.hitPoints label="DAGGERHEART.GENERAL.HitPoints.short" key="system.resources.hitPoints.value" action="toggleHitPoints" }}
             {{> "systems/daggerheart/templates/sheets/global/partials/resource-bar.hbs" resource=resources.stress label="DAGGERHEART.GENERAL.stress" key="system.resources.stress.value" action="toggleStress" }}
         </div>
-        <div class="status-section">
-            <div class="status-number">
-                <div class='status-value'>
-                    {{#if source.system.difficulty}}
-                    <p>{{source.system.difficulty}}</p>
-                    {{else}}
-                    <p>-</p>
-                    {{/if}}
-                </div>
-                <div class="status-label">
-                    <h4>{{localize "DAGGERHEART.GENERAL.difficulty"}}</h4>
-                </div>
-            </div>
-            <div class="status-number">
-                <div class="status-value">
-                    <p>{{attackBonus}}</p>
-                </div>
-                <div class="status-label">
-                    <h4>{{localize "DAGGERHEART.GENERAL.attack"}}</h4>
-                </div>
-            </div>
-            {{#if (lt source.system.criticalThreshold 20)}}
+        {{#if (or document.system.attack source.system.difficulty (lt source.system.criticalThreshold 20))}}
+            <div class="stat-row">
                 <div class="status-number">
-                    <div class="status-value">
-                        <p>{{source.system.criticalThreshold}}+</p>
+                    <div class='status-value'>
+                        {{#if source.system.difficulty}}
+                        <p>{{source.system.difficulty}}</p>
+                        {{else}}
+                        <p>-</p>
+                        {{/if}}
                     </div>
                     <div class="status-label">
-                        <h4>{{localize "DAGGERHEART.GENERAL.criticalShort"}}</h4>
+                        <h4>{{localize "DAGGERHEART.GENERAL.difficulty"}}</h4>
                     </div>
                 </div>
-            {{/if}}
-        </div>
+                <div class="status-number">
+                    <div class="status-value">
+                        <p>{{attackBonus}}</p>
+                    </div>
+                    <div class="status-label">
+                        <h4>{{localize "DAGGERHEART.GENERAL.attack"}}</h4>
+                    </div>
+                </div>
+                {{#if (lt source.system.criticalThreshold 20)}}
+                    <div class="status-number">
+                        <div class="status-value">
+                            <p>{{source.system.criticalThreshold}}+</p>
+                        </div>
+                        <div class="status-label">
+                            <h4>{{localize "DAGGERHEART.GENERAL.criticalShort"}}</h4>
+                        </div>
+                    </div>
+                {{/if}}
+            </div>
+        {{/if}}
         <div class="status-section">
             <div class="threshold-section">
                 <h4 class="threshold-label">{{localize "DAGGERHEART.GENERAL.DamageThresholds.minor"}}</h4>
@@ -54,7 +56,7 @@
     </div>
     <div class="shortcut-items-section">
         {{#if document.system.attack}}
-            <div class="attack-section">
+            <section class="attack-section">
                 <div class="title">
                     <side-line-div class="invert"></side-line-div>
                     <h3>{{localize "DAGGERHEART.GENERAL.attack"}}</h3>
@@ -67,30 +69,96 @@
                         noCompendiumEdit=true
                     }}
                 </ul>
-            </div>
+            </section>
         {{/if}}
-        <div class="experience-section">
-            <div class="title">
-                <side-line-div class="invert"></side-line-div>
-                <h3>{{localize "DAGGERHEART.GENERAL.experience.plural"}}</h3>
-                <side-line-div></side-line-div>
-            </div>
-            <div class="experience-list">
-                {{#each source.system.experiences as |experience id|}}
-                    <div class="experience-row" data-tooltip-text="{{experience.description}}">
-                        <span class="experience-value">
-                            +{{experience.value}}
-                        </span>
-                        <span class="experience-name">{{experience.name}}</span>
-                        <div class="controls">
-                            <a data-action="sendExpToChat" data-id="{{id}}">
-                                <i class="fa-regular fa-message"></i>
-                            </a>
+        {{#if adversaryTags}}
+            <section class="adversary-pools-container">
+                <div class="title">
+                    <side-line-div class="invert"></side-line-div>
+                    <h3>{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPools"}}</h3>
+                    <side-line-div></side-line-div>
+                </div>
+                {{#each document.system.tags as |tag identifier|}}
+                    <div class="adversary-pool-container {{#if @root.adversaryTagsDisabled}}inactive{{/if}}" {{#if @root.adversaryTagsDisabled}}data-tooltip="{{localize "DAGGERHEART.ACTORS.Adversary.adversaryPoolsDisabled"}}"{{/if}}>
+                        <span class="adversary-pool-label">{{tag.label}}</span>
+                        <div class="adversary-pool-right-section">
+                                <a class="adversary-pool-tool" data-action="decreasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-minus"></i></a>
+                                <input 
+                                    type="number"
+                                    class="adversary-pool-input plain"
+                                    name="{{concat "system.tags." identifier ".pool"}}"
+                                    placeholder="{{localize "DAGGERHEART.GENERAL.actorName"}}"
+                                    value="{{tag.pool}}" 
+                                />
+                                <a class="adversary-pool-tool" data-action="increasePoolValue" data-pool-identifier="{{identifier}}"><i class="fa-solid fa-plus"></i></a>
                         </div>
                     </div>
                 {{/each}}
-            </div>
-        </div>
+            </section>
+        {{/if}}
+        {{#unless (empty source.system.experiences)}}
+            <section class="experience-section">
+                <div class="title">
+                    <side-line-div class="invert"></side-line-div>
+                    <h3>{{localize "DAGGERHEART.GENERAL.experience.plural"}}</h3>
+                    <side-line-div></side-line-div>
+                </div>
+                <div class="experience-list">
+                    {{#each source.system.experiences as |experience id|}}
+                        <div class="experience-row" data-tooltip-text="{{experience.description}}">
+                            <span class="experience-value">
+                                +{{experience.value}}
+                            </span>
+                            <span class="experience-name">{{experience.name}}</span>
+                            <div class="controls">
+                                <a data-action="sendExpToChat" data-id="{{id}}">
+                                    <i class="fa-regular fa-message"></i>
+                                </a>
+                            </div>
+                        </div>
+                    {{/each}}
+                </div>
+            </section>
+        {{/unless}}
+        {{#if colossusData.actors}}
+            <section class="colossus-section">
+                <div class="title">
+                    <side-line-div class="invert"></side-line-div>
+                    {{#if (and document.token colossusData.isFramework)}}
+                        <a class="colossi-label-container" data-action="placeColossiParts" data-tooltip="DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositColossiParts">
+                            <h3>{{localize "DAGGERHEART.CONFIG.AdversaryType.colossus.label"}}</h3>
+                            {{#if colossusMissingActorTokens}}<img src="systems/daggerheart/assets/icons/arrow-dunk.png" />{{/if}}
+                        </a>
+                    {{else}}
+                        <div class="colossi-label-container">
+                            <h3>{{localize "DAGGERHEART.CONFIG.AdversaryType.colossus.label"}}</h3>
+                        </div>
+                    {{/if}}
+                    <side-line-div></side-line-div>
+                </div>
+                <div class="part-list">
+                    {{#each colossusData.actors as |data|}}
+                        <div class="actor {{#unless data.active}}inactive{{/unless}} {{#if (eq @root.document.uuid data.actor.uuid)}}current{{/if}}" data-role="{{data.role}}">                        
+                            {{#if data.actor}}
+                                <img src="{{data.actor.img}}" />
+                                <a class="name" data-action="editDoc" data-item-uuid="{{data.actor.uuid}}" {{#unless data.active}}data-tooltip aria-label="This actor doesn't have a token in the scene"{{/unless}}>
+                                    {{data.actor.name}}
+                                    {{#if (eq data.role 'framework')}}
+                                        <i class="fa-solid fa-crown" data-tooltip aria-label="Framework"></i>
+                                    {{/if}}
+                                    {{#unless data.active}}
+                                        <i class="fa-solid fa-warning" inert></i>
+                                    {{/unless}}
+                                </a>
+                            {{else}}
+                                <i class="fa-solid fa-link"></i>
+                                <div class="name">{{localize "DAGGERHEART.GENERAL.missingX" x=(localize "DOCUMENT.Actor")}}</div>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                </div>
+            </section>
+        {{/if}}
     </div>
     <div class="reaction-section">
         <button type="button" data-action="reactionRoll">

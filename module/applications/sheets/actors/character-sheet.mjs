@@ -413,13 +413,18 @@ export default class CharacterSheet extends DHBaseActorSheet {
             if (!actor) return false;
 
             // If levelup automation is off in general or for this character, all items are unmanaged
-            // This is disabled until we have proper granted feature removal, for now this feature is to correct errors
+            // This is disabled until we track on the actor whether it was managed by a wizard or not
             // const levelupAuto = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Automation).levelupAuto;
             // if (!levelupAuto) return false;
 
             // Core items aren't part of levelup data. TODO: add some way to flag a specific character as no auto leveling
+            // If any core item is missing, we presume the entire thing is shot and let the user delete things
             const classPair = actor.system.class;
-            const coreItems = [actor.system.ancestry, actor.system.community, classPair?.value, classPair?.subclass];
+            const ancestry = actor.system.ancestry;
+            const community = actor.system.community;
+            if (!classPair.value || !classPair.subclass || !ancestry || !community) return false;
+
+            const coreItems = [ancestry, community, actor.system.community, classPair?.value, classPair?.subclass];
             if (coreItems.includes(item)) return true;
 
             const levelups = Object.values(actor.system.levelData?.levelups) ?? [];
@@ -525,7 +530,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                     const doc = getDocFromElementSync(target);
                     return doc.isOwner && doc && doc.system.itemFeatures?.versatile;
                 },
-                onClick: (event, target) => CharacterSheet.#onToggleEquipItem.call(this, event, target)
+                onClick: (event, target) => CharacterSheet.#onToggleVersatileWeapon.call(this, event, target)
             },
             {
                 label: 'equip',
@@ -656,6 +661,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
 
         for (const li of html.querySelectorAll('.inventory-item')) {
             const item = await getDocFromElement(li);
+            if (!item) continue;
+            
             const matchesSearch = !query || foundry.applications.ux.SearchFilter.testQuery(rgx, item.name);
             if (matchesSearch) this.#filteredItems.inventory.search.add(item.id);
             const { menu } = this.#filteredItems.inventory;
@@ -676,6 +683,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
 
         for (const li of html.querySelectorAll('.items-list .inventory-item, .card-list .card-item')) {
             const item = await getDocFromElement(li);
+            if (!item) continue;
+            
             const matchesSearch = !query || foundry.applications.ux.SearchFilter.testQuery(rgx, item.name);
             if (matchesSearch) this.#filteredItems.loadout.search.add(item.id);
             const { menu } = this.#filteredItems.loadout;
@@ -864,13 +873,6 @@ export default class CharacterSheet extends DHBaseActorSheet {
     static async #onRollAttribute(event, button) {
         const result = await this.document.rollTrait(button.dataset.attribute, { event });
         if (!result) return;
-
-        /* This could be avoided by baking config.costs into config.resourceUpdates. Didn't feel like messing with it at the time */
-        const costResources =
-            result.costs?.filter(x => x.enabled).map(cost => ({ ...cost, value: -cost.value })) ||
-            {};
-        result.resourceUpdates.addResources(costResources);
-        await result.resourceUpdates.updateResources();
     }
 
     //TODO: redo toggleEquipItem method
@@ -1164,7 +1166,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         const effect = await foundry.utils.fromUuid(event.target.dataset.uuid);
         const value = Math.max(Math.min(Number.parseInt(event.target.value), effect.system.armorData.max), 0);
         event.target.value = value;
-        const progressBar = event.target.closest('.status-bar.armor-slots').querySelector('progress');
+        const progressBar = event.target.closest('.status-section.armor-slots').querySelector('progress');
         progressBar.value = value;
     }
 
@@ -1333,7 +1335,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             }
 
             const itemData = item.toObject();
-            const data = await game.system.api.data.items.DHBeastform.getWildcardImage(this.document, itemData);
+            const data = await CONFIG.Item.dataModels.beastform.getWildcardImage(this.document, itemData);
             if (data?.selectedImage) {
                 if (data.usesDynamicToken) itemData.system.tokenRingImg = data.selectedImage;
                 else itemData.system.tokenImg = data.selectedImage;

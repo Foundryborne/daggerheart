@@ -114,8 +114,9 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD H&F",
-      "page": null
+      "source": "Daggerheart: Hope & Fear",
+      "page": null,
+      "srd": true
     },
     "resistance": {
       "physical": {
@@ -171,7 +172,7 @@
               },
               {
                 "key": "system.rules.attack.damage.hpDamageTakenMultiplier",
-                "type": "override",
+                "type": "multiply",
                 "value": 2,
                 "priority": null,
                 "phase": "initial"

@@ -55,51 +55,6 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
     }
 
     /**@inheritdoc */
-    static async _preCreateOperation(documents, operation, user) {
-        const allowed = await super._preCreateOperation(documents, operation, user);
-        if (allowed === false) return false;
-
-        const tokenSizes = game.system.settings.homebrew.tokenSizes;
-        for (const document of documents) {
-            const actor = document.actor;
-            if (actor?.system.metadata.usesSize) {
-                const tokenSize = tokenSizes[actor.system.size];
-                if (tokenSize && actor.system.size !== CONFIG.DH.ACTOR.tokenSize.custom.id) {
-                    document.updateSource({
-                        width: tokenSize,
-                        height: tokenSize,
-                        depth: tokenSize
-                    });
-                }
-            }
-        }
-    }
-
-    /**@inheritdoc */
-    _onRelatedUpdate(update = {}, operation = {}) {
-        super._onRelatedUpdate(update, operation);
-
-        if (!this.actor?.isOwner) return;
-
-        const updates = Array.isArray(update) ? update : [update];
-        const activeGM = game.users.activeGM; // Let the active GM take care of updates if available
-        for (let update of updates) {
-            if (
-                this.actor.system.metadata.usesSize &&
-                update.system?.size &&
-                activeGM &&
-                game.user.id === activeGM.id
-            ) {
-                const tokenSizes = game.system.settings.homebrew.tokenSizes;
-                const tokenSize = tokenSizes[update.system.size];
-                if (tokenSize !== this.width || tokenSize !== this.height || tokenSize !== this.depth) {
-                    this.parent?.syncTokenDimensions(this, update.system.size);
-                }
-            }
-        }
-    }
-
-    /**@inheritdoc */
     getSnappedPosition(data = {}) {
         const grid = this.parent?.grid ?? BaseScene.defaultGrid;
         const x = data.x ?? this.x;
@@ -483,9 +438,94 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
     }
     //#endregion
 
+    /* -------------------------------------------- */
+    /*  Event handlers                              */
+    /* -------------------------------------------- */
+
+    /** @inheritdoc */
+    async _preCreate(data, options, user) {
+        const allowed = await super._preCreate(data, options, user);
+        if (allowed === false) return false;
+
+        const actor = this.actor;
+        const isColossus = actor?.type === 'adversary' && actor.system.type === 'colossus';
+        if (isColossus && actor.system.typeData?.role === 'part') {
+            // Parts cannot ever ever be actorLink. This is because the same part may be used multiple times (ex: left vs right leg)
+            this._source.actorLink = false;
+            // Note: Updating the link is handled in the type data's preCreate
+        }
+    }
+
+    /** @inheritdoc */
+    async _onCreate(data, options, userId) {
+        await super._onCreate(data, options, userId);
+
+        const actor = this.actor;
+        // If the created actor is a colossus framework part, link up any existing abandoned parts.
+        const isColossus = actor?.type === 'adversary' && actor.system.type === 'colossus';
+        if (isColossus && actor.system.typeData?.role === 'framework') {
+            actor.system.typeData.handleAbandonedParts(actor, this)
+        }
+        // If the created actor has tags, sync their values with the canvas state
+        if (actor?.system.tags) {
+            game.system.tagManager.syncNewAdversaryPools(actor); // copy values from other pools
+            game.system.tagManager.refreshPoolActors(this); // this actor might introduce a pool
+        }
+    }
+
+    /** @inheritdoc */
+    static async _preCreateOperation(documents, operation, user) {
+        const allowed = await super._preCreateOperation(documents, operation, user);
+        if (allowed === false) return false;
+
+        const tokenSizes = game.system.settings.homebrew.tokenSizes;
+        for (const document of documents) {
+            const actor = document.actor;
+            if (actor?.system.metadata.usesSize) {
+                const tokenSize = tokenSizes[actor.system.size];
+                if (tokenSize && actor.system.size !== CONFIG.DH.ACTOR.tokenSize.custom.id) {
+                    document.updateSource({
+                        width: tokenSize,
+                        height: tokenSize,
+                        depth: tokenSize
+                    });
+                }
+            }
+        }
+    }
+
+    /** @inheritdoc */
+    _onRelatedUpdate(update = {}, operation = {}) {
+        super._onRelatedUpdate(update, operation);
+
+        if (!this.actor?.isOwner) return;
+
+        const updates = Array.isArray(update) ? update : [update];
+        const activeGM = game.users.activeGM; // Let the active GM take care of updates if available
+        for (let update of updates) {
+            if (
+                this.actor.system.metadata.usesSize &&
+                update.system?.size &&
+                activeGM &&
+                game.user.id === activeGM.id
+            ) {
+                const tokenSizes = game.system.settings.homebrew.tokenSizes;
+                const tokenSize = tokenSizes[update.system.size];
+                if (tokenSize !== this.width || tokenSize !== this.height || tokenSize !== this.depth) {
+                    this.parent?.syncTokenDimensions(this, update.system.size);
+                }
+            }
+        }
+    }
+
     async _preDelete() {
         if (this.actor && !this.actor.prototypeToken?.actorLink) {
             game.system.registeredTriggers.unregisterItemTriggers(this.actor.items);
         }
+    }
+
+    _onDelete(options, userId) {
+        super._onDelete(options, userId);
+        game.system.tagManager.refreshPoolActors(this);
     }
 }

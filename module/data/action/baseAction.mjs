@@ -2,7 +2,8 @@ import D20RollDialog from '../../applications/dialogs/d20RollDialog.mjs';
 import { ActionMixin } from '../fields/actionField.mjs';
 import { originItemField } from '../chat-message/actorRoll.mjs';
 import TriggerField from '../fields/triggerField.mjs';
-import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
+import { MoveContext } from './move-context.mjs';
+import { resolveNearestDocument } from '../../helpers/utils.mjs';
 
 const fields = foundry.data.fields;
 
@@ -102,11 +103,21 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
         return fields.DataField.isPrototypeOf(field) && field;
     }
 
-    /** @inheritDoc */
+    _initialize(options) {
+        super._initialize(options);
+        /** 
+         * This nearest document associated with this action
+         * @type {DhActor | DhItem | null}
+         */
+        this.parentDocument = resolveNearestDocument(this.parent);
+    }
+
     prepareData() {
+        // todo: this is not called by all uses (adversary attacks/weapon attacks don't call it)
+        // determine if we should move it to _initialize()
         this.name = this.name || game.i18n.localize(CONFIG.DH.ACTIONS.actionTypes[this.type].name);
         this.img = this.img ?? this.parent?.parent?.img;
-
+        
         /* Fallback to feature description */
         this.description = this.description || this.parent?.description;
 
@@ -129,18 +140,23 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
     }
 
     /**
+     * Return the first Actor parent found.
+     * @returns {DhActor | null}
+     */
+    get actor() {
+        return resolveNearestDocument(this.parentDocument, Actor);
+    }
+
+    /**
      * Return Item the action is attached too.
      * @returns {DhItem | null} the item its attached to, or null if it has none (such as for a rest move)
      */
     get item() {
-        const item = !this.parent.parent && this.systemPath
-            ? foundry.utils.getProperty(this.parent, this.systemPath).get(this.id)
-            : this.parent.parent;
-        return (item instanceof Item || item instanceof Actor) ? item : null;
+        return this.parentDocument instanceof Item ? this.parentDocument : null;
     }
 
     get applyEffects() {
-        if (this.item.systemPath) {
+        if (this.systemPath && !this.parentDocument) {
             const itemEffectIds = this.item.effects.map(x => x._id);
             const movePathSplit = this.item.systemPath.split('.');
             movePathSplit.pop();
@@ -149,18 +165,6 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
         }
 
         return this.item.effects;
-    }
-
-    /**
-     * Return the first Actor parent found.
-     * @returns {DhActor | null}
-     */
-    get actor() {
-        return this.item instanceof CONFIG.Actor.documentClass
-            ? this.item
-            : this.item?.parent instanceof CONFIG.Actor.documentClass
-                ? this.item.parent
-                : null;
     }
 
     /**
@@ -218,7 +222,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
      * @returns {object}
      */
     getRollData(data = {}) {
-        const actorData = this.item?.getRollData() ?? {};
+        const actorData = this.parentDocument?.getRollData() ?? {};
         actorData.result = data.roll?.total ?? 1;
         actorData.scale = data.costs?.length // Right now only return the first scalable cost.
             ? (data.costs.find(c => c.scalable)?.total ?? 1)
@@ -248,15 +252,13 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
     /**
      * Main method to use the Action
      * @param {Event} event Event from the button used to trigger the Action
-     * @returns {object}
+     * @returns {MoveContext}
      */
     async use(event, configOptions = {}) {
         if (!this.actor) throw new Error('An Action can\'t be used outside of an Actor context.');
 
-        let config = this.prepareConfig(event, configOptions);
+        let config = await this.prepareConfig(event, configOptions);
         if (!config) return;
-
-        config.effects = await DHBaseAction.getActionRelevantEffects(this.getRollData(), this.actor);
 
         if (Hooks.call(`${CONFIG.DH.id}.preUseAction`, this, config) === false) return;
 
@@ -264,17 +266,31 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
         if (this.requireConfigurationDialog(config)) {
             config = await D20RollDialog.configure(null, config);
             if (!config) return;
+        } else if (config.dialog.configure === false) {
+            // Test for sufficient resources
+            if (!config.testSufficientUses()) {
+                ui.notifications.warn(game.i18n.localize('DAGGERHEART.UI.Notifications.actionNoUsesRemaining'));
+                return;
+            }
+            if (!config.testSufficientResources()) {
+                ui.notifications.warn(game.i18n.localize('DAGGERHEART.UI.Notifications.insufficientResources'));
+                return;
+            }
         }
 
         // Execute the Action Worflow in order based of schema fields
         const result = await this.executeWorkflow(config);
         if (result === false) return;
 
-        await config.resourceUpdates.updateResources();
+        // While rolling will consume resources automatically, some moves don't have rolls
+        // We catch those here
+        if (!config.flags.resourcesSpent) {
+            await config.spendResources();
+        }
 
         if (Hooks.call(`${CONFIG.DH.id}.postUseAction`, this, config) === false) return;
 
-        if (this.chatDisplay && !config.skips.createMessage && !config.actionChatMessageHandled)
+        if (this.chatDisplay && !config.skips.createMessage && !config.flags.actionChatMessageHandled)
             await this.toChat(null, config);
 
         return config;
@@ -283,102 +299,34 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
     /**
      * Create the basic config common to every action type
      * @param {Event} event Event from the button used to trigger the Action
-     * @returns {object}
+     * @returns {MoveContext}
      */
     prepareBaseConfig(event, configOptions = {}) {
-        const isActor = this.item instanceof CONFIG.Actor.documentClass;
+        const item = this.item;
         const actionTitle = game.i18n.localize(this.name);
-        const itemTitle = isActor || this.item.name === actionTitle ? '' : `${this.item.name} - `;
+        const itemTitle = !item || item.name === actionTitle ? '' : `${item.name} - `;
 
-        const config = {
+        // We can't initialize the roll config yet as other field types will want to make their own modifications
+        return new MoveContext({
             event,
+            action: this,
             title: `${itemTitle}${actionTitle}`,
-            source: {
-                item: this.item._id,
-                originItem: this.originItem,
-                action: this._id,
-                actor: this.actor.uuid
-            },
-            dialog: {},
-            actionType: this.actionType,
-            hasRoll: this.hasRoll,
-            hasDamage: this.hasDamage,
-            hasHealing: this.hasHealing,
-            hasEffect: this.hasEffect,
-            hasSave: this.hasSave,
-            onSave: this.save?.damageMod,
-            selectedMessageMode: game.settings.get('core', 'messageMode'),
-            data: this.getRollData(),
-            evaluate: this.hasRoll,
-            resourceUpdates: new ResourceUpdateMap(this.actor),
-            targetUuid: this.targetUuid,
-            ...configOptions,
-            skips: {
-                resources: false,
-                triggers: false,
-                createMessage: false,
-                updateCountdowns: false,
-                reaction: false,
-                ...(configOptions.skips ?? {})
-            }
-        };
-
-        if (this.damage) {
-            config.isDirect = !!this.damage.main?.direct;
-
-            const groupAttackTokens = this.damage.main?.groupAttack
-                ? game.system.api.fields.ActionFields.DamageField.getGroupAttackTokens(
-                    this.actor.id,
-                    this.damage.main.groupAttack
-                )
-                : null;
-
-            config.damageOptions = {
-                groupAttack: this.damage.main?.groupAttack
-                    ? {
-                        numAttackers: Math.max(groupAttackTokens.length, 1),
-                        range: this.damage.main.groupAttack
-                    }
-                    : null
-            };
-        }
-
-        DHBaseAction.applyKeybindings(config);
-        return config;
+            ...configOptions
+        });
     }
 
     /**
      * Create the config for that action used for its workflow
      * @param {Event} event Event from the button used to trigger the Action
-     * @returns {object}
+     * @returns {Promise<MoveContext>}
      */
-    prepareConfig(event, configOptions = {}) {
+    async prepareConfig(event, configOptions = {}) {
         const config = this.prepareBaseConfig(event, configOptions);
         for (const clsField of Object.values(this.schema.fields)) {
             if (clsField?.prepareConfig) if (clsField.prepareConfig.call(this, config) === false) return false;
         }
+        await config.initialize();
         return config;
-    }
-
-    /**
-     * Get the all potentially applicable effects on the actor for the action's RollDialog
-     * @param {RollData} rollData The rolldata of the action being performed
-     * @param {DhActor} actor The actor performing the action
-     * @returns {Promise<DhActiveEffect[]>}
-     */
-    static async getActionRelevantEffects(rollData, actor) {
-        if (!actor) return [];
-
-        const applicableEffects = actor.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true });
-        return [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
-            const conditionalPassed = effect.system.testConditionals(rollData, { 
-                phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id 
-            });
-            if (conditionalPassed)
-                acc.push(effect);
-
-            return acc;
-        }, []);
     }
 
     /**
@@ -387,33 +335,11 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
      * @returns {boolean}
      */
     requireConfigurationDialog(config) {
-        return !config.event.shiftKey && !config.hasRoll && (config.costs?.length || config.uses);
-    }
-
-    /**
-     * Consume Action configured resources & uses.
-     * That method is only used when we want those resources to be consumed outside of the use method workflow.
-     * @param {object} config                Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
-     * @param {boolean} successCost
-     */
-    async consume(config, successCost = false) {
-        config.resourceUpdates = new ResourceUpdateMap(config.actionActor);
-        await this.workflow.get('cost')?.execute(config, successCost);
-        await this.workflow.get('uses')?.execute(config, successCost);
-
-        if (config.roll && !config.roll.success && successCost) {
-            setTimeout(() => {
-                (config.message ?? config.parent).update({ 'system.successConsumed': true });
-            }, 50);
-        }
-    }
-
-    /**
-     * Set if a configuration dialog must be shown or not if a special keyboard key is pressed.
-     * @param {object} config Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
-     */
-    static applyKeybindings(config) {
-        config.dialog.configure ??= !(config.event.shiftKey || config.event.altKey || config.event.ctrlKey);
+        if (config.event.shiftKey) return false;
+        return !config.hasRoll && (
+            (config.costs?.length && !config.groupAction?.forceSelect) || 
+            config.uses
+        );
     }
 
     /**
@@ -485,7 +411,11 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
 
             delete source.damage.parts;
         }
+
+        for (const area of (source.areas ?? [])) {
+            if (!CONFIG.DH.GENERAL.sceneRanges[area.size]) {
+                area.size = CONFIG.DH.GENERAL.sceneRanges.far.id;
+            }
+        }
     }
 }
-
-

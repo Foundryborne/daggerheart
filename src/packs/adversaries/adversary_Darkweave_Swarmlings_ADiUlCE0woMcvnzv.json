@@ -114,8 +114,9 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD H&F",
-      "page": null
+      "source": "Daggerheart: Hope & Fear",
+      "page": null,
+      "srd": true
     },
     "resistance": {
       "physical": {
@@ -321,7 +322,7 @@
           "tint": "#ffffff",
           "transfer": true,
           "statuses": [],
-          "showIcon": 1,
+          "showIcon": 2,
           "folder": null,
           "sort": 0,
           "flags": {},

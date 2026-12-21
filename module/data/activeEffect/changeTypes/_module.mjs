@@ -1,12 +1,22 @@
 import Armor from './armor.mjs';
+import Bonus from './bonus.mjs';
+import BonusAdjustment from './bonusAdjustment.mjs';
 import StandardAttack from './standardAttack.mjs';
+import DamageReduction from './damageReduction.mjs';
 
 export const changeEffects = {
     armor: Armor.changeEffect,
-    standardAttack: StandardAttack.changeEffect
+    bonus: Bonus.changeEffect,
+    bonusAdjustment: BonusAdjustment.changeEffect,
+    standardAttack: StandardAttack.changeEffect,
+    damageReduction: DamageReduction.changeEffect
 };
 
+// Note: Anything added here must also be added to CONFIG.DH.EFFECTS.customChangeTypes
 export const changeTypes = {
     armor: Armor,
-    standardAttack: StandardAttack
+    bonus: Bonus,
+    bonusAdjustment: BonusAdjustment,
+    standardAttack: StandardAttack,
+    damageReduction: DamageReduction
 };

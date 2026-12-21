@@ -1,9 +1,10 @@
-import { HordeAdversaryType } from '../data/actor/adversaryTypes/_module.mjs';
+import { ColossusAdversaryType, HordeAdversaryType } from '../data/actor/adversaryTypes/_module.mjs';
 
 export const traits = {
     agility: {
         id: 'agility',
         label: 'DAGGERHEART.CONFIG.Traits.agility.name',
+        short: 'DAGGERHEART.CONFIG.Traits.agility.short',
         verbs: [
             'DAGGERHEART.CONFIG.Traits.agility.verb.sprint',
             'DAGGERHEART.CONFIG.Traits.agility.verb.leap',
@@ -13,6 +14,7 @@ export const traits = {
     strength: {
         id: 'strength',
         label: 'DAGGERHEART.CONFIG.Traits.strength.name',
+        short: 'DAGGERHEART.CONFIG.Traits.strength.short',
         verbs: [
             'DAGGERHEART.CONFIG.Traits.strength.verb.lift',
             'DAGGERHEART.CONFIG.Traits.strength.verb.smash',
@@ -22,6 +24,7 @@ export const traits = {
     finesse: {
         id: 'finesse',
         label: 'DAGGERHEART.CONFIG.Traits.finesse.name',
+        short: 'DAGGERHEART.CONFIG.Traits.finesse.short',
         verbs: [
             'DAGGERHEART.CONFIG.Traits.finesse.verb.control',
             'DAGGERHEART.CONFIG.Traits.finesse.verb.hide',
@@ -31,6 +34,7 @@ export const traits = {
     instinct: {
         id: 'instinct',
         label: 'DAGGERHEART.CONFIG.Traits.instinct.name',
+        short: 'DAGGERHEART.CONFIG.Traits.instinct.short',
         verbs: [
             'DAGGERHEART.CONFIG.Traits.instinct.verb.perceive',
             'DAGGERHEART.CONFIG.Traits.instinct.verb.sense',
@@ -40,6 +44,7 @@ export const traits = {
     presence: {
         id: 'presence',
         label: 'DAGGERHEART.CONFIG.Traits.presence.name',
+        short: 'DAGGERHEART.CONFIG.Traits.presence.short',
         verbs: [
             'DAGGERHEART.CONFIG.Traits.presence.verb.charm',
             'DAGGERHEART.CONFIG.Traits.presence.verb.perform',
@@ -49,6 +54,7 @@ export const traits = {
     knowledge: {
         id: 'knowledge',
         label: 'DAGGERHEART.CONFIG.Traits.knowledge.name',
+        short: 'DAGGERHEART.CONFIG.Traits.knowledge.short',
         verbs: [
             'DAGGERHEART.CONFIG.Traits.knowledge.verb.recall',
             'DAGGERHEART.CONFIG.Traits.knowledge.verb.analyze',
@@ -97,67 +103,166 @@ export const adversaryTypes = {
         id: 'bruiser',
         label: 'DAGGERHEART.CONFIG.AdversaryType.bruiser.label',
         description: 'DAGGERHEART.ACTORS.Adversary.bruiser.description',
-        bpCost: 4
+        bpCost: 4,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
+    },
+    colossus: {
+        id: 'colossus',
+        label: 'DAGGERHEART.CONFIG.AdversaryType.colossus.label',
+        description: 'DAGGERHEART.ACTORS.Adversary.colossus.description',
+        bpCost: 0, // todo: determine
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     horde: {
         id: 'horde',
         label: 'DAGGERHEART.CONFIG.AdversaryType.horde.label',
         description: 'DAGGERHEART.ACTORS.Adversary.horde.description',
-        bpCost: 2
+        bpCost: 2,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     leader: {
         id: 'leader',
         label: 'DAGGERHEART.CONFIG.AdversaryType.leader.label',
         description: 'DAGGERHEART.ACTORS.Adversary.leader.description',
         bpCost: 3,
-        bpDescription: 'DAGGERHEART.CONFIG.AdversaryType.leader.'
+        bpDescription: 'DAGGERHEART.CONFIG.AdversaryType.leader.',
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     minion: {
         id: 'minion',
         label: 'DAGGERHEART.CONFIG.AdversaryType.minion.label',
         description: 'DAGGERHEART.ACTORS.Adversary.minion.description',
         bpCost: 1,
-        partyAmountPerBP: true
+        partyAmountPerBP: true,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     ranged: {
         id: 'ranged',
         label: 'DAGGERHEART.CONFIG.AdversaryType.ranged.label',
         description: 'DAGGERHEART.ACTORS.Adversary.ranged.description',
-        bpCost: 2
+        bpCost: 2,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     skulk: {
         id: 'skulk',
         label: 'DAGGERHEART.CONFIG.AdversaryType.skulk.label',
         description: 'DAGGERHEART.ACTORS.Adversary.skulk.description',
-        bpCost: 2
+        bpCost: 2,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     social: {
         id: 'social',
         label: 'DAGGERHEART.CONFIG.AdversaryType.social.label',
         description: 'DAGGERHEART.ACTORS.Adversary.social.description',
-        bpCost: 1
+        bpCost: 1,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     solo: {
         id: 'solo',
         label: 'DAGGERHEART.CONFIG.AdversaryType.solo.label',
         description: 'DAGGERHEART.ACTORS.Adversary.solo.description',
-        bpCost: 5
+        bpCost: 5,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     standard: {
         id: 'standard',
         label: 'DAGGERHEART.CONFIG.AdversaryType.standard.label',
         description: 'DAGGERHEART.ACTORS.Adversary.standard.description',
-        bpCost: 2
+        bpCost: 2,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     },
     support: {
         id: 'support',
         label: 'DAGGERHEART.CONFIG.AdversaryType.support.label',
         description: 'DAGGERHEART.ACTORS.Adversary.support.description',
-        bpCost: 1
+        bpCost: 1,
+        defaultImage: {
+            img: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
+            dynamicToken: null,
+            tokenScale: 1,
+            dynamicTokenScale: 1
+        }
     }
 };
 
+/* Currently only for modules to assign to. Format: 
+    { 
+        [id]: {
+            id: string, 
+            label: string, 
+            cssClass?: string, 
+            attribution?: { 
+                source: string, 
+                campaignFrame: string 
+            },
+            features: [{ ...featureData }] 
+        } 
+*/
+export const adversarySubTypes = {};
+
 export const adversaryTypeModels = {
+    colossus: ColossusAdversaryType,
     horde: HordeAdversaryType
 }
 

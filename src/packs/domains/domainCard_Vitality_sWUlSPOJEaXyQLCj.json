@@ -54,9 +54,10 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD",
+      "source": "Daggerheart Core Rulebook",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     },
     "vaultActive": true,
     "gmNotes": "",
@@ -100,7 +101,7 @@
         "expiry": null,
         "expired": false
       },
-      "description": "<p>Permanenlty add one Hit Point slot</p>",
+      "description": "<p>Permanently add one Hit Point slot</p>",
       "tint": "#ffffff",
       "statuses": [],
       "sort": 0,

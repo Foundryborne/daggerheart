@@ -159,7 +159,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
 
         // If there is support for embeds, use that instead.
         const cardTheme = game.system.settings.appearance.tooltipCardTheme;
-        const embed = item instanceof Item ? await item.system.toEmbed({ theme: cardTheme }) : null;
+        const embed = item instanceof Item ? await item.system.toEmbed({ ...element.dataset, theme: cardTheme }) : null;
         if (item instanceof Item && embed) {
             if (embed instanceof HTMLCollection) {
                 this.tooltip.replaceChildren(...embed);
@@ -200,7 +200,8 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         }
         if (
             item instanceof Item &&
-            ((!actor && item.system.quantity > 1) || actor?.metadata.quantifiable?.includes(item?.type))
+            item.isInventoryItem &&
+            ((!actor && item.system.quantity > 1) || (actor && !actor.metadata.unquantifiable?.includes(item?.type)))
         ) {
             tags.unshift(`${_loc('DAGGERHEART.GENERAL.quantity')} ${item.system.quantity}`);
         }

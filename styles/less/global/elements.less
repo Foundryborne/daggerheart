@@ -94,6 +94,17 @@
         }
     }
 
+    /** Removes most input styling from an input */
+    input.plain {
+        background: none;
+        border: unset;
+        box-shadow: none;
+        backdrop-filter: unset;
+        padding: unset;
+        height: unset;
+        font: inherit;
+    }
+
     textarea {
         color: light-dark(@dark, @beige);
     }
@@ -267,7 +278,7 @@
 
     fieldset {
         align-items: center;
-        margin: 5px 0 0 0;
+        margin: 4px 0 0 0;
         border-radius: 6px;
         border-color: @color-fieldset-border;
         padding-inline: 0.625rem;
@@ -393,6 +404,14 @@
             pointer-events: none;
         }
 
+        &.standard-form,
+        .standard-form {
+            gap: 10px;
+            .form-group label {
+                font-weight: normal;
+            }
+        }
+
         .nest-inputs {
             display: flex;
             align-items: center;
@@ -429,13 +448,19 @@
                 flex-direction: column;
                 align-items: center;
             }
+
+            .form-group {
+                display: block;
+            }
         }
 
-        .form-group:not(.standard-form *) {
+        .form-group:not(.standard-form *),
+        .nest-inputs .form-group {
             width: 100%;
             label {
                 font-weight: bold;
                 font-size: smaller;
+                line-height: unset;
             }
 
             &.checkbox {
@@ -654,9 +679,6 @@
 
 .system-daggerheart {
     .tagify {
-        background: light-dark(transparent, transparent);
-        border: 1px solid light-dark(@dark, @beige);
-        min-height: 34px;
 
         // tagify rule styles
         --tags-disabled-bg: none;
@@ -669,7 +691,7 @@
         --tag-hover: light-dark(@dark-blue, @golden);
         --tag-text-color: light-dark(@beige, @dark);
         --tag-text-color--edit: light-dark(@beige, @dark);
-        --tag-pad: 0.3em 0.5em;
+        --tag-pad: 0 0.5em;
         --tag-inset-shadow-size: 1.2em;
         --tag-invalid-color: #d39494;
         --tag-invalid-bg: rgba(211, 148, 148, 0.5);
@@ -686,10 +708,14 @@
         --loader-size: 0.8em;
         --readonly-striped: 1;
 
-        border-radius: 3px;
+        background: light-dark(transparent, transparent);
+        border: 1px solid light-dark(@dark, @beige);
+        border-radius: 4px;
+        min-height: var(--input-height);
         margin-right: 1px;
 
         tag {
+            margin-block: 4px;
             div {
                 display: flex;
                 justify-content: space-between;

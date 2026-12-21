@@ -1,0 +1,10 @@
+<fieldset class="conditional-container">
+    <legend>
+        {{localize "DAGGERHEART.CONFIG.ConditionalType.duality"}}
+        <a class="form-row-icon" data-action="removeConditional" data-index="{{@key}}"><i class="fa-solid fa-trash"></i></a>
+    </legend>
+    <div class="conditional-inner-container">
+        <input type="hidden" value="{{this.type}}" name="{{concat "system.conditionals." @key ".type"}}" />
+        {{formGroup model.fields.dualityType value=this.dualityType name=(concat "system.conditionals." @key ".dualityType") localize=true }}
+    </div>
+</fieldset>

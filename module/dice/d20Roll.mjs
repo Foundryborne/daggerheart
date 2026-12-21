@@ -2,10 +2,11 @@ import D20RollDialog from '../applications/dialogs/d20RollDialog.mjs';
 import { triggerChatRollFx } from '../helpers/utils.mjs';
 import DHRoll from './dhRoll.mjs';
 
+/** The class for d20 rolls, but also the base class for all "main action rolls" like duality rolls */
 export default class D20Roll extends DHRoll {
     constructor(formula, data = {}, options = {}) {
         super(formula, data, options);
-        this.constructFormula();
+        this.ensureValidBaseTerms();
     }
 
     static ADV_MODE = {
@@ -17,16 +18,16 @@ export default class D20Roll extends DHRoll {
     static DefaultDialog = D20RollDialog;
 
     get title() {
-        return game.i18n.localize('DAGGERHEART.GENERAL.d20Roll');
+        return _loc(
+            `DAGGERHEART.GENERAL.Roll.${this.options?.actionType === 'reaction' ? 'reaction' : 'action'}`
+        );
     }
 
     get d20() {
-        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) this.createBaseDice();
         return this.terms[0];
     }
 
     set d20(faces) {
-        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) this.createBaseDice();
         this.terms[0].faces = this.getFaces(faces);
     }
 
@@ -37,7 +38,7 @@ export default class D20Roll extends DHRoll {
     get isCritical() {
         if (!this.d20._evaluated) return false;
 
-        const criticalThreshold = this.options.actionType === 'reaction' ? 20 : this.data.criticalThreshold;
+        const criticalThreshold = this.options.actionType === 'reaction' ? 20 : this.options.roll?.criticalThreshold ?? 20;
         return this.d20.total >= criticalThreshold;
     }
 
@@ -51,62 +52,30 @@ export default class D20Roll extends DHRoll {
         return adv === this.constructor.ADV_MODE.DISADVANTAGE;
     }
 
-    static applyKeybindings(config) {
-        let keys = {
-            normal: false,
-            advantage: false,
-            disadvantage: false
-        };
-
-        if (config.event) {
-            keys = {
-                normal: config.event.shiftKey || config.event.altKey || config.event.ctrlKey,
-                advantage: config.event.altKey,
-                disadvantage: config.event.ctrlKey
-            };
-        }
-
-        // Should the roll configuration dialog be displayed?
-        config.dialog.configure ??= !Object.values(keys).some(k => k);
-
-        // Determine advantage mode
-        const advantage = config.roll.advantage === this.ADV_MODE.ADVANTAGE || keys.advantage || config.advantage;
-        const disadvantage =
-            config.roll.advantage === this.ADV_MODE.DISADVANTAGE || keys.disadvantage || config.disadvantage;
-        if (advantage && !disadvantage) config.roll.advantage = this.ADV_MODE.ADVANTAGE;
-        else if (!advantage && disadvantage) config.roll.advantage = this.ADV_MODE.DISADVANTAGE;
-        else config.roll.advantage = this.ADV_MODE.NORMAL;
-    }
-
     constructFormula(config) {
-        this.createBaseDice();
-        this.configureModifiers();
-        this.resetFormula();
-        return this._formula;
-    }
-
-    createBaseDice() {
-        if (this.terms[0] instanceof foundry.dice.terms.Die) {
-            this.terms = [this.terms[0]];
-            return;
-        }
-        this.terms[0] = new foundry.dice.terms.Die({ faces: 20 });
-    }
-
-    configureModifiers() {
+        this.terms = [];
+        this.ensureValidBaseTerms();
+        
         this.applyAdvantage();
 
+        const trait = this.options.roll.trait && this.data.traits?.[this.options.roll.trait]
+            ? this.options.roll.trait
+            : null;
+
         this.baseTerms = foundry.utils.deepClone(this.dice);
+        this.options.roll.modifiers = [
+            trait ? {
+                label: _loc(
+                    this.options.roll.type === CONFIG.DH.GENERAL.rollTypes.spellcast.id
+                        ? 'DAGGERHEART.CONFIG.RollTypes.spellcast.name'
+                        : CONFIG.DH.ACTOR.traits[trait].label),
+                value: this.data.traits[this.options.roll.trait].value
+            } : null,
+            ...foundry.utils.deepClone(this.options.roll.baseModifiers ?? []),
+            ...this.bonusEffects.getModifiers(this.data)
+        ].filter(Boolean);
 
-        this.options.roll.modifiers = this.applyBaseBonus();
-
-        let actorExperiences = this.options.data.system?.experiences ?? {};
-        if (this.options.roll.companionRoll) {
-            const companion = typeof this.options.data.companion === 'string' ? 
-                foundry.utils.fromUuidSync(this.options.data.companion) :
-                this.options.data.companion;
-            actorExperiences = companion?.system?.experiences ?? {};
-        }
+        const actorExperiences = this.data?.experiences ?? {};
         for (const m of this.options.experiences?.filter(m => !!actorExperiences[m]) ?? []) {
             this.options.roll.modifiers.push({
                 label: actorExperiences[m].name,
@@ -118,8 +87,21 @@ export default class D20Roll extends DHRoll {
         if (this.options.extraFormula) {
             this.terms.push(
                 new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(this.options.extraFormula, this.options.data)
+                ...this.constructor.parse(this.options.extraFormula, this.data)
             );
+        }
+
+        this.resetFormula();
+        return this._formula;
+    }
+
+    /** 
+     * Modifies the terms to have the correct base dice for the type of roll.
+     * This needs to happen as early as possible, and doing it during AST parsing can lead to bad reroll results.
+     */
+    ensureValidBaseTerms() {
+        if (!(this.terms[0] instanceof foundry.dice.terms.Die)) {
+            this.terms[0] = new foundry.dice.terms.Die({ faces: 20 });
         }
     }
 
@@ -132,66 +114,56 @@ export default class D20Roll extends DHRoll {
         }
     }
 
-    applyBaseBonus() {
-        const modifiers = foundry.utils.deepClone(this.options.roll.baseModifiers) ?? [];
-        modifiers.push(
-            ...this.getBonus(
-                'system.bonuses.roll',
-                'Roll Bonus'
-            )
-        );
+    /** @inheritdoc */
+    static async build(config = {}, message = {}) {
+        const roll = await this.buildConfigure(config, message);
+        if (!roll) return;
 
-        return modifiers;
-    }
+        if (config.skips?.createMessage) config.messageRoll = roll;
 
-    getActionChangeKeys() {
-        const changeKeys = new Set(['system.bonuses.roll']);
-        return changeKeys;
-    }
+        if (config.evaluate !== false) {
+            await roll.evaluate();
 
-    static async buildEvaluate(roll, config = {}, message = {}) {
-        await super.buildEvaluate(roll, config, message);
-
-        const data = config.roll;
-        data.type = config.actionType;
-        data.difficulty = config.roll.difficulty;
-        if (config.targets?.length) {
-            config.targets.forEach(target => {
-                const difficulty = config.roll.difficulty ?? target.difficulty ?? target.evasion;
-                target.hit = roll.isCritical || roll.total >= difficulty;
+            config.roll = foundry.utils.deepClone({
+                ...config.roll,
+                ...roll.options.roll,
+                breakdown: this.getRollBreakdown(roll, roll.options.roll, config.action)
             });
-            data.success = config.targets.some(target => target.hit);
-        } else if (config.roll.difficulty) data.success = roll.isCritical || roll.total >= config.roll.difficulty;
-        config.successConsumed = data.success;
+            config.evaluated = roll;
 
-        data.advantage = {
-            type: config.roll.advantage,
-            dice: roll.dAdvantage?.denomination,
-            value: roll.dAdvantage?.total
-        };
-        data.dice = data.dice.map(dice => ({
-            ...dice,
-            results: dice.results.filter(x => !x.rerolled),
-            rerolled: {
-                any: dice.results.some(x => x.rerolled),
-                rerolls: dice.results.filter(x => x.rerolled)
-            }
-        }));
-        data.isCritical = roll.isCritical;
-        data.extra = roll.dice
-            .filter(d => !roll.baseTerms.includes(d))
-            .map(d => {
-                return {
-                    dice: d.denomination,
-                    value: d.total,
-                    results: d.results
+            const data = config.roll;
+            if (config.targets?.length) {
+                config.targets.forEach(target => {
+                    const difficulty = config.roll.difficulty ?? target.difficulty ?? target.evasion;
+                    target.hit = roll.isCritical || roll.total >= difficulty;
+                });
+                data.success = config.targets.some(target => target.hit);
+            } else if (config.roll.difficulty) data.success = roll.isCritical || roll.total >= config.roll.difficulty;
+
+            if (roll._rallyIndex && roll.data?.parent)
+                roll.data.parent.deleteEmbeddedDocuments('ActiveEffect', [roll._rallyIndex]);
+
+            if (config.roll.fateType) {
+                config.roll.fate = {
+                    dice: roll.fateDie === 'Hope' ? roll.dHope.denomination : roll.dFear.denomination,
+                    value: roll.fateDie === 'Hope' ? roll.dHope.total : roll.dFear.total,
+                    fateDie: roll.fateDie
                 };
-            });
-        data.modifierTotal = roll.modifierTotal;
-    }
+            }
+        }
 
-    resetFormula() {
-        return (this._formula = this.constructor.getFormula(this.terms));
+        for (const hook of config.hooks) {
+            if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
+        }
+
+        if (config.skips?.createMessage) {
+            await triggerChatRollFx([roll]);
+        } else if (!config.source?.message) {
+            config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
+            config.message = await this.toMessage(roll, config);
+        }
+
+        return config;
     }
 
     async evaluate(options) {

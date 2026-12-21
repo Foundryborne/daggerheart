@@ -7,6 +7,7 @@ import { attributeField, stressDamageReductionRule, bonusField, GoldField } from
 import { ActionField } from '../fields/actionField.mjs';
 import DHCharacterSettings from '../../applications/sheets-configs/character-settings.mjs';
 import { getArmorSources } from '../../helpers/utils.mjs';
+import FormulaField from '../fields/formulaField.mjs';
 
 export default class DhCharacter extends DhCreature {
     /**@override */
@@ -20,7 +21,7 @@ export default class DhCharacter extends DhCreature {
             settingSheet: DHCharacterSettings,
             isNPC: false,
             hasInventory: true,
-            quantifiable: ['loot', 'consumable']
+            unquantifiable: ['weapon', 'armor']
         });
     }
 
@@ -188,6 +189,13 @@ export default class DhCharacter extends DhCreature {
             rules: new fields.SchemaField({
                 ...commonActorRules({
                     damageReduction: {
+                        reductions: new fields.ArrayField(new fields.SchemaField({
+                            label: new fields.StringField(),
+                            value: new FormulaField(),
+                            costs: new fields.ArrayField(new fields.SchemaField({
+                                value: new fields.NumberField({ initial: 1, min: 0 })
+                            }))
+                        })),
                         magical: new fields.BooleanField({
                             initial: false,
                             label: 'DAGGERHEART.GENERAL.Rules.damageReduction.magical.label',
@@ -477,11 +485,7 @@ export default class DhCharacter extends DhCreature {
         }
     }
 
-    /** 
-     * Given a trait from the rollTypes collections, resolves what trait that is for this actor.
-     * For most actors, it is null, and only has a value for characters
-     * @param {keyof typeof CONFIG.DH.ACTIONS.rollTypeTraits} trait
-     */
+    /** @inheritdoc */
     resolveTrait(trait) {
         if (trait === 'highest') {
             let highest = 'strength';
@@ -494,6 +498,10 @@ export default class DhCharacter extends DhCreature {
         return trait === 'spellcast' ? this.spellcastModifierTrait?.key ?? null : trait;
     }
 
+    /** 
+     * Updates armor stored in various sources. The value given is a delta.
+     * TODO: consider swapping to absolute values, rather than relative. This is a breaking change, so not soon.
+     */
     async updateArmorValue({ value: armorChange = 0, clear = false }) {
         if (armorChange === 0 && !clear) return;
 
@@ -811,6 +819,16 @@ export default class DhCharacter extends DhCreature {
                     }
                 });
             }
+        }
+
+        // Redirect armor updates. This allows resource bars to work
+        // Resource bars could also work by altering modifyTokenAttribute, but this may enable other things too
+        const currentArmor = this.resources.armor?.value ?? 0;
+        const updatedArmor = changes.system?.resources?.armor?.value ?? currentArmor;
+        if (currentArmor !== updatedArmor) {
+            // Note that armor updates accept deltas, not absolute
+            delete changes.system.resources.armor;
+            this.updateArmorValue({ value: updatedArmor - currentArmor });
         }
 
         /* Force companion data prep */

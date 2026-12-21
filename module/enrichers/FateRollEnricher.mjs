@@ -1,3 +1,4 @@
+import { MoveContext } from '../data/action/_module.mjs';
 import { createHtmlElement, getCommandTarget, rollCommandToJSON } from '../helpers/utils.mjs';
 
 export function DhFateRollEnricher(match, _options) {
@@ -23,20 +24,19 @@ function getFateMessage(roll, flavor) {
     const fateTypeData = getFateTypeData(roll?.type);
 
     if (!fateTypeData)
-        return ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.fateTypeParsing'));
+        return ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.fateTypeParsing'));
 
     const { value: fateType, label: fateTypeLabel } = fateTypeData;
-    const title = flavor ?? game.i18n.localize('DAGGERHEART.GENERAL.fateRoll');
 
     const fateElement = document.createElement('span');
     const anchor = createHtmlElement('a', {
         className: 'content-link fate-roll-button',
         data: {
-            title,
+            title: flavor,
             label: fateTypeLabel,
             fateType
         },
-        html: title
+        html: flavor ?? _loc('DAGGERHEART.GENERAL.fateRoll')
     });
     fateElement.append(anchor);
 
@@ -47,9 +47,9 @@ export const renderFateButton = async event => {
     const button = event.target,
         target = getCommandTarget({ allowNull: true });
 
-    const fateTypeData = getFateTypeData(button.dataset?.fatetype);
+    const fateTypeData = getFateTypeData(button.dataset?.fateType);
 
-    if (!fateTypeData) ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.fateTypeParsing'));
+    if (!fateTypeData) ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.fateTypeParsing'));
     const { value: fateType } = fateTypeData;
 
     await enrichedFateRoll(
@@ -64,17 +64,15 @@ export const renderFateButton = async event => {
 };
 
 export const enrichedFateRoll = async ({ target, title, label, fateType }, event) => {
-    const config = {
+    const config = await MoveContext.build({
         event: event ?? {},
         title: title,
         headerTitle: label,
-        roll: {},
+        roll: { fateType },
         hasRoll: true,
-        fateType: fateType,
         skips: { reaction: true }
-    };
+    });
 
-    config.data = { experiences: {}, traits: {}, fateType: fateType };
     config.source = { actor: target?.uuid };
     await CONFIG.Dice.daggerheart.FateRoll.build(config);
     return config;

@@ -1,5 +1,5 @@
 <div>
-        <div class="roll-dialog-container">
+    <div class="roll-dialog-container">
     {{#if @root.hasRoll}}
             {{#unless @root.isLite}}
                 <div class="dices-section">
@@ -35,7 +35,7 @@
                             <img class="dice-icon" src="{{concat 'systems/daggerheart/assets/icons/dice/hope/' @root.roll.dHope.denomination '.svg'}}" alt="">
                             <div class="dice-select">
                                 <span class="label">{{localize "DAGGERHEART.GENERAL.hope"}}</span>
-                                <select name="roll.dice.dHope">
+                                <select data-change-die data-type="hope">
                                     {{selectOptions diceOptions selected=@root.roll.dHope.denomination}}
                                 </select>
                             </div>
@@ -45,7 +45,7 @@
                             <img class="dice-icon" src="{{concat 'systems/daggerheart/assets/icons/dice/fear/' @root.roll.dFear.denomination '.svg'}}" alt="">
                             <div class="dice-select">
                                 <span class="label">{{localize "DAGGERHEART.GENERAL.fear"}}</span>
-                                <select name="roll.dice.dFear">
+                                <select data-change-die data-type="fear">
                                     {{selectOptions diceOptions selected=@root.roll.dFear.denomination}}
                                 </select>
                             </div>
@@ -102,8 +102,8 @@
                         <fieldset class="experience-container">
                             <legend>{{localize "DAGGERHEART.GENERAL.Effect.plural"}}</legend>
 
-                            {{#each selectedEffects as |effect id|}}
-                                <div class="experience-chip {{#if effect.selected}}selected{{/if}}" data-action="toggleSelectedEffect" data-key="{{id}}" data-tooltip="{{this.description}}">
+                            {{#each selectedEffects as |effect|}}
+                                <div class="experience-chip {{#if effect.selected}}selected{{/if}}" data-action="toggleSelectedEffect" data-key="{{effect.id}}" data-tooltip="{{effect.description}}">
                                     <span><i class="{{ifThen effect.selected "fa-solid" "fa-regular"}} fa-circle"></i></span>
                                     <span class="label">{{effect.name}}</span>
                                 </div>
@@ -134,7 +134,7 @@
                                     <span><i class="fa-regular fa-circle"></i></span>
                                 {{/if}}
                                 <span class="label">{{localize "DAGGERHEART.GENERAL.Advantage.full"}}</span>
-                                {{#if @root.rollConfig.data.advantageSources.length}}
+                                {{#if @root.rollData.advantageSources.length}}
                                     <span class="advantage-chip-tooltip" data-tooltip="{{concat "#advantage#" @root.rollConfig.source.actor}}"><i class="fa-solid fa-circle-info"></i></span>
                                 {{/if}}
                             </button>
@@ -145,7 +145,7 @@
                                     <span><i class="fa-regular fa-circle"></i></span>
                                 {{/if}}
                                 <span class="label">{{localize "DAGGERHEART.GENERAL.Disadvantage.full"}}</span>
-                                {{#if @root.rollConfig.data.disadvantageSources.length}}
+                                {{#if @root.rollData.disadvantageSources.length}}
                                     <span class="advantage-chip-tooltip" data-tooltip="{{concat "#disadvantage#" @root.rollConfig.source.actor}}"><i class="fa-solid fa-circle-info"></i></span>
                                 {{/if}}
                             </button>
@@ -213,5 +213,5 @@
             </button>
         </div>
     {{/if}}
-        </div>
+    </div>
 </div>

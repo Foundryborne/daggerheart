@@ -162,6 +162,16 @@ export default class DHWeapon extends BaseDataItem {
             this.attack.damage.main.value.dice = versatileData.damage.dice;
             this.attack.damage.main.value.bonus = versatileData.damage.bonus;
         }
+
+        // Add roll modifiers to the weapon from weapon features
+        this.rollModifiers = {};
+        const weaponFeatures = CONFIG.DH.ITEM.allWeaponFeatures();
+        for (const key of Object.keys(this.itemFeatures)) {
+            const weaponData = weaponFeatures[key];
+            if (weaponData?.rollModifiers) {
+                this.rollModifiers[key] = { label: _loc(weaponData.label), modifiers: weaponData.rollModifiers };
+            }
+        }
     }
 
     /**
@@ -170,20 +180,22 @@ export default class DHWeapon extends BaseDataItem {
      */
     _getTags() {
         const { attack, burden } = this;
+
+        const traitLabel = CONFIG.DH.ACTIONS.rollTypeTraits[attack.roll?.trait]?.label ?? 'DAGGERHEART.GENERAL.none';
         const tags = [
-            game.i18n.localize(`DAGGERHEART.CONFIG.Traits.${attack.roll.trait}.name`),
-            game.i18n.localize(`DAGGERHEART.CONFIG.Range.${attack.range}.name`),
-            game.i18n.localize(`DAGGERHEART.CONFIG.Burden.${burden}`)
+            _loc(traitLabel),
+            _loc(CONFIG.DH.GENERAL.range[attack.range]?.label),
+            _loc(CONFIG.DH.GENERAL.burden[burden]?.label)
         ];
 
         if (attack.damage.main) {
             const { value, type } = attack.damage.main;
-            const parts = value.custom.enabled ? [game.i18n.localize('DAGGERHEART.GENERAL.custom')] : [value.dice];
+            const parts = value.custom.enabled ? [_loc('DAGGERHEART.GENERAL.custom')] : [value.dice];
             if (!value.custom.enabled && value.bonus) parts.push(value.bonus.signedString());
 
             if (type?.size) {
                 const typeTags = Array.from(type)
-                    .map(t => game.i18n.localize(`DAGGERHEART.CONFIG.DamageType.${t}.abbreviation`))
+                    .map(t => _loc(CONFIG.DH.GENERAL.damageTypes[t]?.abbreviation))
                     .join(' | ');
                 parts.push(` (${typeTags})`); // Add a space in front and put it inside a ().
             }
@@ -202,11 +214,14 @@ export default class DHWeapon extends BaseDataItem {
         const labels = [];
         const { roll, range, damage } = this.attack;
 
-        if (roll.trait) labels.push(game.i18n.localize(`DAGGERHEART.CONFIG.Traits.${roll.trait}.short`));
-        if (range) labels.push(game.i18n.localize(`DAGGERHEART.CONFIG.Range.${range}.short`));
+        const traitLabel = CONFIG.DH.ACTOR.traits[this.actor?.system.resolveTrait?.(roll?.trait)]?.short
+            ?? 'DAGGERHEART.GENERAL.none';
+
+        labels.push(_loc(traitLabel));
+        if (range) labels.push(_loc(CONFIG.DH.GENERAL.range[range]?.short) ?? range);
 
         for (const { value, type } of [damage.main, ...damage.resources].filter(d => !!d)) {
-            const str = Roll.replaceFormulaData(value.getFormula(), this.actor?.getRollData() ?? {});
+            const str = Roll.replaceFormulaData(value.getFormula(), this.getRollData() ?? {});
 
             const icons = Array.from(type ?? [])
                 .map(t => CONFIG.DH.GENERAL.damageTypes[t]?.icon)

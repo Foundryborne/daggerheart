@@ -3,6 +3,13 @@ import { ResourcesField } from '../fields/actorField.mjs';
 import BaseDataActor from './base.mjs';
 
 export default class DhCreature extends BaseDataActor {
+    /** @inheritdoc */
+    static get metadata() {
+        return foundry.utils.mergeObject(super.metadata, {
+            targetable: true
+        });
+    }
+
     /**@inheritdoc */
     static defineSchema() {
         const fields = foundry.data.fields;
@@ -54,8 +61,9 @@ export default class DhCreature extends BaseDataActor {
             const autoEffects = this.parent.effects.filter(
                 x => x.flags.daggerheart?.autoApplyFlagId === autoApplyFlagId
             );
+            // If stress is higher or equal than max, perform automation, but only if max has a value
             if (changes.system.resources.stress.value >= this.resources.stress.max) {
-                if (!autoEffects.length)
+                if (!autoEffects.length && this.resources.stress.max) {
                     this.parent.createEmbeddedDocuments('ActiveEffect', [
                         {
                             name: game.i18n.localize(name),
@@ -65,7 +73,8 @@ export default class DhCreature extends BaseDataActor {
                             flags: { daggerheart: { autoApplyFlagId } }
                         }
                     ]);
-            } else if (this.resources.stress.value >= this.resources.stress.max) {
+                }
+            } else if (changes.system.resources.stress.value < this.resources.stress.max) {
                 this.parent.deleteEmbeddedDocuments(
                     'ActiveEffect',
                     autoEffects.map(x => x.id)
@@ -74,7 +83,10 @@ export default class DhCreature extends BaseDataActor {
         }
     }
 
+    /** @inheritdoc */
     prepareBaseData() {
+        super.prepareBaseData();
+
         // Initialize the set of feature granted resources
         this.availableOptionalResourceKeys.clear();
         for (const feature of this.parent.itemTypes.feature) {

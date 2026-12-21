@@ -52,6 +52,7 @@ export const preloadHandlebarsTemplates = async function () {
         'systems/daggerheart/templates/settings/components/settings-item-line.hbs',
         'systems/daggerheart/templates/ui/tooltip/parts/beastformData.hbs',
         'systems/daggerheart/templates/ui/tooltip/parts/tooltipChips.hbs',
+        'systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs',
         'systems/daggerheart/templates/dialogs/downtime/activities.hbs',
         'systems/daggerheart/templates/dialogs/tagTeamDialog/parts/tagTeamDamageParts.hbs',
         'systems/daggerheart/templates/dialogs/dice-roll/costSelection.hbs',
@@ -63,14 +64,18 @@ export const preloadHandlebarsTemplates = async function () {
         'systems/daggerheart/templates/ui/itemBrowser/itemContainer.hbs',
         'systems/daggerheart/templates/ui/countdowns/parts/countdowns.hbs',
         'systems/daggerheart/templates/scene/dh-config.hbs',
-        'systems/daggerheart/templates/sheets/activeEffect/typeChanges/armorChange.hbs',
         'systems/daggerheart/templates/dialogs/levelupOptionsDialog/parts/tier.hbs',
+        'systems/daggerheart/templates/sheets/activeEffect/typeChanges/armorChange.hbs',
+        'systems/daggerheart/templates/sheets/activeEffect/typeChanges/bonus.hbs',
+        'systems/daggerheart/templates/sheets/activeEffect/typeChanges/bonusAdjustment.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/typeChanges/standardAttack.hbs',
+        'systems/daggerheart/templates/sheets/activeEffect/typeChanges/damageReduction.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/dataCompareConditional.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/weaponRestrictionConditional.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/actionTypeConditional.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/damageTypeConditional.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/statusConditional.hbs',
+        'systems/daggerheart/templates/sheets/activeEffect/conditionals/dualityConditional.hbs',
         'systems/daggerheart/templates/ui/chat/parts/target-tokens-part.hbs'
     ]);
 };

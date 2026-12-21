@@ -8,78 +8,10 @@
         --text-color: @dark-blue;
         --bg-color: @dark-blue-40;
 
-        .chat-message {
+        .chat-message:not(.theme-dark) {
             .roll-formula {
                 background: @dark-15;
                 color: @dark;
-            }
-
-            &.fate,
-            &.duality {
-                background-image: url(../assets/parchments/dh-parchment-dark.png);
-
-                .message-content {
-                    color: @beige;
-                }
-
-                .roll-formula {
-                    background: @dark-15;
-                    color: @dark;
-                }
-
-                .message-header {
-                    .message-sub-header-container {
-                        color: @beige;
-                        h4 {
-                            color: @golden;
-                        }
-                    }
-                    .message-header-metadata {
-                        .message-metadata {
-                            color: @beige;
-                        }
-                    }
-                }
-
-                &.hope {
-                    --text-color: @golden;
-                    --bg-color: @golden-40;
-                    .message-header,
-                    .message-content {
-                        background-color: @golden-bg;
-                    }
-                    .roll-formula {
-                        background: var(--bg-color);
-                        color: var(--text-color);
-                    }
-                }
-
-                &.fear {
-                    --text-color: @chat-blue;
-                    --bg-color: @chat-blue-40;
-                    .message-header,
-                    .message-content {
-                        background-color: @chat-blue-bg;
-                    }
-                    .roll-formula {
-                        background: var(--bg-color);
-                        color: var(--text-color);
-                    }
-                }
-
-                &.fate,
-                &.critical {
-                    --text-color: @chat-purple;
-                    --bg-color: @chat-purple-40;
-                    .message-header,
-                    .message-content {
-                        background-color: @chat-purple-bg;
-                    }
-                    .roll-formula {
-                        background: var(--bg-color);
-                        color: var(--text-color);
-                    }
-                }
             }
 
             &:not(.duality):not(.fate) {
@@ -133,12 +65,8 @@
 
 .daggerheart.chat {
     &.resource-roll {
-        .reroll-message {
-            color: @beige;
-            text-align: center;
-            font-size: var(--font-size-18);
-            margin-bottom: 0;
-        }
+        font-size: var(--font-size-14);
+        margin-bottom: 0;
     }
 
     button {
@@ -792,72 +720,6 @@
         .action-roll-buttons {
             width: 100%;
             padding: 0 8px;
-        }
-
-        .description {
-            padding: 8px 4px;
-
-            p:first-child {
-                margin-top: 0;
-            }
-            p:last-child {
-                margin-bottom: 0;
-            }
-
-            .summons-header {
-                font-size: var(--font-size-14);
-                text-align: center;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-
-                span {
-                    width: 100%;
-                }
-
-                &:before,
-                &:after {
-                    content: ' ';
-                    height: 1px;
-                    width: 100%;
-                }
-
-                &:before {
-                    background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, light-dark(@dark-blue, @golden) 100%);
-                }
-
-                &:after {
-                    background: linear-gradient(90deg, light-dark(@dark-blue, @golden) 0%, rgba(0, 0, 0, 0) 100%);
-                }
-            }
-
-            .summons-container {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-
-                .summon-container {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-
-                    .summon-label-container {
-                        flex: 1;
-                        display: flex;
-                        align-items: center;
-                        gap: 4px;
-
-                        img {
-                            height: 32px;
-                        }
-
-                        label {
-                            display: flex;
-                            flex-wrap: wrap;
-                        }
-                    }
-                }
-            }
         }
     }
 }

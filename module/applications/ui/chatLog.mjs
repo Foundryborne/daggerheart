@@ -87,11 +87,10 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
 
                 const { value: fateType, label: fateTypeLabel } = fateTypeData;
                 const target = getCommandTarget({ allowNull: true });
-                const title = flavor ?? game.i18n.localize('DAGGERHEART.GENERAL.fateRoll');
 
                 enrichedFateRoll({
                     target,
-                    title,
+                    title: flavor,
                     label: fateTypeLabel,
                     fateType
                 });
@@ -202,7 +201,8 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                 ? item.system.attack
                 : item.system.actions.get(event.currentTarget.id);
         if (event.currentTarget.dataset.directDamage) {
-            const config = action.prepareConfig(event);
+            const config = await action.prepareConfig(event);
+            config.roll = null;
             config.hasRoll = false;
             action.workflow.get('damage').execute(config, null, true);
         } else action.use(event);

@@ -1,6 +1,7 @@
 import FormulaField from '../formulaField.mjs';
 import { getAllResourceLabels, setsEqual } from '../../../helpers/utils.mjs';
 import IterableTypedObjectField from '../iterableTypedObjectField.mjs';
+import { MoveContext } from '../../action/_module.mjs';
 
 const fields = foundry.data.fields;
 
@@ -41,17 +42,15 @@ export default class DamageField extends fields.SchemaField {
 
         if (!damageFormula && !resourceFormulas.length) return false;
 
+        // todo: find a way to reuse the context. Avoid DamageRoll alterations
+        // The reuse needs to handle damage dialog being separately configurable from roll dialog
         messageId = config.message?._id ?? messageId;
-        const message = game.messages.get(messageId);
-        const damageConfig = {
-            dialog: {},
+        const damageConfig = await MoveContext.build({
             ...config,
             damageFormula,
-            resourceFormulas, 
-            data: this.getRollData(),
-            isCritical: Boolean(message?.system.roll?.isCritical)
-        };
-        delete damageConfig.evaluate;
+            resourceFormulas
+        });
+        damageConfig.isCritical = Boolean(config.evaluated?.isCritical);
 
         if (DamageField.getAutomation() === CONFIG.DH.SETTINGS.actionAutomationChoices.always.id)
             damageConfig.dialog.configure = false;
@@ -64,7 +63,7 @@ export default class DamageField extends fields.SchemaField {
 
         const damageResult = await CONFIG.Dice.daggerheart.DamageRoll.build(damageConfig);
         if (!damageResult) return false;
-        if (damageResult.actionChatMessageHandled) config.actionChatMessageHandled = true;
+        if (damageResult.flags.actionChatMessageHandled) config.flags.actionChatMessageHandled = true;
 
         config.damage = damageResult.damage;
         config.message ??= damageConfig.message;
@@ -114,9 +113,10 @@ export default class DamageField extends fields.SchemaField {
             else {
                 const configDamage = config.damage.clone();
                 configDamage.main &&= configDamage.main.toJSON();
+
                 if (configDamage.main) {
-                    const takenMultiplier = actor.system.rules?.attack?.damage?.hpDamageTakenMultiplier;
-                    configDamage.main.total = Math.ceil(config.damage.main.total * takenMultiplier);
+                    if (target.damageTakenMultiplier) 
+                        configDamage.main.total = Math.ceil(config.damage.main.total * target.damageTakenMultiplier);
 
                     if (config.onSave) {
                         const onSaveData = CONFIG.DH.ACTIONS.damageOnSave[config.onSave];
@@ -137,14 +137,13 @@ export default class DamageField extends fields.SchemaField {
                         .then(updates => { 
                             if (!updates?.length) return;
 
-                            const resistanceData = actor.getResistanceStatus(
-                                configDamage.main?.options.damageTypes ?? []);
                             const tokenData = {
                                 id: token.id, 
                                 name: token.prototype?.name ?? token.name, 
                                 img: token.texture.src,
-                                resistant: resistanceData?.resistant,
-                                immune: resistanceData?.immune
+                                resistant: target.resistant,
+                                immune: target.immune,
+                                damageTakenMultiplier: target.damageTakenMultiplier
                             };
                             
                             targetDamage.push({
@@ -195,19 +194,6 @@ export default class DamageField extends fields.SchemaField {
     }
 
     /**
-     * Return value or valueAlt from damage part
-     * Must be called within Action context or similar.
-     * @param {object} part Damage Part
-     * @param {object} data Action getRollData
-     * @returns Formula value object
-     */
-    static getFormulaValue(part, data) {
-        return data.hasRoll && part.resultBased && data.roll.withFear && part.valueAlt
-            ? part.valueAlt
-            : part.value;
-    }
-
-    /**
      * Prepare formulas for Damage Roll
      * Must be called within Action context or similar.
      * @param {DHResourceData[]} damageData  Array of DHResourceData
@@ -215,12 +201,15 @@ export default class DamageField extends fields.SchemaField {
      * @returns
      */
     static formatFormulas(damageData, data) {
-        const formulas = damageData.map(x => ({
-            formula: x.fullRestore ? '0' : DamageField.getFormulaValue.call(this, x, data).getFormula(this.actor),
-            damageTypes: x.type ?? new Set(),
-            applyTo: x.applyTo,
-            fullRestore: !!x.fullRestore,
-            itemId: x.itemId
+        const formulas = damageData.map(part => ({
+            formula: part.fullRestore ? '0' : part.value.getFormula(this.actor),
+            altFormula: part.resultBased && part.valueAlt ? {
+                fear: part.valueAlt.getFormula(this.actor)
+            } : null,
+            damageTypes: part.type ?? new Set(),
+            applyTo: part.applyTo,
+            fullRestore: !!part.fullRestore,
+            itemId: part.itemId
         }));
 
         const formattedFormulas = [];
@@ -315,7 +304,7 @@ export class DHActionDiceData extends foundry.abstract.DataModel {
      * @returns {string} the formula associated with this damage field
      */
     getFormula() {
-        if (this.custom.enabled) return this.custom.formula;
+        if (this.custom?.enabled) return this.custom.formula;
 
         const multiplier = this.multiplier === 'flat' ? this.flatMultiplier : `@${this.multiplier}`;
         if (!multiplier) return String(this.bonus || 0);

@@ -8,9 +8,10 @@
                     {{#unless (and (not ../isGM) ../hideObserverPermissionInChat)}}
                         {{#if this.token.resistant}}<div class="token-resistance-container resistant">{{localize "DAGGERHEART.GENERAL.resistant"}}</div>{{/if}}
                         {{#if this.token.immune}}<div class="token-resistance-container immune">{{localize "DAGGERHEART.GENERAL.immune"}}</div>{{/if}}
+                        {{#if this.token.damageTakenMultiplier}}<div class="token-resistance-container multiplier">{{localize "DAGGERHEART.GENERAL.damageTakenMultiplier" damage=this.token.damageTakenMultiplier}}</div>{{/if}}
                     {{/unless}}
                 </div>
-                {{#if ../isGM}}<button class="undo-damage-button fa-solid fa-rotate-left icon" data-tooltip="{{localize 'DAGGERHEART.UI.Chat.damageSummary.undoDamage' type=(localize (concat 'DAGGERHEART.GENERAL.' ../type))}}"></button>{{/if}}
+                {{#if (and ../isGM this.token.id)}}<button class="undo-damage-button fa-solid fa-rotate-left icon" data-tooltip="{{localize 'DAGGERHEART.UI.Chat.damageSummary.undoDamage' type=(localize (concat 'DAGGERHEART.GENERAL.' ../type))}}"></button>{{/if}}
             </header>
             <ul class="damage-container">
                 {{#each this.updates}}

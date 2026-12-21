@@ -1,6 +1,6 @@
 import { diceTypes, range } from '../config/generalConfig.mjs';
 import Tagify from '@yaireo/tagify';
-import { sortBy } from './functional.mjs';
+import { shuffleArray, sortBy } from './functional.mjs';
 export * from './functional.mjs';
 
 /**
@@ -85,7 +85,7 @@ export const chunkify = (array, chunkSize, mappingFunc) => {
 };
 
 export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}) => {
-    const { maxTags } = tagifyOptions;
+    const { maxTags, ...restTagifyOptions } = tagifyOptions;
     const options = Array.isArray(baseOptions)
         ? baseOptions
         : Object.keys(baseOptions).map(optionKey => ({
@@ -96,6 +96,7 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
     const tagifyElement = new Tagify(element, {
         tagTextProp: 'name',
         enforceWhitelist: true,
+        keepInvalidTags: true, // allows removing and viewing invalid tags
         whitelist: options.map(option => {
             return {
                 value: option.id,
@@ -121,6 +122,7 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
                             tabIndex="${this.settings.a11y.focusableTags ? 0 : -1}"
                             class="${this.settings.classNames.tag} ${tagData.class ? tagData.class : ''}"
                             data-tooltip="${tagData.description ? htmlToText(tagData.description) : tagData.name}"
+                            data-value="${tagData.value}"
                             ${this.getAttributes(tagData)}> 
                     <x class="${this.settings.classNames.tagX}" role='button' aria-label='remove tag'></x>
                     <div>
@@ -129,7 +131,8 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
                     </div>
                 </tag>`;
             }
-        }
+        },
+        ...restTagifyOptions
     });
 
     tagifyElement.on('add', event => {
@@ -143,8 +146,8 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
         const input = event.detail.tagify.DOM.originalInput;
         const currentList = input.value ? JSON.parse(input.value) : [];
         onChange(
-            currentList.filter(x => x.value !== event.detail.data.value),
-            { option: event.detail.data.value, removed: true },
+            currentList.filter(x => x.value !== (event.detail.data?.value ?? event.detail.tag?.dataset?.value)),
+            { option: event.detail.data?.value ?? event.detail.tag?.dataset?.value, removed: true },
             event.detail.tagify.DOM.originalInput
         );
     });
@@ -167,6 +170,19 @@ export const getDeleteKeys = (property, innerProperty, innerPropertyDefaultValue
         return acc;
     }, {});
 };
+
+export const convertDamageToThreshold = (damage, damageThresholds) => {
+    if (damage <= 0) return 0;
+
+    const { major, severe } = damageThresholds;
+    const massiveDamageEnabled = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules)
+        .massiveDamage.enabled;
+    if (massiveDamageEnabled && damage >= damageThresholds.severe * 2) {
+        return 4;
+    }
+
+    return (severe && damage >= severe) ? 3 : (major && damage >= major) ? 2 : 1;
+}
 
 export const getDamageKey = damage => {
     return ['none', 'minor', 'major', 'severe', 'massive', 'any'][damage];
@@ -195,8 +211,13 @@ export const damageKeyToNumber = key => {
  */
 export function createHtmlElement(tagName, { text = null, html = null, className = null, attributes, data }) {
     const tag = document.createElement(tagName);
-    if (text) tag.textContent = text;
-    if (html) tag.innerHTML = html;
+    if (text) {
+        tag.textContent = text;
+    } else if (html instanceof HTMLElement) {
+        tag.append(html);
+    } else {
+        tag.innerHTML = html;
+    }
     if (className) tag.classList.add(...className.split(' '));
     for (const [key, value] of Object.entries(attributes ?? {})) {
         tag.setAttribute(key, value);
@@ -332,13 +353,16 @@ export function updateLinkedItemApps(options, sheet) {
     }
 }
 
-export const itemAbleRollParse = (value, actor, item) => {
+/** 
+ * Helper that performs a formula replacement, handling DH specific special syntax.
+ */
+export const itemAbleRollParse = (value, actor, item, rollData) => {
     if (!value) return value;
 
     const isItemTarget = value.toLowerCase().includes('item.@');
     const slicedValue = isItemTarget ? value.replaceAll(/item\.@/gi, '@') : value;
     const model = isItemTarget || item instanceof Item ? item : actor;
-    const rollData = isItemTarget || !model?.getRollData ? model : model.getRollData();
+    rollData ??= isItemTarget || !model?.getRollData ? model : model.getRollData();
 
     try {
         // The AE may be referring to a field (like a config value) that also refers to a field
@@ -451,10 +475,10 @@ export function getCritDamageBonus(terms) {
     const modifierPattern = new RegExp(String.raw`(${modifierUnion})${modifierRegexp}`, 'gi');
 
     return critRoll.dice.reduce((acc, dice) => {
-        if (dice.evaluated) {
+        if (dice._evaluated) {
             acc += dice.faces * dice.results.filter(r => r.active).length
         } else {
-            let nrDice = dice._number;
+            let nrDice = dice.number;
             let numericalChange = 0;
             for (const sequence of dice.modifiers) {
                 for (const [modifier, command] of sequence.matchAll(modifierPattern)) {
@@ -505,22 +529,25 @@ export function getIconVisibleActiveEffects(effects) {
         return !effect.disabled && (alwaysShown || conditionalShown);
     });
 }
+
 export async function getFeaturesHTMLData(features) {
     const result = [];
     for (const feature of features) {
         if (!feature) continue;
         
         const base = feature.item ?? feature;
-        const item = base.system ? base : await foundry.utils.fromUuid(base.uuid);
+        const item = base.system ? base : await foundry.utils.fromUuid(typeof base === 'string' ? base : base.uuid);
         if (item) {
-            result.push({ 
+            result.push({
+                name: item.name,
                 label: item.name, 
                 description: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
                     item.system.description
                 )
             });
         } else {
-            result.push({ 
+            result.push({
+                name: _loc('DAGGERHEART.GENERAL.missingX', { x: _loc('TYPES.Item.feature')}),
                 label: _loc('DAGGERHEART.GENERAL.missingX', { x: _loc('TYPES.Item.feature')}),
                 description: _loc('DAGGERHEART.GENERAL.missingItemDescription')
             })
@@ -830,8 +857,8 @@ export function getArmorSources(actor) {
  * Triggers a reset and non-forced re-render on all given actors (if given)
  * or all world actors and actors in all scenes to show immediate results for a changed setting.
  */
-export function resetAndRerenderActors() {
-    const actors = new Set(
+export function resetAndRerenderActors(actors) {
+    actors ??= new Set(
         [game.actors.contents, game.scenes.contents.flatMap(s => s.tokens.contents).flatMap(t => t.actor ?? [])].flat()
     );
     for (const actor of actors) {
@@ -854,6 +881,12 @@ export function createShallowProxy(obj) {
     if (obj._isShallowProxy) return obj;
 
     const overrides = {};
+
+    // override any wrapped data models to return non-source data instead of source data
+    if (typeof obj.toObject === 'function' && obj.toJSON) {
+        overrides.toJSON = undefined;
+    }
+
     return new Proxy(obj, {
         get(target, prop, receiver) {
             if (prop === '_isShallowProxy') return true;
@@ -870,6 +903,14 @@ export function createShallowProxy(obj) {
         },
         has(target, key) {
             return key in overrides || key in target;
+        },
+        getOwnPropertyDescriptor(target, p) {
+            return Reflect.getOwnPropertyDescriptor(overrides, p) ?? Reflect.getOwnPropertyDescriptor(target, p);
+        },
+        ownKeys(target) {
+            const baseKeys = Reflect.ownKeys(target);
+            const bonusKeys = Object.keys(overrides);
+            return [...new Set([...baseKeys, ...bonusKeys])];
         }
     });
 }
@@ -884,15 +925,24 @@ export function camelize(str) {
 
 /** 
  * Bulk load a list of documents using uuids. Returns the documents in the same order.
+ * @param {(string | { uuid: string } | { item: string })[]} uuids
  * @returns {Promise<foundry.abstract.Document[]>}
  */
 export async function fromUuids(uuids) {
     // Set up base entries. Each step works on a sublist of these objects
-    const entries = uuids.map(uuid => ({
-        uuid,
-        parsed: foundry.utils.parseUuid(uuid),
-        value: foundry.utils.fromUuidSync(uuid)
-    }));
+    // Certain feature objects have an item prop and or a compatibility uuid prop. We fetch from there too
+    const entries = uuids
+        .map(uuidOrObj => {
+            const isObject = !!uuidOrObj && typeof uuidOrObj === 'object';
+            const uuid = isObject ? uuidOrObj.uuid ?? uuidOrObj.item : uuidOrObj;
+            if (typeof uuid !== 'string') return null;
+            return {
+                uuid,
+                parsed: foundry.utils.parseUuid(uuid),
+                value: foundry.utils.fromUuidSync(uuid)
+            };
+        })
+        .filter(Boolean);
 
     // Handle missing uuids for embedded documents first
     // A value may be index data, so we check if its a document
@@ -1063,4 +1113,82 @@ export function measureExact(pointA, pointB, { grid = null } = {}) {
         Math.pow(((pointA.y ?? 0) - (pointB.y ?? 0)) / size, 2) +
         Math.pow((pointA.z ?? 0) - (pointB.z ?? 0), 2)
     ) * cost;
+}
+
+/** 
+ * Recursively finds the first parent document of the given object.
+ * Similar to data.getNearestDocument(), but with a filter and works on the ever outdated forge.
+ * @template T
+ * @param {object} model
+ * @param {T} [documentClass]
+ * @returns {(T extends foundry.abstract.Document ? DhActor : T) | null}
+ */
+export function resolveNearestDocument(model, documentClass = foundry.abstract.Document) {
+    if (!model) return null;
+    return model instanceof documentClass
+        ? model
+        : model.parent
+            ? resolveNearestDocument(model.parent, documentClass)
+            : null;
+}
+
+/**
+ * Returns calculated positions for token depositing. The algorithm could stand to be better.
+ * Original comment: This is an overcomplicated mess, but I'm stupid
+ * @returns {{x: number; y: number }[]}
+ */
+export function calculateDepositLocations(tokenDocument, newTokens) {
+    const activeScene = game.scenes.viewed;
+    const nrRandomPositions = Math.ceil(newTokens.length / 8) * 8;
+    const { x: actorX, y: actorY } = tokenDocument;
+    const { sizeX, sizeY } = activeScene.grid;
+
+    return shuffleArray(
+        [...Array(nrRandomPositions).keys()].map((_, index) => {
+            const nonZeroIndex = index + 1;
+            const indexFloor = Math.floor(index / 8);
+            const distanceCoefficient = indexFloor + 1;
+            const side = 3 + indexFloor * 2;
+            const sideMiddle = Math.ceil(side / 2);
+            const inbetween = 1 + indexFloor * 2;
+            const inbetweenMiddle = Math.ceil(inbetween / 2);
+
+            if (index < side) {
+                const distance =
+                    nonZeroIndex === sideMiddle
+                        ? 0
+                        : nonZeroIndex < sideMiddle
+                            ? -nonZeroIndex
+                            : nonZeroIndex - sideMiddle;
+                return { x: actorX - sizeX * distance, y: actorY - sizeY * distanceCoefficient };
+            } else if (index < side + inbetween) {
+                const inbetweenIndex = nonZeroIndex - side;
+                const distance =
+                    inbetweenIndex === inbetweenMiddle
+                        ? 0
+                        : inbetweenIndex < inbetweenMiddle
+                            ? -inbetweenIndex
+                            : inbetweenIndex - inbetweenMiddle;
+                return { x: actorX + sizeX * distanceCoefficient, y: actorY + sizeY * distance };
+            } else if (index < 2 * side + inbetween) {
+                const sideIndex = nonZeroIndex - side - inbetween;
+                const distance =
+                    sideIndex === sideMiddle
+                        ? 0
+                        : sideIndex < sideMiddle
+                            ? sideIndex
+                            : -(sideIndex - sideMiddle);
+                return { x: actorX + sizeX * distance, y: actorY + sizeY * distanceCoefficient };
+            } else {
+                const inbetweenIndex = nonZeroIndex - 2 * side - inbetween;
+                const distance =
+                    inbetweenIndex === inbetweenMiddle
+                        ? 0
+                        : inbetweenIndex < inbetweenMiddle
+                            ? inbetweenIndex
+                            : -(inbetweenIndex - inbetweenMiddle);
+                return { x: actorX - sizeX * distanceCoefficient, y: actorY + sizeY * distance };
+            }
+        })
+    );
 }

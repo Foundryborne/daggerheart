@@ -42,10 +42,12 @@ export const gameSettings = {
     /** @type {'Countdowns'} */
     Countdowns: 'Countdowns',
     LastMigrationVersion: 'LastMigrationVersion',
+    ShowGenericStatusEffects: 'ShowGenericStatusEffects',
     SpotlightRequestQueue: 'SpotlightRequestQueue',
     CompendiumBrowserSettings: 'CompendiumBrowserSettings',
     SpotlightTracker: 'SpotlightTracker',
-    ActiveParty: 'ActiveParty'
+    ActiveParty: 'ActiveParty',
+    TagData: 'TagData'
 };
 
 export const actionAutomationChoices = {

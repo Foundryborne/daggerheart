@@ -1,5 +1,4 @@
-import { fromUuids, getFeaturesHTMLData } from '../../helpers/utils.mjs';
-import ForeignDocumentUUIDArrayField from '../fields/foreignDocumentUUIDArrayField.mjs';
+import { getFeaturesHTMLData } from '../../helpers/utils.mjs';
 import BaseDataItem from './base.mjs';
 
 const fields = foundry.data.fields;
@@ -20,7 +19,7 @@ export default class DHCommunity extends BaseDataItem {
     static defineSchema() {
         return {
             ...super.defineSchema(),
-            features: new ForeignDocumentUUIDArrayField({ type: 'Item' }),
+            features: new fields.ArrayField(new fields.DocumentUUIDField({ required: true, nullable: false, type: 'Item' })),
             /** An id or path to the journal page that has information for this community */
             loreReference: new fields.StringField({ required: true, blank: false, nullable: true })
         };
@@ -32,15 +31,15 @@ export default class DHCommunity extends BaseDataItem {
     static DEFAULT_ICON = 'systems/daggerheart/assets/icons/documents/items/village.svg';
 
     /** @inheritdoc */
-    async getDescriptionData(options = {}) {
-        const showReferenceInline = options.type === 'sheet';
+    async getDescriptionData(config = {}) {
+        const showReferenceInline = config.type === 'sheet';
         const reference = (CONFIG.DH.lore.community[this.loreReference] ?? this.loreReference ?? '').replace(/\[\]/g, '');
         const label = _loc('DAGGERHEART.ITEMS.Base.viewReference');
         const referenceLink = showReferenceInline && reference?.includes('JournalEntry.') 
             ? `<p>@UUID[${reference}]{${label}}</p>` : '';
 
         const baseDescription = `${this.description}${referenceLink}`;
-        const features = await getFeaturesHTMLData(await fromUuids(this._source.features));
+        const features = await getFeaturesHTMLData(this.features);
 
         if (!features.length) return { prefix: null, value: baseDescription, suffix: null };
         const suffix = await foundry.applications.handlebars.renderTemplate(
@@ -52,22 +51,11 @@ export default class DHCommunity extends BaseDataItem {
     }
 
     /** @inheritdoc */
-    async toEmbed(config = {}, options = {}) {
-        // Card styling has certain defaults designed for embedding
-        config.caption ??= false;
-        config.cite ??= false;
-        config.inline ??= true;
-
+    async _prepareEmbedContext(config = {}, options = {}) {
         const description = await this.getEnrichedDescription({ gmNotes: false, type: 'embed' }, options);
-        const content = await foundry.applications.handlebars.renderTemplate(this.constructor.embedTemplate, {
+        return {
             item: this.parent,
             description
-        })
-        const container = document.createElement('div');
-        container.innerHTML = content;
-        if (['dark', 'light'].includes(config.theme)) {
-            container.children[0].classList.add('themed', `theme-${config.theme}`);
-        }
-        return container.children;
+        };
     }
 }

@@ -21,49 +21,59 @@ export const ruleChoice = {
     }
 };
 
-export const templateRanges = {
-    self: {
-        id: 'self',
-        short: 's',
-        label: 'DAGGERHEART.CONFIG.Range.self.name',
-        description: 'DAGGERHEART.CONFIG.Range.self.description',
-        distance: 0
-    },
+export const sceneRanges = {
     melee: {
         id: 'melee',
-        short: 'm',
+        shortKey: 'm',
+        short: 'DAGGERHEART.CONFIG.Range.melee.short',
         label: 'DAGGERHEART.CONFIG.Range.melee.name',
         description: 'DAGGERHEART.CONFIG.Range.melee.description',
         distance: 1
     },
     veryClose: {
         id: 'veryClose',
-        short: 'vc',
+        shortKey: 'vc',
+        short: 'DAGGERHEART.CONFIG.Range.veryClose.short',
         label: 'DAGGERHEART.CONFIG.Range.veryClose.name',
         description: 'DAGGERHEART.CONFIG.Range.veryClose.description',
         distance: 3
     },
     close: {
         id: 'close',
-        short: 'c',
+        shortKey: 'c',
+        short: 'DAGGERHEART.CONFIG.Range.close.short',
         label: 'DAGGERHEART.CONFIG.Range.close.name',
         description: 'DAGGERHEART.CONFIG.Range.close.description',
         distance: 10
     },
     far: {
         id: 'far',
-        short: 'f',
+        shortKey: 'f',
+        short: 'DAGGERHEART.CONFIG.Range.far.short',
         label: 'DAGGERHEART.CONFIG.Range.far.name',
         description: 'DAGGERHEART.CONFIG.Range.far.description',
         distance: 20
     }
 };
 
+export const templateRanges = {
+    self: {
+        id: 'self',
+        shortKey: 's',
+        short: 'DAGGERHEART.CONFIG.Range.self.short',
+        label: 'DAGGERHEART.CONFIG.Range.self.name',
+        description: 'DAGGERHEART.CONFIG.Range.self.description',
+        distance: 0
+    },
+    ...sceneRanges
+};
+
 export const range = {
     ...templateRanges,
     veryFar: {
         id: 'veryFar',
-        short: 'vf',
+        shortKey: 'vf',
+        short: 'DAGGERHEART.CONFIG.Range.veryFar.short',
         label: 'DAGGERHEART.CONFIG.Range.veryFar.name',
         description: 'DAGGERHEART.CONFIG.Range.veryFar.description',
         distance: 30
@@ -157,16 +167,19 @@ export const damageTypes = {
         label: 'DAGGERHEART.CONFIG.DamageType.physical.name',
         lowercase: 'DAGGERHEART.CONFIG.DamageType.physical.lowercase',
         abbreviation: 'DAGGERHEART.CONFIG.DamageType.physical.abbreviation',
-        icon: 'fa-hand-fist'
+        icon: 'fa-solid fa-hand-fist'
     },
     magical: {
         id: 'magical',
         label: 'DAGGERHEART.CONFIG.DamageType.magical.name',
         lowercase: 'DAGGERHEART.CONFIG.DamageType.magical.lowercase',
         abbreviation: 'DAGGERHEART.CONFIG.DamageType.magical.abbreviation',
-        icon: 'fa-wand-sparkles'
+        icon: 'fa-solid fa-wand-sparkles'
     }
 };
+
+/** Backup value for damageTypes, to use when restoring the homebrew data */
+export const defaultDamageTypes = foundry.utils.deepClone(damageTypes);
 
 export const healingTypes = {
     hitPoints: {
@@ -674,7 +687,8 @@ export const diceSetNumbers = {
     prof: 'Proficiency',
     cast: 'Spellcast',
     scale: 'Cost Scaling',
-    flat: 'Flat'
+    flat: 'Flat',
+    custom: 'Custom'
 };
 
 export const daggerheartDiceAnimationEvents = {
@@ -803,7 +817,7 @@ export const rollTypes = {
 export const attributionSources = {
     daggerheart: {
         label: 'Daggerheart',
-        values: [{ label: 'Daggerheart SRD' }, { label: 'Daggerheart SRD H&F'}]
+        values: [{ label: 'Daggerheart Core Rulebook' }, { label: 'Daggerheart: Hope & Fear'}]
     }
 };
 

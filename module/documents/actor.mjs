@@ -1,11 +1,13 @@
 import { emitGMUpdate, GMUpdateEvent, socketEvent } from '../systemRegistration/socket.mjs';
 import { LevelOptionType } from '../data/levelTier.mjs';
 import DHFeature from '../data/item/feature.mjs';
-import { createScrollText, damageKeyToNumber, getDamageKey, createShallowProxy, pick, itemIsIdentical } from '../helpers/utils.mjs';
+import { createScrollText, damageKeyToNumber, getDamageKey, createShallowProxy, pick, itemIsIdentical, convertDamageToThreshold } from '../helpers/utils.mjs';
 import DhCompanionLevelUp from '../applications/levelup/companionLevelup.mjs';
 import { ResourceUpdateMap } from '../data/actor/resource-update-map.mjs';
-import { abilities } from '../config/actorConfig.mjs';
 import { DHDamageData } from '../data/fields/action/damageField.mjs';
+
+import { MoveContext } from '../data/action/move-context.mjs';
+import DhpAdversary from '../data/actor/adversary.mjs';
 
 export default class DhActor extends Actor {
     parties = new Set();
@@ -22,13 +24,21 @@ export default class DhActor extends Actor {
     }
 
     /**
-     * Return the first Actor active owner.
+     * Return a user owning the actor. Priority goes by assigned character --> player owner --> active GM
      */
     get owner() {
-        const user =
-            this.hasPlayerOwner && game.users.players.find(u => this.testUserPermission(u, 'OWNER') && u.active);
-        if (!user) return game.users.activeGM;
-        return user;
+        const { assignedUser, playerOwner, gmOwner } = game.users.reduce((data, user) => {
+            if (!user.active) return data;
+
+            if (!data.assignedUser && user.character?.id === this.id)
+                data.assignedUser = user;
+            else if (!data.playerOwner && !user.isGM && this.testUserPermission(user, 'OWNER'))
+                data.playerOwner = user;
+
+            return data;
+        }, { assignedUser: null, playerOwner: null, gmOwner: game.users.activeGM });
+
+        return assignedUser ?? playerOwner ?? gmOwner;
     }
 
     /**
@@ -125,6 +135,8 @@ export default class DhActor extends Actor {
     }
 
     prepareData() {
+        this.flags ??= {};
+        this.flags.daggerheart ??= {};
         super.prepareData();
 
         // Update effects if it is the user's character or is controlled
@@ -165,6 +177,11 @@ export default class DhActor extends Actor {
         }
 
         if (source.type === 'adversary') {
+            if (source.system?.type === 'collosus') {
+                source.system.type = 'colossus';
+                if (source.system.typeData) source.system.typeData.type = 'colossus';
+            }
+
             for (const effect of (source.effects ?? [])) {
                 if (effect.type === 'horde') {
                     effect.type = 'base';
@@ -202,14 +219,19 @@ export default class DhActor extends Actor {
     /**@inheritdoc */
     static getDefaultArtwork(actorData) {
         const { type } = actorData;
-        const Model = CONFIG.Actor.dataModels[type];
-        const img = Model.DEFAULT_ICON ?? this.DEFAULT_ICON;
-        return {
-            img,
-            texture: {
-                src: img
-            }
-        };
+
+        if (type === 'adversary') {
+            return DhpAdversary.getTypeDefaultArtwork(actorData.system?.type);
+        } else {
+            const Model = CONFIG.Actor.dataModels[type];
+            const img = Model.DEFAULT_ICON ?? this.DEFAULT_ICON;
+            return {
+                img,
+                texture: {
+                    src: img
+                }
+            };
+        }
     }
 
     static createDialog(data, createOptions, options, renderOptions) {
@@ -243,13 +265,13 @@ export default class DhActor extends Actor {
 
     /**
      * Makes a clone for the actor with only ActiveEffects that pass their conditionals applied.
-     * @param {BaseAction} action The action relevant to needing the data
+     * @param {BaseAction | MoveContext} action The action relevant to needing the data
      * @param {object} options
      * @param {"origin" | "target"} options.role whether to evaluate conditionals as the origin or as the target
      * @returns {DhActor}
      */
-    getActionClone(action, { role = 'origin' } = {}) {
-        const rollData = (action ?? this).getRollData();
+    getActionClone(moveOrAction, { role = 'origin' } = {}) {
+        const rollData = (moveOrAction ?? this).getRollData();
         /** @param {DhActiveEffect} effect */
         const effectFilter = effect => {
             const conditionalRollPassed = effect.system.testConditionals(rollData, { 
@@ -315,12 +337,13 @@ export default class DhActor extends Actor {
     }
 
     /**
-     * Get the bools for if the actor is resistant or immune to damage carrying certain damageTypes.
+     * Get whether the actor is resistant or immune to damage carrying certain damageTypes.
      * An actor has to be resistant or immune to -all- related damageTypes for it to count.
      * @param {string[]} damageTypes 
-     * @returns { resistant: bool, immune: bool }
+     * @param {object} options options for cloning. This accepts move contexts and chat messages
+     * @param {DHBaseAction} [options.action]
      */
-    getResistanceStatus(damageTypes = []) {
+    getDamageTotalModifications(damageTypes = [], { action } = {}) {
         let resistant = null;
         let immune = null;
         
@@ -333,7 +356,15 @@ export default class DhActor extends Actor {
             }
         }
 
-        return { resistant: Boolean(resistant), immune: Boolean(immune) }
+        const actionClone = this.getActionClone(action);
+        const hpDamageTakenMultiplier = actionClone?.system.rules?.attack?.damage?.hpDamageTakenMultiplier;
+
+        return { 
+            resistant: Boolean(resistant), 
+            immune: Boolean(immune),
+            damageTakenMultiplier: hpDamageTakenMultiplier && hpDamageTakenMultiplier !== 1 
+                ? hpDamageTakenMultiplier : null
+        }
     }
 
     async updateLevel(newLevel) {
@@ -704,41 +735,31 @@ export default class DhActor extends Actor {
     }
 
     /**
-     * @param {Partial<RollConfig>} config
+     * @param {Partial<MoveContext>} config
+     * @returns {Promise<MoveContext>}
      */
     async diceRoll(config) {
-        config.source = { ...(config.source ?? {}), actor: this.uuid };
-        config.data = this.getRollData();
-        config.resourceUpdates = new ResourceUpdateMap(this);
-        const rollClass = config.roll.lite ? CONFIG.Dice.daggerheart['DHRoll'] : this.rollClass;
-        return await rollClass.build(config);
+        config = config instanceof MoveContext && config.actor === this
+            ? config
+            : await MoveContext.build(config, { actor: this });
+        const result = await config.rollClass.build(config);
+        if (!config.skips.resources) {
+            await config.spendResources();
+        }
+        return result;
     }
 
     async rollTrait(trait, options = {}) {
-        const abilityLabel = game.i18n.localize(abilities[trait].label);
-        const config = {
-            event: null,
-            title: game.i18n.format('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                ability: abilityLabel
-            }),
+        const config = await MoveContext.build({
             headerTitle: `${game.i18n.localize('DAGGERHEART.GENERAL.dualityRoll')}: ${this.name}`,
-            effects: await game.system.api.data.actions.actionsTypes.base.getActionRelevantEffects(
-                {
-                    action: {
-                        actionType: 'action', 
-                        roll: { type: 'trait', trait: trait }
-                    }
-                }, 
-                this
-            ),
             roll: {
-                trait: trait,
-                type: 'trait'
+                type: 'trait',
+                trait
             },
-            hasRoll: true,
             actionType: 'action',
-            ...options
-        };
+            ...options,
+            actor: this
+        });
         return await this.diceRoll(config);
     }
 
@@ -781,6 +802,7 @@ export default class DhActor extends Actor {
         rollData.id = this.id;
         rollData.name = this.name;
         rollData.system = this.system.getRollData();
+        rollData.flags = this.flags;
         rollData.prof = this.system.proficiency ?? 1;
         rollData.cast = this.system.spellcastModifier ?? 1;
         rollData.fear = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear);
@@ -816,7 +838,7 @@ export default class DhActor extends Actor {
         const batch = [];
 
         // First add/update the item to the target actor
-        const allowStacking = targetActor.system.metadata.quantifiable?.includes(item.type);
+        const allowStacking = !targetActor.system.metadata.unquantifiable?.includes(item.type);
         const existing = allowStacking ? targetActor.items.find(x => itemIsIdentical(x, item)) : null;
         if (existing) {
             batch.push({
@@ -902,7 +924,8 @@ export default class DhActor extends Actor {
      */
     async takeDamage(args, { actionUuid = null, isDirect = false } = {}) {
         args = this.#parseDamageArgs(args);
-        if (Hooks.call(`${CONFIG.DH.id}.preTakeDamage`, this, args) === false) return null;
+        const action = await fromUuid(actionUuid);
+        if (Hooks.call(`${CONFIG.DH.id}.preTakeDamage`, this, args, action) === false) return null;
 
         const updates = args.resourceUpdates;
         if (args.main) {
@@ -910,7 +933,7 @@ export default class DhActor extends Actor {
             args.main.value = this.calculateDamage(args.main.value, args.main.damageTypes);
         }
 
-        if (Hooks.call(`${CONFIG.DH.id}.postCalculateDamage`, this, args) === false) return null;
+        if (Hooks.call(`${CONFIG.DH.id}.postCalculateDamage`, this, args, action) === false) return null;
 
         // Convert deducted resources to a record of updates. Return if nothing to do.
         if (!updates.some(u => u.value) && !args.main) return null; 
@@ -919,17 +942,21 @@ export default class DhActor extends Actor {
             updates.push({ value: 1, key: 'stress' });
         } else if (args.main) {
             const hpDamage = { 
-                value: this.convertDamageToThreshold(args.main.value),
+                value: convertDamageToThreshold(args.main.value, this.system.damageThresholds),
                 damageTypes: new Set(args.main.damageTypes), 
                 key: CONFIG.DH.GENERAL.healingTypes.hitPoints.id
             };
             if (this.type === 'character' && !isDirect && hpDamage.value > 0 && this.#canReduceDamage(hpDamage.value, hpDamage.damageTypes)) {
+                if (this.owner.id !== game.user.id) {  
+                    ui.notifications.info(_loc('DAGGERHEART.UI.Notifications.damageReductionDialogOpened', { user: this.owner.name }));
+                }
+
                 const armorSlotResult = await this.owner.query(
                     'armorSlot',
                     {
                         actorId: this.uuid,
                         actionUuid: actionUuid,
-                        damage: hpDamage.value,
+                        damage: args.main.value,
                         type: [...hpDamage.damageTypes]
                     },
                     {
@@ -938,15 +965,16 @@ export default class DhActor extends Actor {
                 );
                 if (!armorSlotResult) return [];
 
-                const { modifiedDamage, armorChanges, stressSpent } = armorSlotResult;
+                const { modifiedDamage, armorChanges, resourceCosts } = armorSlotResult;
                 hpDamage.value = modifiedDamage;
                 for (const armorChange of armorChanges) {
                     updates.push({ value: armorChange.amount, key: 'armor', uuid: armorChange.uuid });
                 }
-                if (stressSpent) {
-                    const stressUpdate = updates.find(u => u.key === 'stress');
-                    if (stressUpdate) stressUpdate.value += stressSpent;
-                    else updates.push({ value: stressSpent, key: 'stress' });
+
+                for (const resource of resourceCosts) {
+                    const stressUpdate = updates.find(u => u.key === resource.key);
+                    if (stressUpdate) stressUpdate.value += resource.value;
+                    else updates.push(resource);
                 }
             } else if (this.type === 'adversary') {
                 const actorClone = this.getActionClone(await fromUuid(actionUuid), { role: 'target' });
@@ -990,7 +1018,7 @@ export default class DhActor extends Actor {
 
         await this.modifyResource(updates);
 
-        if (Hooks.call(`${CONFIG.DH.id}.postTakeDamage`, this, updates) === false) return null;
+        if (Hooks.call(`${CONFIG.DH.id}.postTakeDamage`, this, updates, action) === false) return null;
 
         return updates;
     }
@@ -1034,7 +1062,7 @@ export default class DhActor extends Actor {
     }
 
     calculateDamage(baseDamage, type) {
-        const { resistant, immune } = this.getResistanceStatus(type);
+        const { resistant, immune } = this.getDamageTotalModifications(type);
         if (immune) baseDamage = 0;
         else if (resistant) baseDamage = Math.ceil(baseDamage / 2);
 
@@ -1074,6 +1102,8 @@ export default class DhActor extends Actor {
                     target: r.target,
                     resources: { [path]: value }
                 };
+            } else if (r.isTag) {
+                updates.actor.resources[`system.tags.${r.key}.pool`] = Math.max(this.system.tags[r.key].pool + r.value, 0);
             } else {
                 const valueFunc = (base, resource, baseMax) => {
                     if (resource.clear) return baseMax && !base.isReversed ? baseMax : 0;
@@ -1133,19 +1163,6 @@ export default class DhActor extends Actor {
         });
 
         return this;
-    }
-
-    convertDamageToThreshold(damage) {
-        if (damage <= 0) return 0;
-
-        const massiveDamageEnabled = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules)
-            .massiveDamage.enabled;
-        if (massiveDamageEnabled && damage >= this.system.damageThresholds.severe * 2) {
-            return 4;
-        }
-
-        const { major, severe } = this.system.damageThresholds;
-        return (severe && damage >= severe) ? 3 : (major && damage >= major) ? 2 : 1;
     }
 
     convertStressDamageToHP(resources) {
@@ -1497,10 +1514,6 @@ export default class DhActor extends Actor {
         }
 
         this.updateSource(update);
-    }
-
-    _preUpdate(changed, options, user) {
-        return super._preUpdate(changed, options, user);
     }
 
     _onUpdate(changes, options, userId) {

@@ -1,5 +1,6 @@
 import { prepareFeatureData, simplifyDescriptionForEmbed } from '../../applications/sheets/sheet-helpers.mjs';
 import { createShallowProxy, getScrollTextData } from '../../helpers/utils.mjs';
+import BonusAdjustment from '../activeEffect/changeTypes/bonusAdjustment.mjs';
 import FormulaField from '../fields/formulaField.mjs';
 
 const fields = foundry.data.fields;
@@ -84,7 +85,10 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
             }),
             ...(extendedData.attack?.damage ?? {})
         })
-    })
+    }),
+    bonusAdjustments: new fields.TypedObjectField(
+        new fields.EmbeddedDataField(BonusAdjustment)
+    )
 });
 
 /**
@@ -99,7 +103,9 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
  * @property {boolean} hasLimitedView
  * @property {boolean} useSize whether token size configuration is valid at the actor level for this actor type
  * @property {boolean} hasInventory whether this actor supports inventory items a display of them. A gold field will still be necessary.
+ * @property {string[]} unquantifiable The inventory items that are never quantifiable on this actor type
  * @property {boolean} transferrableWithoutOwner if true, item transfers done by players without permissions will be sent to the GM
+ * @property {boolean} targetable Whether this actor is a valid target type for actions
  */
 
 /** Base actor type data model for all actors in Daggerheart */
@@ -116,7 +122,9 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
             hasLimitedView: true,
             usesSize: false,
             hasInventory: false,
-            transferrableWithoutOwner: false
+            unquantifiable: [],
+            transferrableWithoutOwner: false,
+            targetable: false
         };
     }
 
@@ -133,7 +141,9 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
             schema.attribution = new fields.SchemaField({
                 source: new fields.StringField(),
                 page: new fields.NumberField(),
-                artist: new fields.StringField()
+                campaignFrame: new fields.StringField(),
+                artist: new fields.StringField(),
+                srd: new fields.BooleanField({ nullable: false, initial: false })
             });
         }
         if (this.metadata.isNPC) schema.description = new fields.HTMLField({ required: true, nullable: true });
@@ -170,9 +180,10 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
 
     get attributionLabel() {
         if (!this.attribution) return null;
-
-        const { source, page } = this.attribution;
-        return [source, page ? `pg ${page}.` : null].filter(x => x).join('. ');
+        
+        const { source, page, campaignFrame, srd } = this.attribution;
+        const srdTag = srd ? `(${_loc('DAGGERHEART.APPLICATIONS.Attribution.srd')})` : null;
+        return [campaignFrame || source, srdTag, page ? `pg ${page}.` : null].filter(x => x).join(' ');
     }
 
     /* -------------------------------------------- */
@@ -202,6 +213,15 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
         return true;
     }
 
+    /** 
+     * Given a trait from the rollTypes collections, resolves what trait that is for this actor.
+     * For most actors, it is null, and only has a value for characters
+     * @param {keyof typeof CONFIG.DH.ACTIONS.rollTypeTraits} trait
+     */
+    resolveTrait(trait) {
+        return null;
+    }
+
     async _preUpdate(changes, options, userId) {
         const allowed = await super._preUpdate(changes, options, userId);
         if (allowed === false) return;
@@ -223,10 +243,20 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
         // This is often due to reflavoring or a character name chosen later.
         const actor = this.parent;
         const isNameChanged = changes.name && actor.name !== changes.name;
+        const isImgChanged = changes.img && actor.img !== changes.img;
         const prototypeName = actor.prototypeToken?.name;
+        const prototypeImg = actor.prototypeToken?.texture.src;
         const isPrototypeNameChanging = changes.prototypeToken?.name && changes.prototypeToken?.name !== prototypeName;
+        const isPrototypeImgChanging = changes.prototypeToken?.texture?.src && 
+            changes.prototypeToken?.texture?.src !== prototypeName;
         if (!actor.token && isNameChanged && actor.name === prototypeName && !isPrototypeNameChanging) {
             changes.prototypeToken = foundry.utils.mergeObject(changes.prototypeToken ?? {}, { name: changes.name });
+        }
+        if (!actor.token && isImgChanged && actor.img === prototypeImg && !isPrototypeImgChanging) {
+            changes.prototypeToken = foundry.utils.mergeObject(
+                changes.prototypeToken ?? {}, 
+                { texture: { src: changes.img } }
+            );
         }
 
         if (changes.system?.resources) {
@@ -269,7 +299,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
      * @returns {Promise<object>}
      * @protected
      */
-    async _prepareEmbedContext(options = {}) {
+    async _prepareEmbedContext(config = {}, options = {}) {
         const actor = this.parent;
         const { TextEditor } = foundry.applications.ux;
         const description = await TextEditor.implementation.enrichHTML(this.description, {
@@ -319,7 +349,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
         const template = this.constructor.embedTemplate;
         if (!template) return null;
 
-        const context = await this._prepareEmbedContext(options);
+        const context = await this._prepareEmbedContext(config, options);
         context.config = config;
         const content = await foundry.applications.handlebars.renderTemplate(template, context);
         const container = document.createElement('div');

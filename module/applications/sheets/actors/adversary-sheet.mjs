@@ -1,10 +1,20 @@
+import { MoveContext } from '../../../data/action/move-context.mjs';
 import { getDocFromElement, signedNumber } from '../../../helpers/utils.mjs';
 import DHBaseActorSheet from '../api/base-actor.mjs';
 import { prepareFeatureData } from '../sheet-helpers.mjs';
 
+/** @import { DhAdversary } from '../../../data/actor/_module.mjs'; */
+
 /**@typedef {import('@client/applications/_types.mjs').ApplicationClickAction} ApplicationClickAction */
 
+/** @extends {DHBaseActorSheet<DhActor<DhAdversary>>} */
 export default class AdversarySheet extends DHBaseActorSheet {
+    constructor(options) {
+        super(options);
+
+        game.system.tagManager.registerAllActorCategoryTags('adversary');
+    }
+
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
         classes: ['adversary'],
@@ -25,7 +35,10 @@ export default class AdversarySheet extends DHBaseActorSheet {
             reactionRoll: AdversarySheet.#reactionRoll,
             toggleResourceDice: AdversarySheet.#toggleResourceDice,
             handleResourceDice: AdversarySheet.#handleResourceDice,
-            advanceResourceDie: AdversarySheet.#advanceResourceDie
+            advanceResourceDie: AdversarySheet.#advanceResourceDie,
+            placeColossiParts: AdversarySheet.#onPlaceColossiParts,
+            increasePoolValue: AdversarySheet.#onIncreasePoolValue,
+            decreasePoolValue: AdversarySheet.#onDecreasePoolValue
         },
         dragDrop: [
             {
@@ -104,7 +117,7 @@ export default class AdversarySheet extends DHBaseActorSheet {
             context.resources.hitPoints.max < maxResource ? maxResource - context.resources.hitPoints.max : 0;
         context.resources.stress.emptyPips =
             context.resources.stress.max < maxResource ? maxResource - context.resources.stress.max : 0;
-
+        
         return context;
     }
 
@@ -115,13 +128,9 @@ export default class AdversarySheet extends DHBaseActorSheet {
             case 'header':
             case 'limited':
                 await this._prepareHeaderContext(context, options);
-
-                const adversaryTypes = CONFIG.DH.ACTOR.allAdversaryTypes();
-                context.adversaryType = game.i18n.localize(adversaryTypes[this.document.system.type].label);
                 break;
             case 'sidebar':
-                const attackBonus = this.document.system.attack?.roll.bonus;
-                context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
+                await this._prepareSidebarContext(context, options);
                 break;
             case 'features': 
                 await this._prepareFeaturesContext(context, options);
@@ -151,7 +160,6 @@ export default class AdversarySheet extends DHBaseActorSheet {
             element.addEventListener('click', e => e.stopPropagation());
         }
 
-        
         htmlElement.querySelectorAll('.item-resource.die').forEach(element => {
             element.addEventListener('contextmenu', this.lowerResourceDie.bind(this));
         });
@@ -200,6 +208,48 @@ export default class AdversarySheet extends DHBaseActorSheet {
             secrets: this.document.isOwner,
             relativeTo: this.document
         });
+
+        const adversaryTypes = CONFIG.DH.ACTOR.allAdversaryTypes();
+        context.adversaryType = _loc(adversaryTypes[this.document.system.type].label);
+        context.adversarySubTypes = Object.keys(this.document.system.subTypes).reduce((acc, key) => {
+            const data = CONFIG.DH.ACTOR.adversarySubTypes[key];
+            if (data) {
+                acc.push({
+                    label: _loc(data.label),
+                    cssClass: data.cssClass
+                });
+            }
+
+            return acc;
+        }, []);
+
+        const isColossusPart = 
+            this.document.system.type === CONFIG.DH.ACTOR.adversaryTypes.colossus.id && 
+            this.document.system.typeData?.role === 'part';
+        if (isColossusPart) context.colossusAdjacentParts = this.document.system.typeData.adjacentParts;
+    }
+
+    async _prepareSidebarContext(context, options) {
+        const attackBonus = this.document.system.attack?.roll.bonus;
+        context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
+        
+        const token = this.document.token ?? this.document.getActiveTokens()?.[0];
+        const sceneActors = token?.scene.tokens.map(x => x.actor).filter(Boolean) ?? [];
+        context.adversaryTags = Object.entries(this.document.system.tags).reduce((acc, [key, tag]) => {
+            if ([this.actor, ...sceneActors].some(x => x.system.featurePools.some(pool => pool.tag === key)))
+                acc.push(tag);
+            return acc;
+        }, []);
+        context.adversaryTagsDisabled = !this.document.isToken && !this.document.prototypeToken.actorLink;
+
+        if (this.actor.system.type === 'colossus' && this.actor.system.typeData?.type === 'colossus') {
+            context.colossusData = {
+                isFramework: this.actor.system.typeData?.role === 'framework',
+                actors: await this.actor.system.typeData?.calculatePartStatus()
+            };
+            context.colossusMissingActorTokens = 
+                Boolean((await this.actor.system.typeData?.getMissingParts())?.length); 
+        }
     }
 
     /**
@@ -256,27 +306,15 @@ export default class AdversarySheet extends DHBaseActorSheet {
      * @type {ApplicationClickAction}
      */
     static async #reactionRoll(event) {
-        const config = {
+        const config = await MoveContext.build({
+            actor: this.actor,
             event,
-            title: game.i18n.localize('DAGGERHEART.GENERAL.reactionRoll'),
             headerTitle: game.i18n.localize('DAGGERHEART.ACTORS.Adversary.adversaryReactionRoll.headerTitle'),
-            effects: await game.system.api.data.actions.actionsTypes.base.getActionRelevantEffects(
-                {
-                    action: {
-                        actionType: 'reaction', 
-                        roll: {}
-                    }
-                }, 
-                this.document
-            ),
             roll: {
                 type: 'trait'
             },
-            actionType: 'reaction',
-            hasRoll: true,
-            data: this.actor.getRollData()
-        };
-
+            actionType: 'reaction'
+        });
         this.actor.diceRoll(config);
     }
 
@@ -316,6 +354,32 @@ export default class AdversarySheet extends DHBaseActorSheet {
 
     static #advanceResourceDie(_, target) {
         this.updateResourceDie(target, true);
+    }
+
+    static async #onPlaceColossiParts() {
+        if (this.document.system.type !== CONFIG.DH.ACTOR.adversaryTypes.colossus.id || !this.document.system.typeData) 
+            return;
+
+        const missingParts = await this.document.system.typeData.getMissingParts();
+        if (!missingParts.length) return ui.notifications.info(_loc('DAGGERHEART.ACTORS.Adversary.colossus.Notifications.AllPartsPlaced'));
+
+        this.minimize();
+        await this.document.system.typeData.placeParts({ missingParts });
+        this.maximize();       
+    }
+
+    static async #onIncreasePoolValue(_, button) {
+        const { poolIdentifier } = button.dataset;
+
+        const prevValue = this.document.system.tags[poolIdentifier].pool;
+        await this.document.update({ [`system.tags.${poolIdentifier}.pool`]: prevValue + 1 });
+    }
+
+    static async #onDecreasePoolValue(_, button) {
+        const { poolIdentifier } = button.dataset;
+
+        const prevValue = this.document.system.tags[poolIdentifier].pool;
+        await this.document.update({ [`system.tags.${poolIdentifier}.pool`]: Math.max(prevValue - 1, 0) });
     }
 
     lowerResourceDie(event) {

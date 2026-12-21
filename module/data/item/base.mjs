@@ -48,7 +48,8 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
                 source: new fields.StringField(),
                 page: new fields.NumberField(),
                 campaignFrame: new fields.StringField(),
-                artist: new fields.StringField()
+                artist: new fields.StringField(),
+                srd: new fields.BooleanField({ nullable: false, initial: false })
             })
         };
 
@@ -129,17 +130,18 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
     get attributionLabel() {
         if (!this.attribution) return null;
 
-        const { source, page } = this.attribution;
-        return [source, page ? `pg ${page}.` : null].filter(x => x).join('. ');
+        const { source, page, campaignFrame, srd } = this.attribution;
+        const srdTag = srd ? `(${_loc('DAGGERHEART.APPLICATIONS.Attribution.srd')})` : null;
+        return [campaignFrame || source, srdTag, page ? `pg ${page}.` : null].filter(x => x).join(' ');
     }
 
     /**
      * Augments the description for the item with type specific info to display. Implemented in applicable item subtypes.
-     * @param {ItemDescriptionConfig} [options] Options that modify the styling of the rendered template.
-     * @param {import('@client/applications/ux/text-editor.mjs').EnrichmentOptions} [config] Options for enrichHTML
+     * @param {ItemDescriptionConfig} [config] Options that modify the styling of the rendered template.
+     * @param {import('@client/applications/ux/text-editor.mjs').EnrichmentOptions} [options] Options for enrichHTML
      * @returns {Promise<{ prefix: string | null; value: string | null; suffix: string | null }>}
      */
-    async getDescriptionData(options, config) {
+    async getDescriptionData(config, options) {
         return { prefix: null, value: this.description, suffix: null };
     }
 
@@ -295,5 +297,31 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
 
         if (this.parent?.parent && options.scrollingTextData)
             this.parent.parent.queueScrollText(options.scrollingTextData);
+    }
+
+    async _prepareEmbedContext(config = {}, options = {}) {
+        return {
+            item: this.parent
+        };
+    }
+
+    /** @inheritdoc */
+    async toEmbed(config = {}, options = {}) {
+        const template = this.constructor.embedTemplate;
+        if (!template) return null;
+
+        // Card styling has certain defaults designed for embedding
+        config.caption ??= false;
+        config.cite ??= false;
+        config.inline ??= true;
+
+        const context = await this._prepareEmbedContext(config, options);
+        const content = await foundry.applications.handlebars.renderTemplate(template, context)
+        const container = document.createElement('div');
+        container.innerHTML = content;
+        if (['dark', 'light'].includes(config.theme)) {
+            container.children[0].classList.add('themed', `theme-${config.theme}`);
+        }
+        return container.children;
     }
 }

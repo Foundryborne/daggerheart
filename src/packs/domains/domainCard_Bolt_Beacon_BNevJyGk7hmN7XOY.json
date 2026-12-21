@@ -47,7 +47,9 @@
               "flatMultiplier": 1
             },
             "applyTo": "hitPoints",
-            "type": [],
+            "type": [
+              "magical"
+            ],
             "base": false,
             "valueAlt": null,
             "includeBase": false,
@@ -99,9 +101,10 @@
       }
     },
     "attribution": {
-      "source": "Daggerheart SRD",
+      "source": "Daggerheart Core Rulebook",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": true
     },
     "gmNotes": "",
     "resource": null,

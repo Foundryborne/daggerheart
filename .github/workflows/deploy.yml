@@ -55,3 +55,96 @@ jobs:
         artifacts: './system.json, ./system.zip'
         tag: ${{ github.event.release.tag_name }}
         body: ${{ github.event.release.body }}
+
+    # Notify Foundry VTT API about the new release version
+    - name: Notify Foundry VTT Registry
+      env:
+        FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
+        TAG_NAME: ${{ github.event.release.tag_name }}
+        VERSION: ${{ steps.get_version.outputs.version-without-v }}
+        REPOSITORY: ${{ github.repository }}
+      run: |
+        SYSTEM_ID=$(jq -r '.id' system.json)
+        MIN_COMPAT=$(jq -r '.compatibility.minimum // ""' system.json)
+        VER_COMPAT=$(jq -r '.compatibility.verified // ""' system.json)
+        MAX_COMPAT=$(jq -r '.compatibility.maximum // ""' system.json)
+        
+        PAYLOAD=$(jq -n \
+          --arg id "$SYSTEM_ID" \
+          --arg version "$VERSION" \
+          --arg manifest "https://raw.githubusercontent.com/$REPOSITORY/$TAG_NAME/system.json" \
+          --arg notes "https://github.com/$REPOSITORY/releases/tag/$TAG_NAME" \
+          --arg min "$MIN_COMPAT" \
+          --arg ver "$VER_COMPAT" \
+          --arg max "$MAX_COMPAT" \
+          '{
+            id: $id,
+            "dry-run": false,
+            release: {
+              version: $version,
+              manifest: $manifest,
+              notes: $notes,
+              compatibility: {
+                minimum: $min,
+                verified: $ver,
+                maximum: $max
+              }
+            }
+          }')
+
+        RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "https://foundryvtt.com/_api/packages/release_version/" \
+          -H "Content-Type: application/json" \
+          -H "Authorization: $FOUNDRY_API_KEY" \
+          -d "$PAYLOAD")
+
+        HTTP_BODY=$(echo "$RESPONSE" | head -n -1)
+        HTTP_STATUS=$(echo "$RESPONSE" | tail -n 1)
+
+        echo "Response: $HTTP_BODY"
+        if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
+          echo "Successfully notified Foundry VTT registry."
+        else
+          echo "Failed to notify Foundry VTT registry with status code $HTTP_STATUS"
+          exit 1
+        fi
+
+    # Post the release notes to Discord as a regular message (not an embed),
+    # so markdown headings render at full size.
+    - name: Post Release Notes to Discord
+      env:
+        DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        RELEASE_NAME: ${{ github.event.release.name || github.ref_name }}
+        RELEASE_BODY: ${{ github.event.release.body }}
+        RELEASE_URL: ${{ github.event.release.html_url }}
+      run: |
+        # Discord message content is capped at 2000 characters
+        PAYLOAD=$(jq -n \
+          --arg title "$RELEASE_NAME" \
+          --arg url "$RELEASE_URL" \
+          --arg body "$RELEASE_BODY" \
+          '("<@&1572998728619524176>\n# Daggerheart " + $title + "\n") as $header
+          | ($body | gsub("\r"; "")) as $body
+          | ("\n\n… [Read the full release notes](<" + $url + ">)") as $more
+          | {
+              content: (
+                if (($header + $body) | length) > 2000
+                then ($header + $body[:(2000 - ($header | length) - ($more | length))] + $more)
+                else ($header + $body)
+                end
+              ),
+              flags: 4,
+              allowed_mentions: { roles: ["1572998728619524176"] }
+            }')
+
+        HTTP_STATUS=$(curl -s -o response.txt -w "%{http_code}" -X POST "$DISCORD_WEBHOOK_URL" \
+          -H "Content-Type: application/json" \
+          -d "$PAYLOAD")
+
+        echo "Response: $(cat response.txt)"
+
+        if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
+          echo "Successfully posted release notes to Discord."
+        else
+          echo "Failed to post release notes to Discord with status code $HTTP_STATUS"
+          exit 1
+        fi

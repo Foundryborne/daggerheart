@@ -173,7 +173,8 @@
                     "dice": "Dice Type",
                     "flatMultiplier": "Flat Multiplier",
                     "multiplier": "Dice Number",
-                    "threshold": "Threshold"
+                    "threshold": "Threshold",
+                    "custom": "Custom Formula"
                 }
             },
             "Settings": {
@@ -266,10 +267,10 @@
                     },
                     "damageThresholds": {
                         "major": {
-                            "label": "Major"
+                            "label": "Major Threshold"
                         },
                         "severe": {
-                            "label": "Severe"
+                            "label": "Severe Threshold"
                         }
                     },
                     "description": {
@@ -309,6 +310,7 @@
                             }
                         }
                     },
+                    "subTypes": { "label": "Subtypes" },
                     "tier": {
                         "label": "Tier"
                     },
@@ -323,13 +325,45 @@
                 },
                 "Embed": {
                     "attack": "ATK",
-                    "thresholds": "Thresholds"
+                    "thresholds": "Thresholds",
+                    "hordeHP": "{hp}/HP"
                 },
                 "hordeDamage": "Horde Damage (Half HP)",
                 "horderHp": "Horde/HP",
+                "colossus": {
+                    "FIELDS": {
+                        "role": {
+                            "label": "Role",
+                            "choices": {
+                                "framework": "Framework",
+                                "part": "Part"
+                            }
+                        },
+                        "parts": {
+                            "label": "Parts"
+                        },
+                        "frameworkUuid": {
+                            "label": "Framework"
+                        },
+                        "adjacentParts": "Adjacent Parts"
+                    },
+                    "adjacentSegments": "Adjacent Segments",
+                    "Notifications": {
+                        "AlreadyAddedPart": "This Colossi part was already added",
+                        "OnlyParts": "Only Colossi Parts can be added to the parts list",
+                        "OnlyFrameworks": "Only Colossi Frameworks can be added",
+                        "MustBeSameCompendium": "Colossi Parts and Frameworks must be in the same compendium",
+                        "MustOwnBoth": "You must be an owner of both documents to establish a link",
+                        "FrameworkNotLinked": "This part isn't linked to this framework, and updates will not propagate until added to the scene.",
+                        "AllPartsPlaced": "All the colossi parts are already present"
+                    }
+                },
                 "adversaryReactionRoll": {
                     "headerTitle": "Adversary Reaction Roll"
-                }
+                },
+                "stats": "Stats",
+                "adversaryPools": "Pools",
+                "adversaryPoolsDisabled": "Adversary Pools can only be altered from a token on the canvas"
             },
             "Base": {
                 "CannotAddType": "Cannot add {itemType} items to {actorType} actors.",
@@ -503,7 +537,9 @@
                 "macroCopyNotification": "A macro to open the Path Viewer has been copied to your clipboard. Paste it in a macro on your hotbar."
             },
             "Attribution": {
-                "title": "Attribution"
+                "title": "Attribution",
+                "other": "Other",
+                "srd": "SRD"
             },
             "CharacterCreation": {
                 "tabs": {
@@ -565,6 +601,9 @@
             },
             "CompendiumBrowserSettings": {
                 "title": "Enable Compendiums",
+                "sources": "Sources",
+                "campaignFrames": "Campaign Frames",
+                "excludedAttributeSources": "Excluded Attribute Sources",
                 "enableSource": "Enable Source",
                 "disableSource": "Disable Source",
                 "worldCompendiums": "World Compendiums"
@@ -680,6 +719,8 @@
             },
             "DamageReduction": {
                 "maxUseableArmor": "Useable Armor Slots",
+                "rulesEnabled": "Rules Enabled",
+                "rulesDisabled": "Rules Disabled",
                 "armorWithStress": "Spend 1 stress to use an extra mark",
                 "thresholdImmunities": "Threshold Immunities",
                 "stress": "Stress",
@@ -687,7 +728,16 @@
                 "title": "Damage Reduction",
                 "unncessaryStress": "You don't need to expend stress",
                 "usedMarks": "Used Marks",
-                "reduceSeverity": "Severity Reduced By {nr}"
+                "reduceSeverity": "Severity Reduced By {nr}",
+                "incomingDamageTitle": "Incoming Damage",
+                "additionalRules": "Additional Rules",
+                "damageReductionsTitle": "Damage Reductions",
+                "rollvaluePlaceholder": "Not Rolled",
+                "unfinishedReductionsTitle": "",
+                "unfinishedReductionsDialog": {
+                    "title": "Unfinished Reductions",
+                    "content": "All damage reductions have not been rolled. Are you sure you want to continue?"
+                }
             },
             "DeathMove": {
                 "selectMove": "Select Move",
@@ -764,7 +814,13 @@
                     "depositPartyTokens": "Deposit Party Tokens",
                     "retrievePartyTokens": "Retrieve Party Tokens",
                     "depositCompanionTokens": "Deposit Companion Token",
-                    "retrieveCompanionTokens": "Retrieve Companion Token"
+                    "retrieveCompanionTokens": "Retrieve Companion Token",
+                    "depositColossiParts": "Place Colossi Parts",
+                    "retrieveColossiParts": "Retrieve Colossi Parts",
+                    "retrieveColossi": {
+                        "title": "Retrieve Colossi Parts",
+                        "content": "Retrieving the colossi parts deletes all marked hit points, active effects, and features., This data cannot be recovered. Are you sure?"
+                    }
                 }
             },
             "ImageSelect": {
@@ -1032,6 +1088,10 @@
                 "bruiser": {
                     "label": "Bruiser",
                     "description": "Tough adversaries with powerful attacks."
+                },
+                "colossus": {
+                    "label": "Colossus",
+                    "description": "Large adversaries that use multiple adversary stat blocks."
                 },
                 "horde": {
                     "label": "Horde",
@@ -1641,7 +1701,8 @@
                 "weaponRestriction": "Weapon Restriction",
                 "actionType": "Action Type",
                 "damageType": "Damage Type",
-                "status": "Status Restriction"
+                "status": "Status Restriction",
+                "duality": "Duality"
             },
             "ConditionalWeaponRestrictionType": {
                 "sameWeapon": "Same Weapon",
@@ -1969,7 +2030,8 @@
                         "sprint": "Sprint",
                         "leap": "Leap",
                         "maneuver": "Maneuver"
-                    }
+                    },
+                    "description": "A high Agility means you’re fast on your feet, nimble on difficult terrain, and quick to react to danger. You’ll make an Agility Roll to scurry up a rope, sprint to cover, or bound from rooftop to rooftop."
                 },
                 "strength": {
                     "name": "Strength",
@@ -1978,7 +2040,8 @@
                         "lift": "Lift",
                         "smash": "Smash",
                         "grapple": "Grapple"
-                    }
+                    },
+                    "description": "A high Strength means you’re better at feats that test your physical prowess and stamina. You’ll make a Strength Roll to break through a door, lift heavy objects, or hold your ground against a charging foe."
                 },
                 "finesse": {
                     "name": "Finesse",
@@ -1987,7 +2050,8 @@
                         "control": "Control",
                         "hide": "Hide",
                         "tinker": "Tinker"
-                    }
+                    },
+                    "description": "A high Finesse means you’re skilled at tasks that require accuracy, stealth, or the utmost control. You’ll make a Finesse Roll to use fine tools, escape notice, or strike with precision."
                 },
                 "instinct": {
                     "name": "Instinct",
@@ -1996,7 +2060,8 @@
                         "perceive": "Perceive",
                         "sense": "Sense",
                         "navigate": "Navigate"
-                    }
+                    },
+                    "description": "A high Instinct means you have a keen sense of your surroundings and a natural intuition. You’ll make an Instinct Roll to sense danger, notice details in the world around you, or track an elusive foe."
                 },
                 "presence": {
                     "name": "Presence",
@@ -2005,7 +2070,8 @@
                         "charm": "Charm",
                         "perform": "Perform",
                         "deceive": "Deceive"
-                    }
+                    },
+                    "description": "A high Presence means you have a strong force of personality and a facility for social situations. You’ll make a Presence Roll to plead your case, intimidate a foe, or capture the attention of a crowd."
                 },
                 "knowledge": {
                     "name": "Knowledge",
@@ -2014,12 +2080,19 @@
                         "recall": "Recall",
                         "analyze": "Analyze",
                         "comprehend": "Comprehend"
-                    }
+                    },
+                    "description": "A high Knowledge means you know information others don’t and understand how to apply your mind through deduction and inference. You’ll make a Knowledge Roll to interpret facts, see the patterns clearly, or remember important information."
                 }
             },
             "TraitsSpecial": {
-                "spellcast": "Spellcast Trait",
-                "highest": "Best Trait"
+                "spellcast": {
+                    "label": "Spellcast Trait",
+                    "short": "Spellcast Trait"
+                },
+                "highest": {
+                    "label": "Best Trait",
+                    "short": "Best Trait"
+                }
             },
             "Triggers": {
                 "postDamageReduction": {
@@ -2134,21 +2207,15 @@
                 },
                 "brutal": {
                     "name": "Brutal",
-                    "description": "When you roll the maximum value on a damage die, roll an additional damage die.",
-                    "actions": {
-                        "addDamage": {
-                            "name": "Brutal",
-                            "description": "When you roll the maximum value on a damage die, roll an additional damage die."
-                        }
-                    }
+                    "description": "When you roll the maximum value on a damage die, roll an additional damage die."
                 },
                 "burning": {
                     "name": "Burning",
-                    "description": "When you roll a 6 on a damage die, the target must mark a Stress.",
+                    "description": "When you roll the maximum result on a damage die, the target must mark a Stress.",
                     "actions": {
                         "burn": {
                             "name": "Burn",
-                            "description": "When you roll a 6 on a damage die, the target must mark a Stress."
+                            "description": "When you roll the maximum result on a damage die, the target must mark a Stress."
                         }
                     }
                 },
@@ -2216,17 +2283,17 @@
                 },
                 "deflecting": {
                     "name": "Deflecting",
-                    "description": "When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your Armor Score against the attack.",
+                    "description": "When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your available Armor Slots against the attack.",
                     "actions": {
                         "deflect": {
                             "name": "Deflect",
-                            "description": "When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your Armor Score against the attack."
+                            "description": "When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your available Armor Slots against the attack."
                         }
                     },
                     "effects": {
                         "deflecting": {
                             "name": "Deflecting",
-                            "description": "Gain a bonus to your Evasion equal to your Armor Score against the attack"
+                            "description": "Gain a bonus to your Evasion equal to your available Armor Slots against the attack"
                         }
                     }
                 },
@@ -2546,7 +2613,7 @@
                     "effects": {
                         "massive": {
                             "name": "Massive",
-                            "description": "-1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result."
+                            "description": "-1 to Evasion"
                         }
                     }
                 },
@@ -2558,10 +2625,6 @@
                     "name": "Omnipresent",
                     "description": "You can make attacks against targets within Very Far range, but must do so with disadvantage."
                 },
-                "otherwordly": {
-                    "name": "Otherwordly",
-                    "description": "On a successful attack, you can deal physical or magic damage."
-                },
                 "padded": {
                     "name": "Padded",
                     "description": "Gain this weapon's tier + 1 to damage thresholds.",
@@ -2569,6 +2632,16 @@
                         "padded": {
                             "name": "Padded",
                             "description": "Gain this weapon's tier + 1 to damage thresholds."
+                        }
+                    }
+                },
+                "otherwordly": {
+                    "name": "Otherwordly",
+                    "description": "On a successful attack, you can deal physical or magic damage.",
+                    "effects": {
+                        "otherwordly": {
+                            "name": "Otherwordly",
+                            "description": "On a successful attack, you can deal physical or magic damage."
                         }
                     }
                 },
@@ -2650,13 +2723,7 @@
                 },
                 "powerful": {
                     "name": "Powerful",
-                    "description": "On a successful attack, roll an additional damage die and discard the lowest result.",
-                    "effects": {
-                        "powerful": {
-                            "name": "Powerful",
-                            "description": "On a successful attack, roll an additional damage die and discard the lowest result."
-                        }
-                    }
+                    "description": "On a successful attack, roll an additional damage die and discard the lowest result."
                 },
                 "protective": {
                     "name": "Protective",
@@ -2751,23 +2818,11 @@
                 },
                 "selfCorrecting": {
                     "name": "Self Correcting",
-                    "description": "When you roll a 1 on a damage die, it deals 6 damage instead.",
-                    "effects": {
-                        "selfCorrecting": {
-                            "name": "Self Correcting",
-                            "description": "When you roll a 1 on a damage die, it deals 6 damage instead."
-                        }
-                    }
+                    "description": "When you roll a 1 on a damage die, it deals 6 damage instead."
                 },
                 "serrated": {
                     "name": "Serrated",
-                    "description": "When you roll a 1 on a damage die, it deals 8 damage instead.",
-                    "effects": {
-                        "serrated": {
-                            "name": "Serrated",
-                            "description": "When you roll a 1 on a damage die, it deals 8 damage instead."
-                        }
-                    }
+                    "description": "When you roll a 1 on a damage die, it deals 8 damage instead."
                 },
                 "sharpwing": {
                     "name": "Sharpwing",
@@ -2890,6 +2945,41 @@
                         }
                     }
                 },
+                "bonus": {
+                    "name": "Bonus",
+                    "FIELDS": {
+                        "affects": {
+                            "label": "Affects",
+                            "choices": {
+                                "roll": "Roll",
+                                "damage": "Damage",
+                                "healing": "Healing"
+                            }
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "damageType": {
+                            "label": "Damage Type"
+                        }
+                    }
+                },
+                "bonusAdjustment": {
+                    "name": "Bonus Adjustment",
+                    "FIELDS": {
+                        "mode": {
+                            "label": "Mode"
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "change": {
+                            "type": {
+                                "label": "Property"
+                            }
+                        }
+                    }
+                },
                 "standardAttack": {
                     "name": "Standard Attack",
                     "FIELDS": {
@@ -2900,6 +2990,9 @@
                         "name": "Attack Name",
                         "trait": "Attack Trait"
                     }
+                },
+                "damageReduction": {
+                    "name": "Damage Reduction"
                 }
             },
             "Conditionals": {
@@ -2921,6 +3014,9 @@
                 },
                 "damageType": {
                     "damageType": "Damage Type"
+                },
+                "duality": {
+                    "dualityType": "Duality Result"
                 }
             },
             "Duration": {
@@ -3230,59 +3326,61 @@
                 "plural": "Spotlight Requests"
             },
             "Tabs": {
-                "details": "Details",
+                "actions": "Actions",
+                "advanced": "Advanced",
+                "advancement": "Level Advancement",
+                "adversaries": "Adversaries",
+                "attachments": "Attachments",
                 "attack": "Attack",
+                "base": "Base",
+                "biography": "Biography",
+                "colossus": "Colossus",
+                "compendiumPacks": "Compendium packs",
+                "conditionals": "Conditionals",
+                "configuration": "Configuration",
+                "deathMoves": "Death Moves",
+                "description": "Description",
+                "details": "Details",
+                "domains": "Domains",
+                "downtime": "Downtime",
+                "effects": "Effects",
+                "equipment": "Equipment",
                 "experiences": "Experiences",
                 "features": "Features",
-                "actions": "Actions",
-                "potentialAdversaries": "Potential Adversaries",
-                "adversaries": "Adversaries",
-                "advancement": "Level Advancement",
-                "selections": "Advancement Choices",
-                "summary": "Summary",
-                "effects": "Effects",
-                "settings": "Settings",
-                "description": "Description",
-                "main": "Data",
-                "information": "Information",
-                "itemFeatures": "Item Features",
-                "notes": "Notes",
-                "inventory": "Inventory",
-                "loadout": "Loadout",
-                "vault": "Vault",
-                "heritage": "Heritage",
-                "story": "Story",
-                "biography": "Biography",
-                "general": "General",
-                "resources": "Resources",
                 "foundation": "Foundation",
-                "specialization": "Specialization",
+                "general": "General",
+                "heritage": "Heritage",
+                "information": "Information",
+                "inventory": "Inventory",
+                "itemFeatures": "Item Features",
+                "loadout": "Loadout",
+                "main": "Data",
                 "mastery": "Mastery",
+                "notes": "Notes",
                 "optional": "Optional",
+                "packs": "Packs",
+                "partyMembers": "Party Members",
+                "potentialAdversaries": "Potential Adversaries",
+                "projects": "Projects",
+                "questions": "Questions",
                 "recovery": "Recovery",
+                "resources": "Resources",
+                "roll": "Roll",
+                "rules": "Rules",
+                "selections": "Advancement Choices",
+                "settings": "Settings",
                 "setup": "Setup",
-                "equipment": "Equipment",
-                "attachments": "Attachments",
-                "advanced": "Advanced",
+                "sources": "Sources",
+                "specialization": "Specialization",
+                "story": "Story",
+                "summary": "Summary",
                 "tier1": "Tier 1",
                 "tier2": "Tier 2",
                 "tier3": "Tier 3",
                 "tier4": "tier 4",
-                "domains": "Domains",
-                "downtime": "Downtime",
-                "roll": "Roll",
-                "rules": "Rules",
-                "partyMembers": "Party Members",
-                "projects": "Projects",
-                "types": "Types",
-                "questions": "Questions",
-                "configuration": "Configuration",
-                "base": "Base",
                 "triggers": "Triggers",
-                "deathMoves": "Deathmoves",
-                "sources": "Sources",
-                "packs": "Packs",
-                "conditionals": "Conditionals"
+                "types": "Types",
+                "vault": "Vault"
             },
             "Tiers": {
                 "singular": "Tier",
@@ -3321,12 +3419,16 @@
             "criticalShort": "Critical",
             "currentLevel": "Current Level",
             "custom": "Custom",
+            "customModifier": "Custom Modifier",
             "d20Roll": "D20 Roll",
             "damage": "Damage",
+            "damageModifier": "Base Modifier",
             "damageRoll": "Damage Roll",
+            "damageTakenMultiplier": "{damage}X Damage",
             "damageType": "Damage Type",
             "description": "Description",
             "difficulty": "Difficulty",
+            "disabled": "Disabled",
             "downtime": "Downtime",
             "dropActorsHere": "Drop Actors here",
             "dropFeaturesHere": "Drop Features here",
@@ -3440,6 +3542,10 @@
                 "single": "Summon",
                 "plural": "Summons"
             },
+            "tag": {
+                "single": "Tag",
+                "plural": "Tags"
+            },
             "take": "Take",
             "Target": {
                 "single": "Target",
@@ -3478,6 +3584,9 @@
                     },
                     "artist": {
                         "label": "Artist"
+                    },
+                    "srd": {
+                        "label": "Is SRD?"
                     }
                 },
                 "resource": {
@@ -3512,9 +3621,15 @@
                 "gmNotes": {
                     "label": "GM Notes"
                 },
+                "quantity": {
+                    "label": "Quantity"
+                },
                 "loreReference": {
                     "label": "Lore Reference",
                     "hint": "Path or id of full description journal page"
+                },
+                "tier": {
+                    "label": "Tier"
                 }
             },
             "Ancestry": {
@@ -3525,6 +3640,7 @@
             "Armor": {
                 "baseScore": "Base Score",
                 "scoreShort": "Score",
+                "header": "Tier {tier} Armor",
                 "baseThresholds": {
                     "base": "Base Thresholds",
                     "major": "Major Threshold",
@@ -3651,7 +3767,11 @@
                 "featuresLabel": "Community Feature"
             },
             "Consumable": {
-                "consumeOnUse": "Consume On Use"
+                "FIELDS": {
+                    "consumeOnUse": {
+                        "label": "Consume On Use"
+                    }
+                }
             },
             "DomainCard": {
                 "type": "Type",
@@ -3667,14 +3787,27 @@
                 "activeWhenEvolved": "Active When Evolved",
                 "evolutionFeature": "Evolution Feature",
                 "evolutionLocked": "Features with an evolution action must be of evolution type",
-                "actorResources": "Actor Resources"
+                "actorResources": "Actor Resources",
+                "adversaryPools": "Adversary Pools"
+            },
+            "Item": {
+                "FIELDS": {
+                    "category": {
+                        "label": "Category"
+                    }
+                }
             },
             "Subclass": {
                 "spellcastingTrait": "Spellcasting Trait",
                 "spellcastTrait": "Spellcast Trait",
                 "foundationFeatures": "Foundation Features",
                 "specializationFeature": "Specialization Feature",
-                "masteryFeature": "Mastery Feature"
+                "masteryFeature": "Mastery Feature",
+                "rank": {
+                    "foundation": "Foundation",
+                    "specialization": "Specialization",
+                    "mastery": "Mastery"
+                }
             },
             "Transformation": {
                 "featuresLabel": "Transformation Features"
@@ -3682,6 +3815,7 @@
             "Weapon": {
                 "weaponType": "Weapon Type",
                 "configureAttack": "Configure Attack",
+                "header": "Tier {tier} Weapon ({type})",
                 "primaryWeapon": {
                     "full": "Primary Weapon",
                     "short": "Primary"
@@ -3718,9 +3852,6 @@
                     },
                     "displayCountdownUI": {
                         "label": "Display Countdown UI"
-                    },
-                    "showGenericStatusEffects": {
-                        "label": "Show Foundry Status Effects"
                     },
                     "showTokenDistance": {
                         "label": "Show Token Distance on Highlight",
@@ -3931,6 +4062,9 @@
                 "deleteItemText": "Are you sure you want to delete the item?",
                 "deleteResourceTitle": "Delete Homebrew Resource",
                 "deleteResourceText": "Are you sure you want to delete the resource?",
+                "deleteAdversaryTypeTitle": "Delete Adversary Type",
+                "deleteAdversaryTypeText": "Are you sure you want to delete the adversary type?",
+                "reset": "Reset",
                 "FIELDS": {
                     "domains": {
                         "color": { 
@@ -3972,6 +4106,13 @@
                     },
                     "tokenSizes": {
                         "label": "Token Sizes"
+                    },
+                    "adversaryTypes": {
+                        "defaultImage": {
+                            "img": "Default Actor Portrait",
+                            "token": "Default Token Image",
+                            "dynamicToken": "Default Dynamic Token Image"
+                        }
                     }
                 },
                 "currency": {
@@ -3986,6 +4127,11 @@
                     "chestName": "Chest Name",
                     "denomination": "Denomination",
                     "initialAmount": "Starting Amount"
+                },
+                "damageTypes": {
+                    "title": "Damage Type Overrides",
+                    "changeIcon": "Change Damage Type Icon",
+                    "abbreviation": "Abbrev."
                 },
                 "domains": {
                     "domainsTitle": "Base Domains",
@@ -4055,6 +4201,11 @@
                     "name": "Variant Rules",
                     "actionTokens": "Action Tokens"
                 },
+                "ShowGenericStatusEffects": {
+                    "name": "Show Foundry Status Effects",
+                    "label": "Show Foundry Status Effects",
+                    "hint": "Adds the generic foundry status effects to the canvas token status select"
+                },
                 "SpotlightRequestQueue": {
                     "name": "Spotlight Request Queue",
                     "label": "Spotlight Request Queue",
@@ -4122,6 +4273,7 @@
                     "rollHealing": "Roll Healing",
                     "applyEffect": "Apply Effects"
                 },
+                "blind": "Blind",
                 "clearResource": "Clear {quantity} {resource}",
                 "clearResourceFully": "Fully Clear {resource}",
                 "damageSummary": {
@@ -4184,7 +4336,8 @@
                     "confirmText": "Are you sure you want to reroll?"
                 },
                 "resourceRoll": {
-                    "playerMessage": "{user} rerolled their {name}"
+                    "playerMessage": "{user} rerolled their {name}",
+                    "title": "Resource Roll"
                 },
                 "saveRoll": {
                     "reactionRollAllTargets": "Reaction Roll All Targets"
@@ -4350,7 +4503,9 @@
                 "comboDiceOnlyTwoDiceError": "Combo dice functionality only works on a single pair of two dice",
                 "reloadRequired": "The {weapon} must be reloaded to be used!",
                 "partnerRequired": "A partner must be assigned to use this action.",
-                "actorMissing": "The actor {actorName} could not be dealt damage as it no longer exists"
+                "actorMissing": "The actor {actorName} could not be dealt damage as it no longer exists",
+                "outdatedModules": "Some of your modules are incompatible and will cause issues with the system. Please disable the following modules: {modules}",
+                "damageReductionDialogOpened": "The Damage Reduction Dialog was opened for {user}"
             },
             "Progress": {
                 "migrationLabel": "Performing system migration. Please wait and do not close Foundry."

@@ -84,7 +84,7 @@ export default class DhEnvironment extends BaseDataActor {
         }
     }
 
-    async _prepareEmbedContext(options) {
+    async _prepareEmbedContext(config, options) {
         const environmentTypes = CONFIG.DH.ACTOR.environmentTypes;
 
         // potential adversaries are strictly defined in our data, and do not match book format
@@ -96,7 +96,7 @@ export default class DhEnvironment extends BaseDataActor {
         ));
 
         return {
-            ...(await super._prepareEmbedContext(options)),
+            ...(await super._prepareEmbedContext(config, options)),
             type: _loc(environmentTypes[this.type]?.label),
             difficulty: this.difficulty || _loc('DAGGERHEART.ACTORS.Environment.Embed.special'),
             potentialAdversaries: adversaryGroups.join(', ') || _loc('DAGGERHEART.ACTORS.Environment.Embed.any')

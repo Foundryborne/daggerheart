@@ -1,3 +1,5 @@
+import { resetAndRerenderActors } from '../../helpers/utils.mjs';
+
 export default class DhAppearance extends foundry.abstract.DataModel {
     static LOCALIZATION_PREFIXES = ['DAGGERHEART.SETTINGS.Appearance'];
 
@@ -45,7 +47,6 @@ export default class DhAppearance extends foundry.abstract.DataModel {
                 nullable: false,
                 initial: 'always'
             }),
-            showGenericStatusEffects: new BooleanField({ initial: true }),
             tooltipCardTheme: new StringField({
                 required: true,
                 nullable: false, 
@@ -70,5 +71,7 @@ export default class DhAppearance extends foundry.abstract.DataModel {
                 ui.resources.render({ force: true }).then(() => ui.resources.handleOffset());
             }
         }
+
+        resetAndRerenderActors();
     }
 }

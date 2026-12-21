@@ -1,8 +1,11 @@
 import DhCompanionLevelUp from '../../levelup/companionLevelup.mjs';
 import DHBaseActorSheet from '../api/base-actor.mjs';
 
+/** @import DhCompanion from '../../../data/actor/companion.mjs'; */
+
 /**@typedef {import('@client/applications/_types.mjs').ApplicationClickAction} ApplicationClickAction */
 
+/** @extends {DHBaseActorSheet<DhActor<DhCompanion>>} */
 export default class CompanionSheet extends DHBaseActorSheet {
     static DEFAULT_OPTIONS = {
         classes: ['actor', 'companion'],
@@ -66,7 +69,7 @@ export default class CompanionSheet extends DHBaseActorSheet {
     static async #actionRoll(event) {
         const partner = this.actor.system.partner;
         if (!partner) return ui.notifications.warn('DAGGERHEART.UI.Notifications.partnerRequired', { localize: true });
-        const config = {
+        const result = await this.actor.diceRoll({
             event,
             title: `${game.i18n.localize('DAGGERHEART.GENERAL.Roll.action')}: ${this.actor.name}`,
             headerTitle: `Companion ${game.i18n.localize('DAGGERHEART.GENERAL.Roll.action')}`,
@@ -75,9 +78,7 @@ export default class CompanionSheet extends DHBaseActorSheet {
                 companionRoll: true
             },
             hasRoll: true
-        };
-
-        const result = await partner.diceRoll(config);
+        });
         this.consumeResource(result?.costs);
         result?.resourceUpdates.updateResources();
     }

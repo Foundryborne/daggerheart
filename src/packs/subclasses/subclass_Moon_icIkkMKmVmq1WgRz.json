@@ -6,8 +6,11 @@
   "img": "icons/magic/nature/moon-crescent.webp",
   "system": {
     "attribution": {
-      "source": "Daggerheart SRD",
-      "page": null
+      "source": "Daggerheart: Hope & Fear",
+      "page": null,
+      "campaignFrame": "",
+      "artist": "",
+      "srd": true
     },
     "description": "<p>Play the Moon if you want to embody celestial power to amplify your magic.</p>",
     "gmNotes": "",

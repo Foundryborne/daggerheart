@@ -1,12 +1,13 @@
-import { shuffleArray } from '../../helpers/utils.mjs';
+import { calculateDepositLocations } from '../../helpers/utils.mjs';
 
 export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
     static DEFAULT_OPTIONS = {
         classes: ['daggerheart'],
         actions: {
             combat: DHTokenHUD.#onToggleCombat,
-            togglePartyTokens: DHTokenHUD.#togglePartyTokens,
-            toggleCompanions: DHTokenHUD.#toggleCompanions
+            togglePartyTokens: DHTokenHUD.#onTogglePartyTokens,
+            toggleCompanions: DHTokenHUD.#onToggleCompanions,
+            toggleColossi: DHTokenHUD.#onToggleColossi
         }
     };
 
@@ -19,6 +20,11 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
     };
 
     static #nonCombatTypes = ['environment', 'companion', 'party'];
+
+    /** @type {DhActor} */
+    get actor() {
+        return super.actor;
+    }
 
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
@@ -46,8 +52,9 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
 
         const useGeneric = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.appearance
-        ).showGenericStatusEffects;
+            CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects
+        );
+
         context.genericStatusEffects = useGeneric
             ? Object.keys(context.statusEffects).reduce((acc, key) => {
                 const effect = context.statusEffects[key];
@@ -59,6 +66,12 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
 
         context.hasCompanion = this.actor.system.companion;
         context.companionOnCanvas = context.hasCompanion && this.actor.system.companion.getActiveTokens().length > 0;
+
+        const isColossus = this.actor?.type === 'adversary' && this.actor.system.type === 'colossus';
+        if (isColossus && this.actor.system.typeData?.role === 'framework') {
+            context.isColossusFramework = true;
+            context.colossiPartsOnCanvas = Boolean(this.actor.system.typeData.partActors?.length);
+        }
 
         return context;
     }
@@ -96,45 +109,75 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
         }
     }
 
-    static async #togglePartyTokens(_, button) {
+    flipClowncarIcon(button, retrieveText, depositText) {
         const icon = button.querySelector('img');
         icon.classList.toggle('flipped');
-        button.dataset.tooltip = game.i18n.localize(
-            icon.classList.contains('flipped')
-                ? 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrievePartyTokens'
-                : 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositPartyTokens'
-        );
-
-        await this.toggleClowncar(this.actor.system.partyMembers);
+        button.dataset.tooltip = _loc(icon.classList.contains('flipped') ? retrieveText : depositText);
     }
 
-    static async #toggleCompanions(_, button) {
-        const icon = button.querySelector('img');
-        icon.classList.toggle('flipped');
-        button.dataset.tooltip = game.i18n.localize(
-            icon.classList.contains('flipped')
-                ? 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveCompanionTokens'
-                : 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositCompanionTokens'
-        );
-
-        await this.toggleClowncar([this.actor.system.companion]);
+    static async #onTogglePartyTokens(_, button) {
+        this.flipClowncarIcon(
+            button, 
+            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrievePartyTokens', 
+            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositPartyTokens');
+        await this.toggleClowncar(this.actor.system.partyMembers, this.document);
     }
 
-    async toggleClowncar(actors) {
+    static async #onToggleCompanions(_, button) {
+        this.flipClowncarIcon(
+            button, 
+            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveCompanionTokens', 
+            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositCompanionTokens');
+        await this.toggleClowncar([this.actor.system.companion], this.document);
+    }
+
+    /** @this DHTokenHUD */
+    static async #onToggleColossi(_, button) {
+        const actor = this.actor;
+        const document = this.document;
+        const typeData = this.actor?.system?.typeData;
+        const isColossus = actor?.type === 'adversary' && typeData?.type === 'colossus';
+        if (!isColossus || typeData?.role !== 'framework') return;
+
+        const retrieveText = 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossiParts';
+        const depositText = 'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositColossiParts';
+        const missingParts = await typeData.getMissingParts();
+        if (missingParts.length) {
+            const result = await typeData.placeParts({ token: document, missingParts });
+            if (result === false) return;
+
+            this.flipClowncarIcon(button, retrieveText, depositText);
+        } else {
+            const confirmed = await foundry.applications.api.DialogV2.confirm({
+                window: {
+                    title: game.i18n.localize(`DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossi.title`)
+                },
+                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossi.content')
+            });
+    
+            if (!confirmed) return;
+
+            this.flipClowncarIcon(button, retrieveText, depositText);
+            await this.toggleClowncar(typeData.partActors, document);
+            await actor.update({ 'system.typeData.partActors': _del });
+        }
+    }
+
+    async toggleClowncar(actors, document) {
         const animationDuration = 500;
         const scene = game.scenes.get(game.user.viewedScene);
         /* getDependentTokens returns already removed tokens with id = null. Need to filter that until it's potentially fixed from Foundry */
         const activeTokens = actors.flatMap(member =>
             member.getDependentTokens({ scenes: scene }).filter(x => x._id && !x._destroyed)
         );
-        const { x: actorX, y: actorY } = this.document;
+        const { x: actorX, y: actorY } = document;
         if (activeTokens.length > 0) {
             for (let token of activeTokens) {
                 await token.update({ x: actorX, y: actorY, alpha: 0 }, { animation: { duration: animationDuration } });
                 setTimeout(() => token.delete(), animationDuration);
             }
         } else {
-            const activeScene = game.scenes.find(x => x.id === game.user.viewedScene);
+            const activeScene = game.scenes.viewed;
             const tokenData = [];
             for (let member of actors) {
                 const data = await member.getTokenDocument();
@@ -156,59 +199,9 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
                 }))
             );
 
-            const { sizeX, sizeY } = activeScene.grid;
-            const nrRandomPositions = Math.ceil(newTokens.length / 8) * 8;
-            /* This is an overcomplicated mess, but I'm stupid */
-            const positions = shuffleArray(
-                [...Array(nrRandomPositions).keys()].map((_, index) => {
-                    const nonZeroIndex = index + 1;
-                    const indexFloor = Math.floor(index / 8);
-                    const distanceCoefficient = indexFloor + 1;
-                    const side = 3 + indexFloor * 2;
-                    const sideMiddle = Math.ceil(side / 2);
-                    const inbetween = 1 + indexFloor * 2;
-                    const inbetweenMiddle = Math.ceil(inbetween / 2);
-
-                    if (index < side) {
-                        const distance =
-                            nonZeroIndex === sideMiddle
-                                ? 0
-                                : nonZeroIndex < sideMiddle
-                                    ? -nonZeroIndex
-                                    : nonZeroIndex - sideMiddle;
-                        return { x: actorX - sizeX * distance, y: actorY - sizeY * distanceCoefficient };
-                    } else if (index < side + inbetween) {
-                        const inbetweenIndex = nonZeroIndex - side;
-                        const distance =
-                            inbetweenIndex === inbetweenMiddle
-                                ? 0
-                                : inbetweenIndex < inbetweenMiddle
-                                    ? -inbetweenIndex
-                                    : inbetweenIndex - inbetweenMiddle;
-                        return { x: actorX + sizeX * distanceCoefficient, y: actorY + sizeY * distance };
-                    } else if (index < 2 * side + inbetween) {
-                        const sideIndex = nonZeroIndex - side - inbetween;
-                        const distance =
-                            sideIndex === sideMiddle
-                                ? 0
-                                : sideIndex < sideMiddle
-                                    ? sideIndex
-                                    : -(sideIndex - sideMiddle);
-                        return { x: actorX + sizeX * distance, y: actorY + sizeY * distanceCoefficient };
-                    } else {
-                        const inbetweenIndex = nonZeroIndex - 2 * side - inbetween;
-                        const distance =
-                            inbetweenIndex === inbetweenMiddle
-                                ? 0
-                                : inbetweenIndex < inbetweenMiddle
-                                    ? inbetweenIndex
-                                    : -(inbetweenIndex - inbetweenMiddle);
-                        return { x: actorX - sizeX * distanceCoefficient, y: actorY + sizeY * distance };
-                    }
-                })
-            );
-
-            for (let token of newTokens) {
+            // Reposition created tokens
+            const positions = calculateDepositLocations(this.document, newTokens);
+            for (const token of newTokens) {
                 const position = positions.pop();
                 token.update(
                     { x: position.x, y: position.y, alpha: 1 },

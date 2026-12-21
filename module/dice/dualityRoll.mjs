@@ -20,14 +20,7 @@ export default class DualityRoll extends D20Roll {
 
     static DefaultDialog = D20RollDialog;
 
-    get title() {
-        return game.i18n.localize(
-            `DAGGERHEART.GENERAL.${this.options?.actionType === 'reaction' ? 'reactionRoll' : 'dualityRoll'}`
-        );
-    }
-
     get dHope() {
-        if (!(this.dice[0] instanceof game.system.api.dice.diceTypes.HopeDie)) this.createBaseDice();
         return this.dice[0];
     }
 
@@ -37,7 +30,6 @@ export default class DualityRoll extends D20Roll {
     }
 
     get dFear() {
-        if (!(this.dice[1] instanceof game.system.api.dice.diceTypes.FearDie)) this.createBaseDice();
         return this.dice[1];
     }
 
@@ -94,12 +86,16 @@ export default class DualityRoll extends D20Roll {
 
     get withHope() {
         if (!this._evaluated || this.guaranteedCritical) return false;
-        return this.dHope.total > this.dFear.total;
+        return this.dHope.total > this.dFear.total; // if equal should also be true, but this may break things
     }
 
     get withFear() {
         if (!this._evaluated || this.guaranteedCritical) return false;
         return this.dHope.total < this.dFear.total;
+    }
+
+    get duality() {
+        return this.withHope || this.isCritical ? 'hope' : this.withFear ? 'fear' : null;
     }
 
     get totalLabel() {
@@ -120,24 +116,30 @@ export default class DualityRoll extends D20Roll {
 
     /** @inheritDoc */
     static fromData(data) {
-        data.terms[0].class = 'HopeDie';
-        data.terms[2].class = 'FearDie';
+        if (data.terms[0]) data.terms[0].class = 'HopeDie';
+        if (data.terms[2]) data.terms[2].class = 'FearDie';
         if (data.options.roll.advantage?.type && data.terms[4]?.faces) {
             data.terms[4].class = data.options.roll.advantage.type === 1 ? 'AdvantageDie' : 'DisadvantageDie';
         }
         return super.fromData(data);
     }
 
-    createBaseDice() {
-        this.terms = [this.terms[0], this.terms[1], this.terms[2]];
-
-        this.terms[0] = new game.system.api.dice.diceTypes.HopeDie({ 
-            faces: this.terms[0]?.faces ?? this.data.rules.dualityRoll?.defaultHopeDice ?? 12 
-        });
-        this.terms[1] = new foundry.dice.terms.OperatorTerm({ operator: '+' });
-        this.terms[2] = new game.system.api.dice.diceTypes.FearDie({ 
-            faces: this.terms[2]?.faces ?? this.data.rules.dualityRoll?.defaultFearDice ?? 12 
-        });
+    /** @inheritdoc */
+    ensureValidBaseTerms() {
+        // Ensure it starts with a hope + fear, but otherwise don't touch the formula
+        const rules = this.data.rules;
+        this.terms = [
+            new game.system.api.dice.diceTypes.HopeDie({
+                ...(this.terms[0] ?? {}), 
+                faces: this.terms[0]?.faces ?? this.options.roll?.hopeDice ?? rules.dualityRoll?.defaultHopeDice ?? 12
+            }),
+            new foundry.dice.terms.OperatorTerm({ operator: '+' }), 
+            new game.system.api.dice.diceTypes.FearDie({
+                ...(this.terms[2] ?? {}),
+                faces: this.terms[2]?.faces ?? this.options.roll?.fearDice ?? rules.dualityRoll?.defaultFearDice ?? 12 
+            }),
+            ...(this.terms[3] instanceof foundry.dice.terms.OperatorTerm ? this.terms.slice(3) : [])
+        ];
     }
 
     applyAdvantage() {
@@ -167,89 +169,20 @@ export default class DualityRoll extends D20Roll {
                 new foundry.dice.terms.Die({ faces: this.rallyFaces })
             );
     }
-
-    applyBaseBonus() {
-        const modifiers = super.applyBaseBonus();
-
-        if (this.options.roll.trait && this.data.traits?.[this.options.roll.trait])
-            modifiers.unshift({
-                label:
-                    this.options.roll.type === CONFIG.DH.GENERAL.rollTypes.spellcast.id
-                        ? 'DAGGERHEART.CONFIG.RollTypes.spellcast.name'
-                        : `DAGGERHEART.CONFIG.Traits.${this.options.roll.trait}.name`,
-                value: this.data.traits[this.options.roll.trait].value
-            });
-
-        const weapons = ['primaryWeapon', 'secondaryWeapon'];
-        weapons.forEach(w => {
-            if (this.options.source.item && this.options.source.item === this.data[w]?.id)
-                modifiers.push(...this.getBonus(`roll.${w}`, 'Weapon Bonus'));
-        });
-
-        return modifiers;
-    }
-
-    static async buildConfigure(config = {}, message = {}) {
-        config.dialog ??= {};
-        config.guaranteedCritical = config.data?.parent?.appliedEffects.reduce((a, c) => {
-            const change = c.system.changes.find(ch => ch.key === 'system.rules.roll.guaranteedCritical');
-            if (change) a = true;
-            return a;
-        }, false);
-
-        if (config.guaranteedCritical) {
-            config.dialog.configure = false;
-        }
-
-        return super.buildConfigure(config, message);
-    }
-
-    getActionChangeKeys() {
-        const changeKeys = new Set(['system.bonuses.roll']);
-        return changeKeys;
-    }
-
-    /** @inheritdoc */
-    static async buildEvaluate(roll, config = {}, message = {}) {
-        await super.buildEvaluate(roll, config, message);
-        config.roll.hope = {
-            dice: roll.dHope.denomination,
-            value: this.guaranteedCritical ? 0 : roll.dHope.total,
-            rerolled: {
-                any: roll.dHope.results.some(x => x.rerolled),
-                rerolls: roll.dHope.results.filter(x => x.rerolled)
-            }
-        };
-        config.roll.fear = {
-            dice: roll.dFear.denomination,
-            value: this.guaranteedCritical ? 0 : roll.dFear.total,
-            rerolled: {
-                any: roll.dFear.results.some(x => x.rerolled),
-                rerolls: roll.dFear.results.filter(x => x.rerolled)
-            }
-        };
-        config.roll.rally = {
-            dice: roll.dRally?.denomination,
-            value: roll.dRally?.total
-        };
-        config.roll.result = {
-            duality: roll.withHope ? 1 : roll.withFear ? -1 : 0,
-            total: this.guaranteedCritical ? 0 : roll.dHope.total + roll.dFear.total,
-            label: roll.totalLabel
-        };
-
-        if (roll._rallyIndex && roll.data?.parent)
-            roll.data.parent.deleteEmbeddedDocuments('ActiveEffect', [roll._rallyIndex]);
-    }
     
     /** @inheritdoc */
-    static async buildPost(roll, config, message) {
-        await super.buildPost(roll, config, message);
+    static async build(config, message) {
+        // super.build() returns this config on success, but null/undefined on cancellation or failure
+        config = await super.build(config, message);
+        if (!config) return null;
 
+        const roll = config.evaluated ?? config.messageRoll;
         await DualityRoll.dualityUpdate(config);
         await DualityRoll.handleTriggers(roll, config);
+        return config;
     }
 
+    // todo: move to actor or move context
     static async handleTriggers(roll, config) {
         if (!config.source?.actor || config.skips?.triggers) return;
 
@@ -262,7 +195,7 @@ export default class DualityRoll extends D20Roll {
         );
         if (dualityUpdates?.length) updates.push(...dualityUpdates);
 
-        if (config.roll.result.duality === -1 && config.actionType === 'action') {
+        if (config.evaluated?.withFear && config.actionType === 'action') {
             const fearUpdates = await game.system.registeredTriggers.runTrigger(
                 CONFIG.DH.TRIGGER.triggers.fearRoll.id,
                 roll.data?.parent,
@@ -287,25 +220,10 @@ export default class DualityRoll extends D20Roll {
         let updates = [];
         if (!actor) return;
 
-        if (config.rerolledRoll) {
-            if (config.roll.result.duality != config.rerolledRoll.result.duality) {
-                const hope =
-                    (config.roll.isCritical || config.roll.result.duality === 1 ? 1 : 0) -
-                    (config.rerolledRoll.isCritical || config.rerolledRoll.result.duality === 1 ? 1 : 0);
-                const stress = (config.roll.isCritical ? 1 : 0) - (config.rerolledRoll.isCritical ? 1 : 0);
-                const fear =
-                    (config.roll.result.duality === -1 ? 1 : 0) - (config.rerolledRoll.result.duality === -1 ? 1 : 0);
-
-                if (hope !== 0) updates.push({ key: 'hope', value: hope, enabled: true });
-                if (stress !== 0) updates.push({ key: 'stress', value: -1 * stress, enabled: true });
-                if (fear !== 0) updates.push({ key: 'fear', value: fear, enabled: true });
-            }
-        } else {
-            if (config.roll.isCritical || config.roll.result.duality === 1)
-                updates.push({ key: 'hope', value: 1, enabled: true });
-            if (config.roll.isCritical) updates.push({ key: 'stress', value: -1, enabled: true });
-            if (config.roll.result.duality === -1) updates.push({ key: 'fear', value: 1, enabled: true });
-        }
+        if (config.evaluated?.isCritical || config.evaluated?.withHope)
+            updates.push({ key: 'hope', value: 1, enabled: true });
+        if (config.evaluated?.isCritical) updates.push({ key: 'stress', value: -1, enabled: true });
+        if (config.evaluated?.withFear) updates.push({ key: 'fear', value: 1, enabled: true });
 
         if (updates.length) {
             // const target = actor.system.partner ?? actor;
@@ -320,7 +238,7 @@ export default class DualityRoll extends D20Roll {
         if (countdownAutomation && config.actionType !== 'reaction' && !config.skips?.updateCountdowns) {
             const { updateCountdowns } = game.system.api.applications.ui.DhCountdowns;
 
-            if (config.roll.result.duality === -1) {
+            if (config.evaluated?.withFear) {
                 await updateCountdowns(
                     CONFIG.DH.GENERAL.countdownProgressionTypes.actionRoll.id,
                     CONFIG.DH.GENERAL.countdownProgressionTypes.fear.id
