@@ -223,16 +223,33 @@ export default class DhActorRoll extends DhBaseChatData {
      * @returns {import('./_types').TargetData[]}
      */
     _getCurrentTargets() {
-        // if (!this.targeting.usingSelect) return [...this.targets];
+        if (!this.targeting.usingSelect) {
+            return this.targets.map(data => {
+                const toHitNumber = data.difficulty || data.evasion;
+                const hitSuccessful = ((toHitNumber === null || !this.roll) 
+                    ? false
+                    : (this.roll.isCritical || this.roll.total >= toHitNumber));
 
-        return (canvas.tokens?.controlled ?? [])
-            .filter(t => t.actor?.metadata.targetable)
-            .map(t => getChatTargetData(t, this))
-            .map(data => ({ 
-                ...data,
-                hitResult: { success: true },
-                saveResult: { success: true }
-            }));
+                const saveData = this.targetSaves[data.id];
+                const targetSave = this.action.save.difficulty ?? this.action.actor?.baseSaveDifficulty;
+                const saveSuccessful = saveData?.isCritical || (saveData && saveData.value >= targetSave);
+                
+                return {
+                    ...data,
+                    hitResult: this.hasRoll ? { success: hitSuccessful } : null,
+                    saveResult: saveData ? { success: saveSuccessful } : null
+                }
+            });
+        } else {
+            return (canvas.tokens?.controlled ?? [])
+                .filter(t => t.actor?.metadata.targetable)
+                .map(t => getChatTargetData(t, this))
+                .map(data => ({ 
+                    ...data,
+                    hitResult: { success: true },
+                    saveResult: { success: true }
+                }));
+        }
     }
 
     /**
@@ -332,22 +349,6 @@ export default class DhActorRoll extends DhBaseChatData {
         this.canViewSecret = this.parent.speakerActor?.testUserPermission(game.user, 'OBSERVER');
         this.canButtonApply = game.user.isGM; //temp
         this.isGM = game.user.isGM; //temp
-
-        // Fill in extra target data
-        for (const data of this.targets) {
-            const toHitNumber = data.difficulty || data.evasion;
-            const hitSuccessfull = this.targeting.usingSelect ? true :
-                ((toHitNumber === null || !this.roll) ? false : 
-                    (this.roll.isCritical || this.roll.total >= toHitNumber));
-
-            const saveData = this.targetSaves[data.id];
-            const saveSuccessful = (saveData === undefined || this.targeting.usingSelect) ? false : 
-                saveData.isCritical || 
-                (saveData.value >= (this.action.save.difficulty ?? this.action.actor?.baseSaveDifficulty));
-            
-            data.hitResult = this.hasRoll ? { success: hitSuccessfull } : null;
-            data.saveResult = saveData ? { success: saveSuccessful } : null;
-        }
     }
 
     static migrateData(source) {
