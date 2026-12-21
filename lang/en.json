@@ -545,7 +545,7 @@
                 "tabs": {
                     "ancestry": "Ancestry",
                     "community": "Community",
-                    "class": "Class",
+                    "class": "Class & Subclass",
                     "experience": "Experience",
                     "traits": "Traits",
                     "domainCards": "Domain Cards",

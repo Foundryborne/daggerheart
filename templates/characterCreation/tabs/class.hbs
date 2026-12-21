@@ -16,7 +16,9 @@
                     <ul>
                         {{> "systems/daggerheart/templates/characterCreation/partials/sidebar-item.hbs"
                             items=items
-                            action="selectItem"}}
+                            action="selectItem"
+                            hasTooltip=true    
+                        }}
                     </ul>
                 </div>
                 {{/each}}
@@ -25,23 +27,35 @@
         <line-div></line-div>
         {{#if class.name}}
         <div class="class-info scroll-container">
-            <h1 class="title-section">{{class.name}}</h1>
-            <div class="description">
-                {{{class.system.description}}}
-            </div>
-            <div class="domains m-top-20">
-                <h2 class="subtitle-section">
-                    {{localize 'DAGGERHEART.GENERAL.Domain.plural'}}
-                    <side-line-div></side-line-div>
-                </h2>
-                <ul class="domains-list m-top-10">
-                    {{#each class.system.domains as |domain|}}
-                        <li class="domain-item">
-                            <img src="{{concat 'systems/daggerheart/assets/icons/domains/' domain '.svg'}}" alt="{{domain}}">
-                            {{localize (concat 'DAGGERHEART.GENERAL.Domain.' domain '.label')}}
-                        </li>
-                    {{/each}}
-                </ul>
+            <div class="class-header">
+                <div class="dh-card-header">
+                    {{#> "systems/daggerheart/templates/components/card-banner.hbs"
+                        domain=(lookup domains class.system.domains.[0])
+                        domain2=(lookup domains class.system.domains.[1])
+                    }}
+                        {{#if domain}}
+                            <img
+                                class="domain-icon"
+                                src="{{domain.src}}"
+                                data-tooltip="{{domain.label}}"
+                            >
+                        {{/if}}
+
+                        {{#if domain2}}
+                            <img
+                                class="domain-icon"
+                                src="{{domain2.src}}"
+                                data-tooltip="{{domain2.label}}"
+                            >
+                        {{/if}}
+                    {{/ "systems/daggerheart/templates/components/card-banner.hbs"}}
+                </div>
+                <div>
+                    <h1 class="title-section">{{class.name}}</h1>
+                    <div class="description">
+                        {{{class.system.description}}}
+                    </div>
+                </div>
             </div>
             <div class="starting-stats m-top-20">
                 <h2 class="subtitle-section">
@@ -61,9 +75,6 @@
                     <side-line-div></side-line-div>
                 </h2>
                 <div class="d-flex m-top-10">
-                    <span class="choice-side-label">
-                        {{localize 'DAGGERHEART.GENERAL.or'}}
-                    </span>
                     <ul class="class-item-list">
                         {{#each class.inventory.choiceB as |item|}}
                             <span class="class-item">
@@ -103,9 +114,6 @@
         <div class="subclass-info scroll-container">
             <h1 class="title-section">{{subclass.name}}</h1>
             <img class="sublcass-img" src="{{subclass.img}}" alt="{{subclass.name}}">
-            <div class="description m-top-20">
-                {{{subclass.system.description}}}
-            </div>
 
             {{#if subclass.system.spellcastingTrait}}
             <div class="subclass-trait m-top-20">
