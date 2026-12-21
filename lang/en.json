@@ -3266,14 +3266,14 @@
             "Rules": {
                 "attack": {
                     "damage": {
-                        "lowerDamageThresholds": {
+                        "modifyDamageThresholds": {
                             "major": {  
-                                "label": "Decrease Target's Damage Thresholds On Attack: Major",
-                                "hint": "Damage dealt treats the target's Major threshold as having a penalty"
+                                "label": "Modify target's Damage Thresholds On Attack: Major",
+                                "hint": "Damage dealt treats the target's Major threshold as adjusted"
                             },
                             "severe": {  
-                                "label": "Decrease Target's Damage Thresholds On Attack: Severe",
-                                "hint": "Damage dealt treats the target's Major threshold as having a penalty"
+                                "label": "Modify Target's Damage Thresholds On Attack: Severe",
+                                "hint": "Damage dealt treats the target's Severe threshold as adjusted"
                             }
                         }
                     }

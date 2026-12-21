@@ -174,11 +174,11 @@ export const getDeleteKeys = (property, innerProperty, innerPropertyDefaultValue
 export const convertDamageToThreshold = (damage, damageThresholds, actor) => {
     if (damage <= 0) return 0;
 
-    const lowerThresholds = actor.system.rules?.attack?.damage?.lowerDamageThresholds;
+    const modifyThresholds = actor.system.rules?.attack?.damage?.modifyDamageThresholds;
 
     const { major: baseMajor, severe: baseSevere } = damageThresholds;
-    const major = baseMajor - (lowerThresholds?.major ?? 0);
-    const severe = baseSevere - (lowerThresholds?.severe ?? 0);
+    const major = baseMajor + (modifyThresholds?.major ?? 0);
+    const severe = baseSevere + (modifyThresholds?.severe ?? 0);
 
     const massiveDamageEnabled = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules)
         .massiveDamage.enabled;

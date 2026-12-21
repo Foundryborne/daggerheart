@@ -2149,13 +2149,13 @@ export const createWeaponFeatures = () => ({
                     ],
                     changes: [
                         {
-                            key: 'system.rules.attack.damage.lowerDamageThresholds.major',
-                            type: 'add',
+                            key: 'system.rules.attack.damage.modifyDamageThresholds.major',
+                            type: 'subtract',
                             value: '2'
                         },
                         {
-                            key: 'system.rules.attack.damage.lowerDamageThresholds.severe',
-                            type: 'add',
+                            key: 'system.rules.attack.damage.modifyDamageThresholds.severe',
+                            type: 'subtract',
                             value: '2'
                         }
                     ]
