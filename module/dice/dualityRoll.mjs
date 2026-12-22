@@ -131,12 +131,12 @@ export default class DualityRoll extends D20Roll {
         this.terms = [
             new game.system.api.dice.diceTypes.HopeDie({
                 ...(this.terms[0] ?? {}), 
-                faces: this.terms[0]?.faces ?? this.options.roll?.hopeDice ?? rules.dualityRoll?.defaultHopeDice ?? 12
+                faces: this.terms[0]?.faces ?? this.options.roll?.hopeDice ?? rules?.dualityRoll?.defaultHopeDice ?? 12
             }),
             new foundry.dice.terms.OperatorTerm({ operator: '+' }), 
             new game.system.api.dice.diceTypes.FearDie({
                 ...(this.terms[2] ?? {}),
-                faces: this.terms[2]?.faces ?? this.options.roll?.fearDice ?? rules.dualityRoll?.defaultFearDice ?? 12 
+                faces: this.terms[2]?.faces ?? this.options.roll?.fearDice ?? rules?.dualityRoll?.defaultFearDice ?? 12 
             }),
             ...(this.terms[3] instanceof foundry.dice.terms.OperatorTerm ? this.terms.slice(3) : [])
         ];

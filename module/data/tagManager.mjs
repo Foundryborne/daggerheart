@@ -158,7 +158,7 @@ export default class TagManager {
         if (!categoryData || !pools?.length) return;
 
         const tags = pools.map(x => x.tag);
-        const sceneActors = sourceToken.scene.tokens.map(x => x.actor).filter(Boolean);
+        const sceneActors = sourceToken.scene.tokens.map(x => x.actor).filter(x => Boolean(x) && x.type === 'adversary');
         for (const actor of sceneActors) {
             if (tags.some(x => Boolean(actor.system.tags[x])))
                 actor.sheet.render();

@@ -79,7 +79,7 @@ export class MoveContext {
         /** The list of selected costs. Consumed via spendResources() and changes in the dialog */
         this.costs = data.costs ?? [];
         /** The uses that will be spent by this context */
-        this.uses = data.uses ?? {};
+        this.uses = data.uses;
         /** Resolved bonus effect data, mostly to restore selected status */
         this.bonusEffects = new BonusEffectCollection(data.bonusEffects ?? {}, { type: 'roll' });
         /** Resolved bonus effect data for damage, mostly to restore selected status */

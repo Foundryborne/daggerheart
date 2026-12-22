@@ -1016,6 +1016,7 @@ export default class DhActor extends Actor {
                 (this.system?.resources?.[u.key] && !this.system.resources[u.key].isReversed)
             );
             u.value = shouldFlip ? u.value * -1 : u.value;
+            u.isReversed = !shouldFlip;
         }
 
         await this.modifyResource(updates);
@@ -1037,6 +1038,7 @@ export default class DhActor extends Actor {
                 (this.system?.resources?.[u.key] && !this.system.resources[u.key].isReversed)
             );
             u.value = shouldFlip ? u.value * -1 : u.value;
+            u.isReversed = shouldFlip;
         }
 
         await this.modifyResource(updates);

@@ -180,7 +180,13 @@ export default class DamageField extends fields.SchemaField {
                 content: await foundry.applications.handlebars.renderTemplate(
                     'systems/daggerheart/templates/ui/chat/damageSummary.hbs',
                     {
-                        targets: targetDamage,
+                        targets: targetDamage.map(x => ({ 
+                            ...x, 
+                            updates: x.updates.map(u => ({ 
+                                ...u, 
+                                value: (u.isReversed || u.value === 0) ? u.value : -u.value 
+                            })) 
+                        })),
                         allResourceLabels: getAllResourceLabels(),
                         hideObserverPermissionInChat,
                         isGM: game.user.isGM,
