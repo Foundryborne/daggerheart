@@ -5,22 +5,6 @@ export default class DhChatMessage extends foundry.documents.ChatMessage {
         { selector: '.description-section', key: 'desc' }
     ];
 
-    constructor(data, options) {
-        super(data, options);
-
-        this.setupHooks();
-    }
-
-    setupHooks() {
-        if (this.system.hasTarget) {
-            this.controlTokenHook = Hooks.on('controlToken', this.onSelectToken.bind(this));
-        }
-    }
-
-    async onSelectToken() {
-        this.system.syncSelectedTokens();
-    }
-
     async renderHTML() {
         const actor = game.actors.get(this.speaker.actor);
         const actorData =
@@ -59,14 +43,6 @@ export default class DhChatMessage extends foundry.documents.ChatMessage {
             setTimeout(() => {
                 ui.chat.scrollBottom();
             }, 5);
-        }
-    }
-
-    _onDelete(options, userId) {
-        super._onDelete(options, userId);
-
-        if (this.controlTokenHook) {
-            Hooks.off('controlToken', this.controlTokenHook);
         }
     }
 
