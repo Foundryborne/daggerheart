@@ -53,6 +53,6 @@ export default class BaseRoll extends foundry.dice.Roll {
             return term;
         }
         this.terms = this.terms.map(simplifyTerm);
-        super.resetFormula();
+        return super.resetFormula();
     }
 }
