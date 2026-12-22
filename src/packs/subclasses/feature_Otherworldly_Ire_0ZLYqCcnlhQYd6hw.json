@@ -14,13 +14,14 @@
     "gmNotes": "",
     "resource": null,
     "actions": {
-      "r84dWo5C5kKvf9rf": {
-        "type": "damage",
+      "R0ksO0eFBotqJVB6": {
+        "type": "attack",
         "damage": {
           "main": null,
           "resources": {
             "hitPoints": {
               "base": false,
+              "itemId": null,
               "applyTo": "hitPoints",
               "resultBased": false,
               "fullRestore": false,
@@ -34,12 +35,11 @@
                   "formula": ""
                 }
               },
-              "valueAlt": null,
-              "itemId": null
+              "valueAlt": null
             }
           }
         },
-        "_id": "r84dWo5C5kKvf9rf",
+        "_id": "R0ksO0eFBotqJVB6",
         "systemPath": "actions",
         "baseAction": false,
         "description": "",
@@ -61,16 +61,17 @@
         ],
         "cost": [
           {
+            "consumeOnSuccess": false,
             "scalable": true,
             "key": "favor",
             "value": 1,
-            "step": 1,
             "itemId": null,
-            "consumeOnSuccess": false
+            "isTag": false,
+            "step": null
           }
         ],
         "uses": {
-          "value": null,
+          "value": 0,
           "max": "1",
           "recovery": "shortRest",
           "consumeOnSuccess": false
@@ -80,6 +81,27 @@
           "amount": null
         },
         "effects": [],
+        "roll": {
+          "type": "diceSet",
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "custom",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null,
+            "custom": "(@scale)d(@system.rules.variables.patronDie)kh1"
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
+        },
         "name": "Spend Favor",
         "range": ""
       }

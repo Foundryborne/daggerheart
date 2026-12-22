@@ -1030,6 +1030,16 @@ export async function getWorldActor(baseActor) {
     return baseActor;
 }
 
+export function evaluateFormula(evaluateValue, { rollData }) {
+    const value = Roll.replaceFormulaData(evaluateValue, rollData);
+    try {
+        return Roll.safeEval(value);
+    } catch (ex) {
+        console.warn(ex);
+        return value;
+    }
+}
+
 /**
  * Get all possible resources. 
  * This combines the possible resources for all actor types and adds both optional resources and homebrew resources.
