@@ -284,7 +284,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
 
         // While rolling will consume resources automatically, some moves don't have rolls
         // We catch those here
-        if (!config.flags.resourcesSpent) {
+        if (!config.flags.resourcesSpent && !config.skips.resources) {
             await config.spendResources();
         }
 
