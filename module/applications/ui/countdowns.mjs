@@ -268,7 +268,9 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
         if (countdown.progress.startFormula) {
             const roll = await new Roll(countdown.progress.startFormula).evaluate();
             progressMax = roll.total;
-            message = await roll.toMessage();
+            message = await roll.toMessage({
+                flags: { daggerheart: { noButtons: true } }
+            });
         }
 
         const newMax =
