@@ -472,6 +472,8 @@ export function expireActiveEffects(actor, allowedTypes = null) {
 }
 
 export function getCritDamageBonus(terms) {
+    if (terms.length === 0) return 0;
+
     const critRoll = Roll.fromTerms(terms);
 
     const modifiers = game.system.api.dice.BaseDie.MODIFIERS;
