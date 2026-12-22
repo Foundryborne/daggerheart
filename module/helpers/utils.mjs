@@ -1030,7 +1030,7 @@ export async function getWorldActor(baseActor) {
     return baseActor;
 }
 
-export async function evaluateFormula(evaluateValue, { rollData }) {
+export function evaluateFormula(evaluateValue, { rollData }) {
     const value = Roll.replaceFormulaData(evaluateValue, rollData);
     try {
         return Roll.safeEval(value);
