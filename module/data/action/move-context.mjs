@@ -88,7 +88,7 @@ export class MoveContext {
         // Initialize props based on the documents and action
         // todo: determine which ones we can kill. hasTarget may need an alternative solution
         this.hasSave = Boolean(action?.hasSave);
-        this.hasDamage = Boolean(action?.hasDamage || data.damageFormula);
+        this.hasDamage = Boolean(action?.hasDamage || data.damageFormula); // todo: doesn't check resources
         this.hasEffect = Boolean(action?.hasEffect);
         this.hasTarget = data.hasTarget ?? Boolean(action?.hasTarget) ?? data.targets?.length; // targetField sets it to true, even though the action has it to false TODO: can we check targets?
         this.hasHealing = Boolean(action?.hasHealing);
