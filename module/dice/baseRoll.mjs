@@ -23,4 +23,36 @@ export default class BaseRoll extends foundry.dice.Roll {
 
         return super.replaceFormulaData(formula, data, options, _r)
     }
+
+    /** 
+     * Recompiles the formula string from component terms. 
+     * It also performs basic simplification such as removing extraneous parentheticals.
+     * @returns {string} The re-compiled formula
+     */
+    resetFormula() {
+        function simplifyTerm(term) {
+            if (typeof term === 'object' && Array.isArray(term?.terms)) {
+                term.terms = term.terms.map(simplifyTerm);
+            }
+
+            if (term instanceof foundry.dice.terms.Die) {
+                term._faces = simplifyTerm(term._faces);
+                term._number = simplifyTerm(term._number);
+            }
+            if (term instanceof BaseRoll) {
+                // terms have already been simplified, so reset
+                // The terms of a die are either a number or a baseroll
+                term.resetFormula();
+            }
+            if (term instanceof foundry.dice.terms.ParentheticalTerm) {
+                if (Number.isNumeric(term.term)) {
+                    return new foundry.dice.terms.NumericTerm({ number: Number(term.term), options: term.options });
+                }
+            }
+
+            return term;
+        }
+        this.terms = this.terms.map(simplifyTerm);
+        super.resetFormula();
+    }
 }
