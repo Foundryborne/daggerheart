@@ -414,7 +414,7 @@ export class MoveContext {
         const DamageRoll = CONFIG.Dice.daggerheart.DamageRoll;
         const rollData = this.getRollData();
         const modifiers = this.damageEffects.getModifiers(rollData);
-        const damageTypes = new Set(this.damageFormula.damageTypes ?? []);
+        const damageTypes = new Set(this.damageFormula?.damageTypes ?? []);
 
         const calculateRoll = (data, isDamage) => {
             if (!data) return null;
