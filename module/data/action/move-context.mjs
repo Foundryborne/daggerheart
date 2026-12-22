@@ -61,8 +61,8 @@ export class MoveContext {
         this.modifications = data.modifications;
         this.targets = data.targets ?? [];
         this.countdowns = data.countdowns;
+        /** @type {import('./_types').MoveContextParams['skips']} */
         this.skips = foundry.utils.mergeObject({
-            // @todo remove and make it a diceRoll() prop instead. This is not used in move context, just specific roll functions
             resources: false,
             triggers: false,
             createMessage: false,
