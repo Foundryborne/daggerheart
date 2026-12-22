@@ -444,7 +444,7 @@ export class MoveContext {
                     if (
                         modifier.beforeCrit === true && 
                         (modifier.enabled || modifier.value)
-                    ) modifier.callback(rollData);
+                    ) modifier.callback({ ...data, roll });
                 }
 
                 /* To Remove When Reaction System */
@@ -594,12 +594,13 @@ export class MoveContext {
                 value: null,
                 beforeCrit: true,
                 callback: part => {
-                    const rallyFaces = this.modifiers.rally.values.find(
-                        r => r.value === this.modifiers.rally.value
+                    const tempModifiers = this.damageOptions.tempModifiers;
+                    const rallyFaces = tempModifiers.rally.values.find(
+                        r => r.value === tempModifiers.rally.value
                     )?.label;
                     part.roll.terms.push(
                         new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                        ...this.parse(`1${rallyFaces}`)
+                        ...Roll.parse(`1${rallyFaces}`)
                     );
                 }
             };
