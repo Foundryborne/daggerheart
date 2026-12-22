@@ -52,6 +52,9 @@ export default class CostField extends fields.ArrayField {
         }
 
         return filteredCosts.map(c => {
+            if (!resources[c.key] && c.key !== 'fear')
+                throw ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.actorHasNoAccessToResource', { resource: c.key }));
+
             c.scale = c.scale ?? 0;
             c.step = c.step ?? 1;
             c.total = c.value + c.scale * c.step;
