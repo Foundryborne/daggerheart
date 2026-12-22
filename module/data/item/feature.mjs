@@ -1,3 +1,4 @@
+import { evaluateFormula } from '../../helpers/utils.mjs';
 import BaseDataItem from './base.mjs';
 
 export default class DHFeature extends BaseDataItem {
@@ -65,13 +66,7 @@ export default class DHFeature extends BaseDataItem {
         if (actor && actor.system?.rules?.variables) {
             const rollData = this.getRollData();
             for (const variable of this.variables) {
-                const value = Roll.replaceFormulaData(variable.initialValue, rollData);
-                try {
-                    actor.system.rules.variables[variable.key] = Roll.safeEval(value);
-                } catch (ex) {
-                    console.warn(ex);
-                    actor.system.rules.variables[variable.key] = value;
-                }
+                actor.system.rules.variables[variable.key] = evaluateFormula(variable.initialValue, { rollData });
             }
         }
     }

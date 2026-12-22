@@ -1,4 +1,4 @@
-import { getDocFromElement } from '../../../helpers/utils.mjs';
+import { getDocFromElement, evaluateFormula } from '../../../helpers/utils.mjs';
 import { GMUpdateEvent, socketEvent } from '../../../systemRegistration/socket.mjs';
 import DHApplicationMixin from './application-mixin.mjs';
 
@@ -359,7 +359,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
 
         const newValue = (action.uses.value ?? 0) + (increase ? 1 : -1);
         const maxUses = !action.uses.max ? 0 : 
-            (new Roll(Roll.replaceFormulaData(action.uses.max, action.getRollData())).evaluateSync()).total;
+            evaluateFormula(action.uses.max, { rollData: action.getRolldata() });    
 
         await action.update({ 'uses.value': Math.min(Math.max(newValue, 0), maxUses) });
     }
