@@ -5,7 +5,7 @@ export default class DualityConditional extends foundry.abstract.DataModel {
         return {
             phase: conditionalPhases.roll.id,
             failureMode: conditionalFailureModes.suppress.id
-        }
+        };
     }
 
     static defineSchema() {
@@ -29,7 +29,7 @@ export default class DualityConditional extends foundry.abstract.DataModel {
                 },
                 initial: 'hope'
             })
-        }
+        };
     }
 
     /** Duality conditionals only make sense for origin roles */

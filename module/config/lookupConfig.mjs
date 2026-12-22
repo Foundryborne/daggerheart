@@ -9,4 +9,4 @@ export const range = {
 
 export const trait = {
     entries: foundry.utils.deepClone(traitConfig)
-}
+};

@@ -50,13 +50,13 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                 })
             }),
             visibility: new fields.NumberField({ initial: 1 })
-        }
+        };
     }
 
     get defaultAncestryName() {
         const primaryAncestry = this.ancestry;
         const secondaryAncestry = this.mixedAncestry?.second;
-        return [primaryAncestry?.name, secondaryAncestry?.name].filter(Boolean).join('/')
+        return [primaryAncestry?.name, secondaryAncestry?.name].filter(Boolean).join('/');
     }
 
     /** Replaces all prepared data with actual loaded objects asynchronously */
@@ -115,7 +115,7 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                 name,
                 _id: foundry.utils.randomID(),
                 _stats: this.#resolveStatSource(primaryAncestry.uuid)
-            })
+            });
         }
     }
 

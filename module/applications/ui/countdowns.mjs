@@ -370,14 +370,14 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             if (!id) return null;
             const setting = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns);
             return setting.countdowns[id ?? ''];
-        }
+        };
 
         return [
             {
                 label: 'DAGGERHEART.UI.Countdowns.reveal',
                 icon: 'fa-solid fa-eye',
                 visible: element => {
-                    return game.user.isGM && getCountdownFromElement(element).hidden
+                    return game.user.isGM && getCountdownFromElement(element).hidden;
                 },
                 onClick: (_, target) => {
                     getCountdownFromElement(target)?.toggleVisibility();
@@ -387,7 +387,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
                 label: 'DAGGERHEART.UI.Countdowns.hide',
                 icon: 'fa-solid fa-eye-slash',
                 visible: element => {
-                    return game.user.isGM && !getCountdownFromElement(element).hidden
+                    return game.user.isGM && !getCountdownFromElement(element).hidden;
                 },
                 onClick: (_, target) => {
                     getCountdownFromElement(target)?.toggleVisibility();

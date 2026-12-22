@@ -102,7 +102,7 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                     relativeTo: this.item,
                     rollData: this.item.getRollData(),
                     secrets: this.item.isOwner
-                })
+                });
                 break;
             case 'actions': 
                 context.invalidActions = Object.values(this.document._source.system.actions ?? {})
@@ -149,7 +149,7 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                     container.style.zIndex = foundry.applications.api.ApplicationV2._maxZ;
                 },
                 minLength: 0
-            })
+            });
         }
     }
 
@@ -423,7 +423,7 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                 button.dataset.action = 'editGMNote';
                 button.dataset.tooltip = 'DAGGERHEART.ITEMS.Base.addGMNote';
                 description.appendChild(button);
-            }
+            };
             
             addButton();
             description.addEventListener('close', () => addButton());

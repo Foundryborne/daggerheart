@@ -177,8 +177,8 @@ export class MoveContext {
             : 1;
         data.toJSON = () => {
             // In case anyone tries to serialize this roll data, keep to a very minimal set of things
-            return pick(data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold'])
-        }
+            return pick(data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold']);
+        };
 
         return data;
     }
@@ -258,7 +258,7 @@ export class MoveContext {
     applyKeybindings(event = this.event) {
         // Apply configure prop, but only if not set to allow overrides
         // todo: should this be a thing in skips?
-        this.dialog.configure ??= !event || !(event.shiftKey || event.altKey || event.ctrlKey)
+        this.dialog.configure ??= !event || !(event.shiftKey || event.altKey || event.ctrlKey);
 
         const keys = {
             normal: event && (event.shiftKey || event.altKey || event.ctrlKey),
@@ -465,7 +465,7 @@ export class MoveContext {
                 }
 
                 if (this.isCritical && this.dialog.configure !== false) {
-                    const total = getCritDamageBonus(roll.terms)
+                    const total = getCritDamageBonus(roll.terms);
                     if (total > 0) {
                         roll.terms.push(...roll.formatModifier(total));
                     }

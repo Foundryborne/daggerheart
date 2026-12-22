@@ -5,7 +5,7 @@ export default class DamageTypeConditional extends foundry.abstract.DataModel {
         return {
             phase: conditionalPhases.roll.id,
             failureMode: conditionalFailureModes.hide.id
-        }
+        };
     }
 
     static defineSchema() {
@@ -34,12 +34,12 @@ export default class DamageTypeConditional extends foundry.abstract.DataModel {
                 initial: 'origin',
                 nullable: false
             })
-        }
+        };
     }
 
     test(rollData) { 
         if (!rollData.action?.damage?.main) return false;
         
-        return rollData.action.damage.main.type.has(this.damageType)
+        return rollData.action.damage.main.type.has(this.damageType);
     }
 }

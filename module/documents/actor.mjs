@@ -206,7 +206,7 @@ export default class DhActor extends Actor {
                         key: 'system.resources.hitPoints.value',
                         comparator: 'greaterEquals',
                         value: '@system.resources.hitPoints.max / 2'
-                    }]
+                    }];
                 }
             }
         }
@@ -284,7 +284,7 @@ export default class DhActor extends Actor {
             }); 
 
             return !effect.disabled && !effect.isSuppressed && conditionalRollPassed && conditionalPreparePassed;
-        }   
+        };
 
         const actor = this.clone({
             effects: this.effects.filter(effectFilter).map(e => e.toObject(true)),
@@ -364,7 +364,7 @@ export default class DhActor extends Actor {
             immune: Boolean(immune),
             damageTakenMultiplier: hpDamageTakenMultiplier && hpDamageTakenMultiplier !== 1 
                 ? hpDamageTakenMultiplier : null
-        }
+        };
     }
 
     async updateLevel(newLevel) {
@@ -1342,7 +1342,7 @@ export default class DhActor extends Actor {
             const { hide } = CONFIG.DH.EFFECTS.conditionalFailureModes;
             const rollData = this.getRollData();
             return !effect.system.testConditionals(rollData, { phase: preparation.id, failureMode: hide.id });
-        }
+        };
 
         for (const effect of this.effects) {
             if ((!noSelfArmor || effect.type !== 'armor') && !isRemovedByConditional(effect)) yield effect;
@@ -1387,7 +1387,7 @@ export default class DhActor extends Actor {
             if (!existingEffect) {
                 effectCreates.push(effectSource);
             } else {
-                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])))
+                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])));
             }
         }
 
@@ -1481,7 +1481,7 @@ export default class DhActor extends Actor {
                 system: {
                     size: CONFIG.DH.ACTOR.tokenSize.medium.id
                 }
-            })
+            });
         }
 
         // Set the ones actor linked by default
@@ -1504,7 +1504,7 @@ export default class DhActor extends Actor {
                 ownership: {
                     default: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED
                 }
-            })
+            });
         }
 
         if (this.type === 'npc') {

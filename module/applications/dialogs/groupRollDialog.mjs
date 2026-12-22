@@ -502,9 +502,9 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             actor,
             costs: this.party.system.groupRoll.leader.costs,
             uses: this.party.system.groupRoll.leader.uses
-        })
+        });
         if (shouldUseHopeFearAutomation({ gmAsPlayer: true })) {
-            const resourceMap = leaderContext.resourceUpdates
+            const resourceMap = leaderContext.resourceUpdates;
             if (totalRoll.isCritical) {
                 resourceMap.addResources([
                     { key: 'stress', value: -1 },

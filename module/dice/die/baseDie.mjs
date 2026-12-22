@@ -160,7 +160,7 @@ export default class BaseDie extends foundry.dice.terms.Die {
 
         const lastFaces = lastResult.denomination ? 
             Number(lastResult.denomination.slice(1)) : this.faces;
-        const currentDenomination = `d${lastFaces}`
+        const currentDenomination = `d${lastFaces}`;
 
         const newRoll = await (new Roll(`1${currentDenomination}`)).evaluate();
         this.results.push({ result: newRoll.total, denomination: currentDenomination, active: true });

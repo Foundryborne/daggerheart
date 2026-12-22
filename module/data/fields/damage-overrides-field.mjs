@@ -29,7 +29,7 @@ class DamageOverridesData extends foundry.abstract.DataModel {
                     label: 'DAGGERHEART.GENERAL.damageType'
                 }
             )
-        }
+        };
     }
 
     /** Used so that @Lookup prints human readable text */
@@ -54,7 +54,7 @@ class DamageOverridesData extends foundry.abstract.DataModel {
  */
 export class DamageOverridesField extends fields.EmbeddedDataField {
     constructor() {
-        super(DamageOverridesData)
+        super(DamageOverridesData);
     }
 
     toFormGroup(groupConfig, inputConfig = {}) {

@@ -43,7 +43,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
     };
 
     get title() {
-        const baseTitle = [this.config.title, this.actor?.name].filter(Boolean).join(': ')
+        const baseTitle = [this.config.title, this.actor?.name].filter(Boolean).join(': ');
         return baseTitle || (this.config.roll?.fateType ? _loc('DAGGERHEART.GENERAL.fateRoll') : _loc('DAGGERHEART.GENERAL.Roll.basic'));
     }
 

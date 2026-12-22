@@ -86,6 +86,6 @@ export default class DHAncestry extends BaseDataItem {
         return {
             item: this.parent,
             description
-        }
+        };
     }
 }

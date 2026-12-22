@@ -2,7 +2,7 @@ export default class DhSettings extends foundry.applications.sidebar.tabs.Settin
     /** @override */
     static DEFAULT_OPTIONS = {
         classes: ['dh-sidebar-settings']
-    }
+    };
 
     /** @inheritDoc */
     async _onRender(context, options) {

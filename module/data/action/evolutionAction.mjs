@@ -38,10 +38,10 @@ export default class DHEvolutionAction extends DHBaseAction {
 
         const resourceUpdate = { resources: {} };
         if (this.evolution.resourceRefresh.hitPoints) {
-            resourceUpdate.resources.hitPoints = { key: 'hitPoints', options: { fullRestore: true }}
+            resourceUpdate.resources.hitPoints = { key: 'hitPoints', options: { fullRestore: true }};
         }
         if (this.evolution.resourceRefresh.stress) {
-            resourceUpdate.resources.stress = { key: 'stress', options: { fullRestore: true }}
+            resourceUpdate.resources.stress = { key: 'stress', options: { fullRestore: true }};
         }
         if (Object.keys(resourceUpdate.resources).length) {
             this.actor.takeHealing(resourceUpdate);
@@ -96,7 +96,7 @@ export default class DHEvolutionAction extends DHBaseAction {
                             [CONFIG.DH.FLAGS.activeEffectFlags.evolutionMarker]: this.id
                         }
                     }
-                }
+                };
             });
             this.actor.createEmbeddedDocuments('ActiveEffect', effectsToApply);
         }
@@ -146,7 +146,7 @@ export default class DHEvolutionAction extends DHBaseAction {
         if (this.effects?.length) {
             const effectsToRemove = this.actor.effects.filter(x => {
                 const dhFlags = x.flags[CONFIG.DH.id];
-                return dhFlags?.[CONFIG.DH.FLAGS.activeEffectFlags.evolutionMarker]
+                return dhFlags?.[CONFIG.DH.FLAGS.activeEffectFlags.evolutionMarker];
             });
 
             if (effectsToRemove.length)

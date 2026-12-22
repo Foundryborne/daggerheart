@@ -185,7 +185,7 @@ export default class DhpAdversary extends DhCreature {
             attack,
             experiences: Object.values(this.experiences).map(e => ({ name: e.name, value: signedNumber(e.value) })),
             colossusAdjacentParts
-        }
+        };
     }
 
     /** 
@@ -238,7 +238,7 @@ export default class DhpAdversary extends DhCreature {
                 get: () => {
                     return Roll.replaceFormulaData(this.typeData.hordeDamage, this.getRollData());
                 }
-            })
+            });
         }
 
         this.typeData?.prepareBaseData?.();
@@ -279,7 +279,7 @@ export default class DhpAdversary extends DhCreature {
         const { img, texture, ring } = DhpAdversary.getTypeDefaultArtwork(this.type);
         const shouldUpdateArtwork = (current, currentDefault) => {
             return current === currentDefault || current === DhpAdversary.DEFAULT_ICON || !current;
-        } 
+        }; 
 
         if (shouldUpdateArtwork(this.parent.img, img)) {
             await this.parent.updateSource({ img });
@@ -337,7 +337,7 @@ export default class DhpAdversary extends DhCreature {
 
                 const shouldUpdateArtwork = (current, currentDefault) => {
                     return current === currentDefault || current === DhpAdversary.DEFAULT_ICON || !current;
-                } 
+                }; 
 
                 if (shouldUpdateArtwork(this.parent.img, currentDefaultImg)) {
                     foundry.utils.setProperty(changes, 'img', changedDefaultImg);

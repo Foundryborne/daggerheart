@@ -299,7 +299,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                 'close',
                 async () => {
                     if (!app.selected) {
-                        return resolve({ selected: null })
+                        return resolve({ selected: null });
                     }
                     let selected = app.selected.toObject();
                     const evolved = app.evolved.form ? app.evolved.form.toObject() : null;

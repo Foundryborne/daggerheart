@@ -20,7 +20,7 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
             startY: 0,
             startLeft: 0,
             startTop: 0
-        }
+        };
     }
 
     /** @inheritDoc */
@@ -166,7 +166,7 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
             const topBounds = top.getBoundingClientRect();
             const fearTrackerWidth = fearTracker.clientWidth;
             const currentRightEdge = topBounds.right - (topBounds.width - fearTrackerWidth) / 2;
-            const countdownShift = countdownLeftEdge < currentRightEdge ? countdownLeftEdge - currentRightEdge : null
+            const countdownShift = countdownLeftEdge < currentRightEdge ? countdownLeftEdge - currentRightEdge : null;
             
             offset = Math.min(offset, countdownShift ?? Infinity);
         }

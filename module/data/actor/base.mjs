@@ -350,7 +350,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
                 ...(await prepareFeatureViewData(f.feature)),
                 children: await Promise.all(f.childFeatures.map(f => prepareFeatureViewData(f.feature)))
             }))
-        )
+        );
         const featureGroups = [...topLevel, ...grouped];
 
         return {

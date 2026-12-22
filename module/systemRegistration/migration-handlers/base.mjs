@@ -132,7 +132,7 @@ export class MigrationHandlerBase {
                     pack: actor.pack
                 });
             }
-        }
+        };
 
         for (const actor of game.actors) {
             await updateActor(actor);

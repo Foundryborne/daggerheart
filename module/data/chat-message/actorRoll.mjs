@@ -124,7 +124,7 @@ export default class DhActorRoll extends DhBaseChatData {
 
     get currentHitTargets() {
         const targets = this._getCurrentTargets();
-        return !this.hasRoll || this.targeting.usingSelect ? targets : targets.filter(x => x.hitResult.success)
+        return !this.hasRoll || this.targeting.usingSelect ? targets : targets.filter(x => x.hitResult.success);
     }
 
     get hasUnfinishedSaves() {
@@ -165,7 +165,7 @@ export default class DhActorRoll extends DhBaseChatData {
         super.addChatListeners(html);
 
         for (const element of html.querySelectorAll('.duality-action-damage')) {
-            element.addEventListener('click', this.onRollDamage.bind(this))
+            element.addEventListener('click', this.onRollDamage.bind(this));
         }
 
         for (const element of html.querySelectorAll('.damage-button')) {
@@ -185,11 +185,11 @@ export default class DhActorRoll extends DhBaseChatData {
 
     addTargetSectionListeners(html) {
         for (const element of html.querySelectorAll('.roll-all-save-button')) {
-            element.addEventListener('click', this.onRollAllSave.bind(this))
+            element.addEventListener('click', this.onRollAllSave.bind(this));
         }
 
         for (const element of html.querySelectorAll('.target-save')) {
-            element.addEventListener('click', this.onRollSave.bind(this))
+            element.addEventListener('click', this.onRollSave.bind(this));
         }
 
         // todo: consider making these handlers generic for all token hover/click and put in base
@@ -237,7 +237,7 @@ export default class DhActorRoll extends DhBaseChatData {
                     ...data,
                     hitResult: this.hasRoll ? { success: hitSuccessful } : null,
                     saveResult: saveData ? { success: saveSuccessful } : null
-                }
+                };
             });
         } else {
             // Return what's selected. We do not pass the chat message here to avoid making actor clones during rendering
@@ -253,7 +253,7 @@ export default class DhActorRoll extends DhBaseChatData {
                         id: token.id,
                         name: token.name,
                         hitResult: { success: true }
-                    }
+                    };
                 });
         }
     }
@@ -276,7 +276,7 @@ export default class DhActorRoll extends DhBaseChatData {
             totalTokens: currentTargets.length,
             uniqueTokens: uniqueTokens.length,
             tokens: uniqueTokens.slice(0, 3)
-        }
+        };
     }
 
     syncSelectedTokens = foundry.utils.debounce(async () => {
@@ -587,7 +587,7 @@ export default class DhActorRoll extends DhBaseChatData {
                         saveTotal: result.evaluated.total,
                         isCritical: result.evaluated.isCritical
                     }
-                )
+                );
             });
         }
     }

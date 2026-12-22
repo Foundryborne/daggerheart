@@ -40,7 +40,7 @@ export default class DHTransformation extends BaseDataItem {
         const referenceLink = showReferenceInline && reference?.includes('JournalEntry.')
             ? `<p>@UUID[${reference}]{${label}}</p>` : '';
 
-        const baseDescription = `${this.description}${referenceLink}`
+        const baseDescription = `${this.description}${referenceLink}`;
         const features = await getFeaturesHTMLData(await fromUuids(this._source.features));
         if (!features.length) return { prefix: null, value: baseDescription, suffix: null };
         

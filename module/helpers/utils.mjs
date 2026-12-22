@@ -187,7 +187,7 @@ export const convertDamageToThreshold = (damage, damageThresholds, actor) => {
     }
 
     return (severe && damage >= severe) ? 3 : (major && damage >= major) ? 2 : 1;
-}
+};
 
 export const getDamageKey = damage => {
     return ['none', 'minor', 'major', 'severe', 'massive', 'any'][damage];
@@ -481,7 +481,7 @@ export function getCritDamageBonus(terms) {
 
     return critRoll.dice.reduce((acc, dice) => {
         if (dice._evaluated) {
-            acc += dice.faces * dice.results.filter(r => r.active).length
+            acc += dice.faces * dice.results.filter(r => r.active).length;
         } else {
             let nrDice = dice.number;
             let numericalChange = 0;
@@ -555,7 +555,7 @@ export async function getFeaturesHTMLData(features) {
                 name: _loc('DAGGERHEART.GENERAL.missingX', { x: _loc('TYPES.Item.feature')}),
                 label: _loc('DAGGERHEART.GENERAL.missingX', { x: _loc('TYPES.Item.feature')}),
                 description: _loc('DAGGERHEART.GENERAL.missingItemDescription')
-            })
+            });
         }
     }
 
@@ -622,7 +622,7 @@ export function simplifyFormula(formula) {
                 ...node.operands[0],
                 number,
                 formula: String(number)
-            }
+            };
         }
 
         // We want numbers to be on the right side, and non-numbers (like dice) to be on the left
@@ -1050,7 +1050,7 @@ export function getAllResources() {
         ...CONFIG.DH.RESOURCE.companion.all,
         ...CONFIG.DH.RESOURCE.adversary.all,
         ...CONFIG.DH.RESOURCE.character.all
-    }
+    };
 
     const additionalResources = {
         armor: {
@@ -1067,7 +1067,7 @@ export function getAllResources() {
             id: 'resource',
             label: 'DAGGERHEART.GENERAL.Resource.single'
         }
-    }
+    };
 
     const homebrew = game.system.settings.homebrew.toObject();
     const homebrewResources = Object.values(homebrew.resources).reduce((acc, category) => {
@@ -1083,7 +1083,7 @@ export function getAllResources() {
         ...additionalResources,
         ...homebrewResources,
         ...CONFIG.DH.RESOURCE.optionalResources
-    }
+    };
 }
 
 export function getAllResourceLabels() {

@@ -149,7 +149,7 @@ export default class DamageField extends fields.SchemaField {
                             targetDamage.push({
                                 token: tokenData,
                                 updates 
-                            })
+                            });
                         })
                 );
             }

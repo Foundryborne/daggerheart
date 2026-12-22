@@ -464,7 +464,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         // If the created actor is a colossus framework part, link up any existing abandoned parts.
         const isColossus = actor?.type === 'adversary' && actor.system.type === 'colossus';
         if (isColossus && actor.system.typeData?.role === 'framework') {
-            actor.system.typeData.handleAbandonedParts(actor, this)
+            actor.system.typeData.handleAbandonedParts(actor, this);
         }
         // If the created actor has tags, sync their values with the canvas state
         if (actor?.system.tags) {

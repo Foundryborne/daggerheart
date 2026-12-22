@@ -6,7 +6,7 @@ export default class DataCompareConditional extends foundry.abstract.DataModel {
         return {
             phase: conditionalPhases.preparation.id,
             failureMode: conditionalFailureModes.suppress.id
-        }
+        };
     }
 
     static defineSchema() {
@@ -33,7 +33,7 @@ export default class DataCompareConditional extends foundry.abstract.DataModel {
             value: new FormulaField({
                 label: 'DAGGERHEART.GENERAL.value'
             })
-        }
+        };
     }
 
     /** 

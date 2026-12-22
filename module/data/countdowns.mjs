@@ -256,7 +256,7 @@ export class DhCountdown extends foundry.abstract.DataModel {
 
     async toggleVisibility() {
         const setting = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns);
-        await setting.updateSource({[`countdowns.${this.id}.hidden`]: !setting.countdowns[this.id].hidden})
+        await setting.updateSource({[`countdowns.${this.id}.hidden`]: !setting.countdowns[this.id].hidden});
         await game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns, setting);
     }
 }

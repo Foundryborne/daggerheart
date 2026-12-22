@@ -21,7 +21,7 @@ export default class BaseRoll extends foundry.dice.Roll {
             formula = defaultingTypes.reduce((a, c) => a.replaceAll(`@${c.term}`, data[c.term] ?? c.default), formula);
         }
 
-        return super.replaceFormulaData(formula, data, options, _r)
+        return super.replaceFormulaData(formula, data, options, _r);
     }
 
     /** 

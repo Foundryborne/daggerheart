@@ -54,7 +54,7 @@ export default class BonusAdjustment extends foundry.abstract.DataModel {
                 integer: true
             }),
             change: new fields.TypedSchemaField(changeTypes, { initial: changeTypes.dice.getInitialValue() })
-        }
+        };
     }
 
     static changeEffect = {

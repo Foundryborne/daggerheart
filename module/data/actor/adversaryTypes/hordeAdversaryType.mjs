@@ -12,6 +12,6 @@ export default class HordeAdversaryType extends foundry.abstract.DataModel {
                 label: 'DAGGERHEART.GENERAL.hordeHp'
             }),
             hordeDamage: new FormulaField({ initial: '1d4', label: 'DAGGERHEART.ACTORS.Adversary.hordeDamage' })
-        }
+        };
     }
 }

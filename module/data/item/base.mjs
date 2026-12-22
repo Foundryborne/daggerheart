@@ -252,7 +252,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
                 changes.valueAlt = resultBased 
                     ? (changes.valueAlt ?? originData?.valueAlt ?? DHActionDiceData.schema.getInitialValue())
                     : null;
-            }
+            };
 
             for (const [key, action] of Object.entries(changed.system.actions)) {
                 const existing = this.actions.get(key);
@@ -316,7 +316,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
         config.inline ??= true;
 
         const context = await this._prepareEmbedContext(config, options);
-        const content = await foundry.applications.handlebars.renderTemplate(template, context)
+        const content = await foundry.applications.handlebars.renderTemplate(template, context);
         const container = document.createElement('div');
         container.innerHTML = content;
         if (['dark', 'light'].includes(config.theme)) {

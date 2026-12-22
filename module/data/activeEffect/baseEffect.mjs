@@ -13,7 +13,7 @@
  */
 
 import { getScrollTextData } from '../../helpers/utils.mjs';
-import { changeTypes } from './changeTypes/_module.mjs'
+import { changeTypes } from './changeTypes/_module.mjs';
 import { conditionalTypes } from './conditionalTypes/_module.mjs';
 import * as migrations from './migrations/_module.mjs';
 

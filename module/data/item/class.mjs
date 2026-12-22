@@ -84,7 +84,7 @@ export default class DHClass extends BaseDataItem {
             primaryWeapon: await fromUuid(data.suggestedPrimaryWeapon),
             secondaryWeapon: await fromUuid(data.suggestedSecondaryWeapon),
             armor: await fromUuid(data.suggestedArmor)
-        }
+        };
     }
 
     async fetchInventoryChoices() {
@@ -92,7 +92,7 @@ export default class DHClass extends BaseDataItem {
             take: await fromUuids(this.inventory.take),
             choiceA: await fromUuids(this.inventory.choiceA),
             choiceB: await fromUuids(this.inventory.choiceB)
-        }
+        };
     }
 
     async fetchSubclasses() {

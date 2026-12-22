@@ -65,7 +65,7 @@ export default class BonusChange extends foundry.abstract.DataModel {
                 }),
                 bonus: new fields.StringField({ nullable: false, blank: false, initial: '0', label: 'DAGGERHEART.GENERAL.bonus' })
             })
-        }
+        };
     }
 
     static changeEffect = {

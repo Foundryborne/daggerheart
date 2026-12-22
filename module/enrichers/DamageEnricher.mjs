@@ -10,7 +10,7 @@ export function DhDamageEnricher(match, _options) {
     const types = (type ?? '')
         .replace('[', '')
         .replace(']', '')
-        .split(',')
+        .split(',');
 
     if (!value || !types.every(type => allApplicableTypes.includes(type))) return match[0];
 

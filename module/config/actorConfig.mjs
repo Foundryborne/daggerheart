@@ -264,7 +264,7 @@ export const adversarySubTypes = {};
 export const adversaryTypeModels = {
     colossus: ColossusAdversaryType,
     horde: HordeAdversaryType
-}
+};
 
 export const allAdversaryTypes = () => ({ ...adversaryTypes, ...game.system.settings.homebrew.adversaryTypes });
 
@@ -354,7 +354,7 @@ export const activeEffectExtraPaths = {
         { value: '@fear', label: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.fear.label', group: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.allCategory' },
         { value: '@partySize', label: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.partySize.label', group: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.allCategory' }
     ]
-}
+};
 
 export const levelChoices = {
     attributes: {

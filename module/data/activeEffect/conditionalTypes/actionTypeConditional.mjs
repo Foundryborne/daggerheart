@@ -5,7 +5,7 @@ export default class ActionTypeConditional extends foundry.abstract.DataModel {
         return {
             phase: conditionalPhases.roll.id,
             failureMode: conditionalFailureModes.hide.id
-        }
+        };
     }
 
     static defineSchema() {
@@ -30,7 +30,7 @@ export default class ActionTypeConditional extends foundry.abstract.DataModel {
                 nullable: false,
                 choices: CONFIG.DH.ACTOR.abilities
             }), { label: 'DAGGERHEART.GENERAL.Trait.plural' })
-        }
+        };
     }
 
     /** 

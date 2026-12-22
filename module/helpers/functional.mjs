@@ -65,7 +65,7 @@ export function keyBy(arr, keyFn) {
     return arr.reduce((r, current) => {
         r[keyFn(current)] = current;
         return r;
-    }, {})
+    }, {});
 }
 
 /**

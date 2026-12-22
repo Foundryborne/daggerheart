@@ -135,7 +135,7 @@ const EVENT_HANDLERS = {
         }
         await setting.add(...countdowns);
     }
-}
+};
 
 export const registerSocketHooks = () => {
     Hooks.on(socketEvent.GMUpdate, async data => {

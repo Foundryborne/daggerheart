@@ -21,7 +21,7 @@ export class Migration_2_12_9_Fungril extends MigrationHandlerBase {
                 return {
                     _id: item._id,
                     system: updates
-                }
+                };
             }
         }
     }
@@ -42,4 +42,4 @@ export class Migration_2_12_9_Fungril extends MigrationHandlerBase {
 const PREVIOUS_DESCRIPTIONS = {
     // fungril
     'Compendium.daggerheart.ancestries.Item.J1hX7nBBc5jQiHli': `<p>Galapa resemble anthropomorphic turtles with large, domed shells into which they can retract.</p>`
-}
+};

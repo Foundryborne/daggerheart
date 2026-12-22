@@ -50,5 +50,5 @@ export function updateChatTargetData(data, moveOrMessage) {
         difficulty,
         evasion,
         ...modifications
-    }
+    };
 }

@@ -68,7 +68,7 @@ export const conditionalPhases = {
         id: 'roll',
         label: 'DAGGERHEART.CONFIG.ConditionalPhase.roll'
     }
-}
+};
 
 export const conditionalFailureModes = {
     suppress: {
@@ -79,7 +79,7 @@ export const conditionalFailureModes = {
         id: 'hide',
         label: 'DAGGERHEART.CONFIG.ConditionalFailureMode.hide'
     }
-}
+};
 
 export const conditionalTypes = {
     dataCompare: {
@@ -173,4 +173,4 @@ export const actionType = {
         id: 'spellcast',
         label: 'DAGGERHEART.GENERAL.Roll.spellcast'
     }
-}
+};

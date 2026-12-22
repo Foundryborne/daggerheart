@@ -34,7 +34,7 @@ export class Migration_2_5_2 extends MigrationHandlerBase {
             return {
                 _id: effectSource._id,
                 system: { changes: newChanges }
-            }
+            };
         }
     }
 }

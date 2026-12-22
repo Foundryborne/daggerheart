@@ -57,7 +57,7 @@ export class BonusEffectCollection extends Collection {
      * @returns {[{ label: string; value: any; damageType?: "physical" | "magical" | null}]}
      */
     getModifiers(rollData) {
-        const path = `system.bonuses.${this.type}`
+        const path = `system.bonuses.${this.type}`;
 
         const modifiers = [];
         for (const effect of this.contents) {

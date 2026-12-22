@@ -68,7 +68,7 @@ function transformDocument(entry) {
                 action.description = '';
             }
             for (const area of action.areas ?? []) {
-                area.name = removeSpecialCharacters(area.name)
+                area.name = removeSpecialCharacters(area.name);
             }
         }
 

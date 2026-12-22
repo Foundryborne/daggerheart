@@ -5,7 +5,7 @@ export default class WeaponRestrictionConditional extends foundry.abstract.DataM
         return {
             phase: conditionalPhases.roll.id,
             failureMode: conditionalFailureModes.hide.id
-        }
+        };
     }
 
     static defineSchema() {
@@ -25,7 +25,7 @@ export default class WeaponRestrictionConditional extends foundry.abstract.DataM
                 choices: CONFIG.DH.EFFECTS.weaponRestrictionType,
                 initial: null
             })
-        }
+        };
     }
 
     /** Weapon restriction conditionals only make sense for origin roles */

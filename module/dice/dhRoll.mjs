@@ -49,7 +49,7 @@ export default class DHRoll extends BaseRoll {
      */
     static async build(config = {}, message = {}) {
         // This is mostly likely a subclass. If its not, this is a dice pool, just roll as is
-        const cls = config.rollClass
+        const cls = config.rollClass;
         if (cls && cls !== DHRoll) return cls.build(config, message);
         
         const roll = await this.buildConfigure(config, message);
@@ -254,7 +254,7 @@ export default class DHRoll extends BaseRoll {
             appliesEffects: chatData.appliesEffects,
             metagamingSettings,
             automationSettings
-        }
+        };
     }
 
     static getHooks(hooks) {

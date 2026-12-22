@@ -48,7 +48,7 @@ async function pullToLDB() {
             systemVersion: systemJSON.version
         };
         if (!isTopLevel) {
-            entry._stats.compendiumSource = compendiumSource
+            entry._stats.compendiumSource = compendiumSource;
         }
 
         for (const change of entry.system?.changes ?? []) {

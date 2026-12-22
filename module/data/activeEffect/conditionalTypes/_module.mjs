@@ -11,4 +11,4 @@ export const conditionalTypes = {
     [types.actionType.id]: ActionTypeConditional,
     [types.damageType.id]: DamageTypeConditional,
     [types.duality.id]: DualityConditional
-}
+};

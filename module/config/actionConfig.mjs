@@ -174,7 +174,7 @@ export const evolutionStates = {
         id: 'evolved',
         label: 'DAGGERHEART.CONFIG.EvolutionState.evolved'
     }
-}
+};
 
 export const dynamicEffects = {
     RING_PULSE: {
@@ -202,7 +202,7 @@ export const dynamicEffects = {
         label: 'TOKEN.RING.EFFECTS.COLOR_OVER_SUBJECT',
         value: 0x20
     }
-}
+};
 
 export const groupActionSelectionType = {
     selected: {

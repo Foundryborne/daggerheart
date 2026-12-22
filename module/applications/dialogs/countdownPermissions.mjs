@@ -81,7 +81,7 @@ export class CountdownPermissionsDialog extends HandlebarsApplicationMixin(Appli
             for (const option of htmlElement.querySelectorAll('option[value="-1"]')) {
                 option.textContent = this.#getBaseLabel(hiddenEl.value !== 'false');
             }
-        })
+        });
     }
 
     static async updateData(event, _, formData) {

@@ -164,7 +164,7 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
 
     close(options) {
         Hooks.off('renderChatMessageHTML', this.addChatListeners);
-        Hooks.off('controlToken', this.onControlToken)
+        Hooks.off('controlToken', this.onControlToken);
         super.close(options);
     }
 
@@ -285,7 +285,7 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
     }
 
     _toggleNotifications({ closing = false } = {}) {
-        super._toggleNotifications(closing)
+        super._toggleNotifications(closing);
         ui.resources.handleOffset();
     }
 
@@ -311,5 +311,5 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
         for (const message of game.messages) {
             message.system?.syncSelectedTokens?.();
         }
-    }
+    };
 }

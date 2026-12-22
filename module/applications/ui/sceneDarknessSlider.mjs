@@ -12,14 +12,14 @@ export class SceneDarknessSlider extends HandlebarsApplicationMixin(ApplicationV
         position: {
             height: 38
         }
-    }
+    };
 
     static PARTS = {
         main: {
             template: 'systems/daggerheart/templates/ui/scene-darkness-slider.hbs',
             root: true
         }
-    }
+    };
 
     scene = null;
 

@@ -326,7 +326,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 anchorItem: !['class', 'subclass'].includes(item.type) ? item : null,
                 deleteUuid: item.type === 'transformation' ? item.uuid : null,
                 values: linked.filter(i => i.type === 'feature' && actor.system.isItemAvailable(i))
-            }
+            };
         }).filter(g => g.values.length || g.deleteUuid);
 
         const companionFeatures = features.filter(f => 
@@ -346,7 +346,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             type: 'feature',
             canCreate: true,
             values: looseFeatures
-        })
+        });
 
         context.featureGroups = groups;
     }
@@ -1047,7 +1047,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         await item.update({ 
             'system.resource.value': item.system.needsReload ? 
                 itemAbleRollParse(item.system.resource.max, this.document, item) : 0
-        })
+        });
     }
 
     lowerResourceDie(event) {

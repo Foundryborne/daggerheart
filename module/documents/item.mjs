@@ -125,12 +125,12 @@ export default class DhItem extends foundry.documents.Item {
         const getUuid = f => {
             const item = f.item === null ? null : (f.item ?? f);
             return typeof item === 'object' ? item.uuid : item;
-        } 
+        }; 
 
         const grantedFeatures = await fromUuids(
             grantingItems.flatMap(i => i.system.features.map(getUuid))
         );
-        const grantedFeaturesByUuid = keyBy(grantedFeatures, f => f.uuid)
+        const grantedFeaturesByUuid = keyBy(grantedFeatures, f => f.uuid);
         for (const granter of grantingItems) {
             for (const f of granter.system.features) {
                 const itemUuid = getUuid(f);
@@ -418,7 +418,7 @@ export default class DhItem extends foundry.documents.Item {
             if (!existingEffect) {
                 effectCreates.push(effectSource);
             } else {
-                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])))
+                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])));
             }
         }
 

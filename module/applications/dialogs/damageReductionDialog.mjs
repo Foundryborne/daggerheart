@@ -159,7 +159,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             reduceSeverity,
             thresholdImmunities,
             reductions
-        }
+        };
     }
 
     async _prepareContext(_options) {

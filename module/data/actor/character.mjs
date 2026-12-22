@@ -446,7 +446,7 @@ export default class DhCharacter extends DhCreature {
                     tierData.tiers[tierKey].options[optionKey] = option;
                 }
             }
-        }
+        };
 
         setTierData(this.class?.value?.system.levelupOptionTiers);
         setTierData(this.multiclass?.value?.system.levelupOptionTiers);

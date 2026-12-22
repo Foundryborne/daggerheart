@@ -32,7 +32,7 @@ export class Migration_2_11_0_ProtectiveAttribution extends MigrationHandlerBase
                     ...(attributionUpdates?.system ?? {}),
                     ...(protectiveUpdates?.system ?? {})
                 }
-            }
+            };
         }
 
         return null;
@@ -76,7 +76,7 @@ export class Migration_2_11_0_ProtectiveAttribution extends MigrationHandlerBase
                 }
             },
             effects
-        }
+        };
     }
 
     async #updateAttribution(source, document) {
@@ -93,7 +93,7 @@ export class Migration_2_11_0_ProtectiveAttribution extends MigrationHandlerBase
                         source: newAttribution
                     }
                 }
-            }
+            };
         }
 
         return null;

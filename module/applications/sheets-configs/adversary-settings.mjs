@@ -93,7 +93,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
                     const parts = this.actor.system.toObject()?.typeData?.parts ?? [];
                     parts[idx].quantity = Number(element.value);
                     this.actor.update({ 'system.typeData.parts': parts });
-                })
+                });
             }
         }
     }
@@ -257,7 +257,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
             }
         }
 
-        return super._onDropActor(event, document)
+        return super._onDropActor(event, document);
     }
 
     /* -------------------------------------------- */
@@ -325,7 +325,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
     static #onAddAttack() {
         this.actor.update({
             'system.attack': _replace(this.document.system.schema.fields.attack.getInitialValue())
-        })
+        });
     }
 
     /**

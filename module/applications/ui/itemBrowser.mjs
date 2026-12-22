@@ -386,7 +386,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                     r[value.label] ??= g.label;
                 }
                 return r;
-            }, {})
+            }, {});
 
             filters.push({ 
                 key: 'system.attribution.source',
@@ -396,7 +396,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                     [...this.sources].sort().map(s => ({ group: groupByValue[s] ?? other, value: s, label: s })),
                     v => v.group === 'Daggerheart' ? 0 : v.group
                 )
-            })
+            });
         }
 
         // Assign index value to choices, so that the filter can match the exact value rather than trying to guess types

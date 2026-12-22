@@ -53,7 +53,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
              */
             frameworkUuid: new fields.DocumentUUIDField({ type: 'Actor', relativize: true, nullable: true, initial: null }),
             adjacentParts: new fields.StringField({ label: 'DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.adjacentParts', nullable: true, initial: null })
-        }
+        };
     }
 
     /** 
@@ -95,7 +95,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
 
         const getPrioritized = candidates => {
             return candidates.find(c => c.system?.typeData?.parts?.some(p => p.uuid === actor.uuid)) ?? candidates[0];
-        }
+        };
 
         // If this is a token, find a token actor that would be suitable as a framework main one
         if (actor.token) {
@@ -154,7 +154,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
         if (!actor) return false;
         return [actor.uuid, actor.sourceUuid, actor._stats?.duplicateSource, actor.token?.actorId ? `Actor.${actor.token.actorId}` : null]
             .filter(Boolean)
-            .includes(uuid)
+            .includes(uuid);
     }
 
     /** Fetches a part actor based on pack finding rules. Does not resolve active parts */
@@ -211,7 +211,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 activeParts.splice(idx, 1);
                 return result;
             }
-        }
+        };
 
         for (const part of frameworkActor.system.typeData?.parts ?? []) {
             const baseActor = await this.#fetchPartBaseActor(part.uuid);
@@ -244,8 +244,8 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 actor,
                 quantity: p.quantity,
                 linked: await frameworkActor.system.typeData.isLinkedFramework(actor)
-            }
-        }))
+            };
+        }));
     }
 
     /**
@@ -308,7 +308,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
         const toCreate = [];
         for (const basePartActor of missingParts) {
             if (basePartActor.system.type !== 'colossus') {
-                ui.notifications.warn('Not a colossus part')
+                ui.notifications.warn('Not a colossus part');
                 return;
             }
 
@@ -420,7 +420,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                     uuid: partRemaps[p.uuid] ?? p.uuid, 
                     originalUuid: p.uuid?.startsWith('Compendium') ? p.uuid : p.originalUuid
                 }))
-            })
+            });
         }
     }
 

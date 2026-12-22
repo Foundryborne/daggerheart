@@ -30,6 +30,7 @@ export const stylisticRules = {
     '@stylistic/space-in-parens': ['error', 'never'],
     '@stylistic/space-infix-ops': ['error'],
     '@stylistic/keyword-spacing': ['error'],
+    '@stylistic/semi': ['error', 'always'],
     '@stylistic/semi-spacing': ['error'],
     '@stylistic/no-multi-spaces': ['error'],
     '@stylistic/no-extra-semi': ['error'],

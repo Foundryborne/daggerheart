@@ -60,7 +60,7 @@ export const systemDefaults = {
     fear: 'standard',
     advantage: 'standard',
     disadvantage: 'standard'
-}
+};
 
 export const getDiceRoles = () => ([
     {

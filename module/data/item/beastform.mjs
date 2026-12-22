@@ -333,7 +333,7 @@ export default class DHBeastform extends BaseDataItem {
                     damageFormula: damageFormula ?? '',
                     img: 'icons/creatures/claws/claw-straight-brown.webp'
                 }
-            })
+            });
             
 
             const changesToRemove = [

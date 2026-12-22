@@ -54,7 +54,7 @@ export async function updateSubTypes(document, changes) {
 
                         return acc;
                     }, [])
-                })
+                });
             }
 
             const featureId = foundry.utils.randomID();

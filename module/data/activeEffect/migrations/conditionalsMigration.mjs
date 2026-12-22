@@ -91,7 +91,7 @@ export default function conditionalsMigration(source) {
         }
 
         if (weaponTypes.size) {
-            const { primary, secondary, anyWeapon } = CONFIG.DH.EFFECTS.weaponRestrictionType
+            const { primary, secondary, anyWeapon } = CONFIG.DH.EFFECTS.weaponRestrictionType;
             const weaponType = 
                 weaponTypes.size > 1 ? anyWeapon.id : 
                     (weaponTypes.first() === 'primaryWeapon' ? primary.id : secondary.id); 

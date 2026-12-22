@@ -365,7 +365,7 @@ Hooks.on('ready', async () => {
     if (outOfDate.length) {
         const modules = game.i18n.getListFormatter({ type: 'disjunction' }).format(outOfDate.map(m => m.title ?? m.id));
         const element = document.getElementById('notifications');
-        const paragraph = createHtmlElement('p', { text: _loc('DAGGERHEART.UI.Notifications.outdatedModules', { modules })})
+        const paragraph = createHtmlElement('p', { text: _loc('DAGGERHEART.UI.Notifications.outdatedModules', { modules })});
         const notification = createHtmlElement('li', { className: 'notification error', html: paragraph });
         element.append(notification);
     }
@@ -439,7 +439,7 @@ Hooks.once('diceSoNiceReady', dice3d => {
 
 Hooks.on('openDetachedWindow', (_, window) => {
     enricherRenderSetup(window.document);
-})
+});
 
 Hooks.on(CONFIG.DH.HOOKS.hooksConfig.tagTeamStart, async data => {
     if (data.openForAllPlayers && data.partyId) {
@@ -559,7 +559,7 @@ Hooks.on('getSceneControlButtons', controls => {
         onChange: () => {
             ui.sceneDarknessSlider.toggleVisibility();
         }
-    }
+    };
     
     const lightingControls = controls.lighting;
     const newLightingTools = {};

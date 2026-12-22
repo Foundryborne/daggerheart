@@ -12,7 +12,7 @@ export function updateResourcesForDualityReroll(oldDuality, newDuality, actor) {
         const updates = [];
         if (hope !== 0) updates.push({ key: 'hope', value: hope, enabled: true });
         if (stress !== 0) updates.push({ key: 'stress', value: -1 * stress, enabled: true });
-        if (fear !== 0) updates.push({ key: 'fear', value: fear, enabled: true })
+        if (fear !== 0) updates.push({ key: 'fear', value: fear, enabled: true });
 
         const resourceUpdates = new ResourceUpdateMap(actor);
         resourceUpdates.addResources(updates);

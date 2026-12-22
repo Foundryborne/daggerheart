@@ -272,8 +272,8 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                         compendium: 'ancestries',
                         primaryFeature: await fromUuid(ancestry?.system?.primaryFeature),
                         secondaryFeature: await fromUuid(ancestry?.system?.secondaryFeature)
-                    }
-                }
+                    };
+                };
                 context.primaryAncestry = await prepareAncestryData(this.setup.ancestry);
                 context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
                 context.ancestryName = this.setup.ancestryName || this.setup.defaultAncestryName;

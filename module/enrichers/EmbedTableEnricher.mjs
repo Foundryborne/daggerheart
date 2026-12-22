@@ -220,10 +220,10 @@ const rowsByItemType = {
             }
         ]
     }
-}
+};
 
 function createErrorMessage(message) {
-    const div = createHtmlElement('div', { text: message })
+    const div = createHtmlElement('div', { text: message });
     div.classList.add('error');
     return div;
 }
@@ -234,5 +234,5 @@ function createErrorMessage(message) {
  */
 function calculateRollTableDigits(rollTable) {
     const maxResult = rollTable.results.reduce((result, current) => Math.max(result, ...current.range), 0);
-    return Math.floor(Math.log10(maxResult)) + 1
+    return Math.floor(Math.log10(maxResult)) + 1;
 }

@@ -201,7 +201,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 if (event.key === 'Enter') {
                     event.preventDefault();
                 }
-            })
+            });
         }
 
         // Generally hide flat multiplier if multiplier isn't set to flat
@@ -241,7 +241,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                     if (affects.value === 'roll') {
                         damageType.value = '';
                     }
-                })
+                });
             }
             multiplier.addEventListener('change', () => {
                 const multiplierValue = multiplier.value;
@@ -390,7 +390,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
     }
 
     static #onAddDamageReductionCost(event) {
-        const element = event.target.closest('[data-reduction-index]')
+        const element = event.target.closest('[data-reduction-index]');
         const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
         const changes = Object.values(submitData.system?.changes ?? {});
         const index = Number(element.dataset.reductionIndex);
@@ -558,7 +558,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
      * @type {ApplicationClickAction}
      */
     static #onRemoveConditional(_event, button) {
-        const conditionals = this.document.system.conditionals
+        const conditionals = this.document.system.conditionals;
         const index = Number(button.dataset.index);
         conditionals.splice(index, 1);
         return this.submit({ updateData: { system: { conditionals } } });
