@@ -46,7 +46,7 @@ export class MoveContext {
         // Passthrough certain props. This allows RollConfigs to be recreated
         this.title = data.title 
             ?? _loc(action?.name) 
-            ?? (data.roll?.trait 
+            ?? (data.roll?.trait && actor?.system?.traits?.[data.roll.trait]
                 ? _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
                     ability: _loc(CONFIG.DH.ACTOR.traits[data.roll?.trait]?.label)
                 }) : null
