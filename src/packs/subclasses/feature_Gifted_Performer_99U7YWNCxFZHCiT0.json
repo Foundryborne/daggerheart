@@ -17,7 +17,7 @@
         "cost": [],
         "uses": {
           "value": 0,
-          "max": "1",
+          "max": "@system.rules.variables.relaxingSong",
           "recovery": "longRest",
           "consumeOnSuccess": false
         },
@@ -84,7 +84,7 @@
         "cost": [],
         "uses": {
           "value": 0,
-          "max": "1",
+          "max": "@system.rules.variables.epicSong",
           "recovery": "longRest",
           "consumeOnSuccess": false
         },
@@ -118,7 +118,7 @@
         "cost": [],
         "uses": {
           "value": 0,
-          "max": "1",
+          "max": "@system.rules.variables.heartbreakingSong",
           "recovery": "longRest",
           "consumeOnSuccess": false
         },
@@ -185,7 +185,21 @@
     "gmNotes": "",
     "granter": null,
     "featureForm": "passive",
-    "actorResources": []
+    "actorResources": [],
+    "variables": [
+      {
+        "key": "relaxingSong",
+        "initialValue": "1"
+      },
+      {
+        "key": "epicSong",
+        "initialValue": "1"
+      },
+      {
+        "key": "heartbreakingSong",
+        "initialValue": "1"
+      }
+    ]
   },
   "effects": [
     {

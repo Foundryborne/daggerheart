@@ -358,7 +358,10 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
         const action = await foundry.utils.fromUuid(actionId);
 
         const newValue = (action.uses.value ?? 0) + (increase ? 1 : -1);
-        await action.update({ 'uses.value': Math.min(Math.max(newValue, 0), action.uses.max ?? 0) });
+        const maxUses = !action.uses.max ? 0 : 
+            new Roll(Roll.replaceFormulaData(action.uses.max, action.getRollData())).evaluateSync();
+
+        await action.update({ 'uses.value': Math.min(Math.max(newValue, 0), maxUses) });
     }
 
     static async #groupActionSelect(event, button) {

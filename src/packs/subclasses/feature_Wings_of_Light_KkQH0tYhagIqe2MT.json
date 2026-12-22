@@ -99,7 +99,8 @@
     "gmNotes": "",
     "granter": null,
     "featureForm": "passive",
-    "actorResources": []
+    "actorResources": [],
+    "variables": []
   },
   "effects": [
     {

@@ -19,7 +19,60 @@
     "featureForm": "passive",
     "actorResources": []
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Reliable Backup",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rules.variables.contactsEverywhere",
+            "type": "add",
+            "value": 2,
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "conditionals": [],
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "LhnCXPoCo8QNpFE0",
+      "img": "icons/magic/control/energy-stream-link-white.webp",
+      "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>You can use your \"Contacts Everywhere\" feature three times per session. The following options are added to the list of benefits you can choose from when you use that feature:</p><ul><li><p>When you mark 1 or more Hit Points, they can rush out to shield you, reducing the Hit Points marked by 1.</p></li><li><p>When you make a Presence Roll in conversation, they back you up. You can roll a d20 as your Hope Die.</p></li></ul>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "_key": "!items.effects!QYNGdH37fsGuxS7L.LhnCXPoCo8QNpFE0"
+    }
+  ],
   "sort": 0,
   "flags": {},
   "_key": "!items!QYNGdH37fsGuxS7L"

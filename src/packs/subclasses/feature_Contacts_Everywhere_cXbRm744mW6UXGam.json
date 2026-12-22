@@ -15,19 +15,10 @@
         "description": "",
         "chatDisplay": true,
         "actionType": "action",
-        "cost": [
-          {
-            "scalable": false,
-            "key": "hitPoints",
-            "value": 1,
-            "step": null,
-            "consumeOnSuccess": false,
-            "itemId": null
-          }
-        ],
+        "cost": [],
         "uses": {
-          "value": null,
-          "max": "1",
+          "value": 0,
+          "max": "@system.rules.variables.contactsEverywhere",
           "recovery": "session",
           "consumeOnSuccess": false
         },
@@ -56,7 +47,13 @@
     "gmNotes": "",
     "granter": null,
     "featureForm": "passive",
-    "actorResources": []
+    "actorResources": [],
+    "variables": [
+      {
+        "key": "contactsEverywhere",
+        "initialValue": "1"
+      }
+    ]
   },
   "effects": [],
   "sort": 0,
