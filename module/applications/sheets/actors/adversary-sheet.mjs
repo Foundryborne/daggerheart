@@ -234,9 +234,10 @@ export default class AdversarySheet extends DHBaseActorSheet {
         context.attackBonus = !attackBonus ? '-' : (Number.isNumeric(attackBonus) ? signedNumber(attackBonus, { zero: '+' }) : `+${attackBonus}`);
         
         const token = this.document.token ?? this.document.getActiveTokens()?.[0];
-        const sceneActors = token?.scene.tokens.map(x => x.actor).filter(Boolean) ?? [];
+        const sceneAdversaries = 
+            token?.scene.tokens.map(x => x.actor).filter(x => Boolean(x) && x.type === 'adversary') ?? [];
         context.adversaryTags = Object.entries(this.document.system.tags).reduce((acc, [key, tag]) => {
-            if ([this.actor, ...sceneActors].some(x => x.system.featurePools.some(pool => pool.tag === key)))
+            if ([this.actor, ...sceneAdversaries].some(x => x.system.featurePools.some(pool => pool.tag === key)))
                 acc.push(tag);
             return acc;
         }, []);
