@@ -351,6 +351,10 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
                 }
             }  
         }
+
+        // Fixes certain types coming in wrong, like areas coming in as an object instead of as an array
+        this.action.validate({ changes: submitData, clean: {addTypes: true, copy: false}, fallback: false });
+        
         return submitData;
     }
 
