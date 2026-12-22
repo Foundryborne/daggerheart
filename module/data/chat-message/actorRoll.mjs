@@ -292,8 +292,9 @@ export default class DhActorRoll extends DhBaseChatData {
      * @param {"targets" | "select" | null} [options.tab] If set, switches to this tab before updates
      */
     async updateTargetHTML({ tab = null } = {}) {
+        // Get message HTML. In the case of a long chatlog, this may not be rendered
         const chatMessageHTML = ui.chat.element.querySelector(`.chat-message[data-message-id="${this.parent.id}"]`);
-        const element = chatMessageHTML.querySelector('.chat-roll .target-section .roll-part-content .wrapper');
+        const element = chatMessageHTML?.querySelector('.chat-roll .target-section .roll-part-content .wrapper');
         if (!element) return;
 
         if (tab) this.targeting.usingSelect = tab === 'select';
