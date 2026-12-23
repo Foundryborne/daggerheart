@@ -486,7 +486,7 @@ export default class DhItem extends foundry.documents.Item {
         // First time application occurs in the applyCompendiumArt hook
         if (this.system.attribution && changes.img && changes.img !== this._source.img) {
             const artist = CONFIG.DH.artistMap[changes.img] ?? '';
-            if (artist || this.img in CONFIG.DH.artistMap) {
+            if (changes.system && (artist || this.img in CONFIG.DH.artistMap)) {
                 changes.system = foundry.utils.mergeObject(changes.system, {
                     attribution: { artist }
                 });
