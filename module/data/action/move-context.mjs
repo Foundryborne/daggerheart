@@ -55,6 +55,7 @@ export class MoveContext {
         this.headerTitle = data.headerTitle;
         this.actionType = data.actionType ?? action?.actionType ?? 'action';
         this.groupAction = data.groupAction;
+        this.isCritical = data.isCritical;
 
         this.selectedMessageMode = data.selectedMessageMode ?? game.settings.get('core', 'messageMode');
         this.tierLimit = data.tierLimit;
@@ -503,7 +504,7 @@ export class MoveContext {
         return {
             main: calculateRoll(this.damageFormula, true),
             resources: Object.fromEntries(
-                this.resourceFormulas.map(x => ([x.applyTo, calculateRoll(x, false)]))
+                this.resourceFormulas?.map(x => ([x.applyTo, calculateRoll(x, false)])) ?? []
             )
         };
     }
