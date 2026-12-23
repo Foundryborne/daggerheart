@@ -95,6 +95,7 @@ export const enrichedDualityRoll = async (
         title,
         headerTitle: label,
         actionType: reaction ? 'reaction' : null,
+        actor: target,
         roll: {
             type: 'trait',
             trait: traitValue && target ? traitValue : null,
