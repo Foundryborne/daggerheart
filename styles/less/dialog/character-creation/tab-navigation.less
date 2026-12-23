@@ -17,13 +17,21 @@
     }
 
     .sidebar-navigation {
-        .step-selection { margin: 4px 0 8px; }
-
-        .d-flex {
+        .step-selection {
             display: flex;
-            gap: 4px;
+            flex-direction: column;
+            margin: 4px 0 8px;
+            gap: 1px;
 
-            &.col { flex-direction: column; }
+            .selection {
+                display: flex;
+                gap: 4px;
+                img {
+                    width: 16px;
+                    height: 16px;
+                    object-fit: cover;
+                }
+            }
         }
 
         ol li {
