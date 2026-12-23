@@ -53,7 +53,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         super.activate(element, { ...options, html });
         if (typeof html === 'string') this.tooltip.innerHTML = html; // foundry likes to strip certain stuff like svgs, put it back
     }
-    
+
     async #activateActor(element, options) {
         const actorUuid = element.dataset.tooltip.slice(7);
         const actor = await foundry.utils.fromUuid(actorUuid);
@@ -99,14 +99,14 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
 
             effect = {
                 ...effectData,
-                name: game.i18n.localize(effectData.name)
+                name: game.i18n.localize(effectData.name),
             };
 
             if (effectData.type === 'beastform') {
                 const beastformData = {
                     features: [],
                     advantageOn: effectData.system.advantageOn,
-                    beastformAttackData: effectItem.system.getBeastformAttackData()
+                    beastformAttackData: effectItem.system.getBeastformAttackData(),
                 };
 
                 const features = effectItem.parent.items.filter(x => effectItem.system.featureIds.includes(x.id));
@@ -119,12 +119,12 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 effect.description = await foundry.applications.handlebars.renderTemplate(
                     'systems/daggerheart/templates/ui/tooltip/parts/beastformData.hbs',
                     {
-                        item: { system: beastformData }
-                    }
+                        item: { system: beastformData },
+                    },
                 );
             } else {
                 effect.description = game.i18n.localize(
-                    effectData.description ?? effectItem.parent.system.description
+                    effectData.description ?? effectItem.parent.system.description,
                 );
             }
         } else {
@@ -135,15 +135,15 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 name: game.i18n.localize(condition.name),
                 description: game.i18n.localize(condition.description),
                 appliedBy: element.dataset.appliedBy,
-                isLockedCondition: true
+                isLockedCondition: true,
             };
         }
 
         const html = await foundry.applications.handlebars.renderTemplate(
             `systems/daggerheart/templates/ui/tooltip/effect-display.hbs`,
             {
-                effect
-            }
+                effect,
+            },
         );
 
         options.direction = this._determineItemTooltipDirection(element);
@@ -179,8 +179,8 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 {
                     item,
                     description: item.system?.enrichedDescription ?? item.enrichedDescription,
-                    config: CONFIG.DH
-                }
+                    config: CONFIG.DH,
+                },
             );
 
             this.tooltip.innerHTML = html;
@@ -225,7 +225,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             if (item.uses.max) {
                 tags.push(...[
                     `${_loc('DAGGERHEART.GENERAL.used')} ${item.uses.value ?? 0} / ${safeEval(item.uses.max)}`,
-                    refreshType ? `${_loc('DAGGERHEART.GENERAL.recovery')} ${_loc(refreshType.label)}` : null
+                    refreshType ? `${_loc('DAGGERHEART.GENERAL.recovery')} ${_loc(refreshType.label)}` : null,
                 ].filter(Boolean));
             }
             tags.push(
@@ -236,7 +236,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                         return `${baseTag} (${_loc('DAGGERHEART.GENERAL.scalable')} ${cost.step})`;
                     }
                     return baseTag;
-                })
+                }),
             );
             if (CONFIG.DH.GENERAL.range[item.range]) {
                 tags.push(_loc(CONFIG.DH.GENERAL.range[item.range].label));
@@ -246,7 +246,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 tags.push([
                     _loc('DAGGERHEART.GENERAL.Target.single'),
                     Number.isInteger(item.target.amount) ? item.target.amount : null,
-                    targetType.id !== 'any' ? _loc(targetType.label) : null
+                    targetType.id !== 'any' ? _loc(targetType.label) : null,
                 ].filter(Boolean).join(' '));
             } else {
                 tags.push(`${_loc('DAGGERHEART.GENERAL.Target.single')} ${_loc('DAGGERHEART.GENERAL.none')}`);
@@ -260,8 +260,8 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 description: item.system?.enrichedDescription ?? item.enrichedDescription,
                 config: CONFIG.DH,
                 tags,
-                duration: item.system?.duration?.type
-            }
+                duration: item.system?.duration?.type,
+            },
         );
 
         this.tooltip.innerHTML = html;
@@ -287,7 +287,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         const tags = [
             trait ? `${_loc('DAGGERHEART.GENERAL.Trait.single')} ${_loc(trait.label)}` : null,
             range ? _loc(range.label) : null,
-            `${attack.getDamageFormula()}${typeAddendum}`
+            `${attack.getDamageFormula()}${typeAddendum}`,
         ].filter(t => Boolean(t));
         const html = await foundry.applications.handlebars.renderTemplate(
             `systems/daggerheart/templates/ui/tooltip/basic.hbs`,
@@ -295,8 +295,8 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 ...pick(attack, ['img', 'name']),
                 description: description,
                 parent: actor,
-                tags
-            }
+                tags,
+            },
         );
 
         options.direction ??= this._determineItemTooltipDirection(element);
@@ -312,8 +312,8 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             return await foundry.applications.handlebars.renderTemplate(
                 `systems/daggerheart/templates/ui/tooltip/advantage.hbs`,
                 {
-                    sources: isAdvantage ? actor.system.advantageSources : actor.system.disadvantageSources
-                }
+                    sources: isAdvantage ? actor.system.advantageSources : actor.system.disadvantageSources,
+                },
             );
         }
         return null;
@@ -326,13 +326,13 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
 
         const html = await foundry.applications.handlebars.renderTemplate(
             `systems/daggerheart/templates/ui/tooltip/basic.hbs`,
-            { name, img, description }
+            { name, img, description },
         );
 
         this.tooltip.innerHTML = html;
         options.direction = this._determineItemTooltipDirection(
             element,
-            this.constructor.TOOLTIP_DIRECTIONS.RIGHT
+            this.constructor.TOOLTIP_DIRECTIONS.RIGHT,
         );
         return html;
     }
@@ -347,14 +347,14 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             `systems/daggerheart/templates/ui/tooltip/basic.hbs`,
             {
                 ...pick(move, ['img', 'name']),
-                description: description
-            }
+                description: description,
+            },
         );
 
         this.tooltip.innerHTML = html;
         options.direction = this._determineItemTooltipDirection(
             element,
-            this.constructor.TOOLTIP_DIRECTIONS.RIGHT
+            this.constructor.TOOLTIP_DIRECTIONS.RIGHT,
         );
         return html;
     }
@@ -448,7 +448,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         const enrichPaths = [
             { path: 'system', name: 'features' },
             { path: 'system', name: 'actions' },
-            { path: 'system', name: 'customActions' }
+            { path: 'system', name: 'customActions' },
         ];
 
         for (let data of enrichPaths) {
@@ -472,7 +472,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 foundry.utils.setProperty(
                     item,
                     `${data.path ? `${data.path}.` : ''}enriched${data.name.capitalize()}`,
-                    enrichedValue
+                    enrichedValue,
                 );
             }
         }
@@ -513,7 +513,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             combat.turns
                 ?.filter(x => x.actor?.isNPC && x.token.disposition === CONST.TOKEN_DISPOSITIONS.HOSTILE)
                 ?.map(x => ({ ...x.actor, type: x.actor.system.type })) ?? [];
-        
+
         const activePartyActors = game.actors.party?.system.partyMembers ?? [];
         const activePartyCharacters = activePartyActors.filter(x => Boolean(x) && x.type === 'character');
         const charactersInCombat = combat.turns?.filter(x => !x.isNPC && x.actor) ?? [];
@@ -522,7 +522,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         const currentBP = AdversaryBPPerEncounter(adversaries, nrCharacters);
         const maxBP = combat.system.extendedBattleToggles.reduce(
             (acc, toggle) => acc + toggle.category,
-            BaseBPPerEncounter(nrCharacters)
+            BaseBPPerEncounter(nrCharacters),
         );
 
         const categories = combat.combatants.reduce((acc, combatant) => {
@@ -531,7 +531,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                     if (identifiers) return identifiers;
                     const category = acc[categoryKey];
                     const groupingIndex = category.findIndex(grouping =>
-                        grouping.types.includes(combatant.actor.system.type)
+                        grouping.types.includes(combatant.actor.system.type),
                     );
                     if (groupingIndex !== -1) identifiers = { categoryKey, groupingIndex };
 
@@ -563,13 +563,13 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                             categoryKey: Number(categoryKey),
                             toggleKey,
                             checked: extendedBattleToggles.find(
-                                x => x.category == categoryKey && x.grouping === toggleKey
+                                x => x.category == categoryKey && x.grouping === toggleKey,
                             ),
-                            disabled: grouping.automatic
+                            disabled: grouping.automatic,
                         });
 
                         return acc;
-                    }, [])
+                    }, []),
                 );
                 return acc;
             }, [])
@@ -587,8 +587,8 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
                 currentBP,
                 maxBP,
                 categories,
-                toggles
-            }
+                toggles,
+            },
         );
     }
 
@@ -600,15 +600,15 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             system: {
                 battleToggles: combat.system.battleToggles.some(x => x.category == category && x.grouping === grouping)
                     ? combat.system.battleToggles.filter(x => x.category != category && x.grouping !== grouping)
-                    : [...combat.system.battleToggles, { category: Number(category), grouping }]
-            }
+                    : [...combat.system.battleToggles, { category: Number(category), grouping }],
+            },
         });
 
         await combat.toggleModifierEffects(
             event.target.checked,
             combat.combatants.filter(x => x.actor?.type === 'adversary').map(x => x.actor),
             category,
-            grouping
+            grouping,
         );
 
         this.tooltip.innerHTML = await this.getBattlepointHTML(combatId);

@@ -12,21 +12,21 @@ export default class DHGroupedField extends fields.SchemaField {
 
     constructor(options = {}, context = {}) {
         const groupedFields = {
-            selectionType: new fields.StringField({ 
+            selectionType: new fields.StringField({
                 label: 'DAGGERHEART.ACTIONS.TYPES.grouped.selectionType.label',
-                required: true, nullable: false, 
-                choices: CONFIG.DH.ACTIONS.groupActionSelectionType, 
-                initial: CONFIG.DH.ACTIONS.groupActionSelectionType.selected.id
+                required: true, nullable: false,
+                choices: CONFIG.DH.ACTIONS.groupActionSelectionType,
+                initial: CONFIG.DH.ACTIONS.groupActionSelectionType.selected.id,
             }),
             groupedActions: new fields.SetField(new fields.StringField({ required: true, nullable: false }), {
-                label: 'DAGGERHEART.ACTIONS.TYPES.grouped.groupedActions.label'
-            })
+                label: 'DAGGERHEART.ACTIONS.TYPES.grouped.groupedActions.label',
+            }),
         };
         super(groupedFields, options, context);
     }
 
     static async execute(config) {
-        const groupedActions = 
+        const groupedActions =
             Array.from(this.grouped.groupedActions).map(x => this.item.system.actions.get(x)).filter(Boolean);
         if (!groupedActions.length) {
             return ui.notifications.error(_loc('DAGGERHEART.ACTIONS.TYPES.grouped.missingGroupedActions'));
@@ -37,7 +37,7 @@ export default class DHGroupedField extends fields.SchemaField {
         if (isSelected || config.groupAction?.forceSelect) {
             selectedAction = await game.system.api.applications.dialogs.MultiActionSelectionDialog.create(
                 this.item.name,
-                groupedActions    
+                groupedActions,
             );
         } else {
             const roll = await (new Roll(`1d${groupedActions.length}`)).evaluate();
@@ -48,7 +48,7 @@ export default class DHGroupedField extends fields.SchemaField {
                 rolls: [roll],
                 title: this.item.name,
                 speaker: cls.getSpeaker(),
-                flags: { daggerheart: { noButtons: true } }
+                flags: { daggerheart: { noButtons: true } },
             });
 
             if (game.dice3d) {

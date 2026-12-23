@@ -5,14 +5,14 @@ import {
     DhAutomation,
     DhHomebrew,
     DhMetagaming,
-    DhVariantRules
+    DhVariantRules,
 } from '../data/settings/_module.mjs';
 import {
     DhAppearanceSettings,
     DhAutomationSettings,
     DhHomebrewSettings,
     DhMetagamingSettings,
-    DhVariantRuleSettings
+    DhVariantRuleSettings,
 } from '../applications/settings/_module.mjs';
 import { CompendiumBrowserSettings } from '../data/_module.mjs';
 import SpotlightTracker from '../data/spotlightTracker.mjs';
@@ -29,7 +29,7 @@ export const registerDHSettings = () => {
         hint: _loc('DAGGERHEART.SETTINGS.Menu.ShowGenericStatusEffects.hint'),
         scope: 'world',
         config: true,
-        type: Boolean
+        type: Boolean,
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.SpotlightRequestQueue, {
@@ -39,7 +39,7 @@ export const registerDHSettings = () => {
         scope: 'world',
         config: true,
         type: Boolean,
-        onChange: () => ui.combat.render()
+        onChange: () => ui.combat.render(),
     });
 };
 
@@ -58,7 +58,7 @@ export const registerKeyBindings = () => {
         onUp: () => {},
         restricted: true,
         reservedModifiers: [],
-        precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL
+        precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL,
     });
 
     game.keybindings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.keybindings.partySheet, {
@@ -79,7 +79,7 @@ export const registerKeyBindings = () => {
             } else {
                 sheet.close();
             }
-        }
+        },
     });
 };
 
@@ -88,9 +88,9 @@ const registerMenuSettings = () => {
         scope: 'world',
         config: false,
         type: DhVariantRules,
-        onChange: value => {    
+        onChange: value => {
             value.handleChange();
-        }
+        },
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Automation, {
@@ -99,7 +99,7 @@ const registerMenuSettings = () => {
         type: DhAutomation,
         onChange: value => {
             value.handleChange();
-        }
+        },
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Metagaming, {
@@ -108,7 +108,7 @@ const registerMenuSettings = () => {
         type: DhMetagaming,
         onChange: value => {
             value.handleChange();
-        }
+        },
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, {
@@ -117,7 +117,7 @@ const registerMenuSettings = () => {
         type: DhHomebrew,
         onChange: value => {
             value.handleChange();
-        }
+        },
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.appearance, {
@@ -126,7 +126,7 @@ const registerMenuSettings = () => {
         type: DhAppearance,
         onChange: value => {
             value.handleChange();
-        }
+        },
     });
 };
 
@@ -137,7 +137,7 @@ const registerMenus = () => {
         hint: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.automation.hint'),
         icon: CONFIG.DH.SETTINGS.menu.Automation.Icon,
         type: DhAutomationSettings,
-        restricted: true
+        restricted: true,
     });
 
     game.settings.registerMenu(CONFIG.DH.id, CONFIG.DH.SETTINGS.menu.Metagaming.Name, {
@@ -146,7 +146,7 @@ const registerMenus = () => {
         hint: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.metagaming.hint'),
         icon: CONFIG.DH.SETTINGS.menu.Metagaming.Icon,
         type: DhMetagamingSettings,
-        restricted: true
+        restricted: true,
     });
 
     game.settings.registerMenu(CONFIG.DH.id, CONFIG.DH.SETTINGS.menu.Homebrew.Name, {
@@ -155,7 +155,7 @@ const registerMenus = () => {
         hint: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.homebrew.hint'),
         icon: CONFIG.DH.SETTINGS.menu.Homebrew.Icon,
         type: DhHomebrewSettings,
-        restricted: true
+        restricted: true,
     });
 
     game.settings.registerMenu(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.appearance, {
@@ -164,7 +164,7 @@ const registerMenus = () => {
         hint: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.appearance.hint'),
         icon: 'fa-solid fa-palette',
         type: DhAppearanceSettings,
-        restricted: false
+        restricted: false,
     });
 
     game.settings.registerMenu(CONFIG.DH.id, CONFIG.DH.SETTINGS.menu.VariantRules.Name, {
@@ -173,7 +173,7 @@ const registerMenus = () => {
         hint: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.variantRules.hint'),
         icon: CONFIG.DH.SETTINGS.menu.VariantRules.Icon,
         type: DhVariantRuleSettings,
-        restricted: true
+        restricted: true,
     });
 };
 
@@ -181,14 +181,14 @@ const registerNonConfigSettings = () => {
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.LastMigrationVersion, {
         scope: 'world',
         config: false,
-        type: String
+        type: String,
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.LevelTiers, {
         scope: 'world',
         config: false,
         type: DhLevelTiers,
-        default: defaultLevelTiers
+        default: defaultLevelTiers,
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear, {
@@ -200,7 +200,7 @@ const registerNonConfigSettings = () => {
         default: 0,
         onChange: () => {
             if (ui.resources) ui.resources.render();
-        }
+        },
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns, {
@@ -209,25 +209,25 @@ const registerNonConfigSettings = () => {
         type: DhCountdowns,
         onChange: value => {
             value.handleChange();
-        }
+        },
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.CompendiumBrowserSettings, {
         scope: 'world',
         config: false,
-        type: CompendiumBrowserSettings
+        type: CompendiumBrowserSettings,
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.SpotlightTracker, {
         scope: 'world',
         config: false,
-        type: SpotlightTracker
+        type: SpotlightTracker,
     });
 
     game.settings.register(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.ActiveParty, {
         scope: 'world',
         config: false,
         type: String,
-        default: null
+        default: null,
     });
 };

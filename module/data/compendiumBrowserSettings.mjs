@@ -8,19 +8,19 @@ export default class CompendiumBrowserSettings extends foundry.abstract.DataMode
             excludedSources: new fields.TypedObjectField(
                 new fields.SchemaField({
                     excludedDocumentTypes: new fields.ArrayField(
-                        new fields.StringField({ required: true, choices: CONST.SYSTEM_SPECIFIC_COMPENDIUM_TYPES })
-                    )
-                })
+                        new fields.StringField({ required: true, choices: CONST.SYSTEM_SPECIFIC_COMPENDIUM_TYPES }),
+                    ),
+                }),
             ),
             excludedPacks: new fields.TypedObjectField(
                 new fields.TypedObjectField(
                     new fields.SchemaField({
                         excludedDocumentTypes: new fields.ArrayField(
-                            new fields.StringField({ required: true, choices: CONST.SYSTEM_SPECIFIC_COMPENDIUM_TYPES })
-                        )
-                    })
-                )
-            )
+                            new fields.StringField({ required: true, choices: CONST.SYSTEM_SPECIFIC_COMPENDIUM_TYPES }),
+                        ),
+                    }),
+                ),
+            ),
         };
     }
 

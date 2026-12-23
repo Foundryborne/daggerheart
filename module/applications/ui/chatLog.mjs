@@ -12,14 +12,14 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
             object: undefined,
             minimizedSheets: [],
             config: undefined,
-            targets: undefined
+            targets: undefined,
         };
         this.setupHooks();
     }
 
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
-        classes: ['daggerheart']
+        classes: ['daggerheart'],
     };
 
     static CHAT_COMMANDS = {
@@ -50,7 +50,7 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                 const title =
                     (flavor ?? traitValue)
                         ? game.i18n.format('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                            ability: game.i18n.localize(CONFIG.DH.ACTOR.abilities[traitValue].label)
+                            ability: game.i18n.localize(CONFIG.DH.ACTOR.abilities[traitValue].label),
                         })
                         : game.i18n.localize('DAGGERHEART.GENERAL.duality');
 
@@ -63,10 +63,10 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                     label: game.i18n.localize('DAGGERHEART.GENERAL.dualityRoll'),
                     actionType: null,
                     advantage,
-                    grantResources
+                    grantResources,
                 });
                 return false;
-            }
+            },
         },
         fr: {
             rgx: /^(?:\/fr)((?:\s)[^]*)?/,
@@ -92,11 +92,11 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                     target,
                     title: flavor,
                     label: fateTypeLabel,
-                    fateType
+                    fateType,
                 });
                 return false;
-            }
-        }
+            },
+        },
     };
 
     _getEntryContextOptions() {
@@ -113,7 +113,7 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                     const message = game.messages.get(li.dataset.messageId);
                     const reroll = await message.rolls[0].reroll({ liveRoll: true });
                     message.update({ rolls: [reroll] });
-                }
+                },
             },
             {
                 label: 'DAGGERHEART.UI.ChatLog.rerollDamage',
@@ -129,27 +129,27 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                     const message = game.messages.get(li.dataset.messageId);
                     const update = await message.system.getRerolledDamage();
                     message.update(update);
-                }
-            }
+                },
+            },
         ];
     }
 
     addChatListeners = async (document, html, data) => {
         const message = data?.message ?? document.toObject(false);
         html.querySelectorAll('.simple-roll-button').forEach(element =>
-            element.addEventListener('click', event => this.onRollSimple(event, message))
+            element.addEventListener('click', event => this.onRollSimple(event, message)),
         );
         html.querySelectorAll('.ability-use-button').forEach(element =>
-            element.addEventListener('click', event => this.abilityUseButton(event, message))
+            element.addEventListener('click', event => this.abilityUseButton(event, message)),
         );
         html.querySelectorAll('.action-use-button').forEach(element =>
-            element.addEventListener('click', event => this.actionUseButton(event, message))
+            element.addEventListener('click', event => this.actionUseButton(event, message)),
         );
         html.querySelectorAll('.reroll-button').forEach(element =>
-            element.addEventListener('click', event => this.rerollEvent(event, message))
+            element.addEventListener('click', event => this.rerollEvent(event, message)),
         );
         html.querySelectorAll('.risk-it-all-button').forEach(element =>
-            element.addEventListener('click', event => this.riskItAllClearStressAndHitPoints(event, data))
+            element.addEventListener('click', event => this.riskItAllClearStressAndHitPoints(event, data)),
         );
         for (const element of html.querySelectorAll('.roll-reload-check')) {
             element.addEventListener('click', event => this.onRollReloadCheck(event, message));
@@ -164,7 +164,7 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
 
     close(options) {
         Hooks.off('renderChatMessageHTML', this.addChatListeners);
-        Hooks.off('controlToken', this.onControlToken)
+        Hooks.off('controlToken', this.onControlToken);
         super.close(options);
     }
 
@@ -226,11 +226,11 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                 originItem: {
                     type: CONFIG.DH.ITEM.originItemType.restMove,
                     itemPath: movePath,
-                    actionIndex: actionIndex
+                    actionIndex: actionIndex,
                 },
-                targetUuid: targetUuid
+                targetUuid: targetUuid,
             },
-            { parent: parent.system }
+            { parent: parent.system },
         );
 
         action.use(event);
@@ -241,9 +241,9 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
         if (!event.shiftKey) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.UI.Chat.reroll.confirmTitle')
+                    title: game.i18n.localize('DAGGERHEART.UI.Chat.reroll.confirmTitle'),
                 },
-                content: game.i18n.localize('DAGGERHEART.UI.Chat.reroll.confirmText')
+                content: game.i18n.localize('DAGGERHEART.UI.Chat.reroll.confirmText'),
             });
             if (!confirmed) return;
         }
@@ -256,10 +256,10 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
             await message.system.damage.rerollDamageDie(isResource, damageType, dice, result);
 
             const updatePath = isResource ? `system.damage.resources.${damageType}` : 'system.damage.main';
-            const updateValue = isResource ? 
+            const updateValue = isResource ?
                 message.system.damage.resources[damageType] : message.system.damage.main;
             await message.update({
-                [updatePath]: updateValue.toJSON()
+                [updatePath]: updateValue.toJSON(),
             });
         } else {
             const rerollDice = message.system.roll.dice[target.dataset.dieIndex];
@@ -267,13 +267,13 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
                 liveRoll: {
                     roll: message.system.roll,
                     actor: message.system.actionActor,
-                    isReaction: message.system.roll.options.actionType === 'reaction'
-                }
+                    isReaction: message.system.roll.options.actionType === 'reaction',
+                },
             });
             rerollDice.results[rerollDice.results.length - 1].rerolled = true;
-            
+
             await message.update({
-                rolls: [message.system.roll.toJSON()]
+                rolls: [message.system.roll.toJSON()],
             });
         }
     }
@@ -285,7 +285,7 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
     }
 
     _toggleNotifications({ closing = false } = {}) {
-        super._toggleNotifications(closing)
+        super._toggleNotifications(closing);
         ui.resources.handleOffset();
     }
 
@@ -295,9 +295,9 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
         if (message.system.reloadCheckValue) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: _loc('DAGGERHEART.ACTIONS.Reload.rerollConfirmationTitle')
+                    title: _loc('DAGGERHEART.ACTIONS.Reload.rerollConfirmationTitle'),
                 },
-                content: _loc('DAGGERHEART.ACTIONS.Reload.rerollConfirmationText')
+                content: _loc('DAGGERHEART.ACTIONS.Reload.rerollConfirmationText'),
             });
 
             if (!confirmed) return;
@@ -311,5 +311,5 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
         for (const message of game.messages) {
             message.system?.syncSelectedTokens?.();
         }
-    }
+    };
 }

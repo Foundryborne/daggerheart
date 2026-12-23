@@ -19,19 +19,19 @@ export default class BeastformField extends fields.SchemaField {
                     choices: () => {
                         const settingsTiers = game.settings.get(
                             CONFIG.DH.id,
-                            CONFIG.DH.SETTINGS.gameSettings.LevelTiers
+                            CONFIG.DH.SETTINGS.gameSettings.LevelTiers,
                         ).tiers;
                         return Object.values(settingsTiers).reduce(
                             (acc, tier) => {
                                 acc[tier.tier] = game.i18n.localize(tier.name);
                                 return acc;
                             },
-                            { 1: game.i18n.localize('DAGGERHEART.GENERAL.Tiers.1') }
+                            { 1: game.i18n.localize('DAGGERHEART.GENERAL.Tiers.1') },
                         );
                     },
                     label: 'DAGGERHEART.ACTIONS.Config.beastform.exact.label',
-                    hint: 'DAGGERHEART.ACTIONS.Config.beastform.exact.hint'
-                })
+                    hint: 'DAGGERHEART.ACTIONS.Config.beastform.exact.hint',
+                }),
             }),
             modifications: new fields.SchemaField({
                 traitBonuses: new fields.ArrayField(
@@ -40,11 +40,11 @@ export default class BeastformField extends fields.SchemaField {
                             integer: true,
                             initial: 1,
                             min: 1,
-                            label: 'DAGGERHEART.ACTIONS.Config.beastform.modifications.traitBonuses.bonus'
-                        })
-                    })
-                )
-            })
+                            label: 'DAGGERHEART.ACTIONS.Config.beastform.modifications.traitBonuses.bonus',
+                        }),
+                    }),
+                ),
+            }),
         };
         super(beastformFields, options, context);
     }
@@ -76,7 +76,7 @@ export default class BeastformField extends fields.SchemaField {
         const actorLevel = this.actor.system.levelData.level.current;
         const actorTier =
             Object.values(settingsTiers).find(
-                tier => actorLevel >= tier.levels.start && actorLevel <= tier.levels.end
+                tier => actorLevel >= tier.levels.start && actorLevel <= tier.levels.end,
             ) ?? 1;
 
         config.tierLimit = this.beastform.tierAccess.exact ?? actorTier;
@@ -100,17 +100,17 @@ export default class BeastformField extends fields.SchemaField {
             }
 
             if (evolved.mainTraitBonus) {
-                const traitChange = 
+                const traitChange =
                     beastformEffect.changes.find(x => x.key === `system.traits.${formData.system.mainTrait}.value`);
                 if (traitChange) {
                     traitChange.value += evolved.mainTraitBonus;
                 } else {
-                    beastformEffect.changes.push({ 
-                        key: `system.traits.${formData.system.mainTrait}.value`, 
+                    beastformEffect.changes.push({
+                        key: `system.traits.${formData.system.mainTrait}.value`,
                         value: evolved.mainTraitBonus,
                         type: 'add',
                         priority: 20,
-                        phase: 'initial' 
+                        phase: 'initial',
                     });
                 }
             }
@@ -120,12 +120,12 @@ export default class BeastformField extends fields.SchemaField {
                 if (evasionChange) {
                     evasionChange.value += evolved.evasionBonus;
                 } else {
-                    beastformEffect.changes.push({ 
-                        key: 'system.evasion', 
+                    beastformEffect.changes.push({
+                        key: 'system.evasion',
                         value: evolved.evasionBonus,
                         type: 'add',
                         priority: 20,
-                        phase: 'initial' 
+                        phase: 'initial',
                     });
                 }
             }
@@ -133,9 +133,9 @@ export default class BeastformField extends fields.SchemaField {
             const standardAttack = beastformEffect.changes.find(x => x.type === 'standardAttack');
             if (standardAttack) {
                 if (evolved.damageBonus) {
-                    standardAttack.value.damageFormula = `${standardAttack.value.damageFormula} + ${evolved.damageBonus}`; 
+                    standardAttack.value.damageFormula = `${standardAttack.value.damageFormula} + ${evolved.damageBonus}`;
                 }
-                
+
                 if (evolved.increaseDamageDice) {
                     const diceDenomination = standardAttack.value.damageFormula.match(/d\d/)[0];
                     if (diceDenomination) {
@@ -153,11 +153,11 @@ export default class BeastformField extends fields.SchemaField {
                 baseSize === 'custom'
                     ? 'custom'
                     : (Object.keys(CONFIG.DH.ACTOR.tokenSize).find(
-                        x => CONFIG.DH.ACTOR.tokenSize[x].value === CONFIG.DH.ACTOR.tokenSize[baseSize].value + 1
+                        x => CONFIG.DH.ACTOR.tokenSize[x].value === CONFIG.DH.ACTOR.tokenSize[baseSize].value + 1,
                     ) ?? baseSize);
             formData.system.tokenSize = {
                 ...tokenSize,
-                size: evolvedSize
+                size: evolvedSize,
             };
         }
 
@@ -170,7 +170,7 @@ export default class BeastformField extends fields.SchemaField {
             }, {});
             formData.system.features = [
                 ...formData.system.features,
-                ...Object.values(hybridData.features).flatMap(x => Object.keys(x))
+                ...Object.values(hybridData.features).flatMap(x => Object.keys(x)),
             ];
         }
 
@@ -186,7 +186,7 @@ export default class BeastformField extends fields.SchemaField {
         const existingEffects = beastformEffects.length > 0;
         await this.actor.deleteEmbeddedDocuments(
             'ActiveEffect',
-            beastformEffects.map(x => x.id)
+            beastformEffects.map(x => x.id),
         );
         return existingEffects;
     }

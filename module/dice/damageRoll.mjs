@@ -11,7 +11,7 @@ export default class DamageRoll extends DHRoll {
         // Get bonus effects in the right form, though ensure the reference does not change if its already correct
         const bonusEffects = options.damageEffects;
         const type = this.options.messageType ?? (this.options.hasHealing ? 'healing' : 'damage');
-        this.bonusEffects = bonusEffects instanceof BonusEffectCollection 
+        this.bonusEffects = bonusEffects instanceof BonusEffectCollection
             ? bonusEffects
             : new BonusEffectCollection(bonusEffects ?? {}, { type });
     }
@@ -72,7 +72,7 @@ export default class DamageRoll extends DHRoll {
 
             roll._evaluated = true;
         }
-        
+
         const chatMessage = config.source?.message
             ? ui.chat.collection.get(config.source.message)
             : getDocumentClass('ChatMessage').applyMode({}, config.rollMode ?? 'public');
@@ -82,14 +82,14 @@ export default class DamageRoll extends DHRoll {
             config.flags.mute = true;
             const pool = foundry.dice.terms.PoolTerm.fromRolls([
                 ...(config.damage.main ? [config.damage.main] : []),
-                ...Object.values(config.damage.resources)
+                ...Object.values(config.damage.resources),
             ]);
             diceRolls.push(Roll.fromTerms([pool]));
         }
 
         await triggerChatRollFx(diceRolls, {
             whisper: chatMessage.whisper?.length > 0 ? chatMessage.whisper : null,
-            blind: chatMessage.blind
+            blind: chatMessage.blind,
         });
 
         for (const hook of config.hooks) {
@@ -104,15 +104,15 @@ export default class DamageRoll extends DHRoll {
         }
 
         if (config.source?.message) {
-            chatMessage.update({ 
+            chatMessage.update({
                 system: {
                     damage: {
                         ...config.damage.toObject(),
                         main: config.damage.main,
-                        resources: config.damage.resources
+                        resources: config.damage.resources,
                     },
-                    targets: chatMessage.system.targets?.map(updateChatTargetData)
-                }
+                    targets: chatMessage.system.targets?.map(updateChatTargetData),
+                },
             });
         }
 
@@ -131,7 +131,7 @@ export default class DamageRoll extends DHRoll {
                 } else {
                     data[r.applyTo] = {
                         formula: r.formula,
-                        total: r.total
+                        total: r.total,
                     };
                 }
             });
@@ -143,7 +143,7 @@ export default class DamageRoll extends DHRoll {
         }
         return { formula, total };
     }
-    
+
     static getRollBreakdownBaseTerms(action) {
         const damageBonus = action?.damage?.main?.value.bonus;
         if (!damageBonus) return [];

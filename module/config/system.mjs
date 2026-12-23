@@ -72,7 +72,7 @@ export const SYSTEM = {
             emberkin: '',
             skykin: '',
             tidekin: '',
-            gnome: ''
+            gnome: '',
         },
         community: {
             // Core
@@ -92,7 +92,7 @@ export const SYSTEM = {
             frostborne: '',
             hearthborne: '',
             reborne: '',
-            warborne: ''
+            warborne: '',
         },
         transformation: {
             demigod: '',
@@ -100,7 +100,7 @@ export const SYSTEM = {
             reanimated: '',
             shapeshifter: '',
             vampire: '',
-            werewolf: ''
-        }
-    }
+            werewolf: '',
+        },
+    },
 };

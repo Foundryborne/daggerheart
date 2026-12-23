@@ -23,15 +23,15 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
         window: { icon: 'fa-solid fa-skull' },
         actions: {
             selectMove: this.selectMove,
-            takeMove: this.takeMove
-        }
+            takeMove: this.takeMove,
+        },
     };
 
     static PARTS = {
         application: {
             id: 'death-move',
-            template: 'systems/daggerheart/templates/dialogs/deathMove.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/deathMove.hbs',
+        },
     };
 
     async _prepareContext(_options) {
@@ -49,7 +49,7 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
             target,
             title: game.i18n.localize('DAGGERHEART.CONFIG.DeathMoves.avoidDeath.name'),
             label: `${game.i18n.localize('DAGGERHEART.GENERAL.hope')} ${game.i18n.localize('DAGGERHEART.GENERAL.fateRoll')}`,
-            fateType: 'Hope'
+            fateType: 'Hope',
         });
 
         if (!config.roll.fate) return;
@@ -61,8 +61,8 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
             const newScarAmount = this.actor.system.scars + 1;
             await this.actor.update({
                 system: {
-                    scars: newScarAmount
-                }
+                    scars: newScarAmount,
+                },
             });
 
             if (newScarAmount >= maxHope) {
@@ -88,7 +88,7 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
             actionType: null,
             advantage: null,
             grantResources: false,
-            customConfig: { skips: { resources: true, reaction: true } }
+            customConfig: { skips: { resources: true, reaction: true } },
         });
 
         if (!config.evaluated.result) return;
@@ -96,7 +96,7 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
 
         const clearAllStressAndHitpointsUpdates = [
             { key: 'hitPoints', clear: true },
-            { key: 'stress', clear: true }
+            { key: 'stress', clear: true },
         ];
 
         let chatMessage = '';
@@ -114,7 +114,7 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
                 chatMessage = game.i18n.localize('DAGGERHEART.UI.Chat.deathMove.riskItAllSuccessWithEnoughHope');
             } else {
                 chatMessage = game.i18n.format('DAGGERHEART.UI.Chat.deathMove.riskItAllSuccess', {
-                    hope: config.evaluated.dHope.total
+                    hope: config.evaluated.dHope.total,
                 });
                 this.showRiskItAllButton = true;
                 this.riskItAllHope = config.evaluated.dHope.total;
@@ -144,11 +144,11 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
                         {
                             key: 'system.rules.roll.guaranteedCritical',
                             type: 'add',
-                            value: 'true'
-                        }
-                    ]
-                }
-            }
+                            value: 'true',
+                        },
+                    ],
+                },
+            },
         ]);
 
         await this.actor.setDeathMoveDefeated(CONFIG.DH.GENERAL.defeatedConditionChoices.dead.id);
@@ -169,7 +169,7 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
 
         const deathMoveAutomation = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.Automation
+            CONFIG.DH.SETTINGS.gameSettings.Automation,
         ).deathMoveAutomation;
         if (CONFIG.DH.GENERAL.deathMoves.blazeOfGlory === this.selectedMove) {
             result = await this.handleBlazeOfGlory(deathMoveAutomation.blazeOfGlory);
@@ -202,16 +202,16 @@ export default class DhDeathMove extends HandlebarsApplicationMixin(ApplicationV
                     result: result,
                     showRiskItAllButton: this.showRiskItAllButton,
                     riskItAllButtonLabel: this.riskItAllButtonLabel,
-                    riskItAllHope: this.riskItAllHope
-                }
+                    riskItAllHope: this.riskItAllHope,
+                },
             ),
             title: game.i18n.localize('DAGGERHEART.UI.Chat.deathMove.title'),
             speaker: cls.getSpeaker(),
             flags: {
                 daggerheart: {
-                    cssClass: 'dh-chat-message dh-style'
-                }
-            }
+                    cssClass: 'dh-chat-message dh-style',
+                },
+            },
         };
 
         cls.create(msg);

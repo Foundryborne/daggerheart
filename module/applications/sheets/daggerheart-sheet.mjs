@@ -19,12 +19,12 @@ export default function DhpApplicationMixin(Base) {
         static DEFAULT_OPTIONS = {
             position: {
                 width: 480,
-                height: 'auto'
+                height: 'auto',
             },
             actions: {
-                onEditImage: this._onEditImage
+                onEditImage: this._onEditImage,
             },
-            dragDrop: []
+            dragDrop: [],
         };
 
         async _prepareContext(_options, objectPath = 'document') {
@@ -46,7 +46,7 @@ export default function DhpApplicationMixin(Base) {
                 redirectToRoot: img ? [img] : [],
                 callback: async path => this._updateImage.bind(this)(path),
                 top: this.position.top + 40,
-                left: this.position.left + 10
+                left: this.position.left + 10,
             });
             return fp.browse();
         }
@@ -64,7 +64,7 @@ export default function DhpApplicationMixin(Base) {
                 d.callbacks = {
                     dragstart: this._onDragStart.bind(this),
                     // dragover: this._onDragOver.bind(this),
-                    drop: this._onDrop.bind(this)
+                    drop: this._onDrop.bind(this),
                 };
                 return new foundry.applications.ux.DragDrop.implementation(d);
             });

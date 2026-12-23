@@ -16,12 +16,12 @@ export default class BaseRoll extends foundry.dice.Roll {
         if (formula) {
             const defaultingTypes = [
                 ...Object.keys(CONFIG.DH.GENERAL.multiplierTypes).map(x => ({ term: x, default: 1 })),
-                { term: 'partySize', default: game.actors?.party?.system.partyMembers.length ?? 0 }
+                { term: 'partySize', default: game.actors?.party?.system.partyMembers.length ?? 0 },
             ];
             formula = defaultingTypes.reduce((a, c) => a.replaceAll(`@${c.term}`, data[c.term] ?? c.default), formula);
         }
 
-        return super.replaceFormulaData(formula, data, options, _r)
+        return super.replaceFormulaData(formula, data, options, _r);
     }
 
     /** 

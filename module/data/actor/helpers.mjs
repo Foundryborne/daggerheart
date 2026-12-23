@@ -14,7 +14,7 @@ export async function updateSubTypes(document, changes) {
     const changedSubTypes = foundry.utils.mergeObject(
         document.toObject(true).system.subTypes,
         changes.system.subTypes,
-        { applyOperators: true }
+        { applyOperators: true },
     );
     const existingSubTypes = document.system.subTypes;
     const removedSubTypes = Object.values(existingSubTypes).filter(f => !(f.value in changedSubTypes));
@@ -26,16 +26,16 @@ export async function updateSubTypes(document, changes) {
 
     for (const subType of addedSubTypes) {
         subType.featureIds ??= [];
-        const data = CONFIG.DH.ACTOR.adversarySubTypes[subType.value] ? 
+        const data = CONFIG.DH.ACTOR.adversarySubTypes[subType.value] ?
             foundry.utils.deepClone(CONFIG.DH.ACTOR.adversarySubTypes[subType.value]) : null;
         for (const feature of data?.features ?? []) {
             const { actions, ...featureData } = feature;
             featureData.effects = featureData.effects ? featureData.effects.map(effect => ({
                 ...effect,
                 name: _loc(effect.name),
-                description: effect.description ? _loc(effect.description) : undefined 
+                description: effect.description ? _loc(effect.description) : undefined,
             })) : [];
-            featureData.system.actions ??= {}; 
+            featureData.system.actions ??= {};
 
             const groupActions = actions.filter(x => x.type === 'grouped');
             const nonGroupActions = actions.filter(x => x.type !== 'grouped');
@@ -47,14 +47,14 @@ export async function updateSubTypes(document, changes) {
             for (const action of groupActions) {
                 const actionId = addFeatureAction(action, featureData);
                 const addedAction = featureData.system.actions[actionId];
-                await addedAction.updateSource({ 'grouped.groupedActions': 
+                await addedAction.updateSource({ 'grouped.groupedActions':
                     addedAction.grouped.groupedActions.reduce((acc, curr) => {
                         const actionId = actionValues.find(x => x._id === curr.padStart(16, 'x'))?._id;
                         if (actionId) acc.push(actionId);
 
                         return acc;
-                    }, [])
-                })
+                    }, []),
+                });
             }
 
             const featureId = foundry.utils.randomID();
@@ -66,20 +66,20 @@ export async function updateSubTypes(document, changes) {
                 name: _loc(featureData.name),
                 system: {
                     ...(featureData.system ?? {}),
-                    description: _loc(featureData.system?.description)
-                }
+                    description: _loc(featureData.system?.description),
+                },
             });
         }
     }
 
     const aeBatch = [];
     if (featureRemoveData.length) {
-        aeBatch.push({ 
+        aeBatch.push({
             action: 'delete',
             documentName: 'Item',
             parent: document,
             pack: document.pack,
-            ids: featureRemoveData
+            ids: featureRemoveData,
         });
     }
     if (featureCreateData.length) {
@@ -89,10 +89,10 @@ export async function updateSubTypes(document, changes) {
             parent: document,
             pack: document.pack,
             keepId: true,
-            data: featureCreateData
+            data: featureCreateData,
         });
     }
-    
+
     await foundry.documents.modifyBatch(aeBatch);
 }
 
@@ -102,7 +102,7 @@ function addFeatureAction(action, featureData) {
         transfer: false,
         _id: effect._id || foundry.utils.randomID(),
         name: _loc(effect.name),
-        description: _loc(effect.description)
+        description: _loc(effect.description),
     }));
 
     const cls = game.system.api.models.actions.actionsTypes[action.type];
@@ -117,11 +117,11 @@ function addFeatureAction(action, featureData) {
             description: _loc(action.description),
             effects: effectsToAdd.map(x => ({ _id: x._id })),
             areas: (action.areas ?? []).map(x => ({ ...x, name: _loc(x.name) })),
-            systemPath: 'actions'
+            systemPath: 'actions',
         },
-        { parent: document.system }
+        { parent: document.system },
     );
-    
+
     featureData.effects.push(...effectsToAdd);
 
     return actionId;

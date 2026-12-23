@@ -5,35 +5,35 @@ export default class DataCompareConditional extends foundry.abstract.DataModel {
     static get metadata() {
         return {
             phase: conditionalPhases.preparation.id,
-            failureMode: conditionalFailureModes.suppress.id
-        }
+            failureMode: conditionalFailureModes.suppress.id,
+        };
     }
 
     static defineSchema() {
         const fields = foundry.data.fields;
 
         return {
-            type: new fields.StringField({ 
+            type: new fields.StringField({
                 label: 'DAGGERHEART.GENERAL.type',
-                required: true, 
-                nullable: false, 
-                blank: false, 
-                initial: conditionalTypes.dataCompare.id
+                required: true,
+                nullable: false,
+                blank: false,
+                initial: conditionalTypes.dataCompare.id,
             }),
             key: new fields.StringField({
-                label: 'DAGGERHEART.GENERAL.key'
+                label: 'DAGGERHEART.GENERAL.key',
             }),
-            comparator: new fields.StringField({ 
+            comparator: new fields.StringField({
                 label: 'DAGGERHEART.EFFECTS.Conditionals.dataCompare.comparator',
-                required: true, 
-                nullable: false, 
-                choices: CONFIG.DH.EFFECTS.conditionalComparators, 
-                initial: CONFIG.DH.EFFECTS.conditionalComparators.equals.id
+                required: true,
+                nullable: false,
+                choices: CONFIG.DH.EFFECTS.conditionalComparators,
+                initial: CONFIG.DH.EFFECTS.conditionalComparators.equals.id,
             }),
             value: new FormulaField({
-                label: 'DAGGERHEART.GENERAL.value'
-            })
-        }
+                label: 'DAGGERHEART.GENERAL.value',
+            }),
+        };
     }
 
     /** 

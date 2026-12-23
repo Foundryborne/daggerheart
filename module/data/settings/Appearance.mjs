@@ -11,12 +11,12 @@ export default class DhAppearance extends foundry.abstract.DataModel {
             displayFear: new StringField({
                 required: true,
                 choices: CONFIG.DH.GENERAL.fearDisplay,
-                initial: CONFIG.DH.GENERAL.fearDisplay.token.value
+                initial: CONFIG.DH.GENERAL.fearDisplay.token.value,
             }),
             fearPosition: new StringField({
                 required: true,
                 choices: CONFIG.DH.GENERAL.fearPosition,
-                initial: CONFIG.DH.GENERAL.fearPosition.topCenter.value
+                initial: CONFIG.DH.GENERAL.fearPosition.topCenter.value,
             }),
             displayCountdownUI: new BooleanField({ initial: true }),
             extendCharacterDescriptions: new BooleanField(),
@@ -26,36 +26,36 @@ export default class DhAppearance extends foundry.abstract.DataModel {
             expandRollMessage: new SchemaField({
                 desc: new BooleanField({ initial: true }),
                 roll: new BooleanField(),
-                damage: new BooleanField()
+                damage: new BooleanField(),
             }),
             showTokenDistance: new StringField({
                 required: true,
                 choices: {
                     always: {
                         value: 'always',
-                        label: 'DAGGERHEART.SETTINGS.Appearance.FIELDS.showTokenDistance.choices.always'
+                        label: 'DAGGERHEART.SETTINGS.Appearance.FIELDS.showTokenDistance.choices.always',
                     },
                     encounters: {
                         value: 'encounters',
-                        label: 'DAGGERHEART.SETTINGS.Appearance.FIELDS.showTokenDistance.choices.encounters'
+                        label: 'DAGGERHEART.SETTINGS.Appearance.FIELDS.showTokenDistance.choices.encounters',
                     },
                     never: {
                         value: 'never',
-                        label: 'DAGGERHEART.SETTINGS.Appearance.FIELDS.showTokenDistance.choices.never'
-                    }
+                        label: 'DAGGERHEART.SETTINGS.Appearance.FIELDS.showTokenDistance.choices.never',
+                    },
                 },
                 nullable: false,
-                initial: 'always'
+                initial: 'always',
             }),
             tooltipCardTheme: new StringField({
                 required: true,
-                nullable: false, 
+                nullable: false,
                 initial: 'light',
                 choices: {
                     dark: 'SETTINGS.UI.FIELDS.colorScheme.choices.dark',
-                    light: 'SETTINGS.UI.FIELDS.colorScheme.choices.light'
-                }
-            })
+                    light: 'SETTINGS.UI.FIELDS.colorScheme.choices.light',
+                },
+            }),
         };
     }
 

@@ -18,8 +18,8 @@ export default class DHContextMenu extends foundry.applications.ux.ContextMenu {
                 bubbles: true,
                 cancelable: true,
                 clientX,
-                clientY
-            })
+                clientY,
+            }),
         );
     }
 }

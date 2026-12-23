@@ -1,4 +1,4 @@
-import BaseDataActor from '../data/actor/base.mjs'
+import BaseDataActor from '../data/actor/base.mjs';
 import DhItem from './item.mjs';
 import BaseDataItem from '../data/item/base.mjs';
 import DhActiveEffect from './activeEffect.mjs';

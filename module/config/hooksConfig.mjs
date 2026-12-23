@@ -3,5 +3,5 @@ export const hooksConfig = {
     lockedTooltipDismissed: 'DHLockedTooltipDismissed',
     tagTeamStart: 'DHTagTeamRollStart',
     groupRollStart: 'DHGroupRollStart',
-    downtimeTrigger: 'DowntimeTrigger'
+    downtimeTrigger: 'DowntimeTrigger',
 };

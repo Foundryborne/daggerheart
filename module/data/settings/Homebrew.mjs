@@ -12,7 +12,7 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                 label: new fields.StringField({
                     required: true,
                     initial,
-                    label
+                    label,
                 }),
                 icon: new fields.StringField({ required: true, nullable: false, blank: true, initial: icon }),
                 initialAmount: new fields.NumberField({
@@ -20,8 +20,8 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                     integer: true,
                     min: 0,
                     initial: initialAmount,
-                    label: 'DAGGERHEART.SETTINGS.Homebrew.currency.initialAmount'
-                })
+                    label: 'DAGGERHEART.SETTINGS.Homebrew.currency.initialAmount',
+                }),
             });
 
         const restMoveField = () =>
@@ -31,11 +31,11 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                 img: new fields.FilePathField({
                     initial: 'icons/magic/life/cross-worn-green.webp',
                     categories: ['IMAGE'],
-                    base64: false
+                    base64: false,
                 }),
                 description: new fields.HTMLField(),
                 actions: new ActionCollectionField(),
-                effects: new fields.ArrayField(new fields.ObjectField())
+                effects: new fields.ArrayField(new fields.ObjectField()),
             });
 
         const damageTypeField = type =>
@@ -44,19 +44,19 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                     nullable: true,
                     initial: null,
                     blank: false,
-                    placeholder: CONFIG.DH.GENERAL.defaultDamageTypes[type]?.label
+                    placeholder: CONFIG.DH.GENERAL.defaultDamageTypes[type]?.label,
                 }),
                 abbreviation: new fields.StringField({
                     nullable: true,
                     initial: null,
                     blank: false,
-                    placeholder: CONFIG.DH.GENERAL.defaultDamageTypes[type]?.abbreviation
+                    placeholder: CONFIG.DH.GENERAL.defaultDamageTypes[type]?.abbreviation,
                 }),
-                icon: new fields.StringField({ 
+                icon: new fields.StringField({
                     nullable: true,
                     initial: null,
-                    blank: false
-                })
+                    blank: false,
+                }),
             });
 
         return {
@@ -65,101 +65,101 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                 integer: true,
                 min: 0,
                 initial: 12,
-                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxFear.label'
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxFear.label',
             }),
             maxHope: new fields.NumberField({
                 required: true,
                 integer: true,
                 min: 0,
                 initial: 6,
-                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxHope.label'
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxHope.label',
             }),
             maxLoadout: new fields.NumberField({
                 required: true,
                 integer: true,
                 min: 0,
                 initial: 5,
-                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxLoadout.label'
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxLoadout.label',
             }),
             maxDomains: new fields.NumberField({
                 required: true,
                 integer: true,
                 min: 0,
                 initial: 2,
-                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxDomains.label'
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxDomains.label',
             }),
             traitArray: new fields.ArrayField(new fields.NumberField({ required: true, integer: true }), {
-                initial: () => [2, 1, 1, 0, 0, -1]
+                initial: () => [2, 1, 1, 0, 0, -1],
             }),
             tokenSizes: new fields.SchemaField({
                 tiny: new fields.NumberField({
                     integer: false,
                     initial: 0.5,
-                    label: 'DAGGERHEART.CONFIG.TokenSize.tiny'
+                    label: 'DAGGERHEART.CONFIG.TokenSize.tiny',
                 }),
                 small: new fields.NumberField({
                     integer: false,
                     initial: 0.8,
-                    label: 'DAGGERHEART.CONFIG.TokenSize.small'
+                    label: 'DAGGERHEART.CONFIG.TokenSize.small',
                 }),
                 medium: new fields.NumberField({
                     integer: false,
                     initial: 1,
-                    label: 'DAGGERHEART.CONFIG.TokenSize.medium'
+                    label: 'DAGGERHEART.CONFIG.TokenSize.medium',
                 }),
                 large: new fields.NumberField({
                     integer: false,
                     initial: 2,
-                    label: 'DAGGERHEART.CONFIG.TokenSize.large'
+                    label: 'DAGGERHEART.CONFIG.TokenSize.large',
                 }),
                 huge: new fields.NumberField({
                     integer: false,
                     initial: 3,
-                    label: 'DAGGERHEART.CONFIG.TokenSize.huge'
+                    label: 'DAGGERHEART.CONFIG.TokenSize.huge',
                 }),
                 gargantuan: new fields.NumberField({
                     integer: false,
                     initial: 4,
-                    label: 'DAGGERHEART.CONFIG.TokenSize.gargantuan'
-                })
+                    label: 'DAGGERHEART.CONFIG.TokenSize.gargantuan',
+                }),
             }),
             currency: new fields.SchemaField({
                 title: new fields.StringField({
                     required: true,
                     initial: 'Gold',
-                    label: 'DAGGERHEART.SETTINGS.Homebrew.currency.currencyName'
+                    label: 'DAGGERHEART.SETTINGS.Homebrew.currency.currencyName',
                 }),
                 coins: currencyField(
                     'Coins',
                     'DAGGERHEART.SETTINGS.Homebrew.currency.coinName',
-                    'fa-solid fa-coin-front'
+                    'fa-solid fa-coin-front',
                 ),
                 handfuls: currencyField(
                     'Handfuls',
                     'DAGGERHEART.SETTINGS.Homebrew.currency.handfulName',
                     'fa-solid fa-coins',
-                    1
+                    1,
                 ),
                 bags: currencyField('Bags', 'DAGGERHEART.SETTINGS.Homebrew.currency.bagName', 'fa-solid fa-sack'),
                 chests: currencyField(
                     'Chests',
                     'DAGGERHEART.SETTINGS.Homebrew.currency.chestName',
-                    'fa-solid fa-treasure-chest'
-                )
+                    'fa-solid fa-treasure-chest',
+                ),
             }),
             damageTypes: new fields.SchemaField({
                 physical: damageTypeField('physical'),
-                magical: damageTypeField('magical')
+                magical: damageTypeField('magical'),
             }),
             restMoves: new fields.SchemaField({
                 longRest: new fields.SchemaField({
                     nrChoices: new fields.NumberField({ required: true, integer: true, min: 1, initial: 2 }),
-                    moves: new fields.TypedObjectField(restMoveField(), { initial: defaultRestOptions.longRest() })
+                    moves: new fields.TypedObjectField(restMoveField(), { initial: defaultRestOptions.longRest() }),
                 }),
                 shortRest: new fields.SchemaField({
                     nrChoices: new fields.NumberField({ required: true, integer: true, min: 1, initial: 2 }),
-                    moves: new fields.TypedObjectField(restMoveField(), { initial: defaultRestOptions.shortRest() })
-                })
+                    moves: new fields.TypedObjectField(restMoveField(), { initial: defaultRestOptions.shortRest() }),
+                }),
             }),
             domains: new fields.TypedObjectField(
                 new fields.SchemaField({
@@ -168,17 +168,17 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                     src: new fields.FilePathField({
                         categories: ['IMAGE'],
                         base64: false,
-                        label: 'Image'
+                        label: 'Image',
                     }),
                     description: new fields.HTMLField(),
-                    color: new fields.ColorField({ 
+                    color: new fields.ColorField({
                         label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.domains.color.label',
-                        initial: '#000000'
+                        initial: '#000000',
                     }),
-                    invertText: new fields.BooleanField({ 
-                        label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.domains.invertText.label' 
-                    })
-                })
+                    invertText: new fields.BooleanField({
+                        label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.domains.invertText.label',
+                    }),
+                }),
             ),
             adversaryTypes: new fields.TypedObjectField(
                 new fields.SchemaField({
@@ -190,34 +190,34 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                             label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.adversaryTypes.defaultImage.img',
                             categories: ['IMAGE'],
                             base64: false,
-                            initial: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg'
+                            initial: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
                         }),
                         token: new fields.FilePathField({
                             label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.adversaryTypes.defaultImage.token',
                             categories: ['IMAGE'],
                             base64: false,
-                            initial: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg'
+                            initial: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
                         }),
                         dynamicToken: new fields.FilePathField({
                             label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.adversaryTypes.defaultImage.dynamicToken',
                             categories: ['IMAGE'],
                             base64: false,
-                            initial: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg'
+                            initial: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
                         }),
                         tokenScale: new fields.NumberField({ initial: 1 }),
-                        dynamicTokenScale: new fields.NumberField({ initial: 1 })
-                    })
-                })
+                        dynamicTokenScale: new fields.NumberField({ initial: 1 }),
+                    }),
+                }),
             ),
             resources: new fields.TypedObjectField(
                 new fields.SchemaField({
-                    resources: new fields.TypedObjectField(new fields.EmbeddedDataField(Resource))
+                    resources: new fields.TypedObjectField(new fields.EmbeddedDataField(Resource)),
                 }),
                 {
                     initial: {
-                        character: { resources: {} }
-                    }
-                }
+                        character: { resources: {} },
+                    },
+                },
             ),
             itemFeatures: new fields.SchemaField({
                 weaponFeatures: new fields.TypedObjectField(
@@ -226,12 +226,12 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                         img: new fields.FilePathField({
                             initial: 'icons/magic/life/cross-worn-green.webp',
                             categories: ['IMAGE'],
-                            base64: false
+                            base64: false,
                         }),
                         description: new fields.HTMLField(),
                         actions: new ActionCollectionField(),
-                        effects: new fields.ArrayField(new fields.ObjectField())
-                    })
+                        effects: new fields.ArrayField(new fields.ObjectField()),
+                    }),
                 ),
                 armorFeatures: new fields.TypedObjectField(
                     new fields.SchemaField({
@@ -239,14 +239,14 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                         img: new fields.FilePathField({
                             initial: 'icons/magic/life/cross-worn-green.webp',
                             categories: ['IMAGE'],
-                            base64: false
+                            base64: false,
                         }),
                         description: new fields.HTMLField(),
                         actions: new ActionCollectionField(),
-                        effects: new fields.ArrayField(new fields.ObjectField())
-                    })
-                )
-            })
+                        effects: new fields.ArrayField(new fields.ObjectField()),
+                    }),
+                ),
+            }),
         };
     }
 
@@ -294,7 +294,7 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                     return result;
                 }, {}),
                 ...config.custom,
-                ...config.base
+                ...config.base,
             });
         }
 
@@ -318,19 +318,19 @@ export class Resource extends foundry.abstract.DataModel {
                 integer: true,
                 initial: 0,
                 min: 0,
-                label: 'DAGGERHEART.GENERAL.initial'
+                label: 'DAGGERHEART.GENERAL.initial',
             }),
             max: new fields.NumberField({
                 nullable: true,
                 initial: null,
                 min: 0,
-                label: 'DAGGERHEART.GENERAL.max'
+                label: 'DAGGERHEART.GENERAL.max',
             }),
             label: new fields.StringField({ label: 'DAGGERHEART.GENERAL.label' }),
             images: new fields.SchemaField({
                 full: imageIconField('fa solid fa-circle'),
-                empty: imageIconField('fa-regular fa-circle')
-            })
+                empty: imageIconField('fa-regular fa-circle'),
+            }),
         };
     }
 
@@ -340,7 +340,7 @@ export class Resource extends foundry.abstract.DataModel {
             initial: 0,
             max: 0,
             label: label ?? '',
-            images
+            images,
         };
     };
 
@@ -354,17 +354,17 @@ export const imageIconField = defaultValue =>
         {
             value: new foundry.data.fields.StringField({
                 initial: defaultValue,
-                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.resources.resources.value.label'
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.resources.resources.value.label',
             }),
             isIcon: new foundry.data.fields.BooleanField({
                 required: true,
                 initial: true,
-                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.resources.resources.isIcon.label'
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.resources.resources.isIcon.label',
             }),
             noColorFilter: new foundry.data.fields.BooleanField({
                 required: true,
                 initial: false,
-                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.resources.resources.noColorFilter.label'
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.resources.resources.noColorFilter.label',
             }),
             opacity: new foundry.data.fields.NumberField({
                 required: true,
@@ -372,8 +372,8 @@ export const imageIconField = defaultValue =>
                 min: 0.1,
                 step: 0.1,
                 max: 1,
-                label: 'DAGGERHEART.GENERAL.opacity'
-            })
+                label: 'DAGGERHEART.GENERAL.opacity',
+            }),
         },
-        { required: true }
+        { required: true },
     );

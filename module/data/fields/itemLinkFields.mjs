@@ -9,9 +9,9 @@ class ItemLinkField extends foundry.data.fields.SchemaField {
         super(
             {
                 type: new foundry.data.fields.StringField({ choices: CONFIG.DH.ITEM.featureSubTypes, nullable: true }),
-                item: new foundry.data.fields.DocumentUUIDField({ required: true, nullable: false })
+                item: new foundry.data.fields.DocumentUUIDField({ required: true, nullable: false }),
             },
-            context
+            context,
         );
     }
 

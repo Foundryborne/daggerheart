@@ -27,7 +27,7 @@ export default class FormulaField extends foundry.data.fields.StringField {
     /** @inheritDoc */
     static get _defaults() {
         return foundry.utils.mergeObject(super._defaults, {
-            deterministic: false
+            deterministic: false,
         });
     }
 

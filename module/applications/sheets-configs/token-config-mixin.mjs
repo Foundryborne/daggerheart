@@ -6,12 +6,12 @@ export default function DHTokenConfigMixin(Base) {
             identity: super.PARTS.identity,
             appearance: {
                 template: 'systems/daggerheart/templates/sheets-settings/token-config/appearance.hbs',
-                scrollable: ['']
+                scrollable: [''],
             },
             vision: super.PARTS.vision,
             light: super.PARTS.light,
             resources: super.PARTS.resources,
-            footer: super.PARTS.footer
+            footer: super.PARTS.footer,
         };
 
         _attachPartListeners(partId, htmlElement, options) {
@@ -41,7 +41,7 @@ export default function DHTokenConfigMixin(Base) {
                 bar1: token.getBarAttribute?.('bar1'),
                 bar2: token.getBarAttribute?.('bar2'),
                 turnMarkerModes: DHTokenConfigBase.TURN_MARKER_MODES,
-                turnMarkerAnimations: CONFIG.Combat.settings.turnMarkerAnimations
+                turnMarkerAnimations: CONFIG.Combat.settings.turnMarkerAnimations,
             };
         }
 

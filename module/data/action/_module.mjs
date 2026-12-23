@@ -25,5 +25,5 @@ export const actionsTypes = {
     beastform: BeastformAction,
     transform: TransformAction,
     evolution: EvolutionAction,
-    grouped: GroupedAction
+    grouped: GroupedAction,
 };

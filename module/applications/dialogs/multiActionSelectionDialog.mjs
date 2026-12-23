@@ -27,15 +27,15 @@ export default class MultiActionSelectionDialog extends HandlebarsApplicationMix
     static DEFAULT_OPTIONS = {
         classes: ['daggerheart', 'dh-style', 'dialog', 'multi-action-dialog'],
         actions: {
-            chooseAction: MultiActionSelectionDialog.#onChooseAction
+            chooseAction: MultiActionSelectionDialog.#onChooseAction,
         },
-        position: { width: 400 }
+        position: { width: 400 },
     };
 
     static PARTS = {
         actions: {
-            template: 'systems/daggerheart/templates/dialogs/multiActionSelect.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/multiActionSelect.hbs',
+        },
     };
 
     /* -------------------------------------------- */

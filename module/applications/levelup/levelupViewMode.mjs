@@ -18,12 +18,12 @@ export default class DhlevelUpViewMode extends HandlebarsApplicationMixin(Applic
         position: { width: 1000, height: 'auto' },
         window: {
             resizable: true,
-            icon: 'fa-solid fa-arrow-turn-up'
-        }
+            icon: 'fa-solid fa-arrow-turn-up',
+        },
     };
 
     static PARTS = {
-        main: { template: 'systems/daggerheart/templates/levelup/tabs/viewMode.hbs' }
+        main: { template: 'systems/daggerheart/templates/levelup/tabs/viewMode.hbs' },
     };
 
     async _prepareContext(_options) {
@@ -45,7 +45,7 @@ export default class DhlevelUpViewMode extends HandlebarsApplicationMixin(Applic
             tierKeys.reduce((acc, key) => {
                 acc[key] = {};
                 return acc;
-            }, {})
+            }, {}),
         );
 
         context.tiers = tierKeys.map((tierKey, tierIndex) => {
@@ -84,12 +84,12 @@ export default class DhlevelUpViewMode extends HandlebarsApplicationMixin(Applic
                                 checkboxes: chunkedBoxes.map(x => ({
                                     ...x,
                                     selected: anySelected,
-                                    disabled: anyDisabled
-                                }))
+                                    disabled: anyDisabled,
+                                })),
                             };
-                        })
+                        }),
                     };
-                })
+                }),
             };
         });
 

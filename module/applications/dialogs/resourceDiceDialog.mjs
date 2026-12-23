@@ -15,25 +15,25 @@ export default class ResourceDiceDialog extends HandlebarsApplicationMixin(Appli
         tag: 'form',
         classes: ['daggerheart', 'dialog', 'dh-style', 'views', 'resource-dice'],
         window: {
-            icon: 'fa-solid fa-dice'
+            icon: 'fa-solid fa-dice',
         },
         actions: {
             rerollDice: this.rerollDice,
-            save: this.save
+            save: this.save,
         },
         form: {
             handler: this.updateResourceDice,
             submitOnChange: true,
-            submitOnClose: false
-        }
+            submitOnClose: false,
+        },
     };
 
     /** @override */
     static PARTS = {
         resourceDice: {
             id: 'resourceDice',
-            template: 'systems/daggerheart/templates/dialogs/dice-roll/resourceDice.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/dice-roll/resourceDice.hbs',
+        },
     };
 
     get title() {
@@ -82,9 +82,9 @@ export default class ResourceDiceDialog extends HandlebarsApplicationMixin(Appli
                 'systems/daggerheart/templates/ui/chat/resource-roll.hbs',
                 {
                     user: this.actor.name,
-                    name: this.item.name
-                }
-            )
+                    name: this.item.name,
+                },
+            ),
         });
         this.close();
     }

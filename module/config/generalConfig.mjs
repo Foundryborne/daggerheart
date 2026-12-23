@@ -1,24 +1,24 @@
 export const compendiumJournals = {
-    welcome: 'Compendium.daggerheart.journals.JournalEntry.g7NhKvwltwafmMyR'
+    welcome: 'Compendium.daggerheart.journals.JournalEntry.g7NhKvwltwafmMyR',
 };
 
 export const ruleChoice = {
     on: {
         id: 'on',
-        label: 'DAGGERHEART.CONFIG.RuleChoice.on'
+        label: 'DAGGERHEART.CONFIG.RuleChoice.on',
     },
     of: {
         id: 'off',
-        label: 'DAGGERHEART.CONFIG.RuleChoice.off'
+        label: 'DAGGERHEART.CONFIG.RuleChoice.off',
     },
     onWithToggle: {
         id: 'onWithToggle',
-        label: 'DAGGERHEART.CONFIG.RuleChoice.onWithToggle'
+        label: 'DAGGERHEART.CONFIG.RuleChoice.onWithToggle',
     },
     offWithToggle: {
         id: 'offWithToggle',
-        label: 'DAGGERHEART.CONFIG.RuleChoice.offWithToggle'
-    }
+        label: 'DAGGERHEART.CONFIG.RuleChoice.offWithToggle',
+    },
 };
 
 export const sceneRanges = {
@@ -28,7 +28,7 @@ export const sceneRanges = {
         short: 'DAGGERHEART.CONFIG.Range.melee.short',
         label: 'DAGGERHEART.CONFIG.Range.melee.name',
         description: 'DAGGERHEART.CONFIG.Range.melee.description',
-        distance: 1
+        distance: 1,
     },
     veryClose: {
         id: 'veryClose',
@@ -36,7 +36,7 @@ export const sceneRanges = {
         short: 'DAGGERHEART.CONFIG.Range.veryClose.short',
         label: 'DAGGERHEART.CONFIG.Range.veryClose.name',
         description: 'DAGGERHEART.CONFIG.Range.veryClose.description',
-        distance: 3
+        distance: 3,
     },
     close: {
         id: 'close',
@@ -44,7 +44,7 @@ export const sceneRanges = {
         short: 'DAGGERHEART.CONFIG.Range.close.short',
         label: 'DAGGERHEART.CONFIG.Range.close.name',
         description: 'DAGGERHEART.CONFIG.Range.close.description',
-        distance: 10
+        distance: 10,
     },
     far: {
         id: 'far',
@@ -52,8 +52,8 @@ export const sceneRanges = {
         short: 'DAGGERHEART.CONFIG.Range.far.short',
         label: 'DAGGERHEART.CONFIG.Range.far.name',
         description: 'DAGGERHEART.CONFIG.Range.far.description',
-        distance: 20
-    }
+        distance: 20,
+    },
 };
 
 export const templateRanges = {
@@ -63,9 +63,9 @@ export const templateRanges = {
         short: 'DAGGERHEART.CONFIG.Range.self.short',
         label: 'DAGGERHEART.CONFIG.Range.self.name',
         description: 'DAGGERHEART.CONFIG.Range.self.description',
-        distance: 0
+        distance: 0,
     },
-    ...sceneRanges
+    ...sceneRanges,
 };
 
 export const range = {
@@ -76,8 +76,8 @@ export const range = {
         short: 'DAGGERHEART.CONFIG.Range.veryFar.short',
         label: 'DAGGERHEART.CONFIG.Range.veryFar.name',
         description: 'DAGGERHEART.CONFIG.Range.veryFar.description',
-        distance: 30
-    }
+        distance: 30,
+    },
 };
 
 export const groupAttackRange = {
@@ -85,80 +85,80 @@ export const groupAttackRange = {
     veryClose: range.veryClose,
     close: range.close,
     far: range.far,
-    veryFar: range.veryFar
+    veryFar: range.veryFar,
 };
 
 /* circle|cone|rect|ray used to be CONST.MEASURED_TEMPLATE_TYPES. Hardcoded for now */
 export const templateTypes = {
     circle: {
         id: 'circle',
-        label: 'Circle'
+        label: 'Circle',
     },
     cone: {
         id: 'cone',
-        label: 'Cone'
+        label: 'Cone',
     },
     rectangle: {
         id: 'rectangle',
-        label: 'Rectangle'
+        label: 'Rectangle',
     },
     line: {
         id: 'line',
-        label: 'Line'
+        label: 'Line',
     },
     emanation: {
         id: 'emanation',
-        label: 'Emanation'
+        label: 'Emanation',
     },
     inFront: {
         id: 'inFront',
-        label: 'In Front'
-    }
+        label: 'In Front',
+    },
 };
 
 export const rangeInclusion = {
     withinRange: {
         id: 'withinRange',
-        label: 'DAGGERHEART.CONFIG.RangeInclusion.withinRange'
+        label: 'DAGGERHEART.CONFIG.RangeInclusion.withinRange',
     },
     outsideRange: {
         id: 'outsideRange',
-        label: 'DAGGERHEART.CONFIG.RangeInclusion.outsideRange'
-    }
+        label: 'DAGGERHEART.CONFIG.RangeInclusion.outsideRange',
+    },
 };
 
 export const otherTargetTypes = {
     friendly: {
         id: 'friendly',
-        label: 'DAGGERHEART.CONFIG.TargetTypes.friendly'
+        label: 'DAGGERHEART.CONFIG.TargetTypes.friendly',
     },
     hostile: {
         id: 'hostile',
-        label: 'DAGGERHEART.CONFIG.TargetTypes.hostile'
+        label: 'DAGGERHEART.CONFIG.TargetTypes.hostile',
     },
     any: {
         id: 'any',
-        label: 'DAGGERHEART.CONFIG.TargetTypes.any'
-    }
+        label: 'DAGGERHEART.CONFIG.TargetTypes.any',
+    },
 };
 
 export const targetTypes = {
     self: {
         id: 'self',
-        label: 'DAGGERHEART.CONFIG.TargetTypes.self'
+        label: 'DAGGERHEART.CONFIG.TargetTypes.self',
     },
-    ...otherTargetTypes
+    ...otherTargetTypes,
 };
 
 export const burden = {
     oneHanded: {
         value: 'oneHanded',
-        label: 'DAGGERHEART.CONFIG.Burden.oneHanded'
+        label: 'DAGGERHEART.CONFIG.Burden.oneHanded',
     },
     twoHanded: {
         value: 'twoHanded',
-        label: 'DAGGERHEART.CONFIG.Burden.twoHanded'
-    }
+        label: 'DAGGERHEART.CONFIG.Burden.twoHanded',
+    },
 };
 
 export const damageTypes = {
@@ -167,15 +167,15 @@ export const damageTypes = {
         label: 'DAGGERHEART.CONFIG.DamageType.physical.name',
         lowercase: 'DAGGERHEART.CONFIG.DamageType.physical.lowercase',
         abbreviation: 'DAGGERHEART.CONFIG.DamageType.physical.abbreviation',
-        icon: 'fa-solid fa-hand-fist'
+        icon: 'fa-solid fa-hand-fist',
     },
     magical: {
         id: 'magical',
         label: 'DAGGERHEART.CONFIG.DamageType.magical.name',
         lowercase: 'DAGGERHEART.CONFIG.DamageType.magical.lowercase',
         abbreviation: 'DAGGERHEART.CONFIG.DamageType.magical.abbreviation',
-        icon: 'fa-solid fa-wand-sparkles'
-    }
+        icon: 'fa-solid fa-wand-sparkles',
+    },
 };
 
 /** Backup value for damageTypes, to use when restoring the homebrew data */
@@ -185,33 +185,33 @@ export const healingTypes = {
     hitPoints: {
         id: 'hitPoints',
         label: 'DAGGERHEART.CONFIG.HealingType.hitPoints.name',
-        abbreviation: 'DAGGERHEART.CONFIG.HealingType.hitPoints.abbreviation'
+        abbreviation: 'DAGGERHEART.CONFIG.HealingType.hitPoints.abbreviation',
     },
     stress: {
         id: 'stress',
         label: 'DAGGERHEART.CONFIG.HealingType.stress.name',
-        abbreviation: 'DAGGERHEART.CONFIG.HealingType.stress.abbreviation'
+        abbreviation: 'DAGGERHEART.CONFIG.HealingType.stress.abbreviation',
     },
     hope: {
         id: 'hope',
         label: 'DAGGERHEART.CONFIG.HealingType.hope.name',
-        abbreviation: 'DAGGERHEART.CONFIG.HealingType.hope.abbreviation'
+        abbreviation: 'DAGGERHEART.CONFIG.HealingType.hope.abbreviation',
     },
     armor: {
         id: 'armor',
         label: 'DAGGERHEART.CONFIG.HealingType.armor.name',
-        abbreviation: 'DAGGERHEART.CONFIG.HealingType.armor.abbreviation'
+        abbreviation: 'DAGGERHEART.CONFIG.HealingType.armor.abbreviation',
     },
     fear: {
         id: 'fear',
         label: 'DAGGERHEART.CONFIG.HealingType.fear.name',
-        abbreviation: 'DAGGERHEART.CONFIG.HealingType.fear.abbreviation'
+        abbreviation: 'DAGGERHEART.CONFIG.HealingType.fear.abbreviation',
     },
     resource: {
         id: 'resource',
         label: 'DAGGERHEART.CONFIG.HealingType.resource.name',
-        abbreviation: 'DAGGERHEART.CONFIG.HealingType.resource.abbreviation'
-    }
+        abbreviation: 'DAGGERHEART.CONFIG.HealingType.resource.abbreviation',
+    },
 };
 
 export const defeatedConditions = () => {
@@ -221,7 +221,7 @@ export const defeatedConditions = () => {
         acc[key] = {
             ...choice,
             img: defeated[`${choice.id}Icon`],
-            description: game.i18n.localize(`DAGGERHEART.CONFIG.Condition.${choice.id}.description`)
+            description: game.i18n.localize(`DAGGERHEART.CONFIG.Condition.${choice.id}.description`),
         };
 
         return acc;
@@ -231,20 +231,20 @@ export const defeatedConditions = () => {
 export const defeatedConditionChoices = {
     deathMove: {
         id: 'deathMove',
-        name: 'DAGGERHEART.CONFIG.Condition.deathMove.name'
+        name: 'DAGGERHEART.CONFIG.Condition.deathMove.name',
     },
     defeated: {
         id: 'defeated',
-        name: 'DAGGERHEART.CONFIG.Condition.defeated.name'
+        name: 'DAGGERHEART.CONFIG.Condition.defeated.name',
     },
     unconscious: {
         id: 'unconscious',
-        name: 'DAGGERHEART.CONFIG.Condition.unconscious.name'
+        name: 'DAGGERHEART.CONFIG.Condition.unconscious.name',
     },
     dead: {
         id: 'dead',
-        name: 'DAGGERHEART.CONFIG.Condition.dead.name'
-    }
+        name: 'DAGGERHEART.CONFIG.Condition.dead.name',
+    },
 };
 
 export const conditions = () => ({
@@ -253,21 +253,21 @@ export const conditions = () => ({
         name: 'DAGGERHEART.CONFIG.Condition.vulnerable.name',
         img: 'icons/magic/control/silhouette-fall-slip-prone.webp',
         description: 'DAGGERHEART.CONFIG.Condition.vulnerable.description',
-        autoApplyFlagId: 'auto-vulnerable'
+        autoApplyFlagId: 'auto-vulnerable',
     },
     hidden: {
         id: 'hidden',
         name: 'DAGGERHEART.CONFIG.Condition.hidden.name',
         img: 'icons/magic/perception/silhouette-stealth-shadow.webp',
-        description: 'DAGGERHEART.CONFIG.Condition.hidden.description'
+        description: 'DAGGERHEART.CONFIG.Condition.hidden.description',
     },
     restrained: {
         id: 'restrained',
         name: 'DAGGERHEART.CONFIG.Condition.restrained.name',
         img: 'icons/magic/control/debuff-chains-shackle-movement-red.webp',
-        description: 'DAGGERHEART.CONFIG.Condition.restrained.description'
+        description: 'DAGGERHEART.CONFIG.Condition.restrained.description',
     },
-    ...defeatedConditions()
+    ...defeatedConditions(),
 });
 
 export const defaultRestOptions = {
@@ -289,7 +289,7 @@ export const defaultRestOptions = {
                     chatDisplay: false,
                     target: {
                         amount: 1,
-                        type: 'friendly'
+                        type: 'friendly',
                     },
                     damage: {
                         parts: {
@@ -298,15 +298,15 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '1d4 + @tier'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '1d4 + @tier',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
+            effects: [],
         },
         clearStress: {
             id: 'clearStress',
@@ -324,7 +324,7 @@ export const defaultRestOptions = {
                     actionType: 'action',
                     chatDisplay: false,
                     target: {
-                        type: 'self'
+                        type: 'self',
                     },
                     damage: {
                         parts: {
@@ -333,15 +333,15 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '1d4 + @tier'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '1d4 + @tier',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
+            effects: [],
         },
         repairArmor: {
             id: 'repairArmor',
@@ -360,7 +360,7 @@ export const defaultRestOptions = {
                     chatDisplay: false,
                     target: {
                         amount: 1,
-                        type: 'friendly'
+                        type: 'friendly',
                     },
                     damage: {
                         parts: {
@@ -369,15 +369,15 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '1d4 + @tier'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '1d4 + @tier',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
+            effects: [],
         },
         prepare: {
             id: 'prepare',
@@ -395,7 +395,7 @@ export const defaultRestOptions = {
                     actionType: 'action',
                     chatDisplay: false,
                     target: {
-                        type: 'self'
+                        type: 'self',
                     },
                     damage: {
                         parts: {
@@ -404,12 +404,12 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '1'
-                                    }
-                                }
-                            }
-                        }
-                    }
+                                        formula: '1',
+                                    },
+                                },
+                            },
+                        },
+                    },
                 },
                 xxxxACTION02xxxx: {
                     _id: 'xxxxACTION02xxxx',
@@ -420,7 +420,7 @@ export const defaultRestOptions = {
                     actionType: 'action',
                     chatDisplay: false,
                     target: {
-                        type: 'self'
+                        type: 'self',
                     },
                     damage: {
                         parts: {
@@ -429,16 +429,16 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '2'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '2',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
-        }
+            effects: [],
+        },
     }),
     longRest: () => ({
         tendToWounds: {
@@ -458,7 +458,7 @@ export const defaultRestOptions = {
                     chatDisplay: false,
                     target: {
                         amount: 1,
-                        type: 'friendly'
+                        type: 'friendly',
                     },
                     damage: {
                         parts: {
@@ -467,15 +467,15 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '@system.resources.hitPoints.max'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '@system.resources.hitPoints.max',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
+            effects: [],
         },
         clearStress: {
             id: 'clearStress',
@@ -493,7 +493,7 @@ export const defaultRestOptions = {
                     actionType: 'action',
                     chatDisplay: false,
                     target: {
-                        type: 'self'
+                        type: 'self',
                     },
                     damage: {
                         parts: {
@@ -502,15 +502,15 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '@system.resources.stress.max'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '@system.resources.stress.max',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
+            effects: [],
         },
         repairArmor: {
             id: 'repairArmor',
@@ -529,7 +529,7 @@ export const defaultRestOptions = {
                     chatDisplay: false,
                     target: {
                         amount: 1,
-                        type: 'friendly'
+                        type: 'friendly',
                     },
                     damage: {
                         parts: {
@@ -538,15 +538,15 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '@system.armorScore.max'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '@system.armorScore.max',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
+            effects: [],
         },
         prepare: {
             id: 'prepare',
@@ -564,7 +564,7 @@ export const defaultRestOptions = {
                     actionType: 'action',
                     chatDisplay: false,
                     target: {
-                        type: 'self'
+                        type: 'self',
                     },
                     damage: {
                         parts: {
@@ -573,12 +573,12 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '1'
-                                    }
-                                }
-                            }
-                        }
-                    }
+                                        formula: '1',
+                                    },
+                                },
+                            },
+                        },
+                    },
                 },
                 xxxxACTION02xxxx: {
                     _id: 'xxxxACTION02xxxx',
@@ -589,7 +589,7 @@ export const defaultRestOptions = {
                     actionType: 'action',
                     chatDisplay: false,
                     target: {
-                        type: 'self'
+                        type: 'self',
                     },
                     damage: {
                         parts: {
@@ -598,15 +598,15 @@ export const defaultRestOptions = {
                                 value: {
                                     custom: {
                                         enabled: true,
-                                        formula: '2'
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                                        formula: '2',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
             },
-            effects: []
+            effects: [],
         },
         workOnAProject: {
             id: 'workOnAProject',
@@ -615,9 +615,9 @@ export const defaultRestOptions = {
             img: 'icons/skills/social/thumbsup-approval-like.webp',
             description: game.i18n.localize('DAGGERHEART.APPLICATIONS.Downtime.longRest.workOnAProject.description'),
             actions: {},
-            effects: []
-        }
-    })
+            effects: [],
+        },
+    }),
 };
 
 export const deathMoves = {
@@ -626,41 +626,41 @@ export const deathMoves = {
         name: 'DAGGERHEART.CONFIG.DeathMoves.avoidDeath.name',
         img: 'icons/magic/time/hourglass-yellow-green.webp',
         icon: 'fa-person-running',
-        description: 'DAGGERHEART.CONFIG.DeathMoves.avoidDeath.description'
+        description: 'DAGGERHEART.CONFIG.DeathMoves.avoidDeath.description',
     },
     riskItAll: {
         id: 'riskItAll',
         name: 'DAGGERHEART.CONFIG.DeathMoves.riskItAll.name',
         img: 'icons/sundries/gaming/dice-pair-white-green.webp',
         icon: 'fa-dice',
-        description: 'DAGGERHEART.CONFIG.DeathMoves.riskItAll.description'
+        description: 'DAGGERHEART.CONFIG.DeathMoves.riskItAll.description',
     },
     blazeOfGlory: {
         id: 'blazeOfGlory',
         name: 'DAGGERHEART.CONFIG.DeathMoves.blazeOfGlory.name',
         img: 'icons/magic/life/heart-cross-strong-flame-purple-orange.webp',
         icon: 'fa-burst',
-        description: 'DAGGERHEART.CONFIG.DeathMoves.blazeOfGlory.description'
-    }
+        description: 'DAGGERHEART.CONFIG.DeathMoves.blazeOfGlory.description',
+    },
 };
 
 export const tiers = {
     1: {
         id: 1,
-        label: 'DAGGERHEART.GENERAL.Tiers.1'
+        label: 'DAGGERHEART.GENERAL.Tiers.1',
     },
     2: {
         id: 2,
-        label: 'DAGGERHEART.GENERAL.Tiers.2'
+        label: 'DAGGERHEART.GENERAL.Tiers.2',
     },
     3: {
         id: 3,
-        label: 'DAGGERHEART.GENERAL.Tiers.3'
+        label: 'DAGGERHEART.GENERAL.Tiers.3',
     },
     4: {
         id: 4,
-        label: 'DAGGERHEART.GENERAL.Tiers.4'
-    }
+        label: 'DAGGERHEART.GENERAL.Tiers.4',
+    },
 };
 
 export const diceTypes = {
@@ -669,7 +669,7 @@ export const diceTypes = {
     d8: 'd8',
     d10: 'd10',
     d12: 'd12',
-    d20: 'd20'
+    d20: 'd20',
 };
 
 export const dieFaces = [4, 6, 8, 10, 12, 20];
@@ -680,7 +680,7 @@ export const multiplierTypes = {
     scale: 'Cost Scaling',
     result: 'Roll Result',
     flat: 'Flat',
-    tier: 'Tier'
+    tier: 'Tier',
 };
 
 export const diceSetNumbers = {
@@ -688,143 +688,143 @@ export const diceSetNumbers = {
     cast: 'Spellcast',
     scale: 'Cost Scaling',
     flat: 'Flat',
-    custom: 'Custom'
+    custom: 'Custom',
 };
 
 export const daggerheartDiceAnimationEvents = {
     critical: {
         id: 'critical',
-        label: 'DAGGERHEART.CONFIG.DaggerheartDiceAnimationEvents.critical.name'
+        label: 'DAGGERHEART.CONFIG.DaggerheartDiceAnimationEvents.critical.name',
     },
     higher: {
         id: 'higher',
-        label: 'DAGGERHEART.CONFIG.DaggerheartDiceAnimationEvents.higher.name'
-    }
+        label: 'DAGGERHEART.CONFIG.DaggerheartDiceAnimationEvents.higher.name',
+    },
 };
 
 export const refreshTypes = {
     scene: {
         id: 'scene',
-        label: 'DAGGERHEART.GENERAL.RefreshType.scene'
+        label: 'DAGGERHEART.GENERAL.RefreshType.scene',
     },
     session: {
         id: 'session',
-        label: 'DAGGERHEART.GENERAL.RefreshType.session'
+        label: 'DAGGERHEART.GENERAL.RefreshType.session',
     },
     shortRest: {
         id: 'shortRest',
-        label: 'DAGGERHEART.GENERAL.RefreshType.shortrest'
+        label: 'DAGGERHEART.GENERAL.RefreshType.shortrest',
     },
     longRest: {
         id: 'longRest',
-        label: 'DAGGERHEART.GENERAL.RefreshType.longrest'
-    }
+        label: 'DAGGERHEART.GENERAL.RefreshType.longrest',
+    },
 };
 
 export const itemAbilityCosts = {
     resource: {
         id: 'resource',
         label: 'DAGGERHEART.GENERAL.Resource.single',
-        group: 'Global'
+        group: 'Global',
     },
     quantity: {
         id: 'quantity',
         label: 'DAGGERHEART.GENERAL.quantity',
-        group: 'Global'
-    }
+        group: 'Global',
+    },
 };
 
 export const abilityCosts = {
     hitPoints: {
         id: 'hitPoints',
         label: 'DAGGERHEART.CONFIG.HealingType.hitPoints.name',
-        group: 'Global'
+        group: 'Global',
     },
     stress: {
         id: 'stress',
         label: 'DAGGERHEART.CONFIG.HealingType.stress.name',
-        group: 'Global'
+        group: 'Global',
     },
     hope: {
         id: 'hope',
         label: 'DAGGERHEART.CONFIG.HealingType.hope.name',
-        group: 'TYPES.Actor.character'
+        group: 'TYPES.Actor.character',
     },
     armor: {
         id: 'armor',
         label: 'DAGGERHEART.CONFIG.HealingType.armor.name',
-        group: 'TYPES.Actor.character'
+        group: 'TYPES.Actor.character',
     },
     fear: {
         id: 'fear',
         label: 'DAGGERHEART.CONFIG.HealingType.fear.name',
-        group: 'TYPES.Actor.adversary'
+        group: 'TYPES.Actor.adversary',
     },
-    resource: itemAbilityCosts.resource
+    resource: itemAbilityCosts.resource,
 };
 
 export const countdownProgressionTypes = {
     actionRoll: {
         id: 'actionRoll',
-        label: 'DAGGERHEART.CONFIG.CountdownProgressType.actionRoll'
+        label: 'DAGGERHEART.CONFIG.CountdownProgressType.actionRoll',
     },
     characterAttack: {
         id: 'characterAttack',
-        label: 'DAGGERHEART.CONFIG.CountdownProgressType.characterAttack'
+        label: 'DAGGERHEART.CONFIG.CountdownProgressType.characterAttack',
     },
     characterSpotlight: {
         id: 'characterSpotlight',
-        label: 'DAGGERHEART.CONFIG.CountdownProgressType.characterSpotlight'
+        label: 'DAGGERHEART.CONFIG.CountdownProgressType.characterSpotlight',
     },
     custom: {
         id: 'custom',
-        label: 'DAGGERHEART.CONFIG.CountdownProgressType.custom'
+        label: 'DAGGERHEART.CONFIG.CountdownProgressType.custom',
     },
     fear: {
         id: 'fear',
-        label: 'DAGGERHEART.CONFIG.CountdownProgressType.fear'
+        label: 'DAGGERHEART.CONFIG.CountdownProgressType.fear',
     },
     spotlight: {
         id: 'spotlight',
-        label: 'DAGGERHEART.CONFIG.CountdownProgressType.spotlight'
-    }
+        label: 'DAGGERHEART.CONFIG.CountdownProgressType.spotlight',
+    },
 };
 export const rollTypes = {
     attack: {
         id: 'attack',
-        label: 'DAGGERHEART.CONFIG.RollTypes.attack.name'
+        label: 'DAGGERHEART.CONFIG.RollTypes.attack.name',
     },
     spellcast: {
         id: 'spellcast',
         label: 'DAGGERHEART.CONFIG.RollTypes.spellcast.name',
-        playerOnly: true
+        playerOnly: true,
     },
     trait: {
         id: 'trait',
         label: 'DAGGERHEART.CONFIG.RollTypes.trait.name',
-        playerOnly: true
+        playerOnly: true,
     },
     reaction: {
         id: 'reaction',
-        label: 'DAGGERHEART.CONFIG.RollTypes.reaction.name'
+        label: 'DAGGERHEART.CONFIG.RollTypes.reaction.name',
     },
     diceSet: {
         id: 'diceSet',
-        label: 'DAGGERHEART.CONFIG.RollTypes.diceSet.name'
-    }
+        label: 'DAGGERHEART.CONFIG.RollTypes.diceSet.name',
+    },
 };
 
 export const attributionSources = {
     daggerheart: {
         label: 'Daggerheart',
-        values: [{ label: 'Daggerheart Core Rulebook' }, { label: 'Daggerheart: Hope & Fear'}]
-    }
+        values: [{ label: 'Daggerheart Core Rulebook' }, { label: 'Daggerheart: Hope & Fear'}],
+    },
 };
 
 export const fearDisplay = {
     token: { value: 'token', label: 'DAGGERHEART.SETTINGS.Appearance.fearDisplay.token' },
     bar: { value: 'bar', label: 'DAGGERHEART.SETTINGS.Appearance.fearDisplay.bar' },
-    hide: { value: 'hide', label: 'DAGGERHEART.SETTINGS.Appearance.fearDisplay.hide' }
+    hide: { value: 'hide', label: 'DAGGERHEART.SETTINGS.Appearance.fearDisplay.hide' },
 };
 
 export const fearPosition = {
@@ -832,88 +832,88 @@ export const fearPosition = {
     topCenter: { value: 'topCenter', label: 'DAGGERHEART.SETTINGS.Appearance.fearPosition.topCenter' },
     bottomCenter: { value: 'bottomCenter', label: 'DAGGERHEART.SETTINGS.Appearance.fearPosition.bottomCenter' },
     rightTop: { value: 'rightTop', label: 'DAGGERHEART.SETTINGS.Appearance.fearPosition.rightTop' },
-    leftBottom: { value: 'leftBottom', label: 'DAGGERHEART.SETTINGS.Appearance.fearPosition.leftBottom' }
+    leftBottom: { value: 'leftBottom', label: 'DAGGERHEART.SETTINGS.Appearance.fearPosition.leftBottom' },
 };
 
 export const countdownOwnershipLevels = {
     [-1]: { value: -1, label: 'DAGGERHEART.UI.Countdowns.inherit' },
     2: { value: 2, label: 'OWNERSHIP.OBSERVER' },
-    3: { value: 3, label: 'OWNERSHIP.OWNER' }
+    3: { value: 3, label: 'OWNERSHIP.OWNER' },
 };
 
 export const countdownLoopingTypes = {
     noLooping: {
         id: 'noLooping',
-        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.noLooping'
+        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.noLooping',
     },
     looping: {
         id: 'looping',
-        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.looping'
+        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.looping',
     },
     increasing: {
         id: 'increasing',
-        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.increasing'
+        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.increasing',
     },
     decreasing: {
         id: 'decreasing',
-        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.decreasing'
-    }
+        label: 'DAGGERHEART.APPLICATIONS.Countdown.loopingTypes.decreasing',
+    },
 };
 
 export const countdownAppMode = {
     textIcon: 'text-icon',
-    iconOnly: 'icon-only'
+    iconOnly: 'icon-only',
 };
 
 export const countdownTypes = {
     encounter: {
-        id: 'encounter', 
+        id: 'encounter',
         label: 'DAGGERHEART.CONFIG.CountdownType.encounter.label',
         shortLabel: 'DAGGERHEART.CONFIG.CountdownType.encounter.shortLabel',
-        icon: 'fa-solid fa-hourglass-half'
+        icon: 'fa-solid fa-hourglass-half',
     },
     narrative: {
         id: 'narrative',
         label: 'DAGGERHEART.CONFIG.CountdownType.narrative.label',
         shortLabel: 'DAGGERHEART.CONFIG.CountdownType.narrative.shortLabel',
-        icon: 'fa-solid fa-hourglass-start'
+        icon: 'fa-solid fa-hourglass-start',
     },
     misc: {
         id: 'misc',
         label: 'DAGGERHEART.CONFIG.CountdownType.misc.label',
         shortLabel: 'DAGGERHEART.CONFIG.CountdownType.misc.shortLabel',
-        icon: 'fa-solid fa-hammer'
-    }
+        icon: 'fa-solid fa-hammer',
+    },
 };
 
 export const sceneRangeMeasurementSetting = {
     disable: {
         id: 'disable',
-        label: 'DAGGERHEART.CONFIG.SceneRangeMeasurementTypes.disable'
+        label: 'DAGGERHEART.CONFIG.SceneRangeMeasurementTypes.disable',
     },
     default: {
         id: 'default',
-        label: 'DAGGERHEART.CONFIG.SceneRangeMeasurementTypes.default'
+        label: 'DAGGERHEART.CONFIG.SceneRangeMeasurementTypes.default',
     },
     custom: {
         id: 'custom',
-        label: 'DAGGERHEART.CONFIG.SceneRangeMeasurementTypes.custom'
-    }
+        label: 'DAGGERHEART.CONFIG.SceneRangeMeasurementTypes.custom',
+    },
 };
 
 export const tagTeamRollTypes = {
     trait: {
         id: 'trait',
-        label: 'DAGGERHEART.CONFIG.TagTeamRollTypes.trait'
+        label: 'DAGGERHEART.CONFIG.TagTeamRollTypes.trait',
     },
     ability: {
         id: 'ability',
-        label: 'DAGGERHEART.CONFIG.TagTeamRollTypes.ability'
+        label: 'DAGGERHEART.CONFIG.TagTeamRollTypes.ability',
     },
     damageAbility: {
         id: 'damageAbility',
-        label: 'DAGGERHEART.CONFIG.TagTeamRollTypes.damageAbility'
-    }
+        label: 'DAGGERHEART.CONFIG.TagTeamRollTypes.damageAbility',
+    },
 };
 
 export const fallAndCollisionDamage = {
@@ -921,39 +921,39 @@ export const fallAndCollisionDamage = {
         id: 'veryClose',
         label: 'DAGGERHEART.CONFIG.fallAndCollision.veryClose.label',
         chatTitle: 'DAGGERHEART.CONFIG.fallAndCollision.veryClose.chatTitle',
-        damageFormula: '1d10 + 3'
+        damageFormula: '1d10 + 3',
     },
     close: {
         id: 'veryClose',
         label: 'DAGGERHEART.CONFIG.fallAndCollision.close.label',
         chatTitle: 'DAGGERHEART.CONFIG.fallAndCollision.close.chatTitle',
-        damageFormula: '1d20 + 5'
+        damageFormula: '1d20 + 5',
     },
     far: {
         id: 'veryClose',
         label: 'DAGGERHEART.CONFIG.fallAndCollision.far.label',
         chatTitle: 'DAGGERHEART.CONFIG.fallAndCollision.far.chatTitle',
-        damageFormula: '1d100 + 15'
+        damageFormula: '1d100 + 15',
     },
     collision: {
         id: 'veryClose',
         label: 'DAGGERHEART.CONFIG.fallAndCollision.collision.label',
         chatTitle: 'DAGGERHEART.CONFIG.fallAndCollision.collision.chatTitle',
-        damageFormula: '1d20 + 5'
-    }
+        damageFormula: '1d20 + 5',
+    },
 };
 
 export const simpleDispositions = {
     [-1]: {
         id: -1,
-        label: 'TOKEN.DISPOSITION.HOSTILE'
+        label: 'TOKEN.DISPOSITION.HOSTILE',
     },
     [0]: {
         id: 0,
-        label: 'TOKEN.DISPOSITION.NEUTRAL'
+        label: 'TOKEN.DISPOSITION.NEUTRAL',
     },
     [1]: {
         id: 1,
-        label: 'TOKEN.DISPOSITION.FRIENDLY'
-    }
+        label: 'TOKEN.DISPOSITION.FRIENDLY',
+    },
 };

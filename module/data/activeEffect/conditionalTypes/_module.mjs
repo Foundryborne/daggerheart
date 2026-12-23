@@ -10,5 +10,5 @@ export const conditionalTypes = {
     [types.weaponRestriction.id]: WeaponRestrictionConditional,
     [types.actionType.id]: ActionTypeConditional,
     [types.damageType.id]: DamageTypeConditional,
-    [types.duality.id]: DualityConditional
-}
+    [types.duality.id]: DualityConditional,
+};

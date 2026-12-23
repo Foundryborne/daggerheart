@@ -10,7 +10,7 @@ export default class BaseDie extends foundry.dice.terms.Die {
         h: 'hope',
         f: 'fear',
         a: 'advantage',
-        d: 'disadvantage'
+        d: 'disadvantage',
     };
 
     hope() {
@@ -23,7 +23,7 @@ export default class BaseDie extends foundry.dice.terms.Die {
 
     setDualityTriggers() {
         if (!(this._root instanceof game.system.api.dice.DualityRoll)) return;
-        
+
         const { dHope, dFear, isCritical } = this._root;
         if (dHope.total === undefined || dFear.total === undefined) return;
 
@@ -124,7 +124,7 @@ export default class BaseDie extends foundry.dice.terms.Die {
            The actual rolls are done here in place so every dice gets the correct denomination.
         */
         if (game.dice3d) {
-            const resultsToRoll = this.results.filter((x, index) => 
+            const resultsToRoll = this.results.filter((x, index) =>
                 x.active && (!rerollStartIndex || index === rerollStartIndex || index > initialResultsLength - 1));
             const rolls = [];
             for (const result of resultsToRoll) {
@@ -158,9 +158,9 @@ export default class BaseDie extends foundry.dice.terms.Die {
         /* The Combo only continues if the latest roll was higher or equal to the previous */
         if (lastResult.result < activeResults[lastIndex - 1].result) return false;
 
-        const lastFaces = lastResult.denomination ? 
+        const lastFaces = lastResult.denomination ?
             Number(lastResult.denomination.slice(1)) : this.faces;
-        const currentDenomination = `d${lastFaces}`
+        const currentDenomination = `d${lastFaces}`;
 
         const newRoll = await (new Roll(`1${currentDenomination}`)).evaluate();
         this.results.push({ result: newRoll.total, denomination: currentDenomination, active: true });
@@ -188,9 +188,9 @@ export default class BaseDie extends foundry.dice.terms.Die {
             this.number = this.results.filter(x => x.active).length;
         };
 
-        const isFinalHigher = 
+        const isFinalHigher =
             rerollGroupingIndex === resultGroupingIndexes.length - 1 && rerolledResult.result >= previousResult?.result;
-        const isSemifinalLower = 
+        const isSemifinalLower =
             rerollGroupingIndex === resultGroupingIndexes.length - 2 && rerolledResult.result < nextResult?.result;
         if (isFinalHigher || isSemifinalLower) {
             /* (1) Rerolling any of the last two dice might introduce new results */
@@ -203,7 +203,7 @@ export default class BaseDie extends foundry.dice.terms.Die {
             dropDice(true);
         }
 
-        const fakeRollFaces = 
+        const fakeRollFaces =
             rerolledResult.denomination ? rerolledResult.denomination.slice(1) : this.faces;
         const fakeRoll = {
             _evaluated: true,
@@ -211,9 +211,9 @@ export default class BaseDie extends foundry.dice.terms.Die {
                 ...this,
                 results: [rerolledResult],
                 total: rerolledResult.result,
-                faces: fakeRollFaces
+                faces: fakeRollFaces,
             })],
-            options: { appearance: {} }
+            options: { appearance: {} },
         };
         await triggerChatRollFx([fakeRoll]);
         rerolledResult.hidden = true;

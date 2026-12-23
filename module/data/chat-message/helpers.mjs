@@ -17,7 +17,7 @@ export function getChatTargetData(token, moveOrMessage) {
     const difficulty = actor?.system.difficulty;
     const evasion = actor?.system.evasion;
     const mainDamage = moveOrMessage?.hasDamage ? moveOrMessage?.damage?.main : null;
-    const modifications = actor && mainDamage 
+    const modifications = actor && mainDamage
         ? actor.getDamageTotalModifications(mainDamage.damageTypes, moveOrMessage)
         : {};
     return {
@@ -27,7 +27,7 @@ export function getChatTargetData(token, moveOrMessage) {
         name: token.name,
         difficulty,
         evasion,
-        ...modifications
+        ...modifications,
     };
 }
 
@@ -42,13 +42,13 @@ export function updateChatTargetData(data, moveOrMessage) {
     const difficulty = actor?.system.difficulty;
     const evasion = actor?.system.evasion;
     const mainDamage = moveOrMessage?.hasDamage ? moveOrMessage?.damage?.main : null;
-    const modifications = actor && mainDamage 
+    const modifications = actor && mainDamage
         ? actor.getDamageTotalModifications(mainDamage.damageTypes, moveOrMessage) : {};
     return {
         ...data,
         img: actor?.img ?? data.img,
         difficulty,
         evasion,
-        ...modifications
-    }
+        ...modifications,
+    };
 }

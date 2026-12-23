@@ -2,7 +2,7 @@ export default class DhApplyActiveEffect extends CONFIG.RegionBehavior.dataModel
     static async #getApplicableEffects(token) {
         const effects = await Promise.all(this.effects.map(foundry.utils.fromUuid));
         return effects.filter(
-            effect => !effect.system.targetDispositions.size || effect.system.targetDispositions.has(token.disposition)
+            effect => !effect.system.targetDispositions.size || effect.system.targetDispositions.has(token.disposition),
         );
     }
 
@@ -35,6 +35,6 @@ export default class DhApplyActiveEffect extends CONFIG.RegionBehavior.dataModel
     /** @override */
     static events = {
         ...CONFIG.RegionBehavior.dataModels.applyActiveEffect.events,
-        [CONST.REGION_EVENTS.TOKEN_ENTER]: this.#onTokenEnter
+        [CONST.REGION_EVENTS.TOKEN_ENTER]: this.#onTokenEnter,
     };
 }

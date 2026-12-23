@@ -19,7 +19,7 @@ export class BonusEffectCollection extends Collection {
     update(newEffects) {
         if (!newEffects) return;
 
-        const list = Array.isArray(newEffects) 
+        const list = Array.isArray(newEffects)
             ? newEffects
             : [...newEffects instanceof Map ? newEffects.values() : Object.values(newEffects)];
         const newKeys = list.map(e => e.id);
@@ -32,9 +32,9 @@ export class BonusEffectCollection extends Collection {
             }
 
             const newItem = foundry.utils.mergeObject(
-                existing ?? {}, 
+                existing ?? {},
                 { ...item, selected: existing?.selected ?? item?.selected },
-                { recursive: false }
+                { recursive: false },
             );
 
             this.set(item.id, newItem);
@@ -57,14 +57,14 @@ export class BonusEffectCollection extends Collection {
      * @returns {[{ label: string; value: any; damageType?: "physical" | "magical" | null}]}
      */
     getModifiers(rollData) {
-        const path = `system.bonuses.${this.type}`
+        const path = `system.bonuses.${this.type}`;
 
         const modifiers = [];
         for (const effect of this.contents) {
             if (!effect.selected) continue;
             for (const change of effect.changes) {
                 if (!change.key?.includes(path)) continue;
-                
+
                 // TODO: We should handle override and all other modes. It'll have to be done in a different way
                 // as we cannot just go through each change and sum them up. We'll have to get the total value with
                 // overrides and everything considered.
@@ -73,7 +73,7 @@ export class BonusEffectCollection extends Collection {
                 const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
                     rollData,
                     change,
-                    effect.origEffect
+                    effect.origEffect,
                 );
                 const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
                 modifiers.push({ label: effect.name, value: typedValue });

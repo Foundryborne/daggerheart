@@ -8,7 +8,7 @@ export default class DhScene extends Scene {
         const globalMeasurements = game.system.settings.variantRules.rangeMeasurement;
         return sceneMeasurements?.setting === disable.id
             ? { ...globalMeasurements, enabled: false }
-            : sceneMeasurements?.setting === custom.id 
+            : sceneMeasurements?.setting === custom.id
                 ? { ...sceneMeasurements, enabled: true }
                 : globalMeasurements;
     }
@@ -23,7 +23,7 @@ export default class DhScene extends Scene {
         this.#sizeSyncBatch.set(tokenDoc.id, {
             size: tokenSize,
             prototypeSize: { width: prototype.width, height: prototype.height, depth: prototype.depth },
-            position: { x: tokenDoc.x, y: tokenDoc.y, elevation: tokenDoc.elevation }
+            position: { x: tokenDoc.x, y: tokenDoc.y, elevation: tokenDoc.elevation },
         });
         this.#processSyncBatch();
     }
@@ -44,7 +44,7 @@ export default class DhScene extends Scene {
                     width,
                     height,
                     depth,
-                    ...CONFIG.Token.documentClass.getSnappedPositionInSquareGrid(this.grid, position, width, height)
+                    ...CONFIG.Token.documentClass.getSnappedPositionInSquareGrid(this.grid, position, width, height),
                 };
             });
         this.#sizeSyncBatch.clear();
@@ -90,7 +90,7 @@ export default class DhScene extends Scene {
 
                         return acc;
                     },
-                    { ...this._source.flags.daggerheart, sceneEnvironments: [] }
+                    { ...this._source.flags.daggerheart, sceneEnvironments: [] },
                 );
                 game.system.registeredTriggers.unregisterSceneEnvironmentTriggers(unregisterTriggerData);
             }

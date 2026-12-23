@@ -1,4 +1,4 @@
-import DhActor from '../../documents/actor.mjs'
+import DhActor from '../../documents/actor.mjs';
 import ColossusAdversaryType from './adversaryTypes/colossusAdversaryType.mjs';
 import HordeAdversaryType from './adversaryTypes/hordeAdversaryType.mjs';
 import DhCharacter from './character.mjs';

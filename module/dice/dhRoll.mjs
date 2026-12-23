@@ -18,7 +18,7 @@ export default class DHRoll extends BaseRoll {
         super(formula, data, foundry.utils.mergeObject(options, { roll: [] }, { overwrite: false }));
         // Get bonus effects in the right form, though ensure the reference does not change if its already correct
         const bonusEffects = options.bonusEffects;
-        this.bonusEffects = bonusEffects instanceof BonusEffectCollection 
+        this.bonusEffects = bonusEffects instanceof BonusEffectCollection
             ? bonusEffects
             : new BonusEffectCollection(bonusEffects ?? {}, { type: 'roll' });
 
@@ -49,9 +49,9 @@ export default class DHRoll extends BaseRoll {
      */
     static async build(config = {}, message = {}) {
         // This is mostly likely a subclass. If its not, this is a dice pool, just roll as is
-        const cls = config.rollClass
+        const cls = config.rollClass;
         if (cls && cls !== DHRoll) return cls.build(config, message);
-        
+
         const roll = await this.buildConfigure(config, message);
         if (!roll) return;
 
@@ -61,7 +61,7 @@ export default class DHRoll extends BaseRoll {
             await roll.evaluate();
             config.evaluated = roll;
         }
-        
+
         for (const hook of config.hooks) {
             if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
         }
@@ -154,18 +154,18 @@ export default class DHRoll extends BaseRoll {
             actionDescription = action
                 ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(action.description, {
                     relativeTo: config.actor,
-                    rollData: config.getRollData() // should this use roll.data instead?
+                    rollData: config.getRollData(), // should this use roll.data instead?
                 })
                 : null;
         }
 
         const reloadSetting = game.system.settings.automation.reload;
-        const useReload = 
-            item?.system.hasReload && 
-            action?.type === 'attack' && 
+        const useReload =
+            item?.system.hasReload &&
+            action?.type === 'attack' &&
             reloadSetting === CONFIG.DH.SETTINGS.reloadChoices.auto.id;
         const reloadResult = useReload ? await action?.handleReload?.() : {};
-        
+
         const cls = getDocumentClass('ChatMessage');
         const msgData = {
             type: this.messageType,
@@ -173,14 +173,14 @@ export default class DHRoll extends BaseRoll {
             title: roll.title,
             speaker: cls.getSpeaker({ actor }),
             sound: config.flags.mute ? null : CONFIG.sounds.dice,
-            system: { 
+            system: {
                 ...foundry.utils.deepClone(config),
                 targets: config.targets?.map(t => getChatTargetData(t, config)),
                 actionDescription,
                 reloadCheckValue: reloadResult.rollValue,
-                successConsumed: config.roll?.success
+                successConsumed: config.roll?.success,
             },
-            rolls: [roll]
+            rolls: [roll],
         };
 
         if (roll._evaluated) {
@@ -207,10 +207,10 @@ export default class DHRoll extends BaseRoll {
                 flavor: null,
                 title: '???',
                 roll: {
-                    total: '??'
+                    total: '??',
                 },
                 hasRoll: true,
-                isPrivate
+                isPrivate,
             };
         } else if (options.message) {
             options.message.system.user = game.user.id;
@@ -224,14 +224,14 @@ export default class DHRoll extends BaseRoll {
         const rollTooltip = this.options.roll ?
             await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs',
-                { modifiers: this.options.roll.breakdown }
+                { modifiers: this.options.roll.breakdown },
             ) : null;
- 
-        const damageRollTooltip = chatData.damage?.main ? 
+
+        const damageRollTooltip = chatData.damage?.main ?
             await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs',
-                { modifiers: chatData.damage.main.options.breakdown }
-            ) : null; 
+                { modifiers: chatData.damage.main.options.breakdown },
+            ) : null;
 
         return {
             roll: this,
@@ -240,12 +240,12 @@ export default class DHRoll extends BaseRoll {
             damageRollTooltip,
             damageTypes: chatData.damage?.main?.options?.damageTypes
                 ?.map(damageType => ({
-                    ...CONFIG.DH.GENERAL.damageTypes[damageType]
+                    ...CONFIG.DH.GENERAL.damageTypes[damageType],
                 }))
                 .filter(Boolean),
             targetData: chatData.hasTarget ? {
                 currentTargets: chatData._getCurrentTargets(),
-                selectedTargetsData: chatData._getSelectedTargetsData()
+                selectedTargetsData: chatData._getSelectedTargetsData(),
             } : null,
             action: chatData.action,
             parent: chatData.parent,
@@ -253,8 +253,8 @@ export default class DHRoll extends BaseRoll {
             areas: chatData.action?.areas,
             appliesEffects: chatData.appliesEffects,
             metagamingSettings,
-            automationSettings
-        }
+            automationSettings,
+        };
     }
 
     static getHooks(hooks) {
@@ -265,19 +265,19 @@ export default class DHRoll extends BaseRoll {
         if (Array.isArray(modifier)) {
             return [
                 new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(modifier.join(' + '), this.data)
+                ...this.constructor.parse(modifier.join(' + '), this.data),
             ];
         } else if (Number.isNumeric(modifier)) {
             const numTerm = modifier < 0 ? '-' : '+';
             return [
                 new foundry.dice.terms.OperatorTerm({ operator: numTerm }),
-                new foundry.dice.terms.NumericTerm({ number: Math.abs(modifier) })
+                new foundry.dice.terms.NumericTerm({ number: Math.abs(modifier) }),
             ];
         } else {
             const numTerm = modifier < 0 ? '-' : '+';
             return [
                 new foundry.dice.terms.OperatorTerm({ operator: numTerm }),
-                ...this.constructor.parse(modifier, this.data)
+                ...this.constructor.parse(modifier, this.data),
             ];
         }
     }

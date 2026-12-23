@@ -24,7 +24,7 @@ export default class TagManager {
                 this.registerActorTags(category, index);
         }
 
-        for (const actor of game.actors) 
+        for (const actor of game.actors)
             this.registerActorTags(category, actor);
     }
 
@@ -59,7 +59,7 @@ export default class TagManager {
         }, {});
         const updateIdentifiers = collection => {
             for (const actor of collection) {
-                for (const identifier of Object.keys(actor.system.tags ?? {})) 
+                for (const identifier of Object.keys(actor.system.tags ?? {}))
                     if (identifiersToRemove[identifier])
                         identifiersToRemove[identifier] = false;
             }
@@ -101,13 +101,13 @@ export default class TagManager {
                 const tags = Object.entries(actor.system.tags).reduce((acc, [actorTagKey, tag]) => {
                     if (actorTagKey === key) {
                         hasIdentifier = true;
-                        tag.pool = pool;    
+                        tag.pool = pool;
                     }
 
                     acc[actorTagKey] = tag;
                     return acc;
                 }, {});
-                
+
                 if (hasIdentifier) actor.update({ 'system.tags': tags });
             }
         }
@@ -126,7 +126,7 @@ export default class TagManager {
         for (const [key, tag] of Object.entries(actor.system.tags)) {
             const newTag = foundry.utils.deepClone(tag);
             const valueSource = syncScene.tokens
-                .filter(x => 
+                .filter(x =>
                     x.actor?.type === 'adversary' &&
                     x.actor?.system.tags[key])
                 .sort((a, b) => a.pool - b.pool)[0];

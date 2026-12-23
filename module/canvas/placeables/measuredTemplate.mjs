@@ -4,7 +4,7 @@ export default class DhMeasuredTemplate extends foundry.canvas.placeables.Measur
 
         const rangeMeasurementSettings = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.variantRules
+            CONFIG.DH.SETTINGS.gameSettings.variantRules,
         ).rangeMeasurement;
         if (rangeMeasurementSettings.enabled) {
             const splitRulerText = this.ruler.text.split(' ');

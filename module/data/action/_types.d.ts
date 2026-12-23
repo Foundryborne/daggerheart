@@ -52,7 +52,7 @@ interface MoveContextParams {
         reaction?: boolean;
         bonusEffects?: boolean;
         damageEffects?: boolean;
-    };        
+    };
     source: {
         /** uuid of the actor this roll is coming from */
         actor: string;
@@ -88,12 +88,12 @@ export interface MoveFlags {
 }
 
 export interface MoveCost {
-    key: string; 
-    scale: number; 
-    step: number; 
-    total: number; 
-    enabled: boolean; 
-    max: number; 
+    key: string;
+    scale: number;
+    step: number;
+    total: number;
+    enabled: boolean;
+    max: number;
     maxStep: number;
 }
 
@@ -121,7 +121,7 @@ declare module './baseAction.mjs' {
         originItem: object;
         actionType: string;
         targetUuid?: string;
-        
+
         damage: {
             main: DHDamageData;
             /** An iterable record of items (todo: type the iterable record) */

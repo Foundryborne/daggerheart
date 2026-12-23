@@ -43,11 +43,11 @@ export default class AttributionDialog extends HandlebarsApplicationMixin(Applic
         classes: ['daggerheart', 'dh-style', 'dialog', 'views', 'attribution'],
         position: { width: 'auto', height: 'auto' },
         window: { icon: 'fa-solid fa-signature' },
-        form: { handler: this.updateData, submitOnChange: false, closeOnSubmit: true }
+        form: { handler: this.updateData, submitOnChange: false, closeOnSubmit: true },
     };
 
     static PARTS = {
-        main: { template: 'systems/daggerheart/templates/dialogs/attribution.hbs' }
+        main: { template: 'systems/daggerheart/templates/dialogs/attribution.hbs' },
     };
 
     _attachPartListeners(partId, htmlElement, options) {
@@ -78,7 +78,7 @@ export default class AttributionDialog extends HandlebarsApplicationMixin(Applic
                     element.innerHTML =
                         `${beforeText}${matchText ? `<strong>${matchText}</strong>` : ''}${after}`.replaceAll(
                             ' ',
-                            '&nbsp;'
+                            '&nbsp;',
                         );
                     if (item.hint) {
                         element.dataset.tooltip = game.i18n.localize(item.hint);
@@ -98,7 +98,7 @@ export default class AttributionDialog extends HandlebarsApplicationMixin(Applic
                 customize: function (_input, _inputRect, container) {
                     container.style.zIndex = foundry.applications.api.ApplicationV2._maxZ;
                 },
-                minLength: 0
+                minLength: 0,
             });
         });
     }

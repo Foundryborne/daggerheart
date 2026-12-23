@@ -13,7 +13,7 @@ export default class CompanionSheet extends DHBaseActorSheet {
         actions: {
             toggleStress: CompanionSheet.#toggleStress,
             actionRoll: CompanionSheet.#actionRoll,
-            levelManagement: CompanionSheet.#levelManagement
+            levelManagement: CompanionSheet.#levelManagement,
         },
         contextMenus: [
             {
@@ -21,23 +21,23 @@ export default class CompanionSheet extends DHBaseActorSheet {
                 selector: '[data-item-uuid][data-type="attack"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
-            }
-        ]
+                    fixed: true,
+                },
+            },
+        ],
     };
 
     static PARTS = {
         limited: {
             template: 'systems/daggerheart/templates/sheets/actors/companion/limited.hbs',
-            scrollable: ['.limited-container']
+            scrollable: ['.limited-container'],
         },
         header: { template: 'systems/daggerheart/templates/sheets/actors/companion/header.hbs' },
         details: { template: 'systems/daggerheart/templates/sheets/actors/companion/details.hbs' },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['.effects-sections']
-        }
+            scrollable: ['.effects-sections'],
+        },
     };
 
     /* -------------------------------------------- */
@@ -47,8 +47,8 @@ export default class CompanionSheet extends DHBaseActorSheet {
         primary: {
             tabs: [{ id: 'details' }, { id: 'effects' }],
             initial: 'details',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /* -------------------------------------------- */
@@ -75,9 +75,9 @@ export default class CompanionSheet extends DHBaseActorSheet {
             headerTitle: `Companion ${game.i18n.localize('DAGGERHEART.GENERAL.Roll.action')}`,
             roll: {
                 trait: partner.system.spellcastModifierTrait?.key,
-                companionRoll: true
+                companionRoll: true,
             },
-            hasRoll: true
+            hasRoll: true,
         });
         this.consumeResource(result?.costs);
         result?.resourceUpdates.updateResources();
@@ -93,15 +93,15 @@ export default class CompanionSheet extends DHBaseActorSheet {
             fear: {
                 value: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
                 max: game.system.settings.homebrew.maxFear,
-                reversed: false
-            }
+                reversed: false,
+            },
         };
         const resources = game.system.api.fields.ActionFields.CostField.getRealCosts(costs).map(c => {
             const resource = usefulResources[c.key];
             return {
                 key: c.key,
                 value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
-                target: resource.target
+                target: resource.target,
             };
         });
 

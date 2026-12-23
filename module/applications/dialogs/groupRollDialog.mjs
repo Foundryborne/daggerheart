@@ -16,7 +16,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
                 uuid: member.uuid,
                 id: member.id,
                 selected: true,
-                owned: member.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)
+                owned: member.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER),
             }));
 
         this.leader = null;
@@ -38,7 +38,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
         classes: ['daggerheart', 'views', 'dh-style', 'dialog', 'group-roll-dialog'],
         position: { width: 390, height: 'auto' },
         window: {
-            icon: 'fa-solid fa-users'
+            icon: 'fa-solid fa-users',
         },
         actions: {
             toggleSelectMember: this.#toggleSelectMember,
@@ -48,39 +48,39 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             rerollDice: this.#rerollDice,
             markSuccessful: this.#markSuccessful,
             cancelRoll: this.#onCancelRoll,
-            finishRoll: this.#finishRoll
+            finishRoll: this.#finishRoll,
         },
-        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false }
+        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false },
     };
 
     static PARTS = {
         initialization: {
             id: 'initialization',
-            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/initialization.hbs'
+            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/initialization.hbs',
         },
         main: {
             id: 'main',
-            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/main.hbs'
+            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/main.hbs',
         },
         leader: {
             id: 'leader',
-            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/member.hbs'
+            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/member.hbs',
         },
         result: {
             id: 'result',
-            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/result.hbs'
+            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/result.hbs',
         },
         footer: {
             id: 'footer',
-            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/footer.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/footer.hbs',
+        },
     };
 
     /** @inheritdoc */
     static TABS = {
         application: {
-            tabs: [{ id: 'initialization' }, { id: 'groupRoll' }]
-        }
+            tabs: [{ id: 'initialization' }, { id: 'groupRoll' }],
+        },
     };
 
     _attachPartListeners(partId, htmlElement, options) {
@@ -96,7 +96,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
         for (const memberKey of Object.keys(this.party.system.groupRoll.aidingCharacters)) {
             parts[memberKey] = {
                 id: memberKey,
-                template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/member.hbs'
+                template: 'systems/daggerheart/templates/dialogs/groupRollDialog/parts/member.hbs',
             };
         }
         return parts;
@@ -161,19 +161,19 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
 
                         return acc;
                     },
-                    { modifierTotal: 0, modifiers: [] }
+                    { modifierTotal: 0, modifiers: [] },
                 );
                 const leaderTotal = leader?.rollData ? leader.roll.total : null;
                 partContext.groupRoll = {
                     totalLabel: leader?.rollData
                         ? game.i18n.format('DAGGERHEART.GENERAL.withThing', {
-                            thing: leader.roll.totalLabel
+                            thing: leader.roll.totalLabel,
                         })
                         : null,
                     totalDualityClass: leader?.roll?.isCritical ? 'critical' : leader?.roll?.withHope ? 'hope' : 'fear',
                     total: leaderTotal + modifierTotal,
                     leaderTotal: leaderTotal,
-                    modifiers
+                    modifiers,
                 };
                 break;
             case 'footer':
@@ -212,7 +212,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             readyToRoll: Boolean(data.rollChoice),
             hasRolled: Boolean(data.rollData),
             modifier: data.successful ? 1 : data.successful === false ? -1 : 0,
-            withLabelShort: thing ? _loc('DAGGERHEART.GENERAL.withThing', { thing }) : null
+            withLabelShort: thing ? _loc('DAGGERHEART.GENERAL.withThing', { thing }) : null,
         };
     }
 
@@ -243,7 +243,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             this.render({ parts: updatingParts });
             game.socket.emit(`system.${CONFIG.DH.id}`, {
                 action: socketEvent.Refresh,
-                data: { refreshType: RefreshType.GroupRoll, action: 'refresh', parts: updatingParts }
+                data: { refreshType: RefreshType.GroupRoll, action: 'refresh', parts: updatingParts },
             });
         };
 
@@ -252,7 +252,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             gmUpdate,
             update,
             this.party.uuid,
-            options.render ? { refreshType: RefreshType.GroupRoll, action: 'refresh', parts: updatingParts } : undefined
+            options.render ? { refreshType: RefreshType.GroupRoll, action: 'refresh', parts: updatingParts } : undefined,
         );
     }
 
@@ -266,7 +266,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             ...(isInitialization ? [initialization.id] : []),
             ...(updatingMember ? [updatingMember] : []),
             ...(updatingLeader ? [leader.id] : []),
-            ...(!isInitialization ? [result.id, footer.id] : [])
+            ...(!isInitialization ? [result.id, footer.id] : []),
         ];
     }
 
@@ -324,16 +324,16 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
                 new game.system.api.data.GroupRollData({
                     ...this.party.system.groupRoll.toObject(),
                     leader: { id: leader.id, name: leader.name, img: leader.img },
-                    aidingCharacters
-                })
-            )
+                    aidingCharacters,
+                }),
+            ),
         });
 
         const hookData = { openForAllPlayers: this.openForAllPlayers, partyId: this.party.id };
         Hooks.callAll(CONFIG.DH.HOOKS.hooksConfig.groupRollStart, hookData);
         game.socket.emit(`system.${CONFIG.DH.id}`, {
             action: socketEvent.GroupRollStart,
-            data: hookData
+            data: hookData,
         });
 
         this.render();
@@ -352,8 +352,8 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             skips: {
                 createMessage: true,
                 resources: true,
-                triggers: true
-            }
+                triggers: true,
+            },
         });
 
         if (!result) return;
@@ -362,13 +362,13 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
         delete rollData.options.messageRoll;
         this.updatePartyData(
             {
-                [basePath]: { 
+                [basePath]: {
                     rollData,
                     successful: null,
-                    ...pick(result, ['costs', 'uses'])
-                }
+                    ...pick(result, ['costs', 'uses']),
+                },
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -382,10 +382,10 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
                     rollData: null,
                     rollChoice: null,
                     selected: false,
-                    successful: null
-                }
+                    successful: null,
+                },
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -400,15 +400,15 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
         await dice.reroll(`/r1=${dice.total}`, {
             liveRoll: {
                 roll: newRoll,
-                isReaction: true
-            }
+                isReaction: true,
+            },
         });
         const rollData = newRoll.toJSON();
         this.updatePartyData(
             {
-                [`${basePath}.rollData`]: rollData
+                [`${basePath}.rollData`]: rollData,
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -419,9 +419,9 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
         this.updatePartyData(
             {
                 [`system.groupRoll.aidingCharacters.${memberKey}.successful`]:
-                    previousValue === newValue ? null : newValue
+                    previousValue === newValue ? null : newValue,
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -433,9 +433,9 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
         if (options.confirm) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.GroupRollSelect.cancelConfirmTitle')
+                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.GroupRollSelect.cancelConfirmTitle'),
                 },
-                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.GroupRollSelect.cancelConfirmText')
+                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.GroupRollSelect.cancelConfirmText'),
             });
 
             if (!confirmed) return;
@@ -445,17 +445,17 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             {
                 'system.groupRoll': {
                     leader: null,
-                    aidingCharacters: _replace({})
-                }
+                    aidingCharacters: _replace({}),
+                },
             },
             [],
-            { render: false }
+            { render: false },
         );
 
         this.close();
         game.socket.emit(`system.${CONFIG.DH.id}`, {
             action: socketEvent.Refresh,
-            data: { refreshType: RefreshType.GroupRoll, action: 'close' }
+            data: { refreshType: RefreshType.GroupRoll, action: 'close' },
         });
     }
 
@@ -480,7 +480,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
                 system: systemData,
                 rolls: [JSON.stringify(totalRoll)],
                 sound: null,
-                flags: { core: { RollTable: true } }
+                flags: { core: { RollTable: true } },
             };
 
         await cls.create(msgData);
@@ -492,7 +492,7 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
             const fakeContext = await MoveContext.build({
                 actor,
                 costs: data.costs,
-                uses: data.uses
+                uses: data.uses,
             });
             fakeContext.spendResources({ alwaysConsume: true });
         }
@@ -501,14 +501,14 @@ export default class GroupRollDialog extends HandlebarsApplicationMixin(Applicat
         const leaderContext = await MoveContext.build({
             actor,
             costs: this.party.system.groupRoll.leader.costs,
-            uses: this.party.system.groupRoll.leader.uses
-        })
+            uses: this.party.system.groupRoll.leader.uses,
+        });
         if (shouldUseHopeFearAutomation({ gmAsPlayer: true })) {
-            const resourceMap = leaderContext.resourceUpdates
+            const resourceMap = leaderContext.resourceUpdates;
             if (totalRoll.isCritical) {
                 resourceMap.addResources([
                     { key: 'stress', value: -1 },
-                    { key: 'hope', value: 1 }
+                    { key: 'hope', value: 1 },
                 ]);
             } else if (totalRoll.withHope) {
                 resourceMap.addResources([{ key: 'hope', value: 1 }]);

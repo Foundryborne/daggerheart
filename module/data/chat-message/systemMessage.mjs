@@ -5,7 +5,7 @@ export default class DHSystemMessage extends DhBaseChatData {
         const fields = foundry.data.fields;
 
         return {
-            useTitle: new fields.BooleanField({ initial: true })
+            useTitle: new fields.BooleanField({ initial: true }),
         };
     }
 
@@ -13,7 +13,7 @@ export default class DHSystemMessage extends DhBaseChatData {
         super.addChatListeners(html);
 
         for (const element of html.querySelectorAll('.undo-damage-button')) {
-            element.addEventListener('click', this.onUndoDamage.bind(this))
+            element.addEventListener('click', this.onUndoDamage.bind(this));
         }
     }
 

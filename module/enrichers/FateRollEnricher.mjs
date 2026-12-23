@@ -34,9 +34,9 @@ function getFateMessage(roll, flavor) {
         data: {
             title: flavor,
             label: fateTypeLabel,
-            fateType
+            fateType,
         },
-        html: flavor ?? _loc('DAGGERHEART.GENERAL.fateRoll')
+        html: flavor ?? _loc('DAGGERHEART.GENERAL.fateRoll'),
     });
     fateElement.append(anchor);
 
@@ -57,9 +57,9 @@ export const renderFateButton = async event => {
             target,
             title: button.dataset.title,
             label: button.dataset.label,
-            fateType: fateType
+            fateType: fateType,
         },
-        event
+        event,
     );
 };
 
@@ -70,7 +70,7 @@ export const enrichedFateRoll = async ({ target, title, label, fateType }, event
         headerTitle: label,
         roll: { fateType },
         hasRoll: true,
-        skips: { reaction: true }
+        skips: { reaction: true },
     });
 
     config.source = { actor: target?.uuid };

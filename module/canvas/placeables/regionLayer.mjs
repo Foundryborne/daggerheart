@@ -20,8 +20,8 @@ export default class DhRegionLayer extends foundry.canvas.layers.RegionLayer {
                     toolclip: {
                         src: 'toolclips/tools/measure-cone.webm',
                         heading: 'CONTROLS.inFront',
-                        items: sc.buildToolclipItems(['create', 'move', 'edit', 'hide', 'delete', 'rotate'])
-                    }
+                        items: sc.buildToolclipItems(['create', 'move', 'edit', 'hide', 'delete', 'rotate']),
+                    },
                 },
                 ring: { ...tools.ring, order: 8 },
                 line: { ...tools.line, order: 9 },
@@ -31,8 +31,8 @@ export default class DhRegionLayer extends foundry.canvas.layers.RegionLayer {
                 hole: { ...tools.hole, order: 13 },
                 snap: { ...tools.snap, order: 14 },
                 togglePalette: { ...tools.togglePalette, order: 15 },
-                clear: { ...tools.clear, order: 16 }
-            }
+                clear: { ...tools.clear, order: 16 },
+            },
         };
     }
 
@@ -75,10 +75,10 @@ export default class DhRegionLayer extends foundry.canvas.layers.RegionLayer {
                                 height: token.height,
                                 width: token.width,
                                 x: token.x,
-                                y: token.y
-                            }
-                        }
-                    ]
+                                y: token.y,
+                            },
+                        },
+                    ],
                 });
             }
 
@@ -115,7 +115,7 @@ export default class DhRegionLayer extends foundry.canvas.layers.RegionLayer {
         const shapeData = {
             ...canvas.mousePosition,
             type: shapeType,
-            direction: direction ?? 0
+            direction: direction ?? 0,
         };
 
         switch (shapeType) {
@@ -148,7 +148,7 @@ export default class DhRegionLayer extends foundry.canvas.layers.RegionLayer {
                     width: 1,
                     height: 1,
                     shape: game.canvas.grid.isHexagonal ? CONST.TOKEN_SHAPES.ELLIPSE_1 : CONST.TOKEN_SHAPES.RECTANGLE_1,
-                    hole: hasHole
+                    hole: hasHole,
                 };
                 break;
         }

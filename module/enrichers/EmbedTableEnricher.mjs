@@ -35,7 +35,7 @@ export async function DhEmbedTableEnricher(match) {
     if (!itemType) return createErrorMessage('No items available and no item type to define');
     if (items.some(d => d.type !== itemType)) return createErrorMessage('Not all items match the item type');
     if (!definition) return createErrorMessage('Invalid item type for embed table');
-    
+
     // If this is a roltable, inject a roll column
     if (rollTable) {
         definition.cells.unshift({
@@ -44,10 +44,10 @@ export async function DhEmbedTableEnricher(match) {
             value: (item, runData) => {
                 const numDigits = runData.numDigits ?? 1;
                 return [...new Set(runData.range.map(r => String(r).padStart(numDigits, '0')))].join('-');
-            }
+            },
         });
     }
-    
+
     // Create basic table structure
     const element = document.createElement('table');
     element.classList.add('embed-item-table', `${itemType}-table`);
@@ -84,9 +84,9 @@ export async function DhEmbedTableEnricher(match) {
             runData.range = result.range;
             const row = body.appendChild(document.createElement('tr'));
             for (const cellDef of definition.cells) {
-                const element = createHtmlElement('td', { 
-                    [cellDef.html ? 'html' : 'text']: await cellDef.value(item, runData), 
-                    className: cellDef.cssClass
+                const element = createHtmlElement('td', {
+                    [cellDef.html ? 'html' : 'text']: await cellDef.value(item, runData),
+                    className: cellDef.cssClass,
                 });
                 row.append(element);
             }
@@ -95,9 +95,9 @@ export async function DhEmbedTableEnricher(match) {
         for (const item of items) {
             const row = body.appendChild(document.createElement('tr'));
             for (const cellDef of definition.cells) {
-                const element = createHtmlElement('td', { 
+                const element = createHtmlElement('td', {
                     [cellDef.html ? 'html' : 'text']: await cellDef.value(item, runData),
-                    className: cellDef.cssClass
+                    className: cellDef.cssClass,
                 });
                 row.append(element);
             }
@@ -115,22 +115,22 @@ const rowsByItemType = {
             {
                 label: 'DAGGERHEART.GENERAL.name',
                 cssClass: 'name',
-                value: i => i.name
+                value: i => i.name,
             },
             {
                 label: 'DAGGERHEART.GENERAL.Trait.single',
                 cssClass: 'trait',
-                value: i => _loc(CONFIG.DH.ACTOR.abilities[i.system.attack.roll.trait]?.label)
+                value: i => _loc(CONFIG.DH.ACTOR.abilities[i.system.attack.roll.trait]?.label),
             },
             {
                 label: 'DAGGERHEART.GENERAL.range',
                 cssClass: 'range',
-                value: i => _loc(CONFIG.DH.GENERAL.templateRanges[i.system.attack.range]?.label) 
+                value: i => _loc(CONFIG.DH.GENERAL.templateRanges[i.system.attack.range]?.label),
             },
             {
                 label: 'DAGGERHEART.GENERAL.burden',
                 cssClass: 'burden',
-                value: i => _loc(CONFIG.DH.GENERAL.burden[i.system.burden]?.label)
+                value: i => _loc(CONFIG.DH.GENERAL.burden[i.system.burden]?.label),
             },
             {
                 label: 'TYPES.Item.feature',
@@ -145,12 +145,12 @@ const rowsByItemType = {
                             const raw = simplifyDescriptionForEmbed(_loc(f.description));
                             const description = await TextEditor.enrichHTML(raw, { rollData });
                             return `<div class="feature"><strong>${_loc(f.label)}:</strong> ${description}</div>`;
-                        })
+                        }),
                     );
                 },
-                html: true
-            }
-        ]
+                html: true,
+            },
+        ],
     },
     armor: {
         init: () => ({ features: CONFIG.DH.ITEM.allArmorFeatures() }),
@@ -158,17 +158,17 @@ const rowsByItemType = {
             {
                 label: 'DAGGERHEART.GENERAL.name',
                 cssClass: 'name',
-                value: i => i.name
+                value: i => i.name,
             },
             {
                 label: 'DAGGERHEART.ITEMS.Armor.baseThresholds.base',
                 cssClass: 'thresholds',
-                value: i => `${i.system.baseThresholds.major} / ${i.system.baseThresholds.severe}`
+                value: i => `${i.system.baseThresholds.major} / ${i.system.baseThresholds.severe}`,
             },
             {
                 label: 'DAGGERHEART.ITEMS.Armor.baseScore',
                 cssClass: 'armor-score',
-                value: i => i.system.armor.max
+                value: i => i.system.armor.max,
             },
             {
                 label: 'TYPES.Item.feature',
@@ -183,47 +183,47 @@ const rowsByItemType = {
                             const raw = simplifyDescriptionForEmbed(_loc(f.description));
                             const description = await TextEditor.enrichHTML(raw, { rollData });
                             return `<div class="feature"><strong>${_loc(f.label)}:</strong> ${description}</div>`;
-                        })
+                        }),
                     );
                 },
-                html: true
-            }
-        ]
+                html: true,
+            },
+        ],
     },
     consumable: {
         cells: [
             {
                 label: 'DAGGERHEART.GENERAL.name',
                 cssClass: 'name',
-                value: i => i.name
+                value: i => i.name,
             },
             {
                 label: 'DAGGERHEART.GENERAL.description',
                 cssClass: 'description',
                 value: i => i.system.getEnrichedDescription({ type: 'embed' }),
-                html: true
-            }
-        ]
+                html: true,
+            },
+        ],
     },
     loot: {
         cells: [
             {
                 label: 'DAGGERHEART.GENERAL.name',
                 cssClass: 'name',
-                value: i => i.name
+                value: i => i.name,
             },
             {
                 label: 'DAGGERHEART.GENERAL.description',
                 cssClass: 'description',
                 value: i => i.system.getEnrichedDescription({ type: 'embed' }),
-                html: true
-            }
-        ]
-    }
-}
+                html: true,
+            },
+        ],
+    },
+};
 
 function createErrorMessage(message) {
-    const div = createHtmlElement('div', { text: message })
+    const div = createHtmlElement('div', { text: message });
     div.classList.add('error');
     return div;
 }
@@ -234,5 +234,5 @@ function createErrorMessage(message) {
  */
 function calculateRollTableDigits(rollTable) {
     const maxResult = rollTable.results.reduce((result, current) => Math.max(result, ...current.range), 0);
-    return Math.floor(Math.log10(maxResult)) + 1
+    return Math.floor(Math.log10(maxResult)) + 1;
 }

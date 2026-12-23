@@ -7,45 +7,45 @@ export default class StandardAttackChange extends foundry.abstract.DataModel {
     static defineSchema() {
         return {
             type: new fields.StringField({ required: true, choices: ['standardAttack'], initial: 'standardAttack' }),
-            priority: new fields.NumberField({ 
+            priority: new fields.NumberField({
                 label: 'EFFECT.FIELDS.changes.element.priority.label',
-                required: true, 
-                integer: true, 
-                initial: 0
+                required: true,
+                integer: true,
+                initial: 0,
             }),
             phase: new fields.StringField({ required: true, blank: false, initial: 'initial' }),
             value: new fields.SchemaField({
                 damageFormula: new FormulaField({
-                    label: 'DAGGERHEART.EFFECTS.ChangeTypes.standardAttack.FIELDS.damageFormula'
+                    label: 'DAGGERHEART.EFFECTS.ChangeTypes.standardAttack.FIELDS.damageFormula',
                 }),
                 damageTypes: new fields.SetField(new fields.StringField({
-                    choices: CONFIG.DH.GENERAL.damageTypes
+                    choices: CONFIG.DH.GENERAL.damageTypes,
                 }), { label: 'DAGGERHEART.EFFECTS.ChangeTypes.standardAttack.FIELDS.damageTypes' }),
                 attackRange: new fields.StringField({
                     label: 'DAGGERHEART.EFFECTS.ChangeTypes.standardAttack.FIELDS.attackRange',
                     nullable: true,
                     choices: CONFIG.DH.GENERAL.range,
-                    initial: null
+                    initial: null,
                 }),
                 name: new fields.StringField({
                     label: 'DAGGERHEART.EFFECTS.ChangeTypes.standardAttack.FIELDS.name',
                     nullable: true,
-                    initial: null
+                    initial: null,
                 }),
                 img: new fields.FilePathField({
                     label: 'DAGGERHEART.EFFECTS.ChangeTypes.standardAttack.FIELDS.img',
                     categories: ['IMAGE'],
                     base64: false,
                     nullable: true,
-                    initial: null
+                    initial: null,
                 }),
                 trait: new fields.StringField({
                     label: 'DAGGERHEART.EFFECTS.ChangeTypes.standardAttack.FIELDS.trait',
                     nullable: true,
                     choices: CONFIG.DH.ACTIONS.rollTypeTraits,
-                    initial: null
-                })
-            })
+                    initial: null,
+                }),
+            }),
         };
     }
 
@@ -61,15 +61,15 @@ export default class StandardAttackChange extends foundry.abstract.DataModel {
                 foundry.utils.setProperty(
                     actor,
                     'system.attack.name',
-                    change.value.name
+                    change.value.name,
                 );
             }
-            
+
             if (change.value.img) {
                 foundry.utils.setProperty(
                     actor,
                     'system.attack.img',
-                    change.value.img
+                    change.value.img,
                 );
             }
 
@@ -77,7 +77,7 @@ export default class StandardAttackChange extends foundry.abstract.DataModel {
                 foundry.utils.setProperty(
                     actor,
                     'system.attack.roll.trait',
-                    change.value.trait
+                    change.value.trait,
                 );
             }
 
@@ -85,7 +85,7 @@ export default class StandardAttackChange extends foundry.abstract.DataModel {
                 foundry.utils.setProperty(
                     actor,
                     'system.attack.damage.main.type',
-                    change.value.damageTypes
+                    change.value.damageTypes,
                 );
             }
 
@@ -93,7 +93,7 @@ export default class StandardAttackChange extends foundry.abstract.DataModel {
                 foundry.utils.setProperty(
                     actor,
                     'system.attack.range',
-                    change.value.attackRange
+                    change.value.attackRange,
                 );
             }
 
@@ -101,19 +101,19 @@ export default class StandardAttackChange extends foundry.abstract.DataModel {
                 foundry.utils.setProperty(
                     actor,
                     'system.attack.damage.main.value.custom.enabled',
-                    true
+                    true,
                 );
 
                 foundry.utils.setProperty(
                     actor,
                     'system.attack.damage.main.value.custom.formula',
-                    change.value.damageFormula
+                    change.value.damageFormula,
                 );
             }
 
             return {};
         },
-        render: null
+        render: null,
     };
 
     static getInitialValue() {
@@ -125,8 +125,8 @@ export default class StandardAttackChange extends foundry.abstract.DataModel {
                 name: null,
                 img: null,
                 trait: null,
-                formula: ''
-            }
+                formula: '',
+            },
         };
     }
 }

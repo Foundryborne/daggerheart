@@ -11,7 +11,7 @@ export default class DHCommunity extends BaseDataItem {
         return foundry.utils.mergeObject(super.metadata, {
             label: 'TYPES.Item.community',
             type: 'community',
-            hasDescription: true
+            hasDescription: true,
         });
     }
 
@@ -21,7 +21,7 @@ export default class DHCommunity extends BaseDataItem {
             ...super.defineSchema(),
             features: new fields.ArrayField(new fields.DocumentUUIDField({ required: true, nullable: false, type: 'Item' })),
             /** An id or path to the journal page that has information for this community */
-            loreReference: new fields.StringField({ required: true, blank: false, nullable: true })
+            loreReference: new fields.StringField({ required: true, blank: false, nullable: true }),
         };
     }
 
@@ -35,7 +35,7 @@ export default class DHCommunity extends BaseDataItem {
         const showReferenceInline = config.type === 'sheet';
         const reference = (CONFIG.DH.lore.community[this.loreReference] ?? this.loreReference ?? '').replace(/\[\]/g, '');
         const label = _loc('DAGGERHEART.ITEMS.Base.viewReference');
-        const referenceLink = showReferenceInline && reference?.includes('JournalEntry.') 
+        const referenceLink = showReferenceInline && reference?.includes('JournalEntry.')
             ? `<p>@UUID[${reference}]{${label}}</p>` : '';
 
         const baseDescription = `${this.description}${referenceLink}`;
@@ -44,7 +44,7 @@ export default class DHCommunity extends BaseDataItem {
         if (!features.length) return { prefix: null, value: baseDescription, suffix: null };
         const suffix = await foundry.applications.handlebars.renderTemplate(
             'systems/daggerheart/templates/sheets/items/description.hbs',
-            { features }
+            { features },
         );
 
         return { prefix: null, value: baseDescription, suffix };
@@ -55,7 +55,7 @@ export default class DHCommunity extends BaseDataItem {
         const description = await this.getEnrichedDescription({ gmNotes: false, type: 'embed' }, options);
         return {
             item: this.parent,
-            description
+            description,
         };
     }
 }

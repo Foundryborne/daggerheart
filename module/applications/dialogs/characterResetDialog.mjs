@@ -10,14 +10,14 @@ export default class CharacterResetDialog extends HandlebarsApplicationMixin(App
                 class: { keep: false, label: 'TYPES.Item.class' },
                 subclass: { keep: false, label: 'TYPES.Item.subclass' },
                 ancestry: { keep: false, label: 'TYPES.Item.ancestry' },
-                community: { keep: false, label: 'TYPES.Item.community' }
+                community: { keep: false, label: 'TYPES.Item.community' },
             },
             optional: {
                 portrait: { keep: true, label: 'DAGGERHEART.GENERAL.portrait' },
                 name: { keep: true, label: 'Name' },
                 biography: { keep: true, label: 'DAGGERHEART.GENERAL.Tabs.biography' },
-                inventory: { keep: true, label: 'DAGGERHEART.GENERAL.inventory' }
-            }
+                inventory: { keep: true, label: 'DAGGERHEART.GENERAL.inventory' },
+            },
         };
     }
 
@@ -26,24 +26,24 @@ export default class CharacterResetDialog extends HandlebarsApplicationMixin(App
         classes: ['daggerheart', 'dialog', 'dh-style', 'views', 'character-reset'],
         window: {
             icon: 'fa-solid fa-arrow-rotate-left',
-            title: 'DAGGERHEART.APPLICATIONS.CharacterReset.title'
+            title: 'DAGGERHEART.APPLICATIONS.CharacterReset.title',
         },
         actions: {
-            finishSelection: this.#finishSelection
+            finishSelection: this.#finishSelection,
         },
         form: {
             handler: this.updateData,
             submitOnChange: true,
-            submitOnClose: false
-        }
+            submitOnClose: false,
+        },
     };
 
     /** @override */
     static PARTS = {
         resourceDice: {
             id: 'resourceDice',
-            template: 'systems/daggerheart/templates/dialogs/characterReset.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/characterReset.hbs',
+        },
     };
 
     async _prepareContext(_options) {
@@ -89,7 +89,7 @@ export default class CharacterResetDialog extends HandlebarsApplicationMixin(App
         const { system, ...rest } = update;
         await this.actor.update({
             ...rest,
-            system: _replace(system ?? {})
+            system: _replace(system ?? {}),
         });
 
         const inventoryItemTypes = ['weapon', 'armor', 'consumable', 'loot'];
@@ -97,7 +97,7 @@ export default class CharacterResetDialog extends HandlebarsApplicationMixin(App
             'Item',
             this.actor.items
                 .filter(x => !inventoryItemTypes.includes(x.type) || !this.data.optional.inventory.keep)
-                .map(x => x.id)
+                .map(x => x.id),
         );
 
         this.close();

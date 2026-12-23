@@ -90,7 +90,7 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
         ? baseOptions
         : Object.keys(baseOptions).map(optionKey => ({
             ...baseOptions[optionKey],
-            id: optionKey
+            id: optionKey,
         }));
 
     const tagifyElement = new Tagify(element, {
@@ -102,7 +102,7 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
                 value: option.id,
                 name: game.i18n.localize(option.label),
                 src: option.src,
-                description: option.description
+                description: option.description,
             };
         }),
         maxTags: typeof maxTags === 'function' ? maxTags() : maxTags,
@@ -112,7 +112,7 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
             enabled: 0,
             maxItems: 100,
             closeOnSelect: true,
-            highlightFirst: false
+            highlightFirst: false,
         },
         templates: {
             tag(tagData) {
@@ -130,9 +130,9 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
                         ${tagData.src ? `<img src="${tagData.src}"></i>` : ''}
                     </div>
                 </tag>`;
-            }
+            },
         },
-        ...restTagifyOptions
+        ...restTagifyOptions,
     });
 
     tagifyElement.on('add', event => {
@@ -148,7 +148,7 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
         onChange(
             currentList.filter(x => x.value !== (event.detail.data?.value ?? event.detail.tag?.dataset?.value)),
             { option: event.detail.data?.value ?? event.detail.tag?.dataset?.value, removed: true },
-            event.detail.tagify.DOM.originalInput
+            event.detail.tagify.DOM.originalInput,
         );
     });
 };
@@ -158,7 +158,7 @@ export const getDeleteKeys = (property, innerProperty, innerPropertyDefaultValue
         if (innerProperty) {
             if (innerPropertyDefaultValue !== undefined) {
                 acc[`${key}`] = {
-                    [innerProperty]: innerPropertyDefaultValue
+                    [innerProperty]: innerPropertyDefaultValue,
                 };
             } else {
                 acc[`${key}.${innerProperty}`] = _del;
@@ -187,7 +187,7 @@ export const convertDamageToThreshold = (damage, damageThresholds, actor) => {
     }
 
     return (severe && damage >= severe) ? 3 : (major && damage >= major) ? 2 : 1;
-}
+};
 
 export const getDamageKey = damage => {
     return ['none', 'minor', 'major', 'severe', 'massive', 'any'][damage];
@@ -204,7 +204,7 @@ export const damageKeyToNumber = key => {
         major: 2,
         severe: 3,
         massive: 4,
-        any: 5
+        any: 5,
     }[key];
 };
 
@@ -240,7 +240,7 @@ export default function constructHTMLButton({
     classes = [],
     icon = '',
     type = 'button',
-    disabled = false
+    disabled = false,
 }) {
     const button = document.createElement('button');
     button.type = type;
@@ -285,7 +285,7 @@ export const updateActorTokens = async (actor, update, updateToken) => {
         if (token.id && tokenActor?.id === actor.id) {
             await token.update({
                 ...(updateToken ? updateToken(token) : update),
-                _id: token.id
+                _id: token.id,
             });
         }
     }
@@ -333,14 +333,14 @@ export function addLinkedItemsDiff(changedItems, currentItems, options) {
             newItems
                 .difference(prevItems)
                 .map(item => item?.item ?? item)
-                .filter(x => (typeof x === 'object' ? x?.item : x))
+                .filter(x => (typeof x === 'object' ? x?.item : x)),
         );
 
         options.toUnlink = Array.from(
             prevItems
                 .difference(newItems)
                 .map(item => item?.item?.uuid ?? item?.uuid ?? item)
-                .filter(x => (typeof x === 'object' ? x?.item : x))
+                .filter(x => (typeof x === 'object' ? x?.item : x)),
         );
     }
 }
@@ -404,7 +404,7 @@ export function createScrollText(actor, data) {
                 duration: 2000,
                 distance: token.h,
                 jitter: 0,
-                ...options
+                ...options,
             });
         });
     }
@@ -436,7 +436,7 @@ export function refreshIsAllowed(allowedTypes, typeToCheck) {
             return allowedTypes.some(
                 x =>
                     x === CONFIG.DH.GENERAL.refreshTypes.shortRest.id ||
-                    x === CONFIG.DH.GENERAL.refreshTypes.longRest.id
+                    x === CONFIG.DH.GENERAL.refreshTypes.longRest.id,
             );
         default:
             return false;
@@ -452,7 +452,7 @@ function expireActiveEffectIsAllowed(allowedTypes, typeToCheck) {
 export function expireActiveEffects(actor, allowedTypes = null) {
     const shouldExpireEffects = game.settings.get(
         CONFIG.DH.id,
-        CONFIG.DH.SETTINGS.gameSettings.Automation
+        CONFIG.DH.SETTINGS.gameSettings.Automation,
     ).autoExpireActiveEffects;
     if (!shouldExpireEffects) return;
 
@@ -483,7 +483,7 @@ export function getCritDamageBonus(terms) {
 
     return critRoll.dice.reduce((acc, dice) => {
         if (dice._evaluated) {
-            acc += dice.faces * dice.results.filter(r => r.active).length
+            acc += dice.faces * dice.results.filter(r => r.active).length;
         } else {
             let nrDice = dice.number;
             let numericalChange = 0;
@@ -505,7 +505,7 @@ export function getCritDamageBonus(terms) {
                         case 'c':
                         case 'x':
                         case 'xo':
-                            return 0;  
+                            return 0;
                     }
 
                     nrDice += numericalChange;
@@ -541,23 +541,23 @@ export async function getFeaturesHTMLData(features) {
     const result = [];
     for (const feature of features) {
         if (!feature) continue;
-        
+
         const base = feature.item ?? feature;
         const item = base.system ? base : await foundry.utils.fromUuid(typeof base === 'string' ? base : base.uuid);
         if (item) {
             result.push({
                 name: item.name,
-                label: item.name, 
+                label: item.name,
                 description: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                    item.system.description
-                )
+                    item.system.description,
+                ),
             });
         } else {
             result.push({
                 name: _loc('DAGGERHEART.GENERAL.missingX', { x: _loc('TYPES.Item.feature')}),
                 label: _loc('DAGGERHEART.GENERAL.missingX', { x: _loc('TYPES.Item.feature')}),
-                description: _loc('DAGGERHEART.GENERAL.missingItemDescription')
-            })
+                description: _loc('DAGGERHEART.GENERAL.missingItemDescription'),
+            });
         }
     }
 
@@ -591,7 +591,7 @@ export function parseTermsFromSimpleFormula(formula) {
         result.unshift({
             bonus: term instanceof foundry.dice.terms.NumericTerm ? term.number : 0,
             diceQuantity: term instanceof foundry.dice.terms.Die ? term.number : 0,
-            faces: term.faces ?? 1
+            faces: term.faces ?? 1,
         });
 
         return result;
@@ -618,13 +618,13 @@ export function simplifyFormula(formula) {
         // If both sides are numbers, this is simple: merge both
         if (isAllNumbers) {
             const number = node.operands.slice(1).reduce((r, o) => {
-                return r + (node.operator === '+' ? 1 : -1) * o.number; 
+                return r + (node.operator === '+' ? 1 : -1) * o.number;
             }, node.operands[0].number);
             return {
                 ...node.operands[0],
                 number,
-                formula: String(number)
-            }
+                formula: String(number),
+            };
         }
 
         // We want numbers to be on the right side, and non-numbers (like dice) to be on the left
@@ -717,7 +717,7 @@ export async function RefreshFeatures(
     refreshTypes = [],
     actorTypes = ['character', 'adversary'],
     sendNotificationMessage = true,
-    sendRefreshMessage = true
+    sendRefreshMessage = true,
 ) {
     const refreshedActors = {};
     for (let actor of game.actors) {
@@ -730,7 +730,7 @@ export async function RefreshFeatures(
                     if (!refreshedActors[actor.id])
                         refreshedActors[actor.id] = { name: actor.name, img: actor.img, refreshed: new Set() };
                     refreshedActors[actor.id].refreshed.add(
-                        game.i18n.localize(CONFIG.DH.GENERAL.refreshTypes[item.system.resource.recovery].label)
+                        game.i18n.localize(CONFIG.DH.GENERAL.refreshTypes[item.system.resource.recovery].label),
                     );
 
                     if (!updates[item.id]?.system) updates[item.id] = { system: {} };
@@ -742,8 +742,8 @@ export async function RefreshFeatures(
                         'resource.value': increasing
                             ? 0
                             : game.system.api.documents.DhActiveEffect.effectSafeEval(
-                                Roll.replaceFormulaData(item.system.resource.max, actor.getRollData())
-                            )
+                                Roll.replaceFormulaData(item.system.resource.max, actor.getRollData()),
+                            ),
                     };
                 }
                 if (item.metadata?.hasActions) {
@@ -761,7 +761,7 @@ export async function RefreshFeatures(
                     if (!refreshedActors[actor.id])
                         refreshedActors[actor.id] = { name: actor.name, img: actor.img, refreshed: new Set() };
                     refreshedActors[actor.id].refreshed.add(
-                        ...usedTypes.map(type => game.i18n.localize(CONFIG.DH.GENERAL.refreshTypes[type].label))
+                        ...usedTypes.map(type => game.i18n.localize(CONFIG.DH.GENERAL.refreshTypes[type].label)),
                     );
 
                     if (!updates[item.id]?.system) updates[item.id] = { system: {} };
@@ -773,8 +773,8 @@ export async function RefreshFeatures(
                                 acc.actions[action.id] = { 'uses.value': 0 };
                                 return acc;
                             },
-                            { actions: updates[item.id].system.actions ?? {} }
-                        )
+                            { actions: updates[item.id].system.actions ?? {} },
+                        ),
                     };
                 }
             }
@@ -791,8 +791,8 @@ export async function RefreshFeatures(
     if (sendNotificationMessage) {
         ui.notifications.info(
             game.i18n.format('DAGGERHEART.UI.Notifications.gmMenuRefresh', {
-                types: `[${types}]`
-            })
+                types: `[${types}]`,
+            }),
         );
     }
 
@@ -803,11 +803,11 @@ export async function RefreshFeatures(
             content: await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/ui/chat/refreshMessage.hbs',
                 {
-                    types: types
-                }
+                    types: types,
+                },
             ),
             title: game.i18n.localize('DAGGERHEART.UI.Chat.refreshMessage.title'),
-            speaker: cls.getSpeaker()
+            speaker: cls.getSpeaker(),
         };
 
         cls.create(msg);
@@ -833,7 +833,7 @@ export function getArmorSources(actor) {
             name,
             document: doc,
             data: doc.system.armor ?? doc.system.armorData,
-            disabled: !!doc.disabled || !!doc.isSuppressed
+            disabled: !!doc.disabled || !!doc.isSuppressed,
         };
     });
 
@@ -867,7 +867,7 @@ export function getArmorSources(actor) {
  */
 export function resetAndRerenderActors(actors) {
     actors ??= new Set(
-        [game.actors.contents, game.scenes.contents.flatMap(s => s.tokens.contents).flatMap(t => t.actor ?? [])].flat()
+        [game.actors.contents, game.scenes.contents.flatMap(s => s.tokens.contents).flatMap(t => t.actor ?? [])].flat(),
     );
     for (const actor of actors) {
         for (const app of Object.values(actor.apps)) {
@@ -919,7 +919,7 @@ export function createShallowProxy(obj) {
             const baseKeys = Reflect.ownKeys(target);
             const bonusKeys = Object.keys(overrides);
             return [...new Set([...baseKeys, ...bonusKeys])];
-        }
+        },
     });
 }
 
@@ -947,7 +947,7 @@ export async function fromUuids(uuids) {
             return {
                 uuid,
                 parsed: foundry.utils.parseUuid(uuid),
-                value: foundry.utils.fromUuidSync(uuid)
+                value: foundry.utils.fromUuidSync(uuid),
             };
         })
         .filter(Boolean);
@@ -959,13 +959,13 @@ export async function fromUuids(uuids) {
             !(e.value instanceof Document) &&
             e.parsed &&
             e.parsed.collection instanceof foundry.documents.collections.CompendiumCollection &&
-            e.parsed.embedded.length > 0
+            e.parsed.embedded.length > 0,
     );
     await Promise.all(
         packEmbeddedEntries.map(async e => {
             e.value = await fromUuid(e.uuid);
             return true;
-        })
+        }),
     );
 
     // Handle missing top level pack stuff, by batching per pack
@@ -1000,7 +1000,7 @@ export async function triggerChatRollFx(rolls, options = { whisper: false, blind
 
 export function shouldUseHopeFearAutomation(options = { gmAsPlayer: true }) {
     const { hopeFear } = game.system.settings.automation;
-    return (!game.user.isGM || options.gmAsPlayer) ? hopeFear.players : hopeFear.gm; 
+    return (!game.user.isGM || options.gmAsPlayer) ? hopeFear.players : hopeFear.gm;
 }
 
 /**
@@ -1014,18 +1014,18 @@ export async function getWorldActor(baseActor) {
     if (baseActor.inCompendium) {
         const worldActorCandidates = game.actors.filter(x =>
             x._stats.compendiumSource === baseActor.uuid &&
-            x.prototypeToken.actorLink === baseActor.prototypeToken.actorLink
+            x.prototypeToken.actorLink === baseActor.prototypeToken.actorLink,
         );
         const worldActorCopy = worldActorCandidates.find(a => a.name === baseActor.name) ?? worldActorCandidates[0];
         if (worldActorCopy) return worldActorCopy;
 
         const baseActorData = baseActor;
-        return await game.system.api.documents.DhActor.create({ 
-            ...baseActorData, 
-            _stats: { 
-                ...baseActorData._stats, 
-                compendiumSource: baseActor.uuid 
-            } 
+        return await game.system.api.documents.DhActor.create({
+            ...baseActorData,
+            _stats: {
+                ...baseActorData._stats,
+                compendiumSource: baseActor.uuid,
+            },
         });
     }
 
@@ -1051,25 +1051,25 @@ export function getAllResources() {
     const actorResources = {
         ...CONFIG.DH.RESOURCE.companion.all,
         ...CONFIG.DH.RESOURCE.adversary.all,
-        ...CONFIG.DH.RESOURCE.character.all
-    }
+        ...CONFIG.DH.RESOURCE.character.all,
+    };
 
     const additionalResources = {
         armor: {
             id: 'armor',
             label: 'DAGGERHEART.CONFIG.HealingType.armor.name',
-            group: 'TYPES.Actor.character'
+            group: 'TYPES.Actor.character',
         },
         fear: {
             id: 'fear',
             label: 'DAGGERHEART.CONFIG.HealingType.fear.name',
-            group: 'TYPES.Actor.adversary'
+            group: 'TYPES.Actor.adversary',
         },
         resource: {
             id: 'resource',
-            label: 'DAGGERHEART.GENERAL.Resource.single'
-        }
-    }
+            label: 'DAGGERHEART.GENERAL.Resource.single',
+        },
+    };
 
     const homebrew = game.system.settings.homebrew.toObject();
     const homebrewResources = Object.values(homebrew.resources).reduce((acc, category) => {
@@ -1084,8 +1084,8 @@ export function getAllResources() {
         ...actorResources,
         ...additionalResources,
         ...homebrewResources,
-        ...CONFIG.DH.RESOURCE.optionalResources
-    }
+        ...CONFIG.DH.RESOURCE.optionalResources,
+    };
 }
 
 export function getAllResourceLabels() {
@@ -1093,7 +1093,7 @@ export function getAllResourceLabels() {
         const configData = CONFIG.DH.GENERAL.healingTypes[key];
         acc[key] = {
             ...data,
-            inChatRoll: configData ? _loc(`DAGGERHEART.CONFIG.HealingType.${key}.inChatRoll`) : data.label
+            inChatRoll: configData ? _loc(`DAGGERHEART.CONFIG.HealingType.${key}.inChatRoll`) : data.label,
         };
         return acc;
     }, {});
@@ -1109,7 +1109,7 @@ export function getAllResourceLabels() {
  */
 export function nestedReplaceFormulaData(formula, rollData) {
     const replacement = Roll.replaceFormulaData(formula, rollData);
-    return replacement !== formula && replacement.includes('@') 
+    return replacement !== formula && replacement.includes('@')
         ? Roll.replaceFormulaData(replacement, rollData)
         : replacement;
 }
@@ -1129,7 +1129,7 @@ export function measureExact(pointA, pointB, { grid = null } = {}) {
     return Math.sqrt(
         Math.pow(((pointA.x ?? 0) - (pointB.x ?? 0)) / size, 2) +
         Math.pow(((pointA.y ?? 0) - (pointB.y ?? 0)) / size, 2) +
-        Math.pow((pointA.z ?? 0) - (pointB.z ?? 0), 2)
+        Math.pow((pointA.z ?? 0) - (pointB.z ?? 0), 2),
     ) * cost;
 }
 
@@ -1207,6 +1207,6 @@ export function calculateDepositLocations(tokenDocument, newTokens) {
                             : -(inbetweenIndex - inbetweenMiddle);
                 return { x: actorX - sizeX * distanceCoefficient, y: actorY + sizeY * distance };
             }
-        })
+        }),
     );
 }

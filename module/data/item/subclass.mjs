@@ -10,7 +10,7 @@ export default class DHSubclass extends BaseDataItem {
         return foundry.utils.mergeObject(super.metadata, {
             label: 'TYPES.Item.subclass',
             type: 'subclass',
-            hasDescription: true
+            hasDescription: true,
         });
     }
 
@@ -24,12 +24,12 @@ export default class DHSubclass extends BaseDataItem {
                 integer: false,
                 nullable: true,
                 initial: null,
-                label: 'DAGGERHEART.ITEMS.Subclass.spellcastingTrait'
+                label: 'DAGGERHEART.ITEMS.Subclass.spellcastingTrait',
             }),
             features: new ItemLinkFields(),
             featureState: new fields.NumberField({ required: true, initial: 1, min: 1 }),
             isMulticlass: new fields.BooleanField({ initial: false }),
-            linkedClass: new fields.DocumentUUIDField({ type: 'Item', nullable: true, initial: null })
+            linkedClass: new fields.DocumentUUIDField({ type: 'Item', nullable: true, initial: null }),
         };
     }
 
@@ -97,17 +97,17 @@ export default class DHSubclass extends BaseDataItem {
         const spellcastTrait = this.spellcastingTrait
             ? game.i18n.localize(CONFIG.DH.ACTOR.abilities[this.spellcastingTrait].label)
             : null;
-        
+
         if (['foundation', 'specialization', 'mastery'].includes(config.rank)) {
             const features = await getFeaturesHTMLData(
-                config.rank === 'mastery' ? 
+                config.rank === 'mastery' ?
                     this.masteryFeatures : config.rank === 'specialization'
                         ? this.specializationFeatures
-                        : this.foundationFeatures
+                        : this.foundationFeatures,
             );
             const description = await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/sheets/items/description.hbs',
-                { features }
+                { features },
             );
             return { value: description };
         } else if (config.type === 'embed') {
@@ -123,8 +123,8 @@ export default class DHSubclass extends BaseDataItem {
                     spellcastTrait,
                     foundationFeatures,
                     specializationFeatures,
-                    masteryFeatures
-                }
+                    masteryFeatures,
+                },
             );
 
             return { prefix: null, value: baseDescription, suffix };
@@ -152,7 +152,7 @@ export default class DHSubclass extends BaseDataItem {
             rankLabel,
             spellcastTrait,
             domain1: foundry.utils.mergeObject({ color: 'black' }, domains[classDomains[0]] ?? {}),
-            domain2: foundry.utils.mergeObject({ color: 'black' }, domains[classDomains[1]] ?? domains[classDomains[0]] ?? {})
+            domain2: foundry.utils.mergeObject({ color: 'black' }, domains[classDomains[1]] ?? domains[classDomains[0]] ?? {}),
         };
     }
 }

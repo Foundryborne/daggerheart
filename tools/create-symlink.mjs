@@ -3,7 +3,7 @@ import path from 'path';
 import readline from 'readline';
 import { isContainedPath, readEnvFile } from './util.mjs';
 
-const projectRoot = path.resolve(import.meta.dirname, '../')
+const projectRoot = path.resolve(import.meta.dirname, '../');
 const { foundryRoot, dataPath } = readEnvFile();
 
 async function createFoundrySymlink() {
@@ -55,7 +55,7 @@ async function createDaggerheartSymlink() {
         return;
     }
 
-    console.log('Creating Daggerheart symlink in the foundry systems folder')
+    console.log('Creating Daggerheart symlink in the foundry systems folder');
     try {
         await fs.promises.symlink(projectRoot, destination);
         console.log('Daggerheart system folder symlink created');

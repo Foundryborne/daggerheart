@@ -13,7 +13,7 @@ export async function updateItemFeatures(document, changes, featureListFn) {
     const changedFeatures = foundry.utils.mergeObject(
         document.toObject(true).system.itemFeatures,
         changes.system.itemFeatures,
-        { applyOperators: true }
+        { applyOperators: true },
     );
     const existingFeatures = document.system.itemFeatures;
     const removedFeatures = Object.values(existingFeatures).filter(f => !(f.value in changedFeatures));
@@ -44,7 +44,7 @@ export async function updateItemFeatures(document, changes, featureListFn) {
                 ...effect,
                 _id: effect._id && !existingIds.has(effect._id) ? effect._id : foundry.utils.randomID(),
                 name: _loc(effect.name),
-                description: _loc(effect.description)
+                description: _loc(effect.description),
             }));
             feature.effectIds = effectsToAdd.map(x => x._id);
 
@@ -61,7 +61,7 @@ export async function updateItemFeatures(document, changes, featureListFn) {
                     transfer: false,
                     _id: effect._id && !existingIds.has(effect._id) ? effect._id : foundry.utils.randomID(),
                     name: _loc(effect.name),
-                    description: _loc(effect.description)
+                    description: _loc(effect.description),
                 }));
                 feature.effectIds.push(...effectsToAdd.map(x => x._id));
 
@@ -76,11 +76,11 @@ export async function updateItemFeatures(document, changes, featureListFn) {
                         name: game.i18n.localize(action.name),
                         description: game.i18n.localize(action.description),
                         effects: effectsToAdd.map(x => ({ _id: x._id })),
-                        systemPath: 'actions'
+                        systemPath: 'actions',
                     },
-                    { parent: document.system }
+                    { parent: document.system },
                 );
-            
+
                 // Add to final list
                 finalCreateData.push(...effectsToAdd);
             }
@@ -89,16 +89,16 @@ export async function updateItemFeatures(document, changes, featureListFn) {
         changes.system.actions = newActions;
         feature.actionIds = Object.keys(newActions);
     }
-        
+
     /** @type {foundry.abstract.types.DatabaseWriteOperation[]} */
     const aeBatch = [];
     if (removedEffectIds.length) {
-        aeBatch.push({ 
+        aeBatch.push({
             action: 'delete',
             documentName: 'ActiveEffect',
             parent: document,
             pack: document.pack,
-            ids: removedEffectIds
+            ids: removedEffectIds,
         });
     }
     if (finalCreateData.length) {
@@ -108,9 +108,9 @@ export async function updateItemFeatures(document, changes, featureListFn) {
             parent: document,
             pack: document.pack,
             keepId: true,
-            data: finalCreateData
+            data: finalCreateData,
         });
     }
-    
+
     await foundry.documents.modifyBatch(aeBatch);
 }

@@ -9,7 +9,7 @@ export const changeEffects = {
     bonus: Bonus.changeEffect,
     bonusAdjustment: BonusAdjustment.changeEffect,
     standardAttack: StandardAttack.changeEffect,
-    damageReduction: DamageReduction.changeEffect
+    damageReduction: DamageReduction.changeEffect,
 };
 
 // Note: Anything added here must also be added to CONFIG.DH.EFFECTS.customChangeTypes
@@ -18,5 +18,5 @@ export const changeTypes = {
     bonus: Bonus,
     bonusAdjustment: BonusAdjustment,
     standardAttack: StandardAttack,
-    damageReduction: DamageReduction
+    damageReduction: DamageReduction,
 };

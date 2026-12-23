@@ -13,12 +13,12 @@ export default class DHSummonField extends fields.ArrayField {
         const summonFields = new fields.SchemaField({
             actorUUID: new fields.DocumentUUIDField({
                 type: 'Actor',
-                required: true
+                required: true,
             }),
             count: new FormulaField({
                 required: true,
-                default: '1'
-            })
+                default: '1',
+            }),
         });
         super(summonFields, options, context);
     }
@@ -52,13 +52,13 @@ export default class DHSummonField extends fields.ArrayField {
                 const remaining = countNumber - i;
                 summonData.push({
                     actor,
-                    tokenPreviewName: `${actor.prototypeToken.name}${remaining > 1 ? ` (${remaining}x)` : ''}`
+                    tokenPreviewName: `${actor.prototypeToken.name}${remaining > 1 ? ` (${remaining}x)` : ''}`,
                 });
             }
 
             chatMessageData.push({
                 data: actor,
-                quantity: countNumber
+                quantity: countNumber,
             });
         }
 

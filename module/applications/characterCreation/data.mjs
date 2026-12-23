@@ -4,8 +4,8 @@ const fields = foundry.data.fields;
 
 export class CharacterCreatorData extends foundry.abstract.DataModel {
     static defineSchema() {
-        const createDocumentField = () => new fields.SchemaField({ 
-            uuid: new fields.StringField({ nullable: true, initial: null })
+        const createDocumentField = () => new fields.SchemaField({
+            uuid: new fields.StringField({ nullable: true, initial: null }),
         });
 
         return {
@@ -16,7 +16,7 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
             ancestryName: new fields.StringField({ blank: false, nullable: true }),
             mixedAncestry: new fields.SchemaField({
                 second: createDocumentField(),
-                selected: new fields.ArrayField(new fields.StringField())
+                selected: new fields.ArrayField(new fields.StringField()),
                 // todo: reimplement name override. It was broken before this release anyways
             }, { nullable: true, initial: null }),
             community: createDocumentField(),
@@ -27,18 +27,18 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                 finesse: attributeField('DAGGERHEART.CONFIG.Traits.finesse.name'),
                 instinct: attributeField('DAGGERHEART.CONFIG.Traits.instinct.name'),
                 presence: attributeField('DAGGERHEART.CONFIG.Traits.presence.name'),
-                knowledge: attributeField('DAGGERHEART.CONFIG.Traits.knowledge.name')
+                knowledge: attributeField('DAGGERHEART.CONFIG.Traits.knowledge.name'),
             }),
             experiences: new fields.TypedObjectField(
                 new fields.SchemaField({
                     name: new fields.StringField({ blank: true, initial: '' }),
                     value: new fields.NumberField({ initial: 2, integer: true }),
                     description: new fields.StringField(),
-                    core: new fields.BooleanField({ initial: true })
-                })
+                    core: new fields.BooleanField({ initial: true }),
+                }),
             ),
             domainCards: new fields.ArrayField(
-                createDocumentField()
+                createDocumentField(),
             ),
             equipment: new fields.SchemaField({
                 armor: createDocumentField(),
@@ -46,17 +46,17 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                 secondaryWeapon: createDocumentField(),
                 inventory: new fields.SchemaField({
                     choiceA: createDocumentField(),
-                    choiceB: createDocumentField()
-                })
+                    choiceB: createDocumentField(),
+                }),
             }),
-            visibility: new fields.NumberField({ initial: 1 })
-        }
+            visibility: new fields.NumberField({ initial: 1 }),
+        };
     }
 
     get defaultAncestryName() {
         const primaryAncestry = this.ancestry;
         const secondaryAncestry = this.mixedAncestry?.second;
-        return [primaryAncestry?.name, secondaryAncestry?.name].filter(Boolean).join('/')
+        return [primaryAncestry?.name, secondaryAncestry?.name].filter(Boolean).join('/');
     }
 
     /** Replaces all prepared data with actual loaded objects asynchronously */
@@ -69,7 +69,7 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
             this.mixedAncestry.second = await fromUuid(source.mixedAncestry.second.uuid) ?? null;
             this.mixedAncestry.selected = [
                 this.ancestry?.system?.primaryFeature,
-                this.mixedAncestry.second?.system?.secondaryFeature
+                this.mixedAncestry.second?.system?.secondaryFeature,
             ];
         }
         this.community = await fromUuid(source.community.uuid) ?? null;
@@ -105,17 +105,17 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                     ...object.system,
                     features: [
                         this.mixedAncestry.selected[0] ? { type: 'primary', item: this.mixedAncestry.selected[0] } : null,
-                        this.mixedAncestry.selected[1] ? { type: 'secondary', item: this.mixedAncestry.selected[1] } : null
-                    ].filter(Boolean)
+                        this.mixedAncestry.selected[1] ? { type: 'secondary', item: this.mixedAncestry.selected[1] } : null,
+                    ].filter(Boolean),
                 },
-                _stats: this.#resolveStatSource(primaryAncestry.uuid)
+                _stats: this.#resolveStatSource(primaryAncestry.uuid),
             });
         } else {
             return foundry.utils.mergeObject(object, {
                 name,
                 _id: foundry.utils.randomID(),
-                _stats: this.#resolveStatSource(primaryAncestry.uuid)
-            })
+                _stats: this.#resolveStatSource(primaryAncestry.uuid),
+            });
         }
     }
 

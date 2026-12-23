@@ -17,17 +17,17 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
     static DEFAULT_OPTIONS = {
         classes: ['actor'],
         position: {
-            width: 480
+            width: 480,
         },
         form: {
-            submitOnChange: true
+            submitOnChange: true,
         },
         actions: {
             openSettings: DHBaseActorSheet.#openSettings,
             sendExpToChat: DHBaseActorSheet.#sendExpToChat,
             increaseActionUses: event => DHBaseActorSheet.#modifyActionUses(event, true),
             groupActionSelect: DHBaseActorSheet.#groupActionSelect,
-            refreshFromCompendium: DHBaseActorSheet.#onRefreshFromCompendium
+            refreshFromCompendium: DHBaseActorSheet.#onRefreshFromCompendium,
         },
         contextMenus: [
             {
@@ -35,16 +35,16 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                 selector: '[data-item-uuid][data-type="feature"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
-            }
+                    fixed: true,
+                },
+            },
         ],
         dragDrop: [
             { dragSelector: '.inventory-item[data-type="attack"]', dropSelector: null },
             { dragSelector: '.currency[data-currency] .drag-handle', dropSelector: null },
             // This exists in order to cancel a drag drop from happening. Implementation in _onDragStart()
-            { dragSelector: '[draggable="true"] input[type=text], [draggable="true"] input[type=number]', dropSelector: null }
-        ]
+            { dragSelector: '[draggable="true"] input[type=text], [draggable="true"] input[type=number]', dropSelector: null },
+        ],
     };
 
     /* -------------------------------------------- */
@@ -70,14 +70,14 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
         controls.push({
             icon: 'fa-solid fa-image',
             label: 'SIDEBAR.CharArt',
-            action: 'showPortraitArtwork'
+            action: 'showPortraitArtwork',
         });
 
         if (!this.actor.isToken && this.actor.refreshSourceUuid) {
             controls.push({
                 label: _loc('DAGGERHEART.ITEMS.Base.Refresh.Title'),
                 icon: 'fa-solid fa-arrow-rotate-left',
-                action: 'refreshFromCompendium'
+                action: 'refreshFromCompendium',
             });
         }
 
@@ -95,7 +95,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
         context.isToken = this.document.isToken;
         context.useResourcePips = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.appearance
+            CONFIG.DH.SETTINGS.gameSettings.appearance,
         ).useResourcePips;
 
         // Prepare inventory data
@@ -106,38 +106,38 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                     {
                         type: 'weapon',
                         title: 'TYPES.Item.weapon',
-                        collection: this.document.itemTypes.weapon.sort((a, b) => a.sort - b.sort)
+                        collection: this.document.itemTypes.weapon.sort((a, b) => a.sort - b.sort),
                     },
                     {
                         type: 'armor',
                         title: 'TYPES.Item.armor',
-                        collection: this.document.itemTypes.armor.sort((a, b) => a.sort - b.sort)
+                        collection: this.document.itemTypes.armor.sort((a, b) => a.sort - b.sort),
                     },
                     {
                         type: 'consumable',
                         title: 'TYPES.Item.consumable',
-                        collection: this.document.itemTypes.consumable.sort((a, b) => a.sort - b.sort)
+                        collection: this.document.itemTypes.consumable.sort((a, b) => a.sort - b.sort),
                     },
                     {
                         type: 'loot',
                         title: 'TYPES.Item.loot',
-                        collection: this.document.itemTypes.loot.sort((a, b) => a.sort - b.sort)
-                    }
-                ].map(v => ({ 
-                    ...v, 
+                        collection: this.document.itemTypes.loot.sort((a, b) => a.sort - b.sort),
+                    },
+                ].map(v => ({
+                    ...v,
                     canCreate: context.editable,
-                    isQuantifiable: !this.actor.metadata.unquantifiable.includes(v.type)
-                }))
+                    isQuantifiable: !this.actor.metadata.unquantifiable.includes(v.type),
+                })),
             };
             const { title, ...currencies } = game.settings.get(
                 CONFIG.DH.id,
-                CONFIG.DH.SETTINGS.gameSettings.Homebrew
+                CONFIG.DH.SETTINGS.gameSettings.Homebrew,
             ).currency;
             for (const key in currencies) {
                 context.inventory.currencies[key] = {
                     ...currencies[key],
                     field: context.systemFields.gold.fields[key],
-                    value: context.source.system.gold[key]
+                    value: context.source.system.gold[key],
                 };
             }
             context.inventory.hasCurrency = Object.values(context.inventory.currencies).some(c => c.enabled);
@@ -152,7 +152,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                         ...lootSection,
                         title: _loc(data.sheetGroup),
                         canCreate: false,
-                        collection: lootSection.collection.filter(i => i.system.category === key)
+                        collection: lootSection.collection.filter(i => i.system.category === key),
                     });
                     lootSection.collection = lootSection.collection.filter(i => i.system.category !== key);
                 }
@@ -222,7 +222,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
 
         // Filter out effects from unequipped gear
         context.effects.inactives = context.effects.inactives.filter(({ effect, isSuppressed }) =>
-            !isSuppressed || !effect.transfer || effect.parent?.system.equipped !== false
+            !isSuppressed || !effect.transfer || effect.parent?.system.equipped !== false,
         );
     }
 
@@ -261,7 +261,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
             {
                 label: 'DAGGERHEART.CONFIG.RollTypes.attack.name',
                 icon: 'fa-solid fa-burst',
-                onClick: async (event, target) => (await getDocFromElement(target)).use(event)
+                onClick: async (event, target) => (await getDocFromElement(target)).use(event),
             },
             {
                 label: 'DAGGERHEART.GENERAL.damage',
@@ -273,13 +273,13 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                     config.roll = null;
                     config.hasRoll = false;
                     return action && action.workflow.get('damage').execute(config, null, true);
-                }
+                },
             },
             {
                 label: 'DAGGERHEART.APPLICATIONS.ContextMenu.sendToChat',
                 icon: 'fa-solid fa-message',
-                onClick: async (_, target) => (await getDocFromElement(target)).toChat(this.document.uuid)
-            }
+                onClick: async (_, target) => (await getDocFromElement(target)).toChat(this.document.uuid),
+            },
         ];
     }
 
@@ -323,26 +323,26 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
             author: game.users.get(game.user.id),
             action: {
                 name: `${experience.name} ${experience.value.signedString()}`,
-                img: '/icons/sundries/misc/admission-ticket-blue.webp'
+                img: '/icons/sundries/misc/admission-ticket-blue.webp',
             },
             itemOrigin: {
-                name: game.i18n.localize('DAGGERHEART.GENERAL.Experience.single')
+                name: game.i18n.localize('DAGGERHEART.GENERAL.Experience.single'),
             },
-            description: experience.description
+            description: experience.description,
         };
 
         const msg = {
             user: game.user.id,
             content: await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/ui/chat/action.hbs',
-                systemData
+                systemData,
             ),
             speaker: cls.getSpeaker(),
             flags: {
                 daggerheart: {
-                    cssClass: 'dh-chat-message dh-style'
-                }
-            }
+                    cssClass: 'dh-chat-message dh-style',
+                },
+            },
         };
 
         cls.create(msg);
@@ -358,8 +358,8 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
         const action = await foundry.utils.fromUuid(actionId);
 
         const newValue = (action.uses.value ?? 0) + (increase ? 1 : -1);
-        const maxUses = !action.uses.max ? 0 : 
-            evaluateFormula(action.uses.max, { rollData: action.getRollData() });    
+        const maxUses = !action.uses.max ? 0 :
+            evaluateFormula(action.uses.max, { rollData: action.getRollData() });
 
         await action.update({ 'uses.value': Math.min(Math.max(newValue, 0), maxUses) });
     }
@@ -373,9 +373,9 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
     static async #onRefreshFromCompendium() {
         const refresh = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: _loc('DAGGERHEART.ITEMS.Base.Refresh.Title')
+                title: _loc('DAGGERHEART.ITEMS.Base.Refresh.Title'),
             },
-            content: _loc('DAGGERHEART.ITEMS.Base.Refresh.AreYouSure')
+            content: _loc('DAGGERHEART.ITEMS.Base.Refresh.AreYouSure'),
         });
         if (refresh) {
             this.document.refreshFromCompendium();
@@ -392,9 +392,9 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
         if (data.type === 'Currency' && ['character', 'party'].includes(this.document.type)) {
             const originActor = await foundry.utils.fromUuid(data.originActor);
             if (!originActor || originActor.uuid === this.document.uuid) return;
-            
+
             // Check if we can transfer here first, or if the actor type permits it otherwise
-            const canTransferHere = 
+            const canTransferHere =
                 (this.document.isOwner || this.document.metadata.transferrableWithoutOwner) &&
                 (originActor.isOwner || originActor.metadata.transferrableWithoutOwner);
             const requiresGM = !(originActor.isOwner && this.document.isOwner);
@@ -402,18 +402,18 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                 return ui.notifications.error(
                     game.i18n.format('DAGGERHEART.UI.Notifications.lackingItemTransferPermission', {
                         user: game.user.name,
-                        target: this.document.name
-                    })
+                        target: this.document.name,
+                    }),
                 );
             } else if (requiresGM && !game.users.activeGM) {
                 return ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.gmRequired'));
             }
-            
+
             const currency = data.currency;
             const quantity = await game.system.api.applications.dialogs.ItemTransferDialog.configure({
                 originActor,
                 targetActor: this.document,
-                currency
+                currency,
             });
             if (quantity) {
                 const newOriginValue = Math.max(0, originActor.system.gold[currency] - quantity);
@@ -430,16 +430,16 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                         data: {
                             action: GMUpdateEvent.UpdateDocument,
                             data: { [`system.gold.${currency}`]: newOriginValue },
-                            uuid: originActor.uuid
-                        }
+                            uuid: originActor.uuid,
+                        },
                     });
                     game.socket.emit(`system.${CONFIG.DH.id}`, {
                         action: socketEvent.GMUpdate,
                         data: {
                             action: GMUpdateEvent.UpdateDocument,
                             data: { [`system.gold.${currency}`]: newTargetValue },
-                            uuid: this.document.uuid
-                        }
+                            uuid: this.document.uuid,
+                        },
                     });
                 }
             }
@@ -463,8 +463,8 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                 return ui.notifications.error(
                     game.i18n.format('DAGGERHEART.UI.Notifications.lackingItemTransferPermission', {
                         user: game.user.name,
-                        target: this.document.name
-                    })
+                        target: this.document.name,
+                    }),
                 );
             }
 
@@ -474,7 +474,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
             if (availableQuantity > 1) {
                 const quantityTransferred = await game.system.api.applications.dialogs.ItemTransferDialog.configure({
                     item,
-                    targetActor: this.document
+                    targetActor: this.document,
                 });
                 if (quantityTransferred) {
                     return targetActor.transferItem({ item: actorItem, quantity: quantityTransferred });
@@ -515,7 +515,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
                 actorUuid: this.document.uuid,
                 name: this.document.system.attack.name,
                 img: this.document.system.attack.img,
-                fromInternal: true
+                fromInternal: true,
             };
             event.dataTransfer.setData('text/plain', JSON.stringify(attackData));
             const bounds = attackItem.getBoundingClientRect();
@@ -529,7 +529,7 @@ export default class DHBaseActorSheet extends DHApplicationMixin(ActorSheetV2) {
             const dragData = {
                 ...item.toDragData(),
                 originActor: this.document.uuid,
-                originId: item.id
+                originId: item.id,
             };
             event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
             if (inventoryItem) {

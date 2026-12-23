@@ -11,7 +11,7 @@ export class DHActionRollData extends foundry.abstract.DataModel {
                 nullable: true,
                 initial: null,
                 choices: CONFIG.DH.ACTIONS.rollTypeTraits,
-                label: 'DAGGERHEART.GENERAL.Trait.single'
+                label: 'DAGGERHEART.GENERAL.Trait.single',
             }),
             difficulty: new fields.NumberField({ nullable: true, initial: null, integer: true, min: 0 }),
             bonus: new FormulaField({ nullable: true, initial: null }),
@@ -19,7 +19,7 @@ export class DHActionRollData extends foundry.abstract.DataModel {
                 choices: CONFIG.DH.ACTIONS.advantageState,
                 initial: 'neutral',
                 nullable: false,
-                required: true
+                required: true,
             }),
             diceRolling: new fields.SchemaField({
                 multiplier: new fields.StringField({
@@ -27,12 +27,12 @@ export class DHActionRollData extends foundry.abstract.DataModel {
                     initial: 'prof',
                     label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.multiplier',
                     nullable: false,
-                    required: true
+                    required: true,
                 }),
                 flatMultiplier: new fields.NumberField({
                     nullable: true,
                     initial: 1,
-                    label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.flatMultiplier'
+                    label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.flatMultiplier',
                 }),
                 custom: new FormulaField({ label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.custom' }),
                 dice: new fields.StringField({
@@ -40,22 +40,22 @@ export class DHActionRollData extends foundry.abstract.DataModel {
                     initial: CONFIG.DH.GENERAL.diceTypes.d6,
                     label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.dice',
                     nullable: false,
-                    required: true
+                    required: true,
                 }),
                 compare: new fields.StringField({
                     choices: CONFIG.DH.ACTIONS.diceCompare,
                     nullable: true,
                     initial: null,
-                    label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.compare'
+                    label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.compare',
                 }),
                 treshold: new fields.NumberField({
                     integer: true,
                     nullable: true,
                     initial: null,
-                    label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.threshold'
-                })
+                    label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.threshold',
+                }),
             }),
-            useDefault: new fields.BooleanField({ initial: false })
+            useDefault: new fields.BooleanField({ initial: false }),
         };
     }
 
@@ -77,7 +77,7 @@ export class DHActionRollData extends foundry.abstract.DataModel {
                 return formula;
             }
         }
-        
+
         return '';
     }
 
@@ -90,7 +90,7 @@ export class DHActionRollData extends foundry.abstract.DataModel {
                 if (this.type === CONFIG.DH.GENERAL.rollTypes.attack.id)
                     modifiers.push({
                         label: 'Bonus to Hit',
-                        value: this.bonus ? this.bonus : (this.parent.actor.system.attack?.roll.bonus ?? 0)
+                        value: this.bonus ? this.bonus : (this.parent.actor.system.attack?.roll.bonus ?? 0),
                     });
                 break;
             default:
@@ -158,7 +158,7 @@ export default class RollField extends fields.EmbeddedDataField {
             trait: this.roll?.rollTrait,
             difficulty: this.roll?.difficulty,
             formula: this.roll.getFormula(),
-            advantage: CONFIG.DH.ACTIONS.advantageState[this.roll.advState].value
+            advantage: CONFIG.DH.ACTIONS.advantageState[this.roll.advState].value,
         };
         if (this.roll.type === 'diceSet' || !this.hasRoll) roll.lite = true;
 

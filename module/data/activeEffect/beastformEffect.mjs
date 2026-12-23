@@ -12,32 +12,32 @@ export default class BeastformEffect extends BaseEffect {
                     categories: ['IMAGE'],
                     base64: false,
                     nullable: true,
-                    wildcard: true
+                    wildcard: true,
                 }),
                 tokenRingImg: new fields.FilePathField({
                     initial: 'icons/svg/mystery-man.svg',
                     categories: ['IMAGE'],
-                    base64: false
+                    base64: false,
                 }),
                 tokenSize: new fields.SchemaField({
                     scale: new fields.NumberField({ nullable: false, initial: 1 }),
                     height: new fields.NumberField({ integer: false, nullable: true }),
-                    width: new fields.NumberField({ integer: false, nullable: true })
-                })
+                    width: new fields.NumberField({ integer: false, nullable: true }),
+                }),
             }),
             advantageOn: new fields.TypedObjectField(new fields.SchemaField({ value: new fields.StringField() })),
             featureIds: new fields.ArrayField(new fields.StringField()),
-            effectIds: new fields.ArrayField(new fields.StringField())
+            effectIds: new fields.ArrayField(new fields.StringField()),
         };
     }
 
     /** @inheritDoc */
     static migrateData(source) {
-        if (source.characterTokenData && !source.characterTokenData.tokenSize.height) 
+        if (source.characterTokenData && !source.characterTokenData.tokenSize.height)
             source.characterTokenData.tokenSize.height = 1;
-        if (source.characterTokenData && !source.characterTokenData.tokenSize.width) 
+        if (source.characterTokenData && !source.characterTokenData.tokenSize.width)
             source.characterTokenData.tokenSize.width = 1;
-        if (source.characterTokenData && !source.characterTokenData.tokenSize.depth) 
+        if (source.characterTokenData && !source.characterTokenData.tokenSize.depth)
             source.characterTokenData.tokenSize.depth = 1;
 
         return super.migrateData(source);
@@ -57,21 +57,21 @@ export default class BeastformEffect extends BaseEffect {
             const baseUpdate = {
                 height: this.characterTokenData.tokenSize.height,
                 width: this.characterTokenData.tokenSize.width,
-                depth: this.characterTokenData.tokenSize.depth
+                depth: this.characterTokenData.tokenSize.depth,
             };
             const update = {
                 ...baseUpdate,
                 texture: {
                     src: this.characterTokenData.tokenImg,
                     scaleX: this.characterTokenData.tokenSize.scale,
-                    scaleY: this.characterTokenData.tokenSize.scale
+                    scaleY: this.characterTokenData.tokenSize.scale,
                 },
                 ring: {
                     enabled: this.characterTokenData.usesDynamicToken,
                     subject: {
-                        texture: this.characterTokenData.tokenRingImg
-                    }
-                }
+                        texture: this.characterTokenData.tokenRingImg,
+                    },
+                },
             };
 
             const updateToken = token => {
@@ -82,30 +82,30 @@ export default class BeastformEffect extends BaseEffect {
                         token.scene.grid,
                         { x: token.x, y: token.y, elevation: token.elevation },
                         baseUpdate.width,
-                        baseUpdate.height
+                        baseUpdate.height,
                     );
 
                     x = positionData.x;
                     y = positionData.y;
                 }
 
+                const daggerheartFlags = token.flags.daggerheart;
                 return {
                     ...baseUpdate,
                     x,
                     y,
                     texture: {
                         enabled: this.characterTokenData.usesDynamicToken,
-                        src: token.flags.daggerheart?.beastformTokenImg ?? this.characterTokenData.tokenImg,
+                        src: daggerheartFlags?.beastformTokenImg ?? this.characterTokenData.tokenImg,
                         scaleX: this.characterTokenData.tokenSize.scale,
-                        scaleY: this.characterTokenData.tokenSize.scale
+                        scaleY: this.characterTokenData.tokenSize.scale,
                     },
                     ring: {
                         subject: {
-                            texture:
-                                token.flags.daggerheart?.beastformSubjectTexture ?? this.characterTokenData.tokenRingImg
-                        }
+                            texture: daggerheartFlags?.beastformSubjectTexture ?? this.characterTokenData.tokenRingImg,
+                        },
                     },
-                    'flags.daggerheart': { beastformTokenImg: _del, beastformSubjectTexture: _del }
+                    'flags.daggerheart': { beastformTokenImg: _del, beastformSubjectTexture: _del },
                 };
             };
 
@@ -130,7 +130,7 @@ export default class BeastformEffect extends BaseEffect {
             trait: game.i18n.localize(CONFIG.DH.ACTOR.abilities[mainTrait]?.label),
             traitBonus: traitBonus ? Number(traitBonus).signedString() : '',
             evasionBonus: evasionBonus ? Number(evasionBonus).signedString() : '',
-            damage
+            damage,
         };
     }
 }

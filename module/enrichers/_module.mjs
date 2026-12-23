@@ -13,36 +13,36 @@ export { DhDamageEnricher, DhDualityRollEnricher, DhEffectEnricher, DhTemplateEn
 export const enricherConfig = [
     {
         pattern: /@Damage\[([^[\]]*)\](?:{([^}]*)})?/g,
-        enricher: DhDamageEnricher
+        enricher: DhDamageEnricher,
     },
     {
         pattern: /\[\[\/dr\s?(.*?)\]\](?:{([^}]*)})?/g,
-        enricher: DhDualityRollEnricher
+        enricher: DhDualityRollEnricher,
     },
     {
         pattern: /\[\[\/fr\s?(.*?)\]\](?:{([^}]*)})?/g,
-        enricher: DhFateRollEnricher
+        enricher: DhFateRollEnricher,
     },
     {
         pattern: /@Effect\[([^[\]]*)\](?:{([^}]*)})?/g,
-        enricher: DhEffectEnricher
+        enricher: DhEffectEnricher,
     },
     {
         pattern: /@Template\[([^[\]]*)\](?:{([^}]*)})?/g,
-        enricher: DhTemplateEnricher
+        enricher: DhTemplateEnricher,
     },
     {
         pattern: /@Lookup\[([^[\]]*)\](?:{([^}]*)})?/g,
-        enricher: DhLookupEnricher
+        enricher: DhLookupEnricher,
     },
     {
         pattern: /@Resolve\[([^[\]]*)\](?:{([^}]*)})?/g,
-        enricher: DhResolveEnricher
+        enricher: DhResolveEnricher,
     },
     {
         pattern: /@EmbedTable\[([^[\]]*)\]/g,
-        enricher: DhEmbedTableEnricher
-    }
+        enricher: DhEmbedTableEnricher,
+    },
 ];
 
 /** 

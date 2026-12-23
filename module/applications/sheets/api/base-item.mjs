@@ -23,12 +23,12 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                 {
                     icon: 'fa-solid fa-signature',
                     label: 'DAGGERHEART.UI.Tooltip.configureAttribution',
-                    action: 'editAttribution'
-                }
-            ]
+                    action: 'editAttribution',
+                },
+            ],
         },
         form: {
-            submitOnChange: true
+            submitOnChange: true,
         },
         actions: {
             showPortraitArtwork: DHBaseItemSheet.#onShowPortraitArtwork,
@@ -36,12 +36,12 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
             addResource: DHBaseItemSheet.#addResource,
             removeResource: DHBaseItemSheet.#removeResource,
             editGMNote: DHBaseItemSheet.#onEditGMNote,
-            refreshFromCompendium: DHBaseItemSheet.#onRefreshFromCompendium
+            refreshFromCompendium: DHBaseItemSheet.#onRefreshFromCompendium,
         },
         dragDrop: [
             { dragSelector: null, dropSelector: '.drop-section' },
             { dragSelector: '.feature-item', dropSelector: null },
-            { dragSelector: '.inventory-item', dropSelector: null }
+            { dragSelector: '.inventory-item', dropSelector: null },
         ],
         contextMenus: [
             {
@@ -49,10 +49,10 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                 selector: '[data-item-uuid][data-type="feature"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
-            }
-        ]
+                    fixed: true,
+                },
+            },
+        ],
     };
 
     /* -------------------------------------------- */
@@ -62,8 +62,8 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
         primary: {
             tabs: [{ id: 'description' }, { id: 'settings' }, { id: 'actions' }, { id: 'effects' }],
             initial: 'description',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /** @inheritdoc */
@@ -72,14 +72,14 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
         controls.push({
             icon: 'fa-solid fa-image',
             label: 'ITEM.ViewArt',
-            action: 'showPortraitArtwork'
+            action: 'showPortraitArtwork',
         });
 
         if (this.item.refreshSourceUuid) {
             controls.push({
                 label: _loc('DAGGERHEART.ITEMS.Base.Refresh.Title'),
                 icon: 'fa-solid fa-arrow-rotate-left',
-                action: 'refreshFromCompendium'
+                action: 'refreshFromCompendium',
             });
         }
 
@@ -101,10 +101,10 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                 context.enrichedGMNotes = await TextEditor.implementation.enrichHTML(this.item.system.gmNotes, {
                     relativeTo: this.item,
                     rollData: this.item.getRollData(),
-                    secrets: this.item.isOwner
-                })
+                    secrets: this.item.isOwner,
+                });
                 break;
-            case 'actions': 
+            case 'actions':
                 context.invalidActions = Object.values(this.document._source.system.actions ?? {})
                     .filter(a => !this.document.system.actions?.has(a._id));
                 break;
@@ -122,7 +122,7 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
     /** @inheritdoc */
     _attachPartListeners(partId, htmlElement, options) {
         super._attachPartListeners(partId, htmlElement, options);
-        
+
         htmlElement.querySelector('img.profile')
             ?.addEventListener('contextmenu', DHBaseItemSheet.#onShowPortraitArtwork.bind(this));
 
@@ -148,8 +148,8 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                 customize: function (_input, _inputRect, container) {
                     container.style.zIndex = foundry.applications.api.ApplicationV2._maxZ;
                 },
-                minLength: 0
-            })
+                minLength: 0,
+            });
         }
     }
 
@@ -175,18 +175,18 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                     window: {
                         title: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.title', {
                             type: game.i18n.localize(`TYPES.Item.feature`),
-                            name: feature.name
-                        })
+                            name: feature.name,
+                        }),
                     },
                     content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', {
-                        name: feature.name
-                    })
+                        name: feature.name,
+                    }),
                 });
                 if (!confirmed) return;
                 await this.document.update({
-                    'system.features': this.document.system.toObject().features.filter(uuid => uuid !== feature.uuid)
+                    'system.features': this.document.system.toObject().features.filter(uuid => uuid !== feature.uuid),
                 });
-            }
+            },
         });
         return options;
     }
@@ -213,23 +213,23 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
             // Filter out those that don't exist
             const testItems = (await fromUuids(this.document.system.features)).map(i => i?.uuid);
             await this.document.update({
-                'system.features': this.document.system.features.filter(x => x.item && testItems.includes(x.item))
+                'system.features': this.document.system.features.filter(x => x.item && testItems.includes(x.item)),
             });
         } else {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
                     title: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.title', {
                         type: game.i18n.localize('TYPES.Item.feature'),
-                        name: feature.name
-                    })
+                        name: feature.name,
+                    }),
                 },
-                content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: feature.name })
+                content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: feature.name }),
             });
 
             if (!confirmed) return;
 
             await this.document.update({
-                'system.features': this.document.system.features.filter(x => target.dataset.type !== x.type || x.item !== feature.uuid)
+                'system.features': this.document.system.features.filter(x => target.dataset.type !== x.type || x.item !== feature.uuid),
             });
         }
     }
@@ -240,7 +240,7 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
      */
     static async #addResource() {
         await this.document.update({
-            'system.resource': { type: 'simple', value: 0 }
+            'system.resource': { type: 'simple', value: 0 },
         });
     }
 
@@ -250,7 +250,7 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
      */
     static async #removeResource() {
         await this.document.update({
-            'system.resource': null
+            'system.resource': null,
         });
     }
 
@@ -281,7 +281,7 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                 dragData = {
                     type: 'ActiveEffect',
                     fromInternal: this.document.uuid,
-                    data: { ...dragItem, uuid: dragItem.uuid, id: dragItem.id }
+                    data: { ...dragItem, uuid: dragItem.uuid, id: dragItem.id },
                 };
             else dragData = { type: 'Item', uuid: dragItem.uuid, id: dragItem.id, fromInternal: this.document.id };
 
@@ -322,27 +322,27 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                             granter: {
                                 id: this.document.id,
                                 type: this.document.type,
-                                identifier: multiclass ?? target.dataset.type
-                            }
-                        }
+                                identifier: multiclass ?? target.dataset.type,
+                            },
+                        },
                     },
-                    { parent: this.document.parent }
+                    { parent: this.document.parent },
                 );
             }
 
             if (target?.dataset.type) {
                 await this.document.update(
                     {
-                        'system.features': [...this.document.system.features, { type: target.dataset.type, item: item.uuid }]
+                        'system.features': [...this.document.system.features, { type: target.dataset.type, item: item.uuid }],
                     },
-                    { parent: this.document.parent?.type === 'character' ? this.document.parent : undefined }
+                    { parent: this.document.parent?.type === 'character' ? this.document.parent : undefined },
                 );
             } else {
                 await this.document.update(
                     {
-                        'system.features': [...this.document.system.features, item.uuid]
+                        'system.features': [...this.document.system.features, item.uuid],
                     },
-                    { parent: this.document.parent?.type === 'character' ? this.document.parent : undefined }
+                    { parent: this.document.parent?.type === 'character' ? this.document.parent : undefined },
                 );
             }
         }
@@ -394,9 +394,9 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
     static async #onRefreshFromCompendium() {
         const refresh = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: _loc('DAGGERHEART.ITEMS.Base.Refresh.Title')
+                title: _loc('DAGGERHEART.ITEMS.Base.Refresh.Title'),
             },
-            content: _loc('DAGGERHEART.ITEMS.Base.Refresh.AreYouSure')
+            content: _loc('DAGGERHEART.ITEMS.Base.Refresh.AreYouSure'),
         });
         if (refresh) {
             this.document.refreshFromCompendium();
@@ -423,8 +423,8 @@ export default class DHBaseItemSheet extends DHApplicationMixin(ItemSheetV2) {
                 button.dataset.action = 'editGMNote';
                 button.dataset.tooltip = 'DAGGERHEART.ITEMS.Base.addGMNote';
                 description.appendChild(button);
-            }
-            
+            };
+
             addButton();
             description.addEventListener('close', () => addButton());
         }

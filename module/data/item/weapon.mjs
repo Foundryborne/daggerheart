@@ -12,7 +12,7 @@ export default class DHWeapon extends BaseDataItem {
             hasDescription: true,
             isInventoryItem: true,
             hasActions: true,
-            hasResource: true
+            hasResource: true,
         });
     }
 
@@ -26,20 +26,20 @@ export default class DHWeapon extends BaseDataItem {
                 integer: true,
                 initial: 1,
                 min: 1,
-                label: 'DAGGERHEART.GENERAL.Tiers.singular'
+                label: 'DAGGERHEART.GENERAL.Tiers.singular',
             }),
             equipped: new fields.BooleanField({ initial: false }),
 
             //SETTINGS
             secondary: new fields.BooleanField({
                 initial: false,
-                label: 'DAGGERHEART.ITEMS.Weapon.secondaryWeapon.full'
+                label: 'DAGGERHEART.ITEMS.Weapon.secondaryWeapon.full',
             }),
             burden: new fields.StringField({
                 required: true,
                 choices: CONFIG.DH.GENERAL.burden,
                 initial: 'oneHanded',
-                label: 'DAGGERHEART.GENERAL.burden'
+                label: 'DAGGERHEART.GENERAL.burden',
             }),
             itemFeatures: new fields.TypedObjectField(new ConfigurableItemFeature({ itemType: 'weapon' })),
             attack: new ActionField({
@@ -55,22 +55,22 @@ export default class DHWeapon extends BaseDataItem {
                     range: 'melee',
                     target: {
                         type: 'any',
-                        amount: 1
+                        amount: 1,
                     },
                     roll: {
                         trait: 'agility',
-                        type: 'attack'
+                        type: 'attack',
                     },
                     damage: {
                         main: {
                             type: ['physical'],
                             value: {
                                 multiplier: 'prof',
-                                dice: 'd8'
-                            }
-                        }
-                    }
-                }
+                                dice: 'd8',
+                            },
+                        },
+                    },
+                },
             }),
             rules: new fields.SchemaField({
                 attack: new fields.SchemaField({
@@ -80,11 +80,11 @@ export default class DHWeapon extends BaseDataItem {
                             choices: CONFIG.DH.ACTOR.abilities,
                             nullable: true,
                             initial: null,
-                            label: 'DAGGERHEART.GENERAL.Rules.attack.roll.trait.label'
-                        })
-                    })
-                })
-            })
+                            label: 'DAGGERHEART.GENERAL.Rules.attack.roll.trait.label',
+                        }),
+                    }),
+                }),
+            }),
         };
     }
 
@@ -103,7 +103,7 @@ export default class DHWeapon extends BaseDataItem {
 
     get customActions() {
         return this.actions.filter(
-            action => !this.weaponFeatures.some(feature => feature.actionIds.includes(action.id))
+            action => !this.weaponFeatures.some(feature => feature.actionIds.includes(action.id)),
         );
     }
 
@@ -129,7 +129,7 @@ export default class DHWeapon extends BaseDataItem {
 
         const prefix = await foundry.applications.handlebars.renderTemplate(
             'systems/daggerheart/templates/sheets/items/description.hbs',
-            { features }
+            { features },
         );
 
         return { prefix, value: baseDescription, suffix: null };
@@ -143,7 +143,7 @@ export default class DHWeapon extends BaseDataItem {
             await updateItemFeatures(
                 this.parent,
                 changes,
-                CONFIG.DH.ITEM.allWeaponFeatures
+                CONFIG.DH.ITEM.allWeaponFeatures,
             );
         }
     }
@@ -185,7 +185,7 @@ export default class DHWeapon extends BaseDataItem {
         const tags = [
             _loc(traitLabel),
             _loc(CONFIG.DH.GENERAL.range[attack.range]?.label),
-            _loc(CONFIG.DH.GENERAL.burden[burden]?.label)
+            _loc(CONFIG.DH.GENERAL.burden[burden]?.label),
         ];
 
         if (attack.damage.main) {
@@ -202,7 +202,7 @@ export default class DHWeapon extends BaseDataItem {
 
             tags.push(parts.join(''));
         }
-        
+
         return tags;
     }
 

@@ -13,15 +13,15 @@ export default class ImageSelectDialog extends HandlebarsApplicationMixin(Applic
         classes: ['daggerheart', 'dialog', 'dh-style', 'image-select'],
         position: {
             width: 612,
-            height: 'auto'
+            height: 'auto',
         },
         window: {
-            icon: 'fa-solid fa-paw'
+            icon: 'fa-solid fa-paw',
         },
         actions: {
             selectImage: ImageSelectDialog.#selectImage,
-            finishSelection: ImageSelectDialog.#finishSelection
-        }
+            finishSelection: ImageSelectDialog.#finishSelection,
+        },
     };
 
     get title() {
@@ -32,9 +32,9 @@ export default class ImageSelectDialog extends HandlebarsApplicationMixin(Applic
     static PARTS = {
         main: {
             template: 'systems/daggerheart/templates/dialogs/image-select/main.hbs',
-            scrollable: ['.images-container']
+            scrollable: ['.images-container'],
         },
-        footer: { template: 'systems/daggerheart/templates/dialogs/image-select/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/dialogs/image-select/footer.hbs' },
     };
 
     async _prepareContext(_options) {

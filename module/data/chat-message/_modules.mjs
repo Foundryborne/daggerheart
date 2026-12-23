@@ -8,5 +8,5 @@ export const config = {
     damageRoll: DhActorRoll,
     dualityRoll: DhActorRoll,
     fateRoll: DhActorRoll,
-    systemMessage: DHSystemMessage
+    systemMessage: DHSystemMessage,
 };

@@ -54,9 +54,9 @@ export class MigrationHandlerBase {
         const finalUpdateProgress = 5;
         const DhProgress = game.system.api.applications.ui.DhProgress;
         const preRunProgress = game.packs.size;
-        
+
         const progress = DhProgress.createMigrationProgress(
-            preRunProgress + numWorldDocuments + finalUpdateProgress
+            preRunProgress + numWorldDocuments + finalUpdateProgress,
         );
 
         // Preload and count. In the future, find a way to include ActiveEffect here if needed
@@ -80,7 +80,7 @@ export class MigrationHandlerBase {
                     documentName: 'Item',
                     updates: [itemUpdate],
                     parent: item.parent,
-                    pack: item.pack
+                    pack: item.pack,
                 };
                 batch.push(itemAction);
             }
@@ -96,7 +96,7 @@ export class MigrationHandlerBase {
                     documentName: 'ActiveEffect',
                     updates: effectUpdates,
                     parent: item,
-                    pack: item.pack
+                    pack: item.pack,
                 });
             }
         };
@@ -110,7 +110,7 @@ export class MigrationHandlerBase {
                     documentName: 'Actor',
                     updates: [actorUpdate],
                     parent: actor.parent,
-                    pack: actor.pack
+                    pack: actor.pack,
                 });
             }
 
@@ -118,7 +118,7 @@ export class MigrationHandlerBase {
             for (const item of actor.items) {
                 await updateItem(item);
             }
-            
+
             for (const effect of actor.effects) {
                 const changes = await this.updateActiveEffectSource(effect.toObject(), { parent: actor });
                 if (changes) aeUpdates.push(changes);
@@ -129,10 +129,10 @@ export class MigrationHandlerBase {
                     documentName: 'ActiveEffect',
                     updates: aeUpdates,
                     parent: actor,
-                    pack: actor.pack
+                    pack: actor.pack,
                 });
             }
-        }
+        };
 
         for (const actor of game.actors) {
             await updateActor(actor);
@@ -182,7 +182,7 @@ export class MigrationHandlerBase {
                 documentName: 'ActiveEffect',
                 parent: actorOrItem,
                 pack: actorOrItem.pack,
-                ids: toDelete.map(e => e._id)
+                ids: toDelete.map(e => e._id),
             });
         }
         if (toCreate.length) {
@@ -191,7 +191,7 @@ export class MigrationHandlerBase {
                 documentName: 'ActiveEffect',
                 parent: actorOrItem,
                 pack: actorOrItem.pack,
-                data: toCreate
+                data: toCreate,
             });
         }
         if (toUpdate.length) {
@@ -200,7 +200,7 @@ export class MigrationHandlerBase {
                 documentName: 'ActiveEffect',
                 parent: actorOrItem,
                 pack: actorOrItem.pack,
-                updates: toUpdate
+                updates: toUpdate,
             });
         }
         delete update.effects;

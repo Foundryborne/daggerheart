@@ -2,7 +2,7 @@ import BaseDataItem from './base.mjs';
 
 export default class DHLoot extends BaseDataItem {
     static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, 'DAGGERHEART.ITEMS.Item'];
-    
+
     /** @inheritDoc */
     static get metadata() {
         return foundry.utils.mergeObject(super.metadata, {
@@ -10,7 +10,7 @@ export default class DHLoot extends BaseDataItem {
             type: 'loot',
             hasDescription: true,
             isInventoryItem: true,
-            hasActions: true
+            hasActions: true,
         });
     }
 
@@ -22,7 +22,7 @@ export default class DHLoot extends BaseDataItem {
             ...super.defineSchema(),
             // category is defined as module data, and allows a module to add sub item types that are treated as regular loot when disabled
             category: new fields.StringField({ nullable: true, blank: false, initial: null }),
-            categoryData: new fields.ObjectField({ nullable: false, initial: {} })
+            categoryData: new fields.ObjectField({ nullable: false, initial: {} }),
         };
     }
 
@@ -34,7 +34,7 @@ export default class DHLoot extends BaseDataItem {
     /* -------------------------------------------- */
 
     get hasDescription() {
-        return super.hasDescription 
+        return super.hasDescription
             || CONFIG.DH.ITEM.itemCategories[this.category]?.hasDescription?.(this.parent, this.categoryData);
     }
 
@@ -45,7 +45,7 @@ export default class DHLoot extends BaseDataItem {
         if (categoryDataField) {
             try {
                 this.categoryData = categoryDataField.initialize(
-                    this.categoryData ?? categoryDataField.getInitialValue()
+                    this.categoryData ?? categoryDataField.getInitialValue(),
                 );
             } catch (ex) {
                 console.error(ex);
@@ -89,7 +89,7 @@ export default class DHLoot extends BaseDataItem {
         if (changed.system?.category && changed.system.category !== this.category) {
             const categoryDataField = CONFIG.DH.ITEM.itemCategories[changed.system.category]?.data;
             changed.system.categoryData = _replace(
-                categoryDataField?.clean(changed.system.categoryData ?? categoryDataField?.getInitialValue()) ?? {}
+                categoryDataField?.clean(changed.system.categoryData ?? categoryDataField?.getInitialValue()) ?? {},
             );
         }
     }

@@ -19,8 +19,8 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
             startX: 0,
             startY: 0,
             startLeft: 0,
-            startTop: 0
-        }
+            startTop: 0,
+        };
     }
 
     /** @inheritDoc */
@@ -32,25 +32,25 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
             title: 'DAGGERHEART.GENERAL.fear',
             positioned: true,
             resizable: true,
-            minimizable: false
+            minimizable: false,
         },
         classes: ['daggerheart', 'dh-style', 'fear-tracker'],
         actions: {
             setFear: FearTracker.setFear,
-            increaseFear: FearTracker.increaseFear
+            increaseFear: FearTracker.increaseFear,
         },
         position: {
             width: 540,
-            height: 'auto'
-        }
+            height: 'auto',
+        },
     };
 
     /** @override */
     static PARTS = {
         resources: {
             root: true,
-            template: 'systems/daggerheart/templates/ui/fearTracker.hbs'
-        }
+            template: 'systems/daggerheart/templates/ui/fearTracker.hbs',
+        },
     };
 
     get currentFear() {
@@ -116,7 +116,7 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
             case 'leftBottom':
                 document.getElementById('ui-left-column-1')?.insertBefore(this.element, document.getElementById('players'));
                 break;
-                
+
             default:
                 document.body?.appendChild(this.element);
                 const position =
@@ -134,7 +134,7 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
 
     handleStyleElement(fearPosition) {
         for (const position of Object.values(CONFIG.DH.GENERAL.fearPosition)) {
-            this.element.classList.remove(position.value); 
+            this.element.classList.remove(position.value);
         }
 
         this.element.classList.add(fearPosition);
@@ -166,8 +166,8 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
             const topBounds = top.getBoundingClientRect();
             const fearTrackerWidth = fearTracker.clientWidth;
             const currentRightEdge = topBounds.right - (topBounds.width - fearTrackerWidth) / 2;
-            const countdownShift = countdownLeftEdge < currentRightEdge ? countdownLeftEdge - currentRightEdge : null
-            
+            const countdownShift = countdownLeftEdge < currentRightEdge ? countdownLeftEdge - currentRightEdge : null;
+
             offset = Math.min(offset, countdownShift ?? Infinity);
         }
 
@@ -196,7 +196,7 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
         return emitGMUpdate(
             GMUpdateEvent.UpdateFear,
             game.settings.set.bind(game.settings, CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
-            value
+            value,
         );
     }
 
@@ -246,7 +246,7 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
 
         const rect = this.element.getBoundingClientRect();
         const pos = { top: rect.top, left: rect.left };
-        
+
         this.setPosition(pos);
     }
 
@@ -272,7 +272,7 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
             startY: e.clientY,
             startWidth: this.element.offsetWidth,
             startHeight: this.element.offsetHeight,
-            maxAllowedWidth: Math.max(50, maxAllowedWidth)
+            maxAllowedWidth: Math.max(50, maxAllowedWidth),
         };
 
         this._resizeHandler = this.#onResizing.bind(this);

@@ -2,7 +2,7 @@ export default class DhChatMessage extends foundry.documents.ChatMessage {
     static #EXPAND_SECTIONS = [
         { selector: '.roll-section [data-action="expandRoll"]', key: 'roll' },
         { selector: '.damage-section', key: 'damage' },
-        { selector: '.description-section', key: 'desc' }
+        { selector: '.description-section', key: 'desc' },
     ];
 
     async renderHTML() {
@@ -12,7 +12,7 @@ export default class DhChatMessage extends foundry.documents.ChatMessage {
                 ? actor
                 : {
                     img: this.author.avatar ? this.author.avatar : 'icons/svg/mystery-man.svg',
-                    name: ''
+                    name: '',
                 };
         /* We can change to fully implementing the renderHTML function if needed, instead of augmenting it. */
         const html = await super.renderHTML({ actor: actorData, author: this.author });
@@ -23,7 +23,7 @@ export default class DhChatMessage extends foundry.documents.ChatMessage {
 
         this.enrichChatMessage(html);
         this.addChatListeners(html);
-        
+
         // todo: move to system renderHTML once implemented
         if (['adversaryRoll', 'damageRoll', 'dualityRoll', 'fateRoll'].includes(this.type)) {
             html.classList.add('themed', 'theme-dark');
@@ -77,7 +77,7 @@ export default class DhChatMessage extends foundry.documents.ChatMessage {
             // Check registered selectors and the main item section for expanding
             // Preserving during re-render is handled by core foundry on anything with [data-action=expandRoll]
             const autoExpandRoll = game.settings.get(
-                CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.appearance
+                CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.appearance,
             ).expandRollMessage;
             for (const { selector, key } of DhChatMessage.#EXPAND_SECTIONS) {
                 const elements = html.querySelectorAll(selector);

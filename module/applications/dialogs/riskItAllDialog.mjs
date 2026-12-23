@@ -7,7 +7,7 @@ export default class RiskItAllDialog extends HandlebarsApplicationMixin(Applicat
         this.resourceValue = resourceValue;
         this.choices = {
             hitPoints: 0,
-            stress: 0
+            stress: 0,
         };
     }
 
@@ -20,15 +20,15 @@ export default class RiskItAllDialog extends HandlebarsApplicationMixin(Applicat
         position: { width: 280, height: 'auto' },
         window: { icon: 'fa-solid fa-dice fa-xl' },
         actions: {
-            finish: RiskItAllDialog.#finish
-        }
+            finish: RiskItAllDialog.#finish,
+        },
     };
 
     static PARTS = {
         application: {
             id: 'risk-it-all',
-            template: 'systems/daggerheart/templates/dialogs/riskItAllDialog.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/riskItAllDialog.hbs',
+        },
     };
 
     _attachPartListeners(partId, htmlElement, options) {
@@ -50,12 +50,12 @@ export default class RiskItAllDialog extends HandlebarsApplicationMixin(Applicat
         context.final = {
             hitPoints: {
                 value: this.actor.system.resources.hitPoints.value - this.choices.hitPoints,
-                max: this.actor.system.resources.hitPoints.max
+                max: this.actor.system.resources.hitPoints.max,
             },
             stress: {
                 value: this.actor.system.resources.stress.value - this.choices.stress,
-                max: this.actor.system.resources.stress.max
-            }
+                max: this.actor.system.resources.stress.max,
+            },
         };
 
         context;
@@ -86,7 +86,7 @@ export default class RiskItAllDialog extends HandlebarsApplicationMixin(Applicat
         }, {});
 
         await this.actor.update({
-            'system.resources': resourceUpdate
+            'system.resources': resourceUpdate,
         });
 
         this.close();

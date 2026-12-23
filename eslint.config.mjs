@@ -11,43 +11,45 @@ export const stylisticRules = {
         'error',
         4,
         {
-            SwitchCase: 1
-        }
+            SwitchCase: 1,
+        },
     ],
-    '@stylistic/max-len': ['error', { 
+    '@stylistic/max-len': ['error', {
         code: 120,
         ignoreComments: true,
         ignoreStrings: true,
         ignoreTemplateLiterals: true,
-        ignoreRegExpLiterals: true
+        ignoreRegExpLiterals: true,
     }],
     '@stylistic/quotes': ['error', 'single', { allowTemplateLiterals: 'always' }],
     '@stylistic/arrow-parens': ['error', 'as-needed'],
     '@stylistic/quote-props': ['error', 'as-needed'],
     '@stylistic/array-bracket-newline': ['error', 'consistent'],
     '@stylistic/key-spacing': 'error',
-    '@stylistic/comma-dangle': ['error', 'never'], // todo: swap to comma dangling when we're ready for the conflicts
+    '@stylistic/comma-dangle': ['error', 'always-multiline'],
     '@stylistic/space-in-parens': ['error', 'never'],
     '@stylistic/space-infix-ops': ['error'],
     '@stylistic/keyword-spacing': ['error'],
+    '@stylistic/semi': ['error', 'always'],
     '@stylistic/semi-spacing': ['error'],
     '@stylistic/no-multi-spaces': ['error'],
     '@stylistic/no-extra-semi': ['error'],
     '@stylistic/no-whitespace-before-property': ['error'],
     '@stylistic/no-multiple-empty-lines': ['error'],
-    '@stylistic/space-unary-ops': ['error']
+    '@stylistic/space-unary-ops': ['error'],
+    '@stylistic/no-trailing-spaces': ['error', { ignoreComments: true }],
 };
 
 export default defineConfig([
     globalIgnores(['foundry/**/*', 'build/**/*']),
     {
         files: ['gulpfile.js', 'postcss.config.js'],
-        languageOptions: { globals: globals.node }
+        languageOptions: { globals: globals.node },
     },
     {
         files: ['**/*.{js,mjs,cjs}'],
         plugins: {
-            '@stylistic': stylistic
+            '@stylistic': stylistic,
         },
         languageOptions: {
             globals: {
@@ -88,8 +90,8 @@ export default defineConfig([
                 // Other
                 Collection: 'readonly',
                 FormDataExtended: 'readonly',
-                TextEditor: 'readonly'
-            }
+                TextEditor: 'readonly',
+            },
         },
         rules: {
             'no-undef': 'error',
@@ -99,8 +101,8 @@ export default defineConfig([
                     args: 'none',
                     destructuredArrayIgnorePattern: '^_',
                     varsIgnorePattern: '^_[A-Z]',
-                    ignoreRestSiblings: true
-                }
+                    ignoreRestSiblings: true,
+                },
             ],
             'array-callback-return': 'error',
             'getter-return': 'error',
@@ -116,17 +118,17 @@ export default defineConfig([
             'no-unused-private-class-members': 'error',
             'no-useless-assignment': 'error',
             'no-useless-escape': 'error',
-            ...stylisticRules
-        }
+            ...stylisticRules,
+        },
     },
     {
         files: ['**/*.ts'],
         extends: [js.configs.recommended, tseslint.configs.recommended],
         plugins: {
-            '@stylistic': stylistic
+            '@stylistic': stylistic,
         },
         rules: {
-            ...stylisticRules
-        }
-    }
+            ...stylisticRules,
+        },
+    },
 ]);

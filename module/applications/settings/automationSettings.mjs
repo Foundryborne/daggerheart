@@ -18,13 +18,13 @@ export default class DhAutomationSettings extends HandlebarsApplicationMixin(App
         classes: ['daggerheart', 'dh-style', 'dialog', 'setting'],
         position: { width: '600', height: 'auto' },
         window: {
-            icon: 'fa-solid fa-gears'
+            icon: 'fa-solid fa-gears',
         },
         actions: {
             reset: this.reset,
-            save: this.save
+            save: this.save,
         },
-        form: { handler: this.updateData, submitOnChange: true }
+        form: { handler: this.updateData, submitOnChange: true },
     };
 
     static PARTS = {
@@ -33,7 +33,7 @@ export default class DhAutomationSettings extends HandlebarsApplicationMixin(App
         general: { template: 'systems/daggerheart/templates/settings/automation-settings/general.hbs' },
         rules: { template: 'systems/daggerheart/templates/settings/automation-settings/deathMoves.hbs' },
         roll: { template: 'systems/daggerheart/templates/settings/automation-settings/roll.hbs' },
-        footer: { template: 'systems/daggerheart/templates/settings/automation-settings/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/settings/automation-settings/footer.hbs' },
     };
 
     /** @inheritdoc */
@@ -41,8 +41,8 @@ export default class DhAutomationSettings extends HandlebarsApplicationMixin(App
         main: {
             tabs: [{ id: 'general' }, { id: 'deathMoves' }, { id: 'roll' }],
             initial: 'general',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     async _prepareContext(_options) {

@@ -30,7 +30,7 @@ export function readEnvFile() {
     return {
         foundryPath,
         foundryRoot: path.dirname(foundryPath),
-        dataPath
+        dataPath,
     };
 }
 

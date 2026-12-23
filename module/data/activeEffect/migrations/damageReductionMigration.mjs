@@ -12,10 +12,10 @@ export default function damageReductionMigration(source, options) {
     const reductionTypes = new Set(source.changes?.map(c => c.key?.match(typeRegex)?.[1]).filter(Boolean));
     // If only one of the physical/magical reductions are there, add a conditional    
     if (reductionTypes.size === 1) {
-        source.conditionals.push({ 
+        source.conditionals.push({
             type: CONFIG.DH.EFFECTS.conditionalTypes.damageType.id,
             damageType: reductionTypes.first(),
-            role: 'target'
+            role: 'target',
         });
     }
     // Convert keys and then remove duplicates

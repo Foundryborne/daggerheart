@@ -9,44 +9,44 @@ export default class ArmorChange extends foundry.abstract.DataModel {
             type: new fields.StringField({ required: true, choices: ['armor'], initial: 'armor' }),
             priority: new fields.NumberField({
                 label: 'EFFECT.FIELDS.changes.element.priority.label',
-                required: true, 
-                integer: true, 
-                initial: 20
+                required: true,
+                integer: true,
+                initial: 20,
             }),
             phase: new fields.StringField({ required: true, blank: false, initial: 'initial' }),
             value: new fields.SchemaField({
-                current: new fields.NumberField({ 
+                current: new fields.NumberField({
                     label: 'DAGGERHEART.EFFECTS.ChangeTypes.armor.FIELDS.value.current.label',
-                    integer: true, 
-                    min: 0, 
-                    initial: 0 
+                    integer: true,
+                    min: 0,
+                    initial: 0,
                 }),
                 max: new fields.StringField({
                     label: 'DAGGERHEART.EFFECTS.ChangeTypes.armor.FIELDS.value.max.label',
                     required: true,
                     nullable: false,
-                    initial: '1'
+                    initial: '1',
                 }),
                 damageThresholds: new fields.SchemaField(
                     {
                         major: new fields.StringField({
                             initial: '0',
-                            label: 'DAGGERHEART.GENERAL.DamageThresholds.majorThreshold'
+                            label: 'DAGGERHEART.GENERAL.DamageThresholds.majorThreshold',
                         }),
                         severe: new fields.StringField({
                             initial: '0',
-                            label: 'DAGGERHEART.GENERAL.DamageThresholds.severeThreshold'
-                        })
+                            label: 'DAGGERHEART.GENERAL.DamageThresholds.severeThreshold',
+                        }),
                     },
-                    { nullable: true, initial: null }
+                    { nullable: true, initial: null },
                 ),
                 interaction: new fields.StringField({
                     label: 'DAGGERHEART.EFFECTS.ChangeTypes.armor.FIELDS.interaction.label',
                     required: true,
                     choices: CONFIG.DH.EFFECTS.activeEffectArmorInteraction,
-                    initial: CONFIG.DH.EFFECTS.activeEffectArmorInteraction.none.id
-                })
-            })
+                    initial: CONFIG.DH.EFFECTS.activeEffectArmorInteraction.none.id,
+                }),
+            }),
         };
     }
 
@@ -66,9 +66,9 @@ export default class ArmorChange extends foundry.abstract.DataModel {
                     ...change,
                     key: 'system.armorScore.value',
                     type: 'add',
-                    value: change.value.current
+                    value: change.value.current,
                 },
-                replacementData
+                replacementData,
             );
             game.system.api.documents.DhActiveEffect.applyChange(
                 actor,
@@ -76,9 +76,9 @@ export default class ArmorChange extends foundry.abstract.DataModel {
                     ...change,
                     key: 'system.armorScore.max',
                     type: 'add',
-                    value: parsedMax
+                    value: parsedMax,
                 },
-                replacementData
+                replacementData,
             );
 
             if (change.value.damageThresholds) {
@@ -98,9 +98,9 @@ export default class ArmorChange extends foundry.abstract.DataModel {
                             key: 'system.damageThresholds.major',
                             type: 'add',
                             priority: 50,
-                            value: major
+                            value: major,
                         },
-                        replacementData
+                        replacementData,
                     );
                 }
 
@@ -112,16 +112,16 @@ export default class ArmorChange extends foundry.abstract.DataModel {
                             key: 'system.damageThresholds.severe',
                             type: 'add',
                             priority: 50,
-                            value: severe
+                            value: severe,
                         },
-                        replacementData
+                        replacementData,
                     );
                 }
             }
 
             return {};
         },
-        render: null
+        render: null,
     };
 
     get isSuppressed() {
@@ -142,10 +142,10 @@ export default class ArmorChange extends foundry.abstract.DataModel {
             type: CONFIG.DH.EFFECTS.customChangeTypes.armor.id,
             value: {
                 current: 0,
-                max: 0
+                max: 0,
             },
             phase: 'initial',
-            priority: 20
+            priority: 20,
         };
     }
 
@@ -160,7 +160,7 @@ export default class ArmorChange extends foundry.abstract.DataModel {
 
         return {
             current: this.value.current,
-            max: typeof max === 'number' ? Math.max(0, max) : max
+            max: typeof max === 'number' ? Math.max(0, max) : max,
         };
     }
 
@@ -173,10 +173,10 @@ export default class ArmorChange extends foundry.abstract.DataModel {
                         ? {
                             ...change.value,
                             current: Math.min(change.value.current, newMax),
-                            max: newMax
+                            max: newMax,
                         }
-                        : change.value
-            }))
+                        : change.value,
+            })),
         ];
         await this.parent.parent.update({ 'system.changes': newChanges });
     }
@@ -208,7 +208,7 @@ export default class ArmorChange extends foundry.abstract.DataModel {
         return armorEffects
             .filter(x => !x.disabled && !x.isSuppressed)
             .sort((a, b) =>
-                increasing ? getEffectWeight(b) - getEffectWeight(a) : getEffectWeight(a) - getEffectWeight(b)
+                increasing ? getEffectWeight(b) - getEffectWeight(a) : getEffectWeight(a) - getEffectWeight(b),
             );
     }
 }

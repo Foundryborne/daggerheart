@@ -7,16 +7,16 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
             combat: DHTokenHUD.#onToggleCombat,
             togglePartyTokens: DHTokenHUD.#onTogglePartyTokens,
             toggleCompanions: DHTokenHUD.#onToggleCompanions,
-            toggleColossi: DHTokenHUD.#onToggleColossi
-        }
+            toggleColossi: DHTokenHUD.#onToggleColossi,
+        },
     };
 
     /** @override */
     static PARTS = {
         hud: {
             root: true,
-            template: 'systems/daggerheart/templates/hud/tokenHUD.hbs'
-        }
+            template: 'systems/daggerheart/templates/hud/tokenHUD.hbs',
+        },
     };
 
     static #nonCombatTypes = ['environment', 'companion', 'party'];
@@ -52,7 +52,7 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
 
         const useGeneric = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects
+            CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects,
         );
 
         context.genericStatusEffects = useGeneric
@@ -81,10 +81,10 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
         const warning =
             tokensWithoutActors.length === 1
                 ? game.i18n.format('DAGGERHEART.UI.Notifications.tokenActorMissing', {
-                    name: tokensWithoutActors[0].name
+                    name: tokensWithoutActors[0].name,
                 })
                 : game.i18n.format('DAGGERHEART.UI.Notifications.tokenActorsMissing', {
-                    names: tokensWithoutActors.map(x => x.name).join(', ')
+                    names: tokensWithoutActors.map(x => x.name).join(', '),
                 });
 
         const tokens = canvas.tokens.controlled
@@ -117,16 +117,16 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
 
     static async #onTogglePartyTokens(_, button) {
         this.flipClowncarIcon(
-            button, 
-            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrievePartyTokens', 
+            button,
+            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrievePartyTokens',
             'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositPartyTokens');
         await this.toggleClowncar(this.actor.system.partyMembers, this.document);
     }
 
     static async #onToggleCompanions(_, button) {
         this.flipClowncarIcon(
-            button, 
-            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveCompanionTokens', 
+            button,
+            'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveCompanionTokens',
             'DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositCompanionTokens');
         await this.toggleClowncar([this.actor.system.companion], this.document);
     }
@@ -150,11 +150,11 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
         } else {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize(`DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossi.title`)
+                    title: game.i18n.localize(`DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossi.title`),
                 },
-                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossi.content')
+                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.HUD.tokenHUD.retrieveColossi.content'),
             });
-    
+
             if (!confirmed) return;
 
             this.flipClowncarIcon(button, retrieveText, depositText);
@@ -168,7 +168,7 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
         const scene = game.scenes.get(game.user.viewedScene);
         /* getDependentTokens returns already removed tokens with id = null. Need to filter that until it's potentially fixed from Foundry */
         const activeTokens = actors.flatMap(member =>
-            member.getDependentTokens({ scenes: scene }).filter(x => x._id && !x._destroyed)
+            member.getDependentTokens({ scenes: scene }).filter(x => x._id && !x._destroyed),
         );
         const { x: actorX, y: actorY } = document;
         if (activeTokens.length > 0) {
@@ -195,8 +195,8 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
                     level: viewedLevel,
                     elevation: elevation,
                     x: actorX,
-                    y: actorY
-                }))
+                    y: actorY,
+                })),
             );
 
             // Reposition created tokens
@@ -205,7 +205,7 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
                 const position = positions.pop();
                 token.update(
                     { x: position.x, y: position.y, alpha: 1 },
-                    { animation: { duration: animationDuration } }
+                    { animation: { duration: animationDuration } },
                 );
             }
         }
@@ -229,7 +229,7 @@ export default class DHTokenHUD extends foundry.applications.hud.TokenHUD {
                 title: game.i18n.localize(status.name ?? /** @deprecated since v12 */ status.label),
                 src: status.img ?? /** @deprecated since v12 */ status.icon,
                 isActive: false,
-                isOverlay: false
+                isOverlay: false,
             };
         }
 

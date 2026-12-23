@@ -7,7 +7,7 @@ export default class DhMetagamingSettings extends HandlebarsApplicationMixin(App
         super({});
 
         this.settings = new DhMetagaming(
-            game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Metagaming).toObject()
+            game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Metagaming).toObject(),
         );
     }
 
@@ -21,19 +21,19 @@ export default class DhMetagamingSettings extends HandlebarsApplicationMixin(App
         classes: ['daggerheart', 'dh-style', 'dialog', 'setting'],
         position: { width: '600', height: 'auto' },
         window: {
-            icon: 'fa-solid fa-eye-low-vision'
+            icon: 'fa-solid fa-eye-low-vision',
         },
         actions: {
             reset: this.reset,
-            save: this.save
+            save: this.save,
         },
-        form: { handler: this.updateData, submitOnChange: true }
+        form: { handler: this.updateData, submitOnChange: true },
     };
 
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/settings/metagaming-settings/header.hbs' },
         general: { template: 'systems/daggerheart/templates/settings/metagaming-settings/general.hbs' },
-        footer: { template: 'systems/daggerheart/templates/settings/metagaming-settings/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/settings/metagaming-settings/footer.hbs' },
     };
 
     async _prepareContext(_options) {

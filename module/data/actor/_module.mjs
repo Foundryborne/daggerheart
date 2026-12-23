@@ -13,5 +13,5 @@ export const config = {
     adversary: DhAdversary,
     npc: DhNPC,
     environment: DhEnvironment,
-    party: DhParty
+    party: DhParty,
 };

@@ -45,9 +45,9 @@ export default class DHAttackAction extends DHDamageAction {
             if (options.awaitRoll)
                 await game.dice3d.showForRoll(roll, game.user, true);
             else
-                game.dice3d.showForRoll(roll, game.user, true);    
+                game.dice3d.showForRoll(roll, game.user, true);
         }
-        
+
         const needsReload = roll.total === 1;
         if (needsReload) {
             this.item.update({ 'system.resource.value': 0 });
@@ -76,7 +76,7 @@ export default class DHAttackAction extends DHDamageAction {
             const str = damageString
                 ? damageString
                 : _loc('DAGGERHEART.GENERAL.missingX', {
-                    x: _loc('DAGGERHEART.GENERAL.damage')
+                    x: _loc('DAGGERHEART.GENERAL.damage'),
                 });
 
             const icons = Array.from(type ?? [])

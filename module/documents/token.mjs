@@ -35,10 +35,10 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         if (combat?.system?.battleToggles?.length) {
             await combat.toggleModifierEffects(
                 true,
-                tokens.filter(x => x.actor).map(x => x.actor)
+                tokens.filter(x => x.actor).map(x => x.actor),
             );
         }
-        
+
         await super.createCombatants(tokens, combat ?? {});
     }
 
@@ -48,7 +48,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         if (combat?.system?.battleToggles?.length) {
             await combat.toggleModifierEffects(
                 false,
-                tokens.filter(x => x.actor).map(x => x.actor)
+                tokens.filter(x => x.actor).map(x => x.actor),
             );
         }
         super.deleteCombatants(tokens, combat ?? {});
@@ -140,7 +140,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
 
         return {
             x: grid.getSnappedPoint(position, { mode: modeX }).x,
-            y: grid.getSnappedPoint(position, { mode: modeY }).y
+            y: grid.getSnappedPoint(position, { mode: modeY }).y,
         };
     }
 
@@ -195,7 +195,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
                 offsets,
                 points,
                 center: { x: rowData.center.y, y: rowData.center.x },
-                anchor: { x: rowData.anchor.y, y: rowData.anchor.x }
+                anchor: { x: rowData.anchor.y, y: rowData.anchor.x },
             };
         } else if (width === 0.5 && height === 0.5) {
             // Small hexagon
@@ -203,7 +203,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
                 offsets: { even: [{ i: 0, j: 0 }], odd: [{ i: 0, j: 0 }] },
                 points: [0.25, 0.0, 0.5, 0.125, 0.5, 0.375, 0.25, 0.5, 0.0, 0.375, 0.0, 0.125],
                 center: { x: 0.25, y: 0.25 },
-                anchor: { x: 0.25, y: 0.25 }
+                anchor: { x: 0.25, y: 0.25 },
             };
         } else if (width === 1 && height === 1) {
             // Normal hexagon
@@ -211,7 +211,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
                 offsets: { even: [{ i: 0, j: 0 }], odd: [{ i: 0, j: 0 }] },
                 points: [0.5, 0.0, 1.0, 0.25, 1, 0.75, 0.5, 1.0, 0.0, 0.75, 0.0, 0.25],
                 center: { x: 0.5, y: 0.5 },
-                anchor: { x: 0.5, y: 0.5 }
+                anchor: { x: 0.5, y: 0.5 },
             };
         } else if (shape <= CONST.TOKEN_SHAPES.TRAPEZOID_2) {
             // Hexagonal ellipse or trapezoid
@@ -325,7 +325,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
             points,
             // We use the centroid of the polygon for ellipse and trapzoid shapes
             center: foundry.utils.polygonCentroid(points),
-            anchor: bottom % 2 ? { x: 0.0, y: 0.5 } : { x: 0.5, y: 0.5 }
+            anchor: bottom % 2 ? { x: 0.0, y: 0.5 } : { x: 0.5, y: 0.5 },
         };
     }
 
@@ -431,9 +431,9 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
             // We use center of the rectangle (and not the centroid of the polygon) for the rectangle shapes
             center: {
                 x: width / 2,
-                y: (0.75 * Math.floor(height) + 0.5 * (height % 1) + 0.25) / 2
+                y: (0.75 * Math.floor(height) + 0.5 * (height % 1) + 0.25) / 2,
             },
-            anchor: even ? { x: 0.5, y: 0.5 } : { x: 0.0, y: 0.5 }
+            anchor: even ? { x: 0.5, y: 0.5 } : { x: 0.0, y: 0.5 },
         };
     }
     //#endregion
@@ -464,7 +464,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         // If the created actor is a colossus framework part, link up any existing abandoned parts.
         const isColossus = actor?.type === 'adversary' && actor.system.type === 'colossus';
         if (isColossus && actor.system.typeData?.role === 'framework') {
-            actor.system.typeData.handleAbandonedParts(actor, this)
+            actor.system.typeData.handleAbandonedParts(actor, this);
         }
         // If the created actor has tags, sync their values with the canvas state
         if (actor?.system.tags) {
@@ -487,7 +487,7 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
                     document.updateSource({
                         width: tokenSize,
                         height: tokenSize,
-                        depth: tokenSize
+                        depth: tokenSize,
                     });
                 }
             }

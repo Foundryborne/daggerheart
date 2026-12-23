@@ -16,12 +16,12 @@ export default class UsesField extends fields.SchemaField {
             recovery: new fields.StringField({
                 choices: CONFIG.DH.GENERAL.refreshTypes,
                 initial: null,
-                nullable: true
+                nullable: true,
             }),
             consumeOnSuccess: new fields.BooleanField({
                 initial: false,
-                label: 'DAGGERHEART.ACTIONS.Settings.consumeOnSuccess.label'
-            })
+                label: 'DAGGERHEART.ACTIONS.Settings.consumeOnSuccess.label',
+            }),
         };
         super(usesFields, options, context);
     }

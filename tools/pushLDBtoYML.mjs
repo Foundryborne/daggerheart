@@ -27,7 +27,7 @@ for (const pack of packs) {
         transformEntry: entry => {
             delete entry._stats; // top level stats are deleted, all others are pruned
             transformDocument(entry);
-        }
+        },
     });
 }
 /**
@@ -68,7 +68,7 @@ function transformDocument(entry) {
                 action.description = '';
             }
             for (const area of action.areas ?? []) {
-                area.name = removeSpecialCharacters(area.name)
+                area.name = removeSpecialCharacters(area.name);
             }
         }
 
@@ -87,7 +87,7 @@ function transformDocument(entry) {
     if (entry.prototypeToken) {
         entry.prototypeToken.name = removeSpecialCharacters(entry.prototypeToken.name);
     }
-    
+
     for (const effect of entry.effects ?? []) {
         transformDocument(effect);
     }

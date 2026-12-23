@@ -12,7 +12,7 @@ export default class CostField extends fields.ArrayField {
             key: new fields.StringField({
                 nullable: false,
                 required: true,
-                initial: 'hope'
+                initial: 'hope',
             }),
             itemId: new fields.StringField({ nullable: true, initial: null }),
             isTag: new fields.BooleanField({ initial: false }),
@@ -21,8 +21,8 @@ export default class CostField extends fields.ArrayField {
             step: new fields.NumberField({ nullable: true, initial: null }),
             consumeOnSuccess: new fields.BooleanField({
                 initial: false,
-                label: 'DAGGERHEART.ACTIONS.Settings.consumeOnSuccess.label'
-            })
+                label: 'DAGGERHEART.ACTIONS.Settings.consumeOnSuccess.label',
+            }),
         });
         super(element, options, context);
     }
@@ -77,7 +77,7 @@ export default class CostField extends fields.ArrayField {
         const actorResources = foundry.utils.deepClone(this.actor.system.resources);
         if (this.actor.system.partner)
             actorResources.hope = foundry.utils.deepClone(this.actor.system.partner.system.resources.hope);
-        
+
         const itemResources = {};
         const tagResources = {};
         for (const cost of costs) {
@@ -92,7 +92,7 @@ export default class CostField extends fields.ArrayField {
         return {
             ...actorResources,
             ...itemResources,
-            ...tagResources
+            ...tagResources,
         };
     }
 
@@ -101,12 +101,12 @@ export default class CostField extends fields.ArrayField {
             case CONFIG.DH.GENERAL.itemAbilityCosts.resource.id:
                 return {
                     value: this.parent.resource.value ?? 0,
-                    max: CostField.formatMax.call(this, this.parent?.resource?.max)
+                    max: CostField.formatMax.call(this, this.parent?.resource?.max),
                 };
             case CONFIG.DH.GENERAL.itemAbilityCosts.quantity.id:
                 return {
                     value: this.parent.quantity ?? 0,
-                    max: this.parent.quantity ?? 0
+                    max: this.parent.quantity ?? 0,
                 };
             default:
                 return { value: 0, max: 0 };
@@ -134,19 +134,19 @@ export default class CostField extends fields.ArrayField {
                 if (r.clear) {
                     return {
                         path: 'system.resource.value',
-                        value: hasMax ? max : resource.value
+                        value: hasMax ? max : resource.value,
                     };
                 }
                 const newValue = resource.value + r.value;
                 return {
                     path: 'system.resource.value',
-                    value: Math.max(hasMax ? Math.min(newValue, max) : newValue, 0)
+                    value: Math.max(hasMax ? Math.min(newValue, max) : newValue, 0),
                 };
             }
             case CONFIG.DH.GENERAL.itemAbilityCosts.quantity.id:
                 return {
                     path: 'system.quantity',
-                    value: r.target.system.quantity + r.value
+                    value: r.target.system.quantity + r.value,
                 };
             default:
                 return { path: '', value: undefined };

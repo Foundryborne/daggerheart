@@ -14,8 +14,8 @@ export default class DHActionSettingsConfig extends DHActionBaseConfig {
             ...DHActionBaseConfig.DEFAULT_OPTIONS.actions,
             addEffect: this.addEffect,
             removeEffect: this.removeEffect,
-            editEffect: this.editEffect
-        }
+            editEffect: this.editEffect,
+        },
     };
 
     async _prepareContext(options) {
@@ -63,14 +63,14 @@ export default class DHActionSettingsConfig extends DHActionBaseConfig {
         this.sheetUpdate(
             this.action.toObject(),
             this.effects.find(x => x.id === effectId),
-            true
+            true,
         );
     }
 
     static async editEffect(event) {
         const id = event.target.closest('[data-effect-id]')?.dataset?.effectId;
         const updatedEffect = await game.system.api.applications.sheetConfigs.ActiveEffectConfig.configureSetting(
-            this.getEffectDetails(id)
+            this.getEffectDetails(id),
         );
         if (!updatedEffect) return;
 

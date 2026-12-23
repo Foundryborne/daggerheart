@@ -16,12 +16,12 @@ export default class ItemTransferDialog extends HandlebarsApplicationMixin(Appli
         position: { width: 400, height: 'auto' },
         window: { icon: 'fa-solid fa-hand-holding-hand' },
         actions: {
-            finish: ItemTransferDialog.#finish
-        }
+            finish: ItemTransferDialog.#finish,
+        },
     };
 
     static PARTS = {
-        main: { template: 'systems/daggerheart/templates/dialogs/item-transfer.hbs', root: true }
+        main: { template: 'systems/daggerheart/templates/dialogs/item-transfer.hbs', root: true },
     };
 
     async _prepareContext(_options) {
@@ -48,7 +48,7 @@ export default class ItemTransferDialog extends HandlebarsApplicationMixin(Appli
             currencyIcon: currencySetting?.icon,
             max,
             initial: isQuantifiable || !!currencySetting ? max : 1,
-            title: item?.name ?? currencySetting?.label
+            title: item?.name ?? currencySetting?.label,
         };
     }
 

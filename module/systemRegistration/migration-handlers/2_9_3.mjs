@@ -6,7 +6,7 @@ export class Migration_2_9_3 extends MigrationHandlerBase {
     version = '2.9.3';
 
     async migrate() {
-        const automationSetting = 
+        const automationSetting =
             game.settings.storage.get('world').getSetting(`${CONFIG.DH.id}.${CONFIG.DH.SETTINGS.gameSettings.Automation}`);
         if (!automationSetting) return;
         const rawAutomationData = JSON.parse(automationSetting.toJSON().value);
@@ -14,7 +14,7 @@ export class Migration_2_9_3 extends MigrationHandlerBase {
         const variantRules = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules);
         if (rawAutomationData.actionPoints) {
             await variantRules.updateSource({
-                'actionTokens.automation': true
+                'actionTokens.automation': true,
             });
 
             const update = variantRules.toObject();

@@ -10,10 +10,10 @@ export default class WeaponSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
     static DEFAULT_OPTIONS = {
         classes: ['weapon'],
         actions: {
-            configureAttack: WeaponSheet.#configureAttack
+            configureAttack: WeaponSheet.#configureAttack,
         },
         position: {
-            height: 500
+            height: 500,
         },
         tagifyConfigs: [
             {
@@ -27,31 +27,31 @@ export default class WeaponSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
                     }
                     return options;
                 },
-                callback: WeaponSheet.#onFeatureSelect
-            }
-        ]
+                callback: WeaponSheet.#onFeatureSelect,
+            },
+        ],
     };
 
     /** @inheritdoc */
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/sheets/items/weapon/header.hbs' },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
-        description: { 
+        description: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-description.hbs',
-            scrollable: ['.description-section']
+            scrollable: ['.description-section'],
         },
         actions: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-actions.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         settings: {
             template: 'systems/daggerheart/templates/sheets/items/weapon/settings.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     async _prepareContext(options) {
@@ -102,8 +102,8 @@ export default class WeaponSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
                             data: mapValues(feature.config.fields, (field, k) => ({
                                 field,
                                 name: `system.itemFeatures.${featureKey}.config.${k}`,
-                                value: this.item._source.system.itemFeatures[featureKey]?.config[k]
-                            }))
+                                value: this.item._source.system.itemFeatures[featureKey]?.config[k],
+                            })),
                         };
                     })
                     .filter(Boolean);
@@ -129,12 +129,12 @@ export default class WeaponSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
         const document = this.document;
         const selectedFeatures = selectedOptions.map(x => x.value);
         const toRemove = Object.keys(document._source.system.itemFeatures).filter(f => !selectedFeatures.includes(f));
-        const toAdd = selectedFeatures.filter(f => !(f in document._source.system.itemFeatures)); 
-        await document.update({ 
+        const toAdd = selectedFeatures.filter(f => !(f in document._source.system.itemFeatures));
+        await document.update({
             'system.itemFeatures': {
                 ...Object.fromEntries(toAdd.map(f => [f, { value: f }])),
-                ...Object.fromEntries(toRemove.map(f => [f, _del]))
-            }
+                ...Object.fromEntries(toRemove.map(f => [f, _del])),
+            },
         });
     }
 }

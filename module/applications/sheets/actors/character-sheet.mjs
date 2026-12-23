@@ -43,7 +43,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             toggleResourceManagement: CharacterSheet.#onToggleResourceManagement,
             useDowntime: this.useDowntime,
             viewParty: CharacterSheet.#onViewParty,
-            toggleArmorMangement: CharacterSheet.#onToggleArmorManagement
+            toggleArmorMangement: CharacterSheet.#onToggleArmorManagement,
         },
         window: {
             resizable: true,
@@ -51,20 +51,20 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 {
                     icon: 'fa-solid fa-angles-up',
                     label: 'DAGGERHEART.ACTORS.Character.viewLevelups',
-                    action: 'viewLevelups'
+                    action: 'viewLevelups',
                 },
                 {
                     icon: 'fa-solid fa-arrow-rotate-left',
                     label: 'DAGGERHEART.ACTORS.Character.resetCharacter',
-                    action: 'resetCharacter'
-                }
-            ]
+                    action: 'resetCharacter',
+                },
+            ],
         },
         dragDrop: [
             {
                 dragSelector: '[data-item-id][draggable="true"], [data-item-id] [draggable="true"]',
-                dropSelector: null
-            }
+                dropSelector: null,
+            },
         ],
         contextMenus: [
             {
@@ -72,42 +72,42 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 selector: '.character-details [data-action="editDoc"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
+                    fixed: true,
+                },
             },
             {
                 handler: DHBaseActorSheet.getBaseAttackContextOptions,
                 selector: '[data-item-uuid][data-type="attack"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
+                    fixed: true,
+                },
             },
             {
                 handler: CharacterSheet.#getDomainCardContextOptions,
                 selector: '[data-item-uuid][data-type="domainCard"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
+                    fixed: true,
+                },
             },
             {
                 handler: CharacterSheet.#getEquipmentContextOptions,
                 selector: '[data-item-uuid][data-type="armor"], [data-item-uuid][data-type="weapon"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
+                    fixed: true,
+                },
             },
             {
                 handler: CharacterSheet.#getItemContextOptions,
                 selector: '[data-item-uuid][data-type="consumable"], [data-item-uuid][data-type="loot"]',
                 options: {
                     parentClassHooks: false,
-                    fixed: true
-                }
-            }
-        ]
+                    fixed: true,
+                },
+            },
+        ],
     };
 
     /**@override */
@@ -115,42 +115,42 @@ export default class CharacterSheet extends DHBaseActorSheet {
         limited: {
             id: 'limited',
             scrollable: ['.limited-container'],
-            template: 'systems/daggerheart/templates/sheets/actors/character/limited.hbs'
+            template: 'systems/daggerheart/templates/sheets/actors/character/limited.hbs',
         },
         sidebar: {
             id: 'sidebar',
             scrollable: ['.shortcut-items-section'],
-            template: 'systems/daggerheart/templates/sheets/actors/character/sidebar.hbs'
+            template: 'systems/daggerheart/templates/sheets/actors/character/sidebar.hbs',
         },
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/sheets/actors/character/header.hbs'
+            template: 'systems/daggerheart/templates/sheets/actors/character/header.hbs',
         },
         features: {
             id: 'features',
             scrollable: ['.features-sections'],
-            template: 'systems/daggerheart/templates/sheets/actors/character/features.hbs'
+            template: 'systems/daggerheart/templates/sheets/actors/character/features.hbs',
         },
         loadout: {
             id: 'loadout',
             scrollable: ['.items-section'],
-            template: 'systems/daggerheart/templates/sheets/actors/character/loadout.hbs'
+            template: 'systems/daggerheart/templates/sheets/actors/character/loadout.hbs',
         },
         inventory: {
             id: 'inventory',
             scrollable: ['.items-section'],
-            template: 'systems/daggerheart/templates/sheets/actors/character/inventory.hbs'
+            template: 'systems/daggerheart/templates/sheets/actors/character/inventory.hbs',
         },
         biography: {
             id: 'biography',
             scrollable: ['.items-section'],
-            template: 'systems/daggerheart/templates/sheets/actors/character/biography.hbs'
+            template: 'systems/daggerheart/templates/sheets/actors/character/biography.hbs',
         },
         effects: {
             id: 'effects',
             scrollable: ['.effects-sections'],
-            template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs'
-        }
+            template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
+        },
     };
 
     /* -------------------------------------------- */
@@ -160,8 +160,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
         primary: {
             tabs: [{ id: 'features' }, { id: 'loadout' }, { id: 'inventory' }, { id: 'biography' }, { id: 'effects' }],
             initial: 'features',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     _attachPartListeners(partId, htmlElement, options) {
@@ -217,7 +217,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 ?.addEventListener('change', event => this.document.updateLevel(Number(event.currentTarget.value)));
 
             const observer = this.document.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER, {
-                exact: true
+                exact: true,
             });
             if (observer) {
                 this.element.querySelector('.window-content').classList.add('viewMode');
@@ -242,7 +242,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 ...this.document.system.traits[key],
                 label: _loc(CONFIG.DH.ACTOR.abilities[key].label),
                 verbs: CONFIG.DH.ACTOR.abilities[key].verbs.map(x => game.i18n.localize(x)),
-                isSpellcasting: this.document.system.spellcastModifierTrait?.key === key
+                isSpellcasting: this.document.system.spellcastModifierTrait?.key === key,
             };
 
             return acc;
@@ -260,7 +260,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
 
         context.equippedItems = sortBy(
             this.document.items.filter(i => i.system.equipped && (i.type === 'weapon' || i.usable)),
-            i => (i.type === 'weapon' ? (i.system.secondary ? 1 : 0) : 2)
+            i => (i.type === 'weapon' ? (i.system.secondary ? 1 : 0) : 2),
         );
 
         context.beastformActive = this.document.effects.find(x => x.type === 'beastform');
@@ -308,14 +308,14 @@ export default class CharacterSheet extends DHBaseActorSheet {
             classItem,
             subclass,
             multiclass,
-            multiSubclass
+            multiSubclass,
         ].filter(Boolean);
 
         const groups = anchorItems.map(item => {
             const type = item.system.isMulticlass ? (item.type === 'class' ? 'multiclass' : 'multiclassSubclass') : item.type;
-            const label = type === 'multiclass' 
+            const label = type === 'multiclass'
                 ? 'DAGGERHEART.GENERAL.multiclass'
-                : type === 'multiclassSubclass' 
+                : type === 'multiclassSubclass'
                     ? `${game.i18n.localize('DAGGERHEART.GENERAL.multiclass')} ${game.i18n.localize('TYPES.Item.subclass')}`
                     : `TYPES.Item.${type}`;
             const linked = item.system.getLinkedItems();
@@ -325,28 +325,28 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 // If the item should be clickable/deletable
                 anchorItem: !['class', 'subclass'].includes(item.type) ? item : null,
                 deleteUuid: item.type === 'transformation' ? item.uuid : null,
-                values: linked.filter(i => i.type === 'feature' && actor.system.isItemAvailable(i))
-            }
+                values: linked.filter(i => i.type === 'feature' && actor.system.isItemAvailable(i)),
+            };
         }).filter(g => g.values.length || g.deleteUuid);
 
-        const companionFeatures = features.filter(f => 
+        const companionFeatures = features.filter(f =>
             f.system.granter?.type === CONFIG.DH.ITEM.featureTypes.companion.id);
         if (companionFeatures.length) {
             groups.push({
                 title: _loc('DAGGERHEART.ACTORS.Character.companionFeatures'),
                 type: 'companion',
-                values: companionFeatures
+                values: companionFeatures,
             });
         }
 
         const assignedFeatures = groups.flatMap(g => g.values.map(f => f.id));
         const looseFeatures = features.filter(i => !assignedFeatures.includes(i.id) && actor.system.isItemAvailable(i));
-        groups.push({ 
+        groups.push({
             title: game.i18n.localize('DAGGERHEART.GENERAL.features'),
             type: 'feature',
             canCreate: true,
-            values: looseFeatures
-        })
+            values: looseFeatures,
+        });
 
         context.featureGroups = groups;
     }
@@ -386,7 +386,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
 
         const paths = {
             background: 'biography.background',
-            connections: 'biography.connections'
+            connections: 'biography.connections',
         };
 
         for (const [key, path] of Object.entries(paths)) {
@@ -396,8 +396,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 value,
                 enriched: await TextEditor.implementation.enrichHTML(value, {
                     secrets: this.document.isOwner,
-                    relativeTo: this.document
-                })
+                    relativeTo: this.document,
+                }),
             };
         }
     }
@@ -456,8 +456,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
                     const doc = await getDocFromElement(target);
                     if (event.shiftKey) return doc.delete();
                     else return doc.deleteDialog();
-                }
-            }
+                },
+            },
         ];
     }
 
@@ -480,7 +480,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 onClick: async (event, target) => {
                     const doc = await getDocFromElement(target);
                     await doc.system.toggleVault(event, false);
-                }
+                },
             },
             {
                 label: 'recall',
@@ -492,7 +492,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 onClick: async (event, target) => {
                     const doc = await getDocFromElement(target);
                     await doc.system.toggleVault(event, false, true);
-                }
+                },
             },
             {
                 label: 'toVault',
@@ -504,12 +504,12 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 onClick: async (event, target) => {
                     const doc = await getDocFromElement(target);
                     await doc.system.toggleVault(event, true);
-                }
-            }
+                },
+            },
         ].map(option => ({
             ...option,
             label: `DAGGERHEART.APPLICATIONS.ContextMenu.${option.label}`,
-            icon: `<i class="${option.icon}"></i>`
+            icon: `<i class="${option.icon}"></i>`,
         }));
 
         return [...options, ...this._getContextMenuCommonOptions.call(this, { usable: true, toChat: true })];
@@ -530,7 +530,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                     const doc = getDocFromElementSync(target);
                     return doc.isOwner && doc && doc.system.itemFeatures?.versatile;
                 },
-                onClick: (event, target) => CharacterSheet.#onToggleVersatileWeapon.call(this, event, target)
+                onClick: (event, target) => CharacterSheet.#onToggleVersatileWeapon.call(this, event, target),
             },
             {
                 label: 'equip',
@@ -539,7 +539,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                     const doc = getDocFromElementSync(target);
                     return doc.isOwner && doc && !doc.system.equipped;
                 },
-                onClick: (event, target) => CharacterSheet.#onToggleEquipItem.call(this, event, target)
+                onClick: (event, target) => CharacterSheet.#onToggleEquipItem.call(this, event, target),
             },
             {
                 label: 'unequip',
@@ -548,12 +548,12 @@ export default class CharacterSheet extends DHBaseActorSheet {
                     const doc = getDocFromElementSync(target);
                     return doc.isOwner && doc && doc.system.equipped;
                 },
-                onClick: (event, target) => CharacterSheet.#onToggleEquipItem.call(this, event, target)
-            }
+                onClick: (event, target) => CharacterSheet.#onToggleEquipItem.call(this, event, target),
+            },
         ].map(option => ({
             ...option,
             label: `DAGGERHEART.APPLICATIONS.ContextMenu.${option.label}`,
-            icon: `<i class="${option.icon}"></i>`
+            icon: `<i class="${option.icon}"></i>`,
         }));
 
         return [...options, ...this._getContextMenuCommonOptions.call(this, { usable: true, toChat: true })];
@@ -600,12 +600,12 @@ export default class CharacterSheet extends DHBaseActorSheet {
     #filteredItems = {
         inventory: {
             search: new Set(),
-            menu: new Set()
+            menu: new Set(),
         },
         loadout: {
             search: new Set(),
-            menu: new Set()
-        }
+            menu: new Set(),
+        },
     };
 
     /* -------------------------------------------- */
@@ -627,21 +627,21 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 key: 'inventory',
                 input: 'input[type="search"].search-inventory',
                 content: '[data-application-part="inventory"] .items-section',
-                callback: this._onSearchFilterInventory.bind(this)
+                callback: this._onSearchFilterInventory.bind(this),
             },
             {
                 key: 'loadout',
                 input: 'input[type="search"].search-loadout',
                 content: '[data-application-part="loadout"] .items-section',
-                callback: this._onSearchFilterCard.bind(this)
-            }
+                callback: this._onSearchFilterCard.bind(this),
+            },
         ];
 
         for (const { key, input, content, callback } of filters) {
             const filter = new foundry.applications.ux.SearchFilter({
                 inputSelector: input,
                 contentSelector: content,
-                callback
+                callback,
             });
             filter.bind(this.element);
             this.#search[key] = filter;
@@ -662,7 +662,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         for (const li of html.querySelectorAll('.inventory-item')) {
             const item = await getDocFromElement(li);
             if (!item) continue;
-            
+
             const matchesSearch = !query || foundry.applications.ux.SearchFilter.testQuery(rgx, item.name);
             if (matchesSearch) this.#filteredItems.inventory.search.add(item.id);
             const { menu } = this.#filteredItems.inventory;
@@ -684,7 +684,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         for (const li of html.querySelectorAll('.items-list .inventory-item, .card-list .card-item')) {
             const item = await getDocFromElement(li);
             if (!item) continue;
-            
+
             const matchesSearch = !query || foundry.applications.ux.SearchFilter.testQuery(rgx, item.name);
             if (matchesSearch) this.#filteredItems.loadout.search.add(item.id);
             const { menu } = this.#filteredItems.loadout;
@@ -705,7 +705,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 content: '.items-section',
                 callback: this._onMenuFilterInventory.bind(this),
                 target: '.filter-button',
-                filters: FilterMenu.invetoryFilters
+                filters: FilterMenu.invetoryFilters,
             },
             {
                 key: 'loadout',
@@ -713,14 +713,14 @@ export default class CharacterSheet extends DHBaseActorSheet {
                 content: '.items-section',
                 callback: this._onMenuFilterLoadout.bind(this),
                 target: '.filter-button',
-                filters: FilterMenu.cardsFilters
-            }
+                filters: FilterMenu.cardsFilters,
+            },
         ];
 
         menus.forEach(m => {
             const container = this.element.querySelector(m.container);
             this.#menu[m.key] = new FilterMenu(container, m.target, m.filters, m.callback, {
-                contentSelector: m.content
+                contentSelector: m.content,
             });
         });
     }
@@ -853,13 +853,13 @@ export default class CharacterSheet extends DHBaseActorSheet {
                     ? {
                         'system.linkedClass.uuid': {
                             key: 'system.linkedClass.uuid',
-                            value: this.document.system.class.value?._stats.compendiumSource
-                        }
+                            value: this.document.system.class.value?._stats.compendiumSource,
+                        },
                     }
                     : undefined,
             render: {
-                noFolder: true
-            }
+                noFolder: true,
+            },
         };
 
         ui.compendiumBrowser.open(presets);
@@ -902,7 +902,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             case 'weapon':
                 if (this.document.effects.find(x => !x.disabled && x.type === 'beastform')) {
                     return ui.notifications.warn(
-                        game.i18n.localize('DAGGERHEART.UI.Notifications.beastformEquipWeapon')
+                        game.i18n.localize('DAGGERHEART.UI.Notifications.beastformEquipWeapon'),
                     );
                 }
 
@@ -1003,7 +1003,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         const diceState = item.system.resource.diceStates[dice];
 
         await item.update({
-            [`system.resource.diceStates.${dice}.used`]: diceState ? !diceState.used : true
+            [`system.resource.diceStates.${dice}.used`]: diceState ? !diceState.used : true,
         });
     }
 
@@ -1023,7 +1023,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             'system.resource.diceStates': rollValues.reduce((acc, state, index) => {
                 acc[index] = { value: state.value, used: state.used };
                 return acc;
-            }, {})
+            }, {}),
         });
     }
 
@@ -1041,13 +1041,13 @@ export default class CharacterSheet extends DHBaseActorSheet {
      */
     static async #onToggleItemReload(_, target) {
         const item = await getDocFromElement(target);
-        if (!item || !item.system.resource?.max) 
+        if (!item || !item.system.resource?.max)
             return;
 
-        await item.update({ 
-            'system.resource.value': item.system.needsReload ? 
-                itemAbleRollParse(item.system.resource.max, this.document, item) : 0
-        })
+        await item.update({
+            'system.resource.value': item.system.needsReload ?
+                itemAbleRollParse(item.system.resource.max, this.document, item) : 0,
+        });
     }
 
     lowerResourceDie(event) {
@@ -1062,7 +1062,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
 
         const advancedValue = item.system.resource.value + (advance ? 1 : -1);
         await item.update({
-            'system.resource.value': Math.min(advancedValue, Number(item.system.resource.dieFaces.split('d')[1]))
+            'system.resource.value': Math.min(advancedValue, Number(item.system.resource.dieFaces.split('d')[1])),
         });
     }
 
@@ -1111,7 +1111,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         game.tooltip.dismissLockedTooltips();
         game.tooltip.activate(target, {
             html,
-            locked: true
+            locked: true,
         });
     }
 
@@ -1132,21 +1132,21 @@ export default class CharacterSheet extends DHBaseActorSheet {
             .map(({ name, document, data }) => ({
                 ...data,
                 uuid: document.uuid,
-                name
+                name,
             }));
         if (!armorSources.length) return;
 
         const useResourcePips = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.appearance
+            CONFIG.DH.SETTINGS.gameSettings.appearance,
         ).useResourcePips;
         const html = document.createElement('div');
         html.innerHTML = await foundry.applications.handlebars.renderTemplate(
             `systems/daggerheart/templates/ui/tooltip/armorManagement.hbs`,
             {
                 sources: armorSources,
-                useResourcePips
-            }
+                useResourcePips,
+            },
         );
 
         game.tooltip.dismissLockedTooltips();
@@ -1154,7 +1154,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             html,
             locked: true,
             cssClass: 'bordered-tooltip dh-style',
-            direction: 'DOWN'
+            direction: 'DOWN',
         });
 
         html.querySelectorAll('.armor .slot').forEach(element => {
@@ -1191,7 +1191,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
 
             const newChanges = document.system.changes.map(change => ({
                 ...change,
-                value: change.type === 'armor' ? { ...change.value, current: newCurrent } : change.value
+                value: change.type === 'armor' ? { ...change.value, current: newCurrent } : change.value,
             }));
 
             await document.update({ 'system.changes': newChanges });
@@ -1211,7 +1211,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             }
         }
     }
-    
+
     /**
      * @type {ApplicationClickAction}
      * @this {CharacterSheet}
@@ -1233,7 +1233,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
                     value: resourceData.value,
                     max: resourceData.max,
                     fullIcon: resource.images?.full ?? { value: 'fa-solid fa-circle', isIcon: true },
-                    emptyIcon: resource.images?.empty ?? { value: 'fa-regular fa-circle', isIcon: true }
+                    emptyIcon: resource.images?.empty ?? { value: 'fa-regular fa-circle', isIcon: true },
                 };
 
                 return acc;
@@ -1243,8 +1243,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
         html.innerHTML = await foundry.applications.handlebars.renderTemplate(
             `systems/daggerheart/templates/ui/tooltip/resourceManagement.hbs`,
             {
-                resources: extraResources
-            }
+                resources: extraResources,
+            },
         );
 
         const target = button.closest('.resource-section');
@@ -1254,7 +1254,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
             locked: true,
             cssClass: 'bordered-tooltip dh-style',
             direction: 'DOWN',
-            noOffset: true
+            noOffset: true,
         });
 
         const resourceManager = target.querySelector('.resource-manager');
@@ -1276,7 +1276,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         const inputValue = Number.parseInt(textValue);
         const decreasing = inputValue <= resource.value;
         const value = decreasing ? inputValue - 1 : inputValue;
-        
+
         await this.document.update({ [`system.resources.${resourceKey}.value`]: value }, { render: false });
 
         /* Update resource symbols */
@@ -1294,7 +1294,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
      */
     static useDowntime(_, button) {
         new game.system.api.applications.dialogs.Downtime(this.document, button.dataset.type === 'shortRest').render({
-            force: true
+            force: true,
         });
     }
 
@@ -1303,9 +1303,9 @@ export default class CharacterSheet extends DHBaseActorSheet {
         if (this.document.system.needsCharacterSetup && setupCriticalItemTypes.includes(item.type)) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.CharacterCreation.setupSkipTitle')
+                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.CharacterCreation.setupSkipTitle'),
                 },
-                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.CharacterCreation.setupSkipContent')
+                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.CharacterCreation.setupSkipContent'),
             });
 
             if (!confirmed) return;
@@ -1330,7 +1330,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         if (item.type === 'beastform') {
             if (this.document.effects.find(x => x.type === 'beastform')) {
                 return ui.notifications.warn(
-                    game.i18n.localize('DAGGERHEART.UI.Notifications.beastformAlreadyApplied')
+                    game.i18n.localize('DAGGERHEART.UI.Notifications.beastformAlreadyApplied'),
                 );
             }
 
@@ -1348,7 +1348,7 @@ export default class CharacterSheet extends DHBaseActorSheet {
         if (typesThatReplace.includes(item.type)) {
             await this.document.deleteEmbeddedDocuments(
                 'Item',
-                this.document.items.filter(x => x.type === item.type).map(x => x.id)
+                this.document.items.filter(x => x.type === item.type).map(x => x.id),
             );
         }
 

@@ -12,5 +12,5 @@ const args = ['rollup -c --watch', 'gulp', `node "\"${foundryPath}\"" --dataPath
 spawn('npx', ['concurrently', ...args.map(arg => `"${arg}"`)], {
     stdio: 'inherit',
     cwd: process.cwd(),
-    shell: true
+    shell: true,
 });

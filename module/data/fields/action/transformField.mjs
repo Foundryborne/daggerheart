@@ -16,12 +16,12 @@ export default class DHSummonField extends fields.SchemaField {
         const transformFields = {
             actorUUID: new fields.DocumentUUIDField({
                 type: 'Actor',
-                required: true
+                required: true,
             }),
             resourceRefresh: new fields.SchemaField({
                 hitPoints: new fields.BooleanField({ initial: true }),
-                stress: new fields.BooleanField({ initial: true })
-            })
+                stress: new fields.BooleanField({ initial: true }),
+            }),
         };
         super(transformFields, options, context);
     }
@@ -74,7 +74,7 @@ export default class DHSummonField extends fields.SchemaField {
         // Update token. Avoid using recursive: false, since that prevents animations
         await token.update(
             { ...actor.prototypeToken.toObject(), actorId: actor.id, width: tokenSize, height: tokenSize },
-            { diff: false, noHook: true }
+            { diff: false, noHook: true },
         );
 
         if (token.combatant) {
@@ -86,14 +86,14 @@ export default class DHSummonField extends fields.SchemaField {
         const { hitPoints: refreshHP, stress: refreshStress } = this.transform.resourceRefresh;
         const newHitPoints = refreshHP ? 0 : Math.min(hitPoints.value, transformHitPoints.max);
         const newStress = refreshStress ? 0 : Math.min(stress.value, transformStress.max);
-        
+
         token.actor.update({
             'system.resources': {
                 hitPoints: { value: newHitPoints },
-                stress: { value: newStress }
-            }
+                stress: { value: newStress },
+            },
         });
-        
+
         const prevPosition = { ...this.actor.sheet.position };
         this.actor.sheet.close();
         token.actor.sheet.render({ force: true, position: prevPosition });

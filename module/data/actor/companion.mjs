@@ -15,7 +15,7 @@ export default class DhCompanion extends DhCreature {
             label: 'TYPES.Actor.companion',
             type: 'companion',
             isNPC: false,
-            settingSheet: DHCompanionSettings
+            settingSheet: DHCompanionSettings,
         });
     }
 
@@ -31,36 +31,36 @@ export default class DhCompanion extends DhCreature {
                 min: 1,
                 initial: 10,
                 integer: true,
-                label: 'DAGGERHEART.GENERAL.evasion'
+                label: 'DAGGERHEART.GENERAL.evasion',
             }),
             experiences: new fields.TypedObjectField(
                 new fields.SchemaField({
                     name: new fields.StringField({}),
                     value: new fields.NumberField({ integer: true, initial: 0 }),
                     description: new fields.StringField(),
-                    core: new fields.BooleanField({ initial: false })
+                    core: new fields.BooleanField({ initial: false }),
                 }),
                 {
                     initial: {
                         experience1: { value: 2, core: true },
-                        experience2: { value: 2, core: true }
-                    }
-                }
+                        experience2: { value: 2, core: true },
+                    },
+                },
             ),
             rules: new fields.SchemaField({
                 conditionImmunities: new fields.SchemaField({
                     hidden: new fields.BooleanField({
                         initial: false,
-                        label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.hidden'
+                        label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.hidden',
                     }),
                     restrained: new fields.BooleanField({
                         initial: false,
-                        label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.restrained'
+                        label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.restrained',
                     }),
                     vulnerable: new fields.BooleanField({
                         initial: false,
-                        label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.vulnerable'
-                    })
+                        label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.vulnerable',
+                    }),
                 }),
                 roll: new fields.SchemaField({
                     defaultAdvantageDice: new fields.NumberField({
@@ -69,7 +69,7 @@ export default class DhCompanion extends DhCreature {
                         integer: true,
                         choices: CONFIG.DH.GENERAL.dieFaces,
                         initial: null,
-                        label: 'DAGGERHEART.ACTORS.Character.defaultAdvantageDice'
+                        label: 'DAGGERHEART.ACTORS.Character.defaultAdvantageDice',
                     }),
                     defaultDisadvantageDice: new fields.NumberField({
                         nullable: true,
@@ -77,9 +77,9 @@ export default class DhCompanion extends DhCreature {
                         integer: true,
                         choices: CONFIG.DH.GENERAL.dieFaces,
                         initial: null,
-                        label: 'DAGGERHEART.ACTORS.Character.defaultDisadvantageDice'
-                    })
-                })
+                        label: 'DAGGERHEART.ACTORS.Character.defaultDisadvantageDice',
+                    }),
+                }),
             }, { persisted: false }),
             attack: new ActionField({
                 initial: {
@@ -92,11 +92,11 @@ export default class DhCompanion extends DhCreature {
                     range: 'melee',
                     target: {
                         type: 'any',
-                        amount: 1
+                        amount: 1,
                     },
                     roll: {
                         type: 'attack',
-                        bonus: 0
+                        bonus: 0,
                     },
                     damage: {
                         main: {
@@ -104,16 +104,16 @@ export default class DhCompanion extends DhCreature {
                             applyTo: 'hitPoints',
                             value: {
                                 dice: 'd6',
-                                multiplier: 'prof'
-                            }
-                        }
-                    }
-                }
+                                multiplier: 'prof',
+                            },
+                        },
+                    },
+                },
             }),
             levelData: new fields.EmbeddedDataField(DhLevelData),
             bonuses: new fields.SchemaField({
-                damage: bonusField('DAGGERHEART.GENERAL.damage')
-            }, { persisted: false })
+                damage: bonusField('DAGGERHEART.GENERAL.damage'),
+            }, { persisted: false }),
         };
     }
 
@@ -143,7 +143,7 @@ export default class DhCompanion extends DhCreature {
                     case 'vicious':
                         if (selection.data[0] === 'damage') {
                             this.attack.damage.main.value.dice = adjustDice(
-                                this.attack.damage.main.value.dice
+                                this.attack.damage.main.value.dice,
                             );
                         } else {
                             this.attack.range = adjustRange(this.attack.range).id;

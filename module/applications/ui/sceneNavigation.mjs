@@ -6,16 +6,16 @@ export default class DhSceneNavigation extends foundry.applications.ui.SceneNavi
         ...super.DEFAULT_OPTIONS,
         classes: ['faded-ui', 'flexcol', 'scene-navigation'],
         actions: {
-            openSceneEnvironment: DhSceneNavigation.#openSceneEnvironment
-        }
+            openSceneEnvironment: DhSceneNavigation.#openSceneEnvironment,
+        },
     };
 
     /** @inheritdoc */
     static PARTS = {
         scenes: {
             root: true,
-            template: 'systems/daggerheart/templates/ui/sceneNavigation/scene-navigation.hbs'
-        }
+            template: 'systems/daggerheart/templates/ui/sceneNavigation/scene-navigation.hbs',
+        },
     };
 
     /** @inheritdoc */
@@ -29,14 +29,14 @@ export default class DhSceneNavigation extends foundry.applications.ui.SceneNavi
 
                 const daggerheartInfo = new game.system.api.data.scenes.DHScene(scene.flags.daggerheart);
                 const environments = daggerheartInfo.sceneEnvironments.filter(
-                    x => x && x.testUserPermission(game.user, 'LIMITED')
+                    x => x && x.testUserPermission(game.user, 'LIMITED'),
                 );
                 const hasEnvironments = environments.length > 0;
                 return {
                     ...x,
                     hasEnvironments,
                     environmentImage: hasEnvironments ? environments[0].img : null,
-                    environments: environments
+                    environments: environments,
                 };
             });
 
@@ -49,7 +49,7 @@ export default class DhSceneNavigation extends foundry.applications.ui.SceneNavi
     static async #openSceneEnvironment(event, button) {
         const scene = game.scenes.get(button.dataset.sceneId);
         const sceneEnvironments = new game.system.api.data.scenes.DHScene(
-            scene.flags.daggerheart
+            scene.flags.daggerheart,
         ).sceneEnvironments.filter(x => x.testUserPermission(game.user, 'LIMITED'));
 
         if (sceneEnvironments.length === 1 || event.shiftKey) {
@@ -65,24 +65,24 @@ export default class DhSceneNavigation extends foundry.applications.ui.SceneNavi
                             const newEnvironments = scene.flags.daggerheart.sceneEnvironments;
                             const newFirst = newEnvironments.splice(
                                 newEnvironments.findIndex(x => x === environment.uuid),
-                                1
+                                1,
                             )[0];
                             newEnvironments.unshift(newFirst);
                             emitGMUpdate(
                                 GMUpdateEvent.UpdateDocument,
                                 scene.update.bind(scene),
                                 { 'flags.daggerheart.sceneEnvironments': newEnvironments },
-                                scene.uuid
+                                scene.uuid,
                             );
                         }
 
                         environment.sheet.render({ force: true });
-                    }
+                    },
                 })),
                 {
                     jQuery: false,
-                    fixed: true
-                }
+                    fixed: true,
+                },
             );
 
             CONFIG.ux.ContextMenu.triggerContextMenu(event, '.scene-environment');

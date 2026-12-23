@@ -23,7 +23,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                         const data = {
                             ...checkbox,
                             path: `levels.${this.levelup.currentLevel}.choices.${choiceKey}.${checkboxNr}`,
-                            level: this.levelup.currentLevel
+                            level: this.levelup.currentLevel,
                         };
 
                         if (!acc[choiceKey]) acc[choiceKey] = [];
@@ -40,8 +40,8 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                     active: traits.length > 0,
                     progress: {
                         selected: traitValues.length,
-                        max: traits.reduce((acc, exp) => acc + exp.amount, 0)
-                    }
+                        max: traits.reduce((acc, exp) => acc + exp.amount, 0),
+                    },
                 };
 
                 const experienceIncreases = Object.values(advancementChoices.experience ?? {});
@@ -53,8 +53,8 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                     active: experienceIncreases.length > 0,
                     progress: {
                         selected: experienceIncreaseValues.length,
-                        max: experienceIncreases.reduce((acc, exp) => acc + exp.amount, 0)
-                    }
+                        max: experienceIncreases.reduce((acc, exp) => acc + exp.amount, 0),
+                    },
                 };
 
                 context.newExperiences = Object.keys(currentLevel.achievements.experiences).map(key => {
@@ -62,22 +62,22 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                     return {
                         ...experience,
                         level: this.levelup.currentLevel,
-                        key: key
+                        key: key,
                     };
                 });
 
                 const allDomainCards = {
                     ...advancementChoices.domainCard,
-                    ...currentLevel.achievements.domainCards
+                    ...currentLevel.achievements.domainCards,
                 };
                 const allDomainCardKeys = Object.keys(allDomainCards);
 
                 const classDomainsData = this.actor.system.class.value.system.domains.map(domain => ({
                     domain,
-                    multiclass: false
+                    multiclass: false,
                 }));
                 const multiclassDomainsData = (this.actor.system.multiclass?.value?.system?.domains ?? []).map(
-                    domain => ({ domain, multiclass: true })
+                    domain => ({ domain, multiclass: true }),
                 );
                 const domainsData = [...classDomainsData, ...multiclassDomainsData];
                 const multiclassDomain = this.levelup.classUpgradeChoices?.multiclass?.domain;
@@ -106,14 +106,14 @@ export default class DhCharacterLevelUp extends LevelUpBase {
 
                             return game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.selections.emptyDomainCardHint', {
                                 domain: game.i18n.localize(CONFIG.DH.DOMAIN.allDomains()[domain.domain].label),
-                                level: levelMax
+                                level: levelMax,
                             });
                         }),
                         path: domainCard.data
                             ? `${domainCard.path}.data`
                             : `levels.${domainCard.level}.achievements.domainCards.${key}.uuid`,
                         limit: domainCard.secondaryData?.limit ?? null,
-                        compendium: 'domains'
+                        compendium: 'domains',
                     });
                 }
 
@@ -139,7 +139,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                             featureState: featureState,
                             subclassRank: featureState === 3 ? 'mastery' : featureState === 2 ? 'specialization' : 'foundation',
                             featureLabel: game.i18n.localize(subclassFeatureLabels[featureState]),
-                            isMulticlass: subclass.system.isMulticlass ? 'true' : 'false'
+                            isMulticlass: subclass.system.isMulticlass ? 'true' : 'false',
                         });
                     }
                 }
@@ -165,7 +165,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                                     selected: key === data.secondaryData.domain,
                                     disabled:
                                         (data.secondaryData.domain && key !== data.secondaryData.domain) ||
-                                        alreadySelected
+                                        alreadySelected,
                                 };
                             }) ?? [],
                         subclasses: subclasses.map(subclass => ({
@@ -173,10 +173,10 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                             uuid: subclass.uuid,
                             subclassRank: 'foundation',
                             selected: data.secondaryData.subclass === subclass.uuid,
-                            disabled: data.secondaryData.subclass && data.secondaryData.subclass !== subclass.uuid
+                            disabled: data.secondaryData.subclass && data.secondaryData.subclass !== subclass.uuid,
                         })),
                         compendium: 'classes',
-                        limit: 1
+                        limit: 1,
                     };
                 }
 
@@ -213,12 +213,12 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                     proficiency: {
                         old: this.actor.system.proficiency,
                         new: this.actor.system.proficiency + achivementProficiency,
-                        shown: achivementProficiency > 0
+                        shown: achivementProficiency > 0,
                     },
                     damageThresholds: {
                         major: {
                             old: this.actor.system.damageThresholds.major,
-                            new: this.actor.system.damageThresholds.major + changedActorLevel - currentActorLevel
+                            new: this.actor.system.damageThresholds.major + changedActorLevel - currentActorLevel,
                         },
                         severe: {
                             old: this.actor.system.damageThresholds.severe,
@@ -226,18 +226,18 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                                 this.actor.system.damageThresholds.severe +
                                 (actorArmor
                                     ? changedActorLevel - currentActorLevel
-                                    : (changedActorLevel - currentActorLevel) * 2)
+                                    : (changedActorLevel - currentActorLevel) * 2),
                         },
-                        unarmored: !actorArmor
+                        unarmored: !actorArmor,
                     },
                     domainCards: {
                         values: achievementCards,
-                        shown: achievementCards.length > 0
+                        shown: achievementCards.length > 0,
                     },
                     experiences: {
                         values: achievementExperiences,
-                        shown: achievementExperiences.length > 0
-                    }
+                        shown: achievementExperiences.length > 0,
+                    },
                 };
 
                 const advancement = {};
@@ -281,7 +281,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                                             }
 
                                             return acc;
-                                        }, {})
+                                        }, {}),
                                     };
                                     const data = checkbox.data.map(data => {
                                         const experience = Object.keys(allExperiences).find(x => x === data);
@@ -296,8 +296,8 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                                         advancement[choiceKey].push({
                                             ...subclassItem.toObject(),
                                             featureLabel: game.i18n.localize(
-                                                subclassFeatureLabels[Number(checkbox.secondaryData.featureState)]
-                                            )
+                                                subclassFeatureLabels[Number(checkbox.secondaryData.featureState)],
+                                            ),
                                         });
                                     }
                                     break;
@@ -312,10 +312,10 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                                             domain: checkbox.secondaryData.domain
                                                 ? game.i18n.localize(
                                                     CONFIG.DH.DOMAIN.allDomains()[checkbox.secondaryData.domain]
-                                                        .label
+                                                        .label,
                                                 )
                                                 : null,
-                                            subclass: subclass ? subclass.name : null
+                                            subclass: subclass ? subclass.name : null,
                                         }
                                         : {};
                                     break;
@@ -328,20 +328,20 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                     statistics: {
                         proficiency: {
                             old: context.achievements.proficiency.new,
-                            new: context.achievements.proficiency.new + (advancement.proficiency ?? 0)
+                            new: context.achievements.proficiency.new + (advancement.proficiency ?? 0),
                         },
                         hitPoints: {
                             old: this.actor.system.resources.hitPoints.max,
-                            new: this.actor.system.resources.hitPoints.max + (advancement.hitPoint ?? 0)
+                            new: this.actor.system.resources.hitPoints.max + (advancement.hitPoint ?? 0),
                         },
                         stress: {
                             old: this.actor.system.resources.stress.max,
-                            new: this.actor.system.resources.stress.max + (advancement.stress ?? 0)
+                            new: this.actor.system.resources.stress.max + (advancement.stress ?? 0),
                         },
                         evasion: {
                             old: this.actor.system.evasion,
-                            new: this.actor.system.evasion + (advancement.evasion ?? 0)
-                        }
+                            new: this.actor.system.evasion + (advancement.evasion ?? 0),
+                        },
                     },
                     traits: Object.keys(this.actor.system.traits).reduce((acc, traitKey) => {
                         if (advancement.trait?.[traitKey]) {
@@ -349,7 +349,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                             acc[traitKey] = {
                                 label: game.i18n.localize(abilities[traitKey].label),
                                 old: this.actor.system.traits[traitKey].value,
-                                new: this.actor.system.traits[traitKey].value + advancement.trait[traitKey]
+                                new: this.actor.system.traits[traitKey].value + advancement.trait[traitKey],
                             };
                         }
                         return acc;
@@ -359,7 +359,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                         advancement.experience?.flatMap(x => x.data.map(data => ({ name: data, modifier: x.value }))) ??
                         [],
                     multiclass: advancement.multiclass,
-                    subclass: advancement.subclass
+                    subclass: advancement.subclass,
                 };
 
                 context.advancements.statistics.proficiency.shown =

@@ -33,7 +33,7 @@ export default class DhRollTable extends foundry.documents.RollTable {
                 if (!range[1] || r[1] > range[1]) range[1] = r[1];
                 return range;
             },
-            [null, null]
+            [null, null],
         );
         if (availableRange[0] > maxRoll || availableRange[1] < minRoll) {
             ui.notifications.warn('No results can possibly be drawn from this table and formula.');
@@ -45,7 +45,7 @@ export default class DhRollTable extends foundry.documents.RollTable {
         while (!results.length) {
             if (iter >= 10000) {
                 ui.notifications.error(
-                    `Failed to draw an available entry from Table ${this.name}, maximum iteration reached`
+                    `Failed to draw an available entry from Table ${this.name}, maximum iteration reached`,
                 );
                 break;
             }
@@ -85,9 +85,9 @@ export default class DhRollTable extends foundry.documents.RollTable {
                 speaker: foundry.documents.ChatMessage.implementation.getSpeaker(),
                 rolls: [],
                 sound: roll ? CONFIG.sounds.dice : null,
-                flags: { 'core.RollTable': this.id }
+                flags: { 'core.RollTable': this.id },
             },
-            messageData
+            messageData,
         );
         if (roll) messageData.rolls.push(roll);
 
@@ -96,12 +96,12 @@ export default class DhRollTable extends foundry.documents.RollTable {
         const flavorKey = `TABLE.DrawFlavor${results.length > 1 ? 'Plural' : ''}`;
         const flavor = game.i18n.format(flavorKey, {
             number: results.length,
-            name: foundry.utils.escapeHTML(this.name)
+            name: foundry.utils.escapeHTML(this.name),
         });
         messageData.content = await foundry.applications.handlebars.renderTemplate(CONFIG.RollTable.resultTemplate, {
             description: await TextEditor.implementation.enrichHTML(this.description, {
                 documents: true,
-                secrets: this.isOwner
+                secrets: this.isOwner,
             }),
             flavor: flavor,
             results: results.map((result, i) => {
@@ -113,7 +113,7 @@ export default class DhRollTable extends foundry.documents.RollTable {
                 return r;
             }),
             rollHTML: this.displayRoll && roll ? await roll.render() : null,
-            table: this
+            table: this,
         });
 
         // Create the chat message

@@ -13,7 +13,7 @@
  */
 
 import { getScrollTextData } from '../../helpers/utils.mjs';
-import { changeTypes } from './changeTypes/_module.mjs'
+import { changeTypes } from './changeTypes/_module.mjs';
 import { conditionalTypes } from './conditionalTypes/_module.mjs';
 import * as migrations from './migrations/_module.mjs';
 
@@ -28,16 +28,16 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
                     required: true,
                     choices: [type],
                     initial: type,
-                    validate: BaseEffect.#validateType
+                    validate: BaseEffect.#validateType,
                 }),
                 value: new fields.AnyField({
                     required: true,
                     nullable: true,
                     serializable: true,
-                    initial: ''
+                    initial: '',
                 }),
                 phase: new fields.StringField({ required: true, blank: false, initial: 'initial' }),
-                priority: new fields.NumberField()
+                priority: new fields.NumberField(),
             });
             return r;
         }, {});
@@ -47,16 +47,16 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
             changes: new fields.ArrayField(
                 new fields.TypedSchemaField(
                     { ...changeTypes, ...baseChanges },
-                    { initial: baseChanges.add.getInitialValue() }
-                )
+                    { initial: baseChanges.add.getInitialValue() },
+                ),
             ),
             duration: new fields.SchemaField({
                 type: new fields.StringField({
                     choices: CONFIG.DH.EFFECTS.activeEffectDurations,
                     blank: true,
-                    label: 'DAGGERHEART.GENERAL.type'
+                    label: 'DAGGERHEART.GENERAL.type',
                 }),
-                description: new fields.HTMLField({ label: 'DAGGERHEART.GENERAL.description' })
+                description: new fields.HTMLField({ label: 'DAGGERHEART.GENERAL.description' }),
             }),
             conditionals: new fields.ArrayField(new fields.TypedSchemaField(conditionalTypes)),
             rangeDependence: new fields.SchemaField({
@@ -64,20 +64,20 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
                     required: true,
                     choices: CONFIG.DH.GENERAL.rangeInclusion,
                     initial: CONFIG.DH.GENERAL.rangeInclusion.withinRange.id,
-                    label: 'DAGGERHEART.GENERAL.type'
+                    label: 'DAGGERHEART.GENERAL.type',
                 }),
                 target: new fields.StringField({
                     required: true,
                     choices: CONFIG.DH.GENERAL.otherTargetTypes,
                     initial: CONFIG.DH.GENERAL.otherTargetTypes.hostile.id,
-                    label: 'DAGGERHEART.GENERAL.Target.single'
+                    label: 'DAGGERHEART.GENERAL.Target.single',
                 }),
                 range: new fields.StringField({
                     required: true,
                     choices: CONFIG.DH.GENERAL.range,
                     initial: CONFIG.DH.GENERAL.range.melee.id,
-                    label: 'DAGGERHEART.GENERAL.range'
-                })
+                    label: 'DAGGERHEART.GENERAL.range',
+                }),
             }, { nullable: true, initial: null }),
             stacking: new fields.SchemaField(
                 {
@@ -86,18 +86,18 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
                         min: 1,
                         integer: true,
                         nullable: false,
-                        label: 'DAGGERHEART.GENERAL.value'
+                        label: 'DAGGERHEART.GENERAL.value',
                     }),
-                    max: new fields.NumberField({ integer: true, label: 'DAGGERHEART.GENERAL.max' })
+                    max: new fields.NumberField({ integer: true, label: 'DAGGERHEART.GENERAL.max' }),
                 },
-                { nullable: true, initial: null }
+                { nullable: true, initial: null },
             ),
             targetDispositions: new fields.SetField(
                 new fields.NumberField({
-                    choices: CONFIG.DH.GENERAL.simpleDispositions
+                    choices: CONFIG.DH.GENERAL.simpleDispositions,
                 }),
-                { label: 'DAGGERHEART.ACTIVEEFFECT.Config.targetDispositions' }
-            )
+                { label: 'DAGGERHEART.ACTIVEEFFECT.Config.targetDispositions' },
+            ),
         };
     }
 
@@ -112,7 +112,7 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
         if (!/^custom\.-?\d+$/.test(type) && !type.split('.').every(s => /^[a-z0-9]+$/i.test(s))) {
             throw new Error(
                 'A change type must either be a sequence of dot-delimited, alpha-numeric substrings or of the form' +
-                ' "custom.{number}"'
+                ' "custom.{number}"',
             );
         }
         return true;
@@ -128,10 +128,10 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
      * @param {"origin" | "target"} [options.role="origin"] the actor's role in the tested exchange. The origin is action actor, and the target is the one taking damage
      * @returns if the conditionals of the phase pass
      */
-    testConditionals(rollData, { 
-        phase = CONFIG.DH.EFFECTS.conditionalPhases.preparation.id, 
+    testConditionals(rollData, {
+        phase = CONFIG.DH.EFFECTS.conditionalPhases.preparation.id,
         failureMode = null,
-        role = 'origin'
+        role = 'origin',
     } = {}) {
         for (const change of this.changes) {
             if (change.isSuppressed) return false;
@@ -174,10 +174,10 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
                 transfer: true,
                 statuses: [],
                 system: {
-                    changes: []
-                }
+                    changes: [],
+                },
             },
-            options
+            options,
         );
     }
 
@@ -208,7 +208,7 @@ export default class BaseEffect extends foundry.data.ActiveEffectTypeDataModel {
     static migrateData(source, options = {}) {
         for (const migration of Object.values(migrations)) {
             migration(source, options);
-        } 
+        }
 
         return super.migrateData(source, options);
     }

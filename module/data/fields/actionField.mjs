@@ -8,7 +8,7 @@ import { itemAbleRollParse } from '../../helpers/utils.mjs';
  */
 export class ActionField extends foundry.data.fields.ObjectField {
     getModel(value) {
-        return this.options.nullable && !value 
+        return this.options.nullable && !value
             ? null
             : game.system.api.models.actions.actionsTypes[this.options.type ?? value?.type] ?? null;
     }
@@ -24,7 +24,7 @@ export class ActionField extends foundry.data.fields.ObjectField {
         if (this.options.type) {
             value.type = this.options.type;
         }
-        
+
         return this.getModel(value)?.cleanData(value, options, _state) ?? value;
     }
 
@@ -73,7 +73,7 @@ export function ActionMixin(Base) {
         static metadata = Object.freeze({
             name: 'Action',
             label: 'DAGGERHEART.GENERAL.Action.single',
-            sheetClass: DHActionConfig
+            sheetClass: DHActionConfig,
         });
 
         static _sheets = new Map();
@@ -95,7 +95,7 @@ export function ActionMixin(Base) {
             const config = CONFIG.DH.ACTIONS.actionTypes[this.type];
             if (!config) return 'fa-question';
 
-            return typeof config.icon === 'function' ? config.icon(this) : config.icon; 
+            return typeof config.icon === 'function' ? config.icon(this) : config.icon;
         }
 
         get relativeUUID() {
@@ -127,7 +127,7 @@ export function ActionMixin(Base) {
 
             return Math.max(
                 (this.uses.max ? itemAbleRollParse(this.uses.max, this.actor) : 0) - (this.uses.value ?? 0),
-                0
+                0,
             );
         }
 
@@ -146,14 +146,14 @@ export function ActionMixin(Base) {
                             'systems/daggerheart/templates/actionTypes/actionType.hbs',
                             {
                                 types: types,
-                                itemName: parent.parent?.name
-                            }
+                                itemName: parent.parent?.name,
+                            },
                         ),
                         ok: {
                             label: game.i18n.format('DOCUMENT.Create', {
-                                type: game.i18n.localize('DAGGERHEART.GENERAL.Action.single')
-                            })
-                        }
+                                type: game.i18n.localize('DAGGERHEART.GENERAL.Action.single'),
+                            }),
+                        },
                     })) ?? {});
             }
             if (!type) return;
@@ -162,11 +162,11 @@ export function ActionMixin(Base) {
             const action = new cls(
                 {
                     type,
-                    ...cls.getSourceConfig(parent)
+                    ...cls.getSourceConfig(parent),
                 },
                 {
-                    parent
-                }
+                    parent,
+                },
             );
             const created = await parent.parent.update({ [`system.actions.${action.id}`]: action.toObject() });
             const newAction = created.system.actions.get(action.id);
@@ -206,12 +206,12 @@ export function ActionMixin(Base) {
                 window: {
                     title: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.title', {
                         type: game.i18n.localize(`DAGGERHEART.GENERAL.Action.single`),
-                        name: this.name
-                    })
+                        name: this.name,
+                    }),
                 },
                 content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', {
-                    name: this.name
-                })
+                    name: this.name,
+                }),
             });
             if (!confirmed) return;
             return this.delete();
@@ -229,15 +229,15 @@ export function ActionMixin(Base) {
                     img: this.baseAction ? item.img : this.img,
                     tags: this.tags ? this.tags : ['Spell', 'Arcana', 'Lv 10'],
                     areas: this.areas,
-                    summon: config?.summonData
+                    summon: config?.summonData,
                 },
                 source: {
                     actor: actor?.uuid,
                     item: item.id,
-                    action: this.id
+                    action: this.id,
                 },
                 itemOrigin: this.item,
-                description: this.description || (item ? item.system.description : '')
+                description: this.description || (item ? item.system.description : ''),
             };
 
             const msg = {
@@ -250,13 +250,13 @@ export function ActionMixin(Base) {
                 system: systemData,
                 content: await foundry.applications.handlebars.renderTemplate(
                     'systems/daggerheart/templates/ui/chat/action.hbs',
-                    systemData
+                    systemData,
                 ),
                 flags: {
                     daggerheart: {
-                        cssClass: 'dh-chat-message dh-style'
-                    }
-                }
+                        cssClass: 'dh-chat-message dh-style',
+                    },
+                },
             };
 
             ChatMessage.applyMode(msg, game.settings.get('core', 'messageMode'));

@@ -14,8 +14,8 @@ export default class DhCountdowns extends foundry.abstract.DataModel {
             hideNewCountdowns: new fields.BooleanField({
                 required: true,
                 nullable: false,
-                initial: false
-            })
+                initial: false,
+            }),
         };
     }
 
@@ -37,7 +37,7 @@ export default class DhCountdowns extends foundry.abstract.DataModel {
         await game.settings.set(
             CONFIG.DH.id,
             CONFIG.DH.SETTINGS.gameSettings.Countdowns,
-            this.toObject()
+            this.toObject(),
         );
     }
 
@@ -80,8 +80,8 @@ export default class DhCountdowns extends foundry.abstract.DataModel {
                     }, {}),
                     progress: {
                         ...countdown.progress,
-                        type: countdown.progress.type.value
-                    }
+                        type: countdown.progress.type.value,
+                    },
                 };
             }
 
@@ -99,8 +99,8 @@ export default class DhCountdowns extends foundry.abstract.DataModel {
             if (wasHidden) {
                 countdown.hidden = true;
                 countdown.ownership = mapValues(
-                    countdown.ownership, 
-                    v => v === levels.NONE ? levels.INHERIT : Math.max(levels.OBSERVER, v)
+                    countdown.ownership,
+                    v => v === levels.NONE ? levels.INHERIT : Math.max(levels.OBSERVER, v),
                 );
             }
         }
@@ -117,65 +117,65 @@ export class DhCountdown extends foundry.abstract.DataModel {
                 required: true,
                 choices: CONFIG.DH.GENERAL.countdownTypes,
                 initial: CONFIG.DH.GENERAL.countdownTypes.encounter.id,
-                label: 'DAGGERHEART.GENERAL.type'
+                label: 'DAGGERHEART.GENERAL.type',
             }),
             name: new fields.StringField({
                 required: true,
-                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.name.label'
+                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.name.label',
             }),
             img: new fields.FilePathField({
                 categories: ['IMAGE'],
                 base64: false,
-                initial: 'icons/magic/time/hourglass-yellow-green.webp'
+                initial: 'icons/magic/time/hourglass-yellow-green.webp',
             }),
-            hidden: new fields.BooleanField({ 
+            hidden: new fields.BooleanField({
                 required: true,
                 nullable: false,
                 initial: false,
-                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.hidden.label'
+                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.hidden.label',
             }),
             ownership: new fields.TypedObjectField(
                 new fields.NumberField({
                     required: true,
                     choices: CONFIG.DH.GENERAL.countdownOwnershipLevels,
-                    initial: CONST.DOCUMENT_OWNERSHIP_LEVELS.INHERIT
-                })
+                    initial: CONST.DOCUMENT_OWNERSHIP_LEVELS.INHERIT,
+                }),
             ),
             progress: new fields.SchemaField({
                 current: new fields.NumberField({
                     required: true,
                     integer: true,
                     initial: 1,
-                    label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.progress.current.label'
+                    label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.progress.current.label',
                 }),
                 start: new fields.NumberField({
                     required: true,
                     integer: true,
                     initial: 1,
                     label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.progress.start.label',
-                    deterministic: false
+                    deterministic: false,
                 }),
                 startFormula: new FormulaField({
                     label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.progress.startFormula.label',
-                    deterministic: false
+                    deterministic: false,
                 }),
                 looping: new fields.StringField({
                     required: true,
                     choices: CONFIG.DH.GENERAL.countdownLoopingTypes,
                     initial: CONFIG.DH.GENERAL.countdownLoopingTypes.noLooping.id,
-                    label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.progress.looping.label'
+                    label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.progress.looping.label',
                 }),
                 type: new fields.StringField({
                     required: true,
                     choices: CONFIG.DH.GENERAL.countdownProgressionTypes,
                     initial: CONFIG.DH.GENERAL.countdownProgressionTypes.custom.id,
-                    label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.type.label'
-                })
-            })
+                    label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.type.label',
+                }),
+            }),
         };
     }
 
-    static defaultCountdown(type, playerHidden) {        
+    static defaultCountdown(type, playerHidden) {
         return {
             type: type ?? CONFIG.DH.GENERAL.countdownTypes.encounter.id,
             name: game.i18n.localize('DAGGERHEART.APPLICATIONS.Countdown.newCountdown'),
@@ -183,8 +183,8 @@ export class DhCountdown extends foundry.abstract.DataModel {
             hidden: playerHidden,
             progress: {
                 current: 1,
-                start: 1
-            }
+                start: 1,
+            },
         };
     }
 
@@ -196,7 +196,7 @@ export class DhCountdown extends foundry.abstract.DataModel {
                     : this.ownership.players[user.id] && this.ownership.players[user.id].type !== -1
                         ? this.ownership.players[user.id].type
                         : this.ownership.default,
-                isGM: user.isGM
+                isGM: user.isGM,
             };
 
             return acc;
@@ -256,7 +256,7 @@ export class DhCountdown extends foundry.abstract.DataModel {
 
     async toggleVisibility() {
         const setting = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns);
-        await setting.updateSource({[`countdowns.${this.id}.hidden`]: !setting.countdowns[this.id].hidden})
+        await setting.updateSource({[`countdowns.${this.id}.hidden`]: !setting.countdowns[this.id].hidden});
         await game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns, setting);
     }
 }

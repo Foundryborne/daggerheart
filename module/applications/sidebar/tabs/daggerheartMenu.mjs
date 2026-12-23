@@ -19,7 +19,7 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
             session: { selected: false, label: game.i18n.localize('DAGGERHEART.GENERAL.RefreshType.session') },
             scene: { selected: false, label: game.i18n.localize('DAGGERHEART.GENERAL.RefreshType.scene') },
             longRest: { selected: false, label: game.i18n.localize('DAGGERHEART.GENERAL.RefreshType.longrest') },
-            shortRest: { selected: false, label: game.i18n.localize('DAGGERHEART.GENERAL.RefreshType.shortrest') }
+            shortRest: { selected: false, label: game.i18n.localize('DAGGERHEART.GENERAL.RefreshType.shortrest') },
         };
     }
 
@@ -27,15 +27,15 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
     static DEFAULT_OPTIONS = {
         classes: ['dh-style', 'directory'],
         window: {
-            title: 'SIDEBAR.TabSettings'
+            title: 'SIDEBAR.TabSettings',
         },
         actions: {
             selectRefreshable: DaggerheartMenu.#onSelectRefreshable,
             refreshActors: DaggerheartMenu.#onRefreshActors,
             createFallCollisionDamage: DaggerheartMenu.#onCreateFallCollisionDamage,
             rollDowntimeFear: DaggerheartMenu.#onRollDowntimeFear,
-            showEffectChangePaths: DaggerheartMenu.#onShowEffectChangePaths
-        }
+            showEffectChangePaths: DaggerheartMenu.#onShowEffectChangePaths,
+        },
     };
 
     /** @override */
@@ -43,7 +43,7 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
 
     /** @override */
     static PARTS = {
-        main: { template: 'systems/daggerheart/templates/sidebar/daggerheart-menu/main.hbs' }
+        main: { template: 'systems/daggerheart/templates/sidebar/daggerheart-menu/main.hbs' },
     };
 
     /* -------------------------------------------- */
@@ -90,7 +90,7 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
             author: game.user.id,
             speaker: foundry.documents.ChatMessage.implementation.getSpeaker(),
             rolls: [rollJSON],
-            sound: CONFIG.sounds.dice
+            sound: CONFIG.sounds.dice,
         });
     }
 
@@ -102,7 +102,7 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
             const activeParty = game.actors.find(x => x.type === 'party' && x.system.active);
             const partySize = activeParty?.system.partyMembers.length ?? await this.getFallbackPartySize();
             if (!partySize) return;
-            
+
             if (button.dataset.type === 'long') {
                 formula = `1d4f + ${partySize}`;
             } else {
@@ -118,7 +118,7 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
             title: _loc('DAGGERHEART.APPLICATIONS.DaggerheartMenu.chatMessageTitle'),
             flavor: `<span>${_loc('DAGGERHEART.APPLICATIONS.DaggerheartMenu.chatMessageText')}</span>`,
             rolls: [fearRoll],
-            flags: { daggerheart: { noButtons: true } }
+            flags: { daggerheart: { noButtons: true } },
         });
 
         await game.dice3d.waitFor3DAnimationByMessageID(message.id);
@@ -138,7 +138,7 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
             label: _loc('DAGGERHEART.APPLICATIONS.DaggerheartMenu.partSizePrompt.inputLabel'),
             required: true,
             nullable: false,
-            integer: true
+            integer: true,
         }).toFormGroup({}, { name: 'partySize', localize: true }).outerHTML;
 
         const partySize = await foundry.applications.api.DialogV2.prompt({
@@ -150,9 +150,9 @@ export default class DaggerheartMenu extends HandlebarsApplicationMixin(Abstract
             modal: true,
             ok: { callback: (_, button) => button.form.elements.partySize.value },
             window: {
-                title: _loc('DAGGERHEART.APPLICATIONS.DaggerheartMenu.partSizePrompt.title')
+                title: _loc('DAGGERHEART.APPLICATIONS.DaggerheartMenu.partSizePrompt.title'),
             },
-            position: { width: 400 }
+            position: { width: 400 },
         });
 
         return partySize ? Number(partySize) : null;

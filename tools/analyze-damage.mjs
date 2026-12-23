@@ -22,7 +22,7 @@ for (const basefile of await fs.readdir(adversariesDirectory)) {
         name: data.name,
         tier: data.system.tier,
         adversaryType: data.system.type,
-        damage: parseDamage(data.system.attack.damage)
+        damage: parseDamage(data.system.attack.damage),
     });
 }
 
@@ -30,7 +30,7 @@ const adversaryTypes = new Set(allData.map(a => a.adversaryType));
 for (const type of [...adversaryTypes].toSorted()) {
     const perTier = Object.groupBy(
         allData.filter(a => a.adversaryType === type),
-        a => a.tier
+        a => a.tier,
     );
     console.log(`${type} per Tier: ${[1, 2, 3, 4].map(t => perTier[t]?.length ?? 0).join(' ')}`);
 }
@@ -39,7 +39,7 @@ const result = {
     basic: compileData(allData.filter(d => d.adversaryType !== 'minion')),
     solos_and_bruisers: compileData(allData.filter(d => ['solo', 'bruiser'].includes(d.adversaryType))),
     leader_and_ranged: compileData(allData.filter(d => ['leader', 'ranged'].includes(d.adversaryType))),
-    minion: compileData(allData.filter(d => d.adversaryType === 'minion'))
+    minion: compileData(allData.filter(d => d.adversaryType === 'minion')),
 };
 
 console.log(result);
@@ -55,7 +55,7 @@ function compileData(entries) {
         if (tier === 4) console.log(allDamage);
         results[tier] = {
             mean,
-            deviation: getStandardDeviation(allDamage, { mean })
+            deviation: getStandardDeviation(allDamage, { mean }),
         };
     }
 
@@ -99,7 +99,7 @@ function parseDamage(damage) {
                 ? p.value.custom.formula
                 : [p.value.flatMultiplier ? `${p.value.flatMultiplier}${p.value.dice}` : 0, p.value.bonus ?? 0]
                     .filter(p => !!p)
-                    .join('+')
+                    .join('+'),
         )
         .join('+');
     return getExpectedDamage(formula);

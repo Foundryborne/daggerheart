@@ -12,7 +12,7 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
         classes: ['environment'],
         position: {
             width: 500,
-            height: 740
+            height: 740,
         },
         window: {
             resizable: true,
@@ -20,38 +20,38 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
                 {
                     icon: 'fa-solid fa-signature',
                     label: 'DAGGERHEART.UI.Tooltip.configureAttribution',
-                    action: 'editAttribution'
-                }
-            ]
+                    action: 'editAttribution',
+                },
+            ],
         },
         actions: {
             toggleResourceDice: EnvironmentSheet.#toggleResourceDice,
-            handleResourceDice: EnvironmentSheet.#handleResourceDice
+            handleResourceDice: EnvironmentSheet.#handleResourceDice,
         },
         dragDrop: [
             {
                 dragSelector: '[data-item-id][draggable="true"], [data-item-id] [draggable="true"]',
-                dropSelector: null
-            }
-        ]
+                dropSelector: null,
+            },
+        ],
     };
 
     /**@override */
     static PARTS = {
         limited: {
             template: 'systems/daggerheart/templates/sheets/actors/environment/limited.hbs',
-            scrollable: ['.limited-container']
+            scrollable: ['.limited-container'],
         },
         header: { template: 'systems/daggerheart/templates/sheets/actors/environment/header.hbs' },
         features: {
             template: 'systems/daggerheart/templates/sheets/actors/environment/features.hbs',
-            scrollable: ['.feature-section']
+            scrollable: ['.feature-section'],
         },
         potentialAdversaries: {
             template: 'systems/daggerheart/templates/sheets/actors/environment/potentialAdversaries.hbs',
-            scrollable: ['.items-section']
+            scrollable: ['.items-section'],
         },
-        notes: { template: 'systems/daggerheart/templates/sheets/actors/environment/notes.hbs' }
+        notes: { template: 'systems/daggerheart/templates/sheets/actors/environment/notes.hbs' },
     };
 
     /** @inheritdoc */
@@ -59,8 +59,8 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
         primary: {
             tabs: [{ id: 'features' }, { id: 'potentialAdversaries' }, { id: 'notes' }],
             initial: 'features',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /** @inheritdoc */
@@ -129,7 +129,7 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
         const { TextEditor } = foundry.applications.ux;
 
         const paths = {
-            notes: 'notes'
+            notes: 'notes',
         };
 
         for (const [key, path] of Object.entries(paths)) {
@@ -139,8 +139,8 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
                 value,
                 enriched: await TextEditor.implementation.enrichHTML(value, {
                     secrets: this.document.isOwner,
-                    relativeTo: this.document
-                })
+                    relativeTo: this.document,
+                }),
             };
         }
     }
@@ -157,7 +157,7 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
         context.features = this.document.system.features.sort((a, b) =>
             a.system.featureForm !== b.system.featureForm
                 ? featureForms.indexOf(a.system.featureForm) - featureForms.indexOf(b.system.featureForm)
-                : a.sort - b.sort
+                : a.sort - b.sort,
         );
     }
 
@@ -174,7 +174,7 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
 
         context.description = await TextEditor.implementation.enrichHTML(system.description, {
             secrets: this.document.isOwner,
-            relativeTo: this.document
+            relativeTo: this.document,
         });
     }
 
@@ -206,7 +206,7 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
         const diceState = item.system.resource.diceStates[dice];
 
         await item.update({
-            [`system.resource.diceStates.${dice}.used`]: diceState ? !diceState.used : true
+            [`system.resource.diceStates.${dice}.used`]: diceState ? !diceState.used : true,
         });
     }
 
@@ -225,7 +225,7 @@ export default class EnvironmentSheet extends DHBaseActorSheet {
             'system.resource.diceStates': rollValues.reduce((acc, state, index) => {
                 acc[index] = { value: state.value, used: state.used };
                 return acc;
-            }, {})
+            }, {}),
         });
     }
 

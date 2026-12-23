@@ -6,7 +6,7 @@ export default class DHDamageAction extends DHBaseAction {
 
     prepareData() {
         super.prepareData();
-        
+
         const parentBaseDamage = this.getParentHitPointDamage();
         if (this.damage?.main && parentBaseDamage) {
             if (this.damage.main.includeBase) {
@@ -15,11 +15,11 @@ export default class DHDamageAction extends DHBaseAction {
                 } else {
                     for (const type of parentBaseDamage.type) this.damage.main.type.add(type);
 
-                    const actionDamage = this.damage.main.value.hasFormula ? 
+                    const actionDamage = this.damage.main.value.hasFormula ?
                         null : this.damage.main.value.getFormula();
                     this.damage.main.value.custom = {
                         enabled: true,
-                        formula: `${parentBaseDamage.value.getFormula()}${actionDamage ? ` + ${actionDamage}` : ''}`
+                        formula: `${parentBaseDamage.value.getFormula()}${actionDamage ? ` + ${actionDamage}` : ''}`,
                     };
                 }
             }

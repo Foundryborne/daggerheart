@@ -7,7 +7,7 @@ export default class DHVariantRuleSettings extends HandlebarsApplicationMixin(Ap
         super({});
 
         this.settings = new DhVariantRules(
-            game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules).toObject()
+            game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules).toObject(),
         );
     }
 
@@ -21,19 +21,19 @@ export default class DHVariantRuleSettings extends HandlebarsApplicationMixin(Ap
         classes: ['daggerheart', 'dialog', 'dh-style', 'setting'],
         position: { width: '600', height: 'auto' },
         window: {
-            icon: 'fa-solid fa-gears'
+            icon: 'fa-solid fa-gears',
         },
         actions: {
             reset: this.reset,
-            save: this.save
+            save: this.save,
         },
-        form: { handler: this.updateData, submitOnChange: true }
+        form: { handler: this.updateData, submitOnChange: true },
     };
 
     static PARTS = {
         main: {
-            template: 'systems/daggerheart/templates/settings/variant-rules.hbs'
-        }
+            template: 'systems/daggerheart/templates/settings/variant-rules.hbs',
+        },
     };
 
     async _prepareContext(_options) {

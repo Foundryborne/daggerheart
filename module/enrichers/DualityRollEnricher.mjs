@@ -48,13 +48,13 @@ function getDualityMessage(roll, flavor) {
             trait: roll?.trait && abilities[roll.trait] ? roll.trait : null,
             advantage: roll?.advantage || null,
             disadvantage: roll?.disadvantage || null,
-            grantResources: roll?.grantResources || null
+            grantResources: roll?.grantResources || null,
         },
         html: [
             roll?.reaction ? '<i class="fa-solid fa-reply"></i>' : '<i class="fa-solid fa-circle-half-stroke"></i>',
             label,
-            !flavor && (roll?.difficulty || advantageLabel) ? `(${[roll.difficulty, advantageLabel ? game.i18n.localize(`DAGGERHEART.GENERAL.${advantageLabel}.short`) : null].filter(x => x).join(' ')})` : ''
-        ].join('')
+            !flavor && (roll?.difficulty || advantageLabel) ? `(${[roll.difficulty, advantageLabel ? game.i18n.localize(`DAGGERHEART.GENERAL.${advantageLabel}.short`) : null].filter(x => x).join(' ')})` : '',
+        ].join(''),
     });
     dualityElement.append(anchor);
     return dualityElement;
@@ -78,15 +78,15 @@ export const renderDualityButton = async event => {
             title: button.dataset.title,
             label: button.dataset.label,
             advantage,
-            grantResources
+            grantResources,
         },
-        event
+        event,
     );
 };
 
 export const enrichedDualityRoll = async (
     { reaction, traitValue, target, difficulty, title, label, advantage, grantResources, customConfig },
-    event
+    event,
 ) => {
     const shouldGrantResources = grantResources === undefined ? true : grantResources;
 
@@ -99,14 +99,14 @@ export const enrichedDualityRoll = async (
             type: 'trait',
             trait: traitValue && target ? traitValue : null,
             difficulty: difficulty,
-            advantage
+            advantage,
             // type: reaction ? 'reaction' : null //not needed really but keeping it for troubleshooting
         },
         skips: {
             resources: !shouldGrantResources,
-            triggers: !shouldGrantResources
+            triggers: !shouldGrantResources,
         },
-        ...(customConfig ?? {})
+        ...(customConfig ?? {}),
     });
 
     if (target) {

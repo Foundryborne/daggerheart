@@ -15,7 +15,7 @@ import {
     handlebarsRegistration,
     runMigrations,
     settingsRegistration,
-    socketRegistration
+    socketRegistration,
 } from './module/systemRegistration/_module.mjs';
 import { placeables, DhTokenLayer } from './module/canvas/_module.mjs';
 import './node_modules/@yaireo/tagify/dist/tagify.css';
@@ -36,12 +36,12 @@ CONFIG.Dice.daggerheart = {
     DualityRoll: DualityRoll,
     D20Roll: D20Roll,
     DamageRoll: DamageRoll,
-    FateRoll: FateRoll
+    FateRoll: FateRoll,
 };
 
 CONFIG.RegionBehavior.dataModels = {
     ...CONFIG.RegionBehavior.dataModels,
-    ...data.regionBehaviors
+    ...data.regionBehaviors,
 };
 
 Object.assign(CONFIG.Dice.termTypes, dice.diceTypes);
@@ -92,15 +92,15 @@ CONFIG.Token.barConfig = {
     bar1: {
         colors: {
             full: Color.fromRGB([1, 0, 0]),
-            empty: Color.fromRGB([0, 0, 0])
-        }
+            empty: Color.fromRGB([0, 0, 0]),
+        },
     },
     bar2: {
         colors: {
             full: Color.fromString('#0032b1'),
-            empty: Color.fromRGB([0, 0, 0])
-        }
-    }
+            empty: Color.fromRGB([0, 0, 0]),
+        },
+    },
 };
 
 CONFIG.ui.combat = applications.ui.DhCombatTracker;
@@ -127,7 +127,7 @@ Hooks.once('init', () => {
         documents,
         macros,
         dice,
-        fields
+        fields,
     };
 
     game.system.tagManager = new data.TagManager();
@@ -136,7 +136,7 @@ Hooks.once('init', () => {
     const { DocumentSheetConfig } = foundry.applications.apps;
     DocumentSheetConfig.unregisterSheet(TokenDocument, 'core', foundry.applications.sheets.TokenConfig);
     DocumentSheetConfig.registerSheet(TokenDocument, SYSTEM.id, applications.sheetConfigs.DhTokenConfig, {
-        makeDefault: true
+        makeDefault: true,
     });
 
     DocumentSheetConfig.unregisterSheet(foundry.documents.Folder, 'core', foundry.applications.sheets.FolderConfig);
@@ -144,7 +144,7 @@ Hooks.once('init', () => {
 
     const sheetLabel = typePath => () =>
         game.i18n.format('DAGGERHEART.GENERAL.typeSheet', {
-            type: game.i18n.localize(typePath)
+            type: game.i18n.localize(typePath),
         });
 
     const { Items, Actors, RollTables } = foundry.documents.collections;
@@ -152,106 +152,106 @@ Hooks.once('init', () => {
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Ancestry, {
         types: ['ancestry'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.ancestry')
+        label: sheetLabel('TYPES.Item.ancestry'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Community, {
         types: ['community'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.community')
+        label: sheetLabel('TYPES.Item.community'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Class, {
         types: ['class'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.class')
+        label: sheetLabel('TYPES.Item.class'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Subclass, {
         types: ['subclass'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.subclass')
+        label: sheetLabel('TYPES.Item.subclass'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Feature, {
         types: ['feature'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.feature')
+        label: sheetLabel('TYPES.Item.feature'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.DomainCard, {
         types: ['domainCard'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.domainCard')
+        label: sheetLabel('TYPES.Item.domainCard'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Loot, {
         types: ['loot'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.loot')
+        label: sheetLabel('TYPES.Item.loot'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Consumable, {
         types: ['consumable'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.consumable')
+        label: sheetLabel('TYPES.Item.consumable'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Weapon, {
         types: ['weapon'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.weapon')
+        label: sheetLabel('TYPES.Item.weapon'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Armor, {
         types: ['armor'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.armor')
+        label: sheetLabel('TYPES.Item.armor'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Beastform, {
         types: ['beastform'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.beastform')
+        label: sheetLabel('TYPES.Item.beastform'),
     });
     Items.registerSheet(SYSTEM.id, applications.sheets.items.Transformation, {
         types: ['transformation'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Item.transformation')
+        label: sheetLabel('TYPES.Item.transformation'),
     });
 
     Actors.unregisterSheet('core', foundry.applications.sheets.ActorSheetV2);
     Actors.registerSheet(SYSTEM.id, applications.sheets.actors.Character, {
         types: ['character'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Actor.character')
+        label: sheetLabel('TYPES.Actor.character'),
     });
     Actors.registerSheet(SYSTEM.id, applications.sheets.actors.Companion, {
         types: ['companion'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Actor.companion')
+        label: sheetLabel('TYPES.Actor.companion'),
     });
     Actors.registerSheet(SYSTEM.id, applications.sheets.actors.Adversary, {
         types: ['adversary'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Actor.adversary')
+        label: sheetLabel('TYPES.Actor.adversary'),
     });
     Actors.registerSheet(SYSTEM.id, applications.sheets.actors.Environment, {
         types: ['environment'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Actor.environment')
+        label: sheetLabel('TYPES.Actor.environment'),
     });
     Actors.registerSheet(SYSTEM.id, applications.sheets.actors.NPC, {
         types: ['npc'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Actor.npc')
+        label: sheetLabel('TYPES.Actor.npc'),
     });
     Actors.registerSheet(SYSTEM.id, applications.sheets.actors.Party, {
         types: ['party'],
         makeDefault: true,
-        label: sheetLabel('TYPES.Actor.party')
+        label: sheetLabel('TYPES.Actor.party'),
     });
 
     RollTables.unregisterSheet('core', foundry.applications.sheets.RollTableSheet);
     RollTables.registerSheet(SYSTEM.id, applications.sheets.rollTables.RollTableSheet, {
         types: ['base'],
-        makeDefault: true
+        makeDefault: true,
     });
 
     DocumentSheetConfig.unregisterSheet(
         CONFIG.ActiveEffect.documentClass,
         'core',
-        foundry.applications.sheets.ActiveEffectConfig
+        foundry.applications.sheets.ActiveEffectConfig,
     );
     DocumentSheetConfig.registerSheet(
         CONFIG.ActiveEffect.documentClass,
@@ -260,8 +260,8 @@ Hooks.once('init', () => {
         {
             types: ['base', 'beastform'],
             makeDefault: true,
-            label: sheetLabel('DOCUMENT.ActiveEffect')
-        }
+            label: sheetLabel('DOCUMENT.ActiveEffect'),
+        },
     );
 
     game.socket.on(`system.${SYSTEM.id}`, socketRegistration.handleSocketEvent);
@@ -272,13 +272,13 @@ Hooks.once('init', () => {
     DocumentSheetConfig.unregisterSheet(foundry.documents.Scene, 'core', foundry.applications.sheets.SceneConfig);
     DocumentSheetConfig.registerSheet(foundry.documents.Scene, SYSTEM.id, applications.scene.DhSceneConfigSettings, {
         makeDefault: true,
-        label: sheetLabel('DOCUMENT.Scene')
+        label: sheetLabel('DOCUMENT.Scene'),
     });
 
     settingsRegistration.registerDHSettings();
     RegisterHandlebarsHelpers.registerHelpers();
     handlebarsRegistration();
-    
+
     // Firefox can't handle mixed unit calcs until 159
     const userAgent = navigator.userAgent ?? '';
     const firefoxVersionMatch = userAgent.match(/\bFirefox\/(\d+\.\d+)\b/);
@@ -296,7 +296,7 @@ Hooks.on('i18nInit', () => {
         appearance: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.appearance),
         automation: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Automation),
         homebrew: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew),
-        variantRules: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules)
+        variantRules: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules),
     };
 
     // Setup homebrew resources
@@ -313,20 +313,20 @@ Hooks.on('setup', () => {
         ...Object.values(SYSTEM.GENERAL.conditions()).map(x => ({
             ...x,
             name: game.i18n.localize(x.name),
-            systemEffect: true
-        }))
+            systemEffect: true,
+        })),
     ];
 
     const damageThresholds = ['damageThresholds.major', 'damageThresholds.severe'];
     const traits = Object.keys(CONFIG.Actor.dataModels.character.schema.fields.traits.fields).map(
-        trait => `traits.${trait}.value`
+        trait => `traits.${trait}.value`,
     );
     const resistance = Object.values(CONFIG.Actor.dataModels.character.schema.fields.resistance.fields).flatMap(
-        type => Object.keys(type.fields).map(x => `resistance.${type.name}.${x}`)
+        type => Object.keys(type.fields).map(x => `resistance.${type.name}.${x}`),
     );
     const actorCommon = {
         bar: ['resources.stress'],
-        value: [...resistance, 'advantageSources', 'disadvantageSources']
+        value: [...resistance, 'advantageSources', 'disadvantageSources'],
     };
     CONFIG.Actor.trackableAttributes = {
         character: {
@@ -338,17 +338,17 @@ Hooks.on('setup', () => {
                 'proficiency',
                 'evasion',
                 'scars',
-                'levelData.level.current'
-            ]
+                'levelData.level.current',
+            ],
         },
         adversary: {
             bar: [...actorCommon.bar, 'resources.hitPoints'],
-            value: [...actorCommon.value, ...damageThresholds, 'criticalThreshold', 'difficulty']
+            value: [...actorCommon.value, ...damageThresholds, 'criticalThreshold', 'difficulty'],
         },
         companion: {
             bar: [...actorCommon.bar],
-            value: [...actorCommon.value, 'evasion', 'levelData.level.current']
-        }
+            value: [...actorCommon.value, 'evasion', 'levelData.level.current'],
+        },
     };
 
     // Setup enricher on window
@@ -360,12 +360,12 @@ Hooks.on('ready', async () => {
     // Even the "permanent" flag isn't fully permanent, and a user might just click through and not read them
     const checkedOutdatedIds = ['daggerheart-plus'];
     const outOfDate = game.modules.filter(
-        m => m.active && checkedOutdatedIds.includes(m.id) && !foundry.utils.isNewerVersion(m.compatibility?.verified, '13.99999')
+        m => m.active && checkedOutdatedIds.includes(m.id) && !foundry.utils.isNewerVersion(m.compatibility?.verified, '13.99999'),
     );
     if (outOfDate.length) {
         const modules = game.i18n.getListFormatter({ type: 'disjunction' }).format(outOfDate.map(m => m.title ?? m.id));
         const element = document.getElementById('notifications');
-        const paragraph = createHtmlElement('p', { text: _loc('DAGGERHEART.UI.Notifications.outdatedModules', { modules })})
+        const paragraph = createHtmlElement('p', { text: _loc('DAGGERHEART.UI.Notifications.outdatedModules', { modules })});
         const notification = createHtmlElement('li', { className: 'notification error', html: paragraph });
         element.append(notification);
     }
@@ -408,7 +408,7 @@ Hooks.on('ready', async () => {
         const validKeys = homebrewDomains.filter(d => !coreDomains.includes(d));
         game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, {
             ...homebrewSettings.toObject(true),
-            domains: pick(homebrewSettings.domains, validKeys)
+            domains: pick(homebrewSettings.domains, validKeys),
         });
     }
 
@@ -439,7 +439,7 @@ Hooks.once('diceSoNiceReady', dice3d => {
 
 Hooks.on('openDetachedWindow', (_, window) => {
     enricherRenderSetup(window.document);
-})
+});
 
 Hooks.on(CONFIG.DH.HOOKS.hooksConfig.tagTeamStart, async data => {
     if (data.openForAllPlayers && data.partyId) {
@@ -472,7 +472,7 @@ const updateActorsRangeDependentEffects = async token => {
 
     const rangeMeasurement = game.settings.get(
         CONFIG.DH.id,
-        CONFIG.DH.SETTINGS.gameSettings.variantRules
+        CONFIG.DH.SETTINGS.gameSettings.variantRules,
     ).rangeMeasurement;
 
     for (let effect of token.actor?.allApplicableEffects() ?? []) {
@@ -558,9 +558,9 @@ Hooks.on('getSceneControlButtons', controls => {
         active: false,
         onChange: () => {
             ui.sceneDarknessSlider.toggleVisibility();
-        }
-    }
-    
+        },
+    };
+
     const lightingControls = controls.lighting;
     const newLightingTools = {};
     for (const [key, value] of Object.entries(lightingControls.tools)) {
@@ -569,7 +569,7 @@ Hooks.on('getSceneControlButtons', controls => {
         }
         newLightingTools[key] = value;
     }
-    
+
     controls.lighting.tools = newLightingTools;
 });
 
@@ -617,16 +617,16 @@ Hooks.on('renderDialogV2', (dialog, html) => {
 
 Hooks.on('renderRollResolver', (document, html) => {
     for (const [termId, data] of document.fulfillable) {
-        const dualityLabel = 
-            data.term.modifiers.includes('h') ? _loc(`DAGGERHEART.GENERAL.rollWith`, { roll: _loc(`DAGGERHEART.GENERAL.hope`) }) : 
-                data.term.modifiers.includes('f') ? _loc(`DAGGERHEART.GENERAL.rollWith`, { roll: _loc(`DAGGERHEART.GENERAL.fear`) }) : 
+        const dualityLabel =
+            data.term.modifiers.includes('h') ? _loc(`DAGGERHEART.GENERAL.rollWith`, { roll: _loc(`DAGGERHEART.GENERAL.hope`) }) :
+                data.term.modifiers.includes('f') ? _loc(`DAGGERHEART.GENERAL.rollWith`, { roll: _loc(`DAGGERHEART.GENERAL.fear`) }) :
                     null;
 
         if (!dualityLabel) continue;
-        
+
         const legend = html.querySelector(`.input-grid[data-term-id=${termId}] legend`);
         if (!legend) continue;
-        
+
         legend.childNodes[0].nodeValue = `${dualityLabel} `;
     }
 });

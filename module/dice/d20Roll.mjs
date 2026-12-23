@@ -12,14 +12,14 @@ export default class D20Roll extends DHRoll {
     static ADV_MODE = {
         NORMAL: 0,
         ADVANTAGE: 1,
-        DISADVANTAGE: -1
+        DISADVANTAGE: -1,
     };
 
     static DefaultDialog = D20RollDialog;
 
     get title() {
         return _loc(
-            `DAGGERHEART.GENERAL.Roll.${this.options?.actionType === 'reaction' ? 'reaction' : 'action'}`
+            `DAGGERHEART.GENERAL.Roll.${this.options?.actionType === 'reaction' ? 'reaction' : 'action'}`,
         );
     }
 
@@ -55,7 +55,7 @@ export default class D20Roll extends DHRoll {
     constructFormula(config) {
         this.terms = [];
         this.ensureValidBaseTerms();
-        
+
         this.applyAdvantage();
 
         const trait = this.options.roll.trait && this.data.traits?.[this.options.roll.trait]
@@ -69,17 +69,17 @@ export default class D20Roll extends DHRoll {
                     this.options.roll.type === CONFIG.DH.GENERAL.rollTypes.spellcast.id
                         ? 'DAGGERHEART.CONFIG.RollTypes.spellcast.name'
                         : CONFIG.DH.ACTOR.traits[trait].label),
-                value: this.data.traits[this.options.roll.trait].value
+                value: this.data.traits[this.options.roll.trait].value,
             } : null,
             ...foundry.utils.deepClone(this.options.roll.baseModifiers ?? []),
-            ...this.bonusEffects.getModifiers(this.data)
+            ...this.bonusEffects.getModifiers(this.data),
         ].filter(Boolean);
 
         const actorExperiences = this.data?.experiences ?? {};
         for (const m of this.options.experiences?.filter(m => !!actorExperiences[m]) ?? []) {
             this.options.roll.modifiers.push({
                 label: actorExperiences[m].name,
-                value: actorExperiences[m].value
+                value: actorExperiences[m].value,
             });
         }
 
@@ -87,7 +87,7 @@ export default class D20Roll extends DHRoll {
         if (this.options.extraFormula) {
             this.terms.push(
                 new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                ...this.constructor.parse(this.options.extraFormula, this.data)
+                ...this.constructor.parse(this.options.extraFormula, this.data),
             );
         }
 
@@ -127,7 +127,7 @@ export default class D20Roll extends DHRoll {
             config.roll = foundry.utils.deepClone({
                 ...config.roll,
                 ...roll.options.roll,
-                breakdown: this.getRollBreakdown(roll, roll.options.roll, config.action)
+                breakdown: this.getRollBreakdown(roll, roll.options.roll, config.action),
             });
             config.evaluated = roll;
 
@@ -147,7 +147,7 @@ export default class D20Roll extends DHRoll {
                 config.roll.fate = {
                     dice: roll.fateDie === 'Hope' ? roll.dHope.denomination : roll.dFear.denomination,
                     value: roll.fateDie === 'Hope' ? roll.dHope.total : roll.dFear.total,
-                    fateDie: roll.fateDie
+                    fateDie: roll.fateDie,
                 };
             }
         }

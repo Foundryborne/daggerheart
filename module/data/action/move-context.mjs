@@ -33,7 +33,7 @@ export class MoveContext {
         this.item = item ??= data.item ?? data.action?.item ?? null;
         this.message = data.message;
         this.event ??= data.event;
-        
+
         // Redirect to the partner if companion. Ideally we shouldn't do this and keep it on the partner,
         // but the system as a whole expects the partner to be the main roll.
         // todo: make it work somehow in the dice
@@ -44,11 +44,11 @@ export class MoveContext {
         }
 
         // Passthrough certain props. This allows RollConfigs to be recreated
-        this.title = data.title 
-            ?? _loc(action?.name) 
+        this.title = data.title
+            ?? _loc(action?.name)
             ?? (data.roll?.trait && actor?.system?.traits?.[data.roll.trait]
                 ? _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                    ability: _loc(CONFIG.DH.ACTOR.traits[data.roll?.trait]?.label)
+                    ability: _loc(CONFIG.DH.ACTOR.traits[data.roll?.trait]?.label),
                 }) : null
             );
         /** The title of the dialog used to roll */
@@ -70,7 +70,7 @@ export class MoveContext {
             reaction: false,
             // If effects are given, don't override with new ones
             bonusEffects: Boolean(!data.evaluated && (data.skips?.bonusEffects ?? data.bonusEffects)),
-            damageEffects: Boolean(data.skips?.damageEffects || data.damageEffects)
+            damageEffects: Boolean(data.skips?.damageEffects || data.damageEffects),
         }, data.skips ?? {});
         this.damageOptions = data.damageOptions ?? {};
 
@@ -84,7 +84,7 @@ export class MoveContext {
         this.bonusEffects = new BonusEffectCollection(data.bonusEffects ?? {}, { type: 'roll' });
         /** Resolved bonus effect data for damage, mostly to restore selected status */
         this.damageEffects = new BonusEffectCollection(data.damageEffects ?? {});
-        
+
         // Initialize props based on the documents and action
         // todo: determine which ones we can kill. hasTarget may need an alternative solution
         this.hasSave = Boolean(action?.hasSave);
@@ -100,14 +100,14 @@ export class MoveContext {
         this.evaluate = action ? this.hasRoll : null; // todo: determine use and see if action filter is required
 
         /** Data used to configure the roll. The actual is in evaluated. @type {import('./_types').MoveRollProps | null} */
-        this.roll = data.roll ?? 
+        this.roll = data.roll ??
             (data.hasRoll === false || !action?.hasRoll || this.roll === null ? null : action?.roll ?? {});
         this.damageFormula = data.damageFormula;
         this.resourceFormulas = data.resourceFormulas;
         this.hasRoll = Boolean(this.roll);
-        
+
         this.damage = data.damage;
-        
+
         this.resourceUpdates = new ResourceUpdateMap(this.actor);
         this.dialog = {}; // updated when keybindings are applied
 
@@ -117,13 +117,13 @@ export class MoveContext {
             const groupAttackTokens = damage.main?.groupAttack
                 ? game.system.api.fields.ActionFields.DamageField.getGroupAttackTokens(
                     actor.id,
-                    damage.main.groupAttack
+                    damage.main.groupAttack,
                 )
                 : null;
             this.damageOptions.groupAttack ??= damage.main?.groupAttack
                 ? {
                     numAttackers: Math.max(groupAttackTokens.length, 1),
-                    range: damage.main.groupAttack
+                    range: damage.main.groupAttack,
                 }
                 : null;
         }
@@ -132,7 +132,7 @@ export class MoveContext {
             actor: actor?.uuid,
             item: item?.id,
             action: action?.id,
-            originItem: action?.originItem
+            originItem: action?.originItem,
         };
 
         /** 
@@ -143,7 +143,7 @@ export class MoveContext {
         this.flags = foundry.utils.mergeObject({
             actionChatMessageHandled: false,
             resourcesSpent: false,
-            mute: false
+            mute: false,
         }, data.flags ?? {});
     }
 
@@ -169,16 +169,16 @@ export class MoveContext {
         data.rules ??= {};
         data.action = {
             ...(data.action ?? {}),
-            actionType: this.actionType, 
-            roll: this.roll
+            actionType: this.actionType,
+            roll: this.roll,
         };
         data.scale = this.costs?.length // Right now only return the first scalable cost.
             ? (this.costs.find(c => c.scalable)?.total ?? 1)
             : 1;
         data.toJSON = () => {
             // In case anyone tries to serialize this roll data, keep to a very minimal set of things
-            return pick(data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold'])
-        }
+            return pick(data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold']);
+        };
 
         return data;
     }
@@ -202,9 +202,9 @@ export class MoveContext {
         const rollData = this.getRollData();
         const applicableEffects = this.actor?.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true }) ?? [];
         this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
-            const conditionalPassed = effect.system.testConditionals(rollData, { 
+            const conditionalPassed = effect.system.testConditionals(rollData, {
                 phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id,
-                failureMode: 'hide'
+                failureMode: 'hide',
             });
             if (conditionalPassed)
                 acc.push(effect);
@@ -258,12 +258,12 @@ export class MoveContext {
     applyKeybindings(event = this.event) {
         // Apply configure prop, but only if not set to allow overrides
         // todo: should this be a thing in skips?
-        this.dialog.configure ??= !event || !(event.shiftKey || event.altKey || event.ctrlKey)
+        this.dialog.configure ??= !event || !(event.shiftKey || event.altKey || event.ctrlKey);
 
         const keys = {
             normal: event && (event.shiftKey || event.altKey || event.ctrlKey),
             advantage: Boolean(event?.altKey),
-            disadvantage: Boolean(event?.ctrlKey)
+            disadvantage: Boolean(event?.ctrlKey),
         };
 
         // Determine advantage mode
@@ -310,7 +310,7 @@ export class MoveContext {
                     : a && resources[c.key].isReversed
                         ? resources[c.key].value + (c.total ?? c.value) <= resources[c.key].max
                         : resources[c.key]?.value >= (c.total ?? c.value),
-            true
+            true,
         );
     }
 
@@ -345,12 +345,12 @@ export class MoveContext {
             fear: {
                 value: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
                 max: game.system.settings.homebrew.maxFear,
-                reversed: false
+                reversed: false,
             },
             ...Object.entries(actor.system.tags ?? {}).reduce((acc, [identifier, tag]) => {
                 acc[identifier] = { value: tag.pool, isTag: true };
                 return acc;
-            }, {})
+            }, {}),
         };
 
         // Include item costs
@@ -361,7 +361,7 @@ export class MoveContext {
                     usefulResources[cost.key] = {
                         value: cost.value,
                         target: item,
-                        itemId: cost.itemId
+                        itemId: cost.itemId,
                     };
                 }
             }
@@ -373,7 +373,7 @@ export class MoveContext {
                 c =>
                     alwaysConsume ||
                     (!successCost && (!c.consumeOnSuccess || isSuccess)) ||
-                    (successCost && c.consumeOnSuccess)
+                    (successCost && c.consumeOnSuccess),
             )
             .reduce((a, c) => {
                 const resource = usefulResources[c.key];
@@ -383,7 +383,7 @@ export class MoveContext {
                         value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
                         target: resource.target,
                         itemId: resource.itemId,
-                        isTag: Boolean(resource.isTag)
+                        isTag: Boolean(resource.isTag),
                     });
                 }
 
@@ -396,7 +396,7 @@ export class MoveContext {
         if (
             this.action &&
             this.uses?.enabled &&
-            (alwaysConsume || 
+            (alwaysConsume ||
                 (!successCost && (!this.uses?.consumeOnSuccess || isSuccess)) ||
                 (successCost && this.uses?.consumeOnSuccess))
         ) {
@@ -442,7 +442,7 @@ export class MoveContext {
                 for (const mod in tempModifiers) {
                     const modifier = tempModifiers[mod];
                     if (
-                        modifier.beforeCrit === true && 
+                        modifier.beforeCrit === true &&
                         (modifier.enabled || modifier.value)
                     ) modifier.callback({ ...data, roll });
                 }
@@ -465,7 +465,7 @@ export class MoveContext {
                 }
 
                 if (this.isCritical && this.dialog.configure !== false) {
-                    const total = getCritDamageBonus(roll.terms)
+                    const total = getCritDamageBonus(roll.terms);
                     if (total > 0) {
                         roll.terms.push(...roll.formatModifier(total));
                     }
@@ -478,12 +478,12 @@ export class MoveContext {
                     roll = Roll.fromTerms(roll.terms);
 
                     roll.terms = [
-                        new foundry.dice.terms.ParentheticalTerm({ 
-                            roll: roll.clone(), 
-                            term: roll.formula 
+                        new foundry.dice.terms.ParentheticalTerm({
+                            roll: roll.clone(),
+                            term: roll.formula,
                         }),
                         new foundry.dice.terms.OperatorTerm({ operator: '*' }),
-                        new foundry.dice.terms.NumericTerm({ number: damageTakenMultiplier })
+                        new foundry.dice.terms.NumericTerm({ number: damageTakenMultiplier }),
                     ];
                 }
             }
@@ -493,7 +493,7 @@ export class MoveContext {
                 breakdown: DamageRoll.getRollBreakdown(roll, { modifiers }, this.action),
                 fullRestore: !!data.fullRestore,
                 itemId: data.itemId,
-                duality
+                duality,
             };
 
             return roll;
@@ -502,8 +502,8 @@ export class MoveContext {
         return {
             main: calculateRoll(this.damageFormula, true),
             resources: Object.fromEntries(
-                this.resourceFormulas.map(x => ([x.applyTo, calculateRoll(x, false)]))
-            )
+                this.resourceFormulas.map(x => ([x.applyTo, calculateRoll(x, false)])),
+            ),
         };
     }
 
@@ -563,7 +563,7 @@ export class MoveContext {
                     bonuses,
                     origEffect: effect,
                     conditionalsPassed: conditionalsPassed,
-                    selected: conditionalsPassed && !effect.disabled
+                    selected: conditionalsPassed && !effect.disabled,
                 });
             }
 
@@ -580,7 +580,7 @@ export class MoveContext {
         if (!actor) return {};
 
         const mods = {};
-        
+
         // Bardic Rally
         const rallyChoices = (actor.appliedEffects ?? []).reduce((a, c) => {
             const change = c.system.changes.find(ch => ch.key === 'system.bonuses.rally');
@@ -596,13 +596,13 @@ export class MoveContext {
                 callback: part => {
                     const tempModifiers = this.damageOptions.tempModifiers;
                     const rallyFaces = tempModifiers.rally.values.find(
-                        r => r.value === tempModifiers.rally.value
+                        r => r.value === tempModifiers.rally.value,
                     )?.label;
                     part.roll.terms.push(
                         new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                        ...Roll.parse(`1${rallyFaces}`)
+                        ...Roll.parse(`1${rallyFaces}`),
                     );
-                }
+                },
             };
         }
 
@@ -611,7 +611,7 @@ export class MoveContext {
             mods[key] = {
                 label: data.label,
                 enabled: true,
-                callback: part => part.roll.terms[0].modifiers.push(...data.modifiers)
+                callback: part => part.roll.terms[0].modifiers.push(...data.modifiers),
             };
         }
 

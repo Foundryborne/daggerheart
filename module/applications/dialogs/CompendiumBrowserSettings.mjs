@@ -16,15 +16,15 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
         classes: ['daggerheart', 'dialog', 'dh-style', 'views', 'compendium-browser-settings'],
         window: {
             icon: 'fa-solid fa-book',
-            title: 'DAGGERHEART.APPLICATIONS.CompendiumBrowserSettings.title'
+            title: 'DAGGERHEART.APPLICATIONS.CompendiumBrowserSettings.title',
         },
         position: {
-            width: 500
+            width: 500,
         },
         actions: {
             toggleSource: CompendiumBrowserSettings.#toggleSource,
-            finish: CompendiumBrowserSettings.#finish
-        }
+            finish: CompendiumBrowserSettings.#finish,
+        },
     };
 
     /** @override */
@@ -32,13 +32,13 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         attributionSources: {
             id: 'attribution-sources',
-            template: 'systems/daggerheart/templates/dialogs/compendiumBrowserSettingsDialog/attribution-sources.hbs'
+            template: 'systems/daggerheart/templates/dialogs/compendiumBrowserSettingsDialog/attribution-sources.hbs',
         },
         packs: {
             id: 'packs',
-            template: 'systems/daggerheart/templates/dialogs/compendiumBrowserSettingsDialog/packs.hbs'
+            template: 'systems/daggerheart/templates/dialogs/compendiumBrowserSettingsDialog/packs.hbs',
         },
-        footer: { template: 'systems/daggerheart/templates/dialogs/compendiumBrowserSettingsDialog/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/dialogs/compendiumBrowserSettingsDialog/footer.hbs' },
     };
 
     /** @inheritdoc */
@@ -46,8 +46,8 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
         primary: {
             tabs: [{ id: 'sources' }, { id: 'compendiumPacks' }],
             initial: 'sources',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     static #browserPackTypes = ['Actor', 'Item'];
@@ -76,19 +76,19 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
             attributionSources: {
                 label: _loc('DAGGERHEART.APPLICATIONS.CompendiumBrowserSettings.sources'),
                 entries: this.attributionSourceOptions.map(x => ({
-                    label: x, 
+                    label: x,
                     checked: !this.browserSettings.excludedAttributionSources.includes(x),
-                    class: 'attribution-source-checkbox'
-                }))
+                    class: 'attribution-source-checkbox',
+                })),
             },
             campaignFrames: {
                 label: _loc('DAGGERHEART.APPLICATIONS.CompendiumBrowserSettings.campaignFrames'),
-                entries: this.campaignFrameOptions.map(x => ({ 
-                    label: x, 
+                entries: this.campaignFrameOptions.map(x => ({
+                    label: x,
                     checked: !this.browserSettings.excludedCampaignFrames.includes(x),
-                    class: 'campaign-frame-checkbox'  
-                }))
-            }
+                    class: 'campaign-frame-checkbox',
+                })),
+            },
         };
 
         const excludedSourceData = this.browserSettings.excludedSources;
@@ -120,7 +120,7 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
                 name,
                 type,
                 label: id === game.system.id ? game.system.title : game.i18n.localize(label),
-                checked: included
+                checked: included,
             });
 
             return acc;
@@ -152,22 +152,22 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
     toggleAttributionSource(event) {
         const key = event.target.dataset.key;
         const sources = this.browserSettings.excludedAttributionSources;
-        if (sources.find(x => x === key)) 
-            this.browserSettings.excludedAttributionSources = sources.filter(x => x !== key);  
-        else 
+        if (sources.find(x => x === key))
+            this.browserSettings.excludedAttributionSources = sources.filter(x => x !== key);
+        else
             this.browserSettings.excludedAttributionSources.push(key);
-        
+
         this.render();
     }
 
     toggleCampaignFrame(_event, button) {
         const key = event.target.dataset.key;
         const sources = this.browserSettings.excludedCampaignFrames;
-        if (sources.find(x => x === key)) 
-            this.browserSettings.excludedCampaignFrames = sources.filter(x => x !== key);  
-        else 
+        if (sources.find(x => x === key))
+            this.browserSettings.excludedCampaignFrames = sources.filter(x => x !== key);
+        else
             this.browserSettings.excludedCampaignFrames.push(key);
-        
+
         this.render();
     }
 
@@ -194,7 +194,7 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
         await game.settings.set(
             CONFIG.DH.id,
             CONFIG.DH.SETTINGS.gameSettings.CompendiumBrowserSettings,
-            settings.toObject()
+            settings.toObject(),
         );
 
         this.updated = true;

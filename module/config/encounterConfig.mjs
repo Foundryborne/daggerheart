@@ -5,7 +5,7 @@ export const AdversaryBPPerEncounter = (adversaries, nrCharacters) => {
     return adversaries
         .reduce((acc, adversary) => {
             const existingEntry = acc.find(
-                x => x.adversary.name === adversary.name && x.adversary.type === adversary.type
+                x => x.adversary.name === adversary.name && x.adversary.type === adversary.type,
             );
             if (existingEntry) {
                 existingEntry.nr += 1;
@@ -33,42 +33,42 @@ export const adversaryTypeCostBrackets = {
         {
             sort: 1,
             types: ['minion'],
-            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.minion'
+            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.minion',
         },
         {
             sort: 2,
             types: ['social', 'support'],
-            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.support'
-        }
+            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.support',
+        },
     ],
     2: [
         {
             sort: 1,
             types: ['horde', 'ranged', 'skulk', 'standard'],
-            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.standard'
-        }
+            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.standard',
+        },
     ],
     3: [
         {
             sort: 1,
             types: ['leader'],
-            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.leader'
-        }
+            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.leader',
+        },
     ],
     4: [
         {
             sort: 1,
             types: ['bruiser'],
-            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.bruiser'
-        }
+            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.bruiser',
+        },
     ],
     5: [
         {
             sort: 1,
             types: ['solo'],
-            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.solo'
-        }
-    ]
+            description: 'DAGGERHEART.CONFIG.AdversaryTypeCost.solo',
+        },
+    ],
 };
 
 export const BPModifiers = {
@@ -79,7 +79,7 @@ export const BPModifiers = {
             automatic: true,
             conditional: (_combat, adversaries) => {
                 return adversaries.filter(x => x.system.type === 'solo').length > 1;
-            }
+            },
         },
         increaseDamage: {
             sort: 2,
@@ -95,24 +95,24 @@ export const BPModifiers = {
                             {
                                 key: 'system.bonuses.damage.physical.dice',
                                 type: 'add',
-                                value: '1d4'
+                                value: '1d4',
                             },
                             {
                                 key: 'system.bonuses.damage.magical.dice',
                                 type: 'add',
-                                value: '1d4'
-                            }
-                        ]
-                    }
-                }
-            ]
-        }
+                                value: '1d4',
+                            },
+                        ],
+                    },
+                },
+            ],
+        },
     },
     [-1]: {
         lessDifficult: {
             sort: 2,
-            description: 'DAGGERHEART.CONFIG.BPModifiers.lessDifficult.description'
-        }
+            description: 'DAGGERHEART.CONFIG.BPModifiers.lessDifficult.description',
+        },
     },
     1: {
         lowerTier: {
@@ -124,7 +124,7 @@ export const BPModifiers = {
                     return character.system.tier > maxTier ? character.system.tier : maxTier;
                 }, 1);
                 return adversaries.some(adversary => adversary.system.tier < characterMaxTier);
-            }
+            },
         },
         noToughies: {
             sort: 2,
@@ -136,13 +136,13 @@ export const BPModifiers = {
                     adversaries.length > 0 &&
                     !adversaries.some(adversary => toughyTypes.includes(adversary.system.type))
                 );
-            }
-        }
+            },
+        },
     },
     2: {
         moreDangerous: {
             sort: 2,
-            description: 'DAGGERHEART.CONFIG.BPModifiers.moreDangerous.description'
-        }
-    }
+            description: 'DAGGERHEART.CONFIG.BPModifiers.moreDangerous.description',
+        },
+    },
 };

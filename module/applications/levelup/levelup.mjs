@@ -22,7 +22,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         position: { width: 1000, height: 'auto' },
         window: {
             resizable: true,
-            icon: 'fa-solid fa-arrow-turn-up'
+            icon: 'fa-solid fa-arrow-turn-up',
         },
         actions: {
             save: this.save,
@@ -31,27 +31,27 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             selectDomain: this.selectDomain,
             selectSubclass: this.selectSubclass,
             updateCurrentLevel: this.updateCurrentLevel,
-            activatePart: this.activatePart
+            activatePart: this.activatePart,
         },
         form: {
             handler: this.updateForm,
             submitOnChange: true,
-            closeOnSubmit: false
+            closeOnSubmit: false,
         },
-        dragDrop: [{ dragSelector: null, dropSelector: '.levelup-card-selection .card-preview-container' }]
+        dragDrop: [{ dragSelector: null, dropSelector: '.levelup-card-selection .card-preview-container' }],
     };
 
     static PARTS = {
         tabs: { template: 'systems/daggerheart/templates/levelup/tabs/tab-navigation.hbs' },
         advancements: {
-            template: 'systems/daggerheart/templates/levelup/tabs/advancements.hbs'
+            template: 'systems/daggerheart/templates/levelup/tabs/advancements.hbs',
         },
         selections: {
             template: 'systems/daggerheart/templates/levelup/tabs/selections.hbs',
-            scrollable: ['.levelup-selections-container']
+            scrollable: ['.levelup-selections-container'],
         },
         summary: { template: 'systems/daggerheart/templates/levelup/tabs/summary.hbs' },
-        footer: { template: 'systems/daggerheart/templates/levelup/tabs/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/levelup/tabs/footer.hbs' },
     };
 
     static TABS = {
@@ -61,7 +61,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             group: 'primary',
             id: 'advancements',
             icon: null,
-            label: 'DAGGERHEART.GENERAL.Tabs.advancement'
+            label: 'DAGGERHEART.GENERAL.Tabs.advancement',
         },
         selections: {
             active: false,
@@ -69,7 +69,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             group: 'primary',
             id: 'selections',
             icon: null,
-            label: 'DAGGERHEART.GENERAL.Tabs.selections'
+            label: 'DAGGERHEART.GENERAL.Tabs.selections',
         },
         summary: {
             active: false,
@@ -77,8 +77,8 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             group: 'primary',
             id: 'summary',
             icon: null,
-            label: 'DAGGERHEART.GENERAL.Tabs.summary'
-        }
+            label: 'DAGGERHEART.GENERAL.Tabs.summary',
+        },
     };
 
     addBonusChoices(levelTiers) {
@@ -118,7 +118,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                         label: previous
                             ? game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.navigateLevel', { level: previous })
                             : '',
-                        fromSummary: this.tabGroups.primary === 'summary'
+                        fromSummary: this.tabGroups.primary === 'summary',
                     },
                     next: {
                         disabled: !this.levelup.currentLevelFinished,
@@ -126,8 +126,8 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                             ? game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.navigateLevel', { level: next })
                             : '',
                         toSummary: !next,
-                        show: this.tabGroups.primary !== 'summary'
-                    }
+                        show: this.tabGroups.primary !== 'summary',
+                    },
                 };
 
                 const { selections } = currentLevel.nrSelections;
@@ -151,7 +151,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
     _createDragDropHandlers() {
         return this.options.dragDrop.map(d => {
             d.callbacks = {
-                drop: this._onDrop.bind(this)
+                drop: this._onDrop.bind(this),
             };
             return new foundry.applications.ux.DragDrop.implementation(d);
         });
@@ -178,7 +178,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
 
                     return acc;
                 }, {}),
-                ...this.actor.system.experiences
+                ...this.actor.system.experiences,
             };
             tagifyElement(
                 experienceIncreaseTagify,
@@ -190,7 +190,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
 
                     return acc;
                 }, []),
-                this.tagifyUpdate('experience').bind(this)
+                this.tagifyUpdate('experience').bind(this),
             );
         }
 
@@ -213,7 +213,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
 
                 return acc;
             },
-            null
+            null,
         );
 
         if (!updatePath) {
@@ -259,7 +259,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                 const cardExistsInCharacter = this.actor.items.find(x => x.name === item.name); // Any other way to check? The item is a copy so different ids
                 const cardExistsInLevelup = Object.values(this.levelup.levels).some(level => {
                     const achievementExists = Object.values(level.achievements.domainCards).some(
-                        card => card.uuid === item.uuid
+                        card => card.uuid === item.uuid,
                     );
                     const advancementExists = Object.keys(level.choices).some(choiceKey => {
                         if (choiceKey !== 'domainCard') return false;
@@ -286,7 +286,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                 }
 
                 const secondaryData = Object.keys(
-                    foundry.utils.getProperty(this.levelup, `${target.dataset.path}.secondaryData`)
+                    foundry.utils.getProperty(this.levelup, `${target.dataset.path}.secondaryData`),
                 ).reduce((acc, key) => {
                     acc[key] = _del;
                     return acc;
@@ -295,7 +295,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                     multiclass: {
                         class: item.uuid,
                         level: this.levelup.currentLevel,
-                        tier: Number(target.dataset.tier)
+                        tier: Number(target.dataset.tier),
                     },
                     [target.dataset.path]: {
                         tier: Number(target.dataset.tier),
@@ -304,8 +304,8 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                         value: target.dataset.value,
                         type: target.dataset.type,
                         data: item.uuid,
-                        secondaryData: secondaryData
-                    }
+                        secondaryData: secondaryData,
+                    },
                 });
                 this.render();
             }
@@ -339,12 +339,12 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                 amount: button.dataset.amount ? Number(button.dataset.amount) : null,
                 value: button.dataset.value,
                 type: button.dataset.type,
-                subType: button.dataset.subType
+                subType: button.dataset.subType,
             };
 
             if (button.dataset.type === 'domainCard') {
                 updateData.secondaryData = {
-                    limit: Math.max(...this.levelup.tiers[button.dataset.tier].belongingLevels)
+                    limit: Math.max(...this.levelup.tiers[button.dataset.tier].belongingLevels),
                 };
             }
 
@@ -363,8 +363,8 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         const presets = {
             folder: type,
             render: {
-                noFolder: true
-            }
+                noFolder: true,
+            },
         };
 
         if (type == 'domains') {
@@ -375,7 +375,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             }
             presets.filter = {
                 'level.max': { key: 'level.max', value: this.levelup.currentLevel },
-                'system.domain': { key: 'system.domain', value: domains }
+                'system.domain': { key: 'system.domain', value: domains },
             };
         }
 
@@ -389,9 +389,9 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                 data: remove ? [] : [button.dataset.uuid],
                 secondaryData: {
                     featureState: button.dataset.featureState,
-                    isMulticlass: button.dataset.isMulticlass
-                }
-            }
+                    isMulticlass: button.dataset.isMulticlass,
+                },
+            },
         });
 
         this.render();
@@ -407,7 +407,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             ? Object.keys(domainCards)
                 .map(key => ({ ...domainCards[key], key }))
                 .filter(
-                    x => x.uuid && foundry.utils.fromUuidSync(x.uuid).system.domain === option.secondaryData.domain
+                    x => x.uuid && foundry.utils.fromUuidSync(x.uuid).system.domain === option.secondaryData.domain,
                 )
             : [];
         illegalDomainCards.forEach(card => {
@@ -423,7 +423,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         const subclass = option.secondaryData.subclass ? null : button.dataset.subclass;
 
         await this.levelup.updateSource({
-            [`${button.dataset.path}.secondaryData.subclass`]: subclass
+            [`${button.dataset.path}.secondaryData.subclass`]: subclass,
         });
         this.render();
     }
@@ -432,9 +432,9 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         if (!button.dataset.forward) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.Levelup.delevel.title')
+                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.Levelup.delevel.title'),
                 },
-                content: game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.delevel.content')
+                content: game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.delevel.content'),
             });
 
             if (!confirmed) return;
@@ -447,17 +447,17 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                         acc[key] = {
                             achievements: {
                                 experiences: getDeleteKeys(level.achievements.experiences, 'name', ''),
-                                domainCards: getDeleteKeys(level.achievements.domainCards, 'uuid', null)
+                                domainCards: getDeleteKeys(level.achievements.domainCards, 'uuid', null),
                             },
-                            choices: getDeleteKeys(level.choices)
+                            choices: getDeleteKeys(level.choices),
                         };
                     }
                     return acc;
-                }, {})
+                }, {}),
             });
         } else {
             await this.levelup.updateSource({
-                currentLevel: Math.min(this.levelup.currentLevel + 1, this.levelup.endLevel)
+                currentLevel: Math.min(this.levelup.currentLevel + 1, this.levelup.endLevel),
             });
         }
 

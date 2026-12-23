@@ -10,7 +10,7 @@ export default class DHDomainCard extends BaseDataItem {
             type: 'domainCard',
             hasDescription: true,
             hasResource: true,
-            hasActions: true
+            hasActions: true,
         });
     }
 
@@ -22,30 +22,30 @@ export default class DHDomainCard extends BaseDataItem {
             domain: new fields.StringField({
                 choices: CONFIG.DH.DOMAIN.allDomains,
                 required: true,
-                initial: CONFIG.DH.DOMAIN.domains.arcana.id
+                initial: CONFIG.DH.DOMAIN.domains.arcana.id,
             }),
             level: new fields.NumberField({ initial: 1, integer: true }),
             recallCost: new fields.NumberField({ initial: 0, integer: true }),
             type: new fields.StringField({
                 choices: CONFIG.DH.DOMAIN.cardTypes,
                 required: true,
-                initial: CONFIG.DH.DOMAIN.cardTypes.ability.id
+                initial: CONFIG.DH.DOMAIN.cardTypes.ability.id,
             }),
             inVault: new fields.BooleanField({ initial: false }),
             vaultActive: new fields.BooleanField({
                 required: true,
                 nullable: false,
-                initial: false
+                initial: false,
             }),
             loadoutIgnore: new fields.BooleanField({
                 required: true,
                 nullable: false,
-                initial: false
+                initial: false,
             }),
             domainTouched: new fields.NumberField({
                 nullable: true,
-                initial: null
-            })
+                initial: null,
+            }),
         };
     }
 
@@ -62,7 +62,7 @@ export default class DHDomainCard extends BaseDataItem {
         if (!this.parent.system.domainTouched || this.parent.parent?.type !== 'character') return false;
 
         const matchingDomainCards = this.parent.parent.items.filter(
-            item => !item.system.inVault && item.system.domain === this.parent.system.domain
+            item => !item.system.inVault && item.system.domain === this.parent.system.domain,
         ).length;
         return matchingDomainCards < this.parent.system.domainTouched;
     }
@@ -113,7 +113,7 @@ export default class DHDomainCard extends BaseDataItem {
             _loc(CONFIG.DH.DOMAIN.cardTypes[this.type].label),
             this.domainLabel,
             `${_loc('DAGGERHEART.GENERAL.levelShort')}: ${this.level}`,
-            `${_loc('DAGGERHEART.ITEMS.DomainCard.recallCost')}: ${this.recallCost}`
+            `${_loc('DAGGERHEART.ITEMS.DomainCard.recallCost')}: ${this.recallCost}`,
         ];
 
         return tags;
@@ -131,7 +131,7 @@ export default class DHDomainCard extends BaseDataItem {
         if (this.recallCost) {
             labels.push({
                 value: `${this.recallCost}`, //converts the number to a string
-                icons: ['fa-bolt']
+                icons: ['fa-bolt'],
             });
         }
         return labels;
@@ -181,11 +181,11 @@ export default class DHDomainCard extends BaseDataItem {
                 cost: [
                     {
                         key: 'stress',
-                        value: this.recallCost
-                    }
-                ]
+                        value: this.recallCost,
+                    },
+                ],
             },
-            { parent: this }
+            { parent: this },
         );
         const config = await action.use(event);
         if (config) {
@@ -201,7 +201,7 @@ export default class DHDomainCard extends BaseDataItem {
             item: this.parent,
             description,
             domain: foundry.utils.mergeObject({ color: 'black' }, domains[this.domain] ?? {}),
-            cardType: CONFIG.DH.DOMAIN.cardTypes[this.type]
+            cardType: CONFIG.DH.DOMAIN.cardTypes[this.type],
         };
 
     }

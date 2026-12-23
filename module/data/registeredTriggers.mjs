@@ -40,7 +40,7 @@ export default class RegisteredTriggers extends Map {
                     triggers[trigger.trigger] = {
                         trigger: trigger.trigger,
                         triggeringActorType: trigger.triggeringActorType,
-                        commands: []
+                        commands: [],
                     };
                 triggers[trigger.trigger].commands.push(fn.bind(action));
             }
@@ -141,8 +141,8 @@ export default class RegisteredTriggers extends Map {
                                 game.i18n.format('DAGGERHEART.UI.ConsoleLogs.triggerRun', {
                                     actor: actor.name ?? '<Missing Actor>',
                                     item: item?.name ?? '<Missing Item>',
-                                    trigger: game.i18n.localize(triggerData.label)
-                                })
+                                    trigger: game.i18n.localize(triggerData.label),
+                                }),
                             );
                         }
 
@@ -156,8 +156,8 @@ export default class RegisteredTriggers extends Map {
                                 trigger: triggerName,
                                 actor: currentActor?.name,
                                 item: item?.name ?? '<Missing Item>',
-                                itemUuid: item?.uuid ?? '<Missing UUID>'
-                            })
+                                itemUuid: item?.uuid ?? '<Missing UUID>',
+                            }),
                         );
                     }
                 }
