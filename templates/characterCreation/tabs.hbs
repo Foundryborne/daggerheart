@@ -22,22 +22,23 @@
     <ol class='sheet-tabs tabs' data-group='primary'>
         {{#each tabs as |tab|}}
         <li>
-            <a class='{{tab.id}} {{tab.cssClass}}' data-action='tab' data-group='{{tab.group}}' data-tab='{{tab.id}}' {{disabled tab.disabled}}>
+            <div class="step-status {{#if tab.complete}}complete{{/if}}"><i class="fa-solid fa-check"></i></div>
+            <a class='{{tab.id}} {{tab.cssClass}} {{#if tab.complete}}complete{{/if}}' data-action='tab' data-group='{{tab.group}}' data-tab='{{tab.id}}' {{disabled tab.disabled}}>
                 {{localize tab.label}}
                 <div class="finish-marker {{#if (eq tab.cssClass 'active')}}active{{/if}}">{{#if tab.finished}}<i class="fa-solid fa-check"></i>{{/if}}</div>
                 {{#if tab.optional}}<div class="descriptor">{{localize "DAGGERHEART.GENERAL.Tabs.optional"}}</div>{{/if}}
             </a>
-                {{> stepSelection
-                    dataTab=tab.id
-                    classData=../class
-                    subclassData=../subclass
-                    ancestryData1=../primaryAncestry
-                    ancestryData2=../secondaryAncestry
-                    communityData=../community
-                    experienceData=../experience.values
-                    domainData=../domainCards
-                    equipments=../selectedEquipment
-                }}
+            {{> stepSelection
+                dataTab=tab.id
+                classData=../class
+                subclassData=../subclass
+                ancestryData1=../primaryAncestry
+                ancestryData2=../secondaryAncestry
+                communityData=../community
+                experienceData=../experience.values
+                domainData=../domainCards
+                equipments=../selectedEquipment
+            }}
         </li>
         {{/each}}
     </ol>

@@ -230,6 +230,8 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     _getTabs(tabs) {
+        const completionStatus = this.setup.checkCompletionStatus();
+
         for (const v of Object.values(tabs)) {
             v.active = this.tabGroups[v.group]
                 ? this.tabGroups[v.group] === v.id
@@ -238,6 +240,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                     : false;
             v.cssClass = v.active ? 'active' : '';
             v.disabled = this.setup.visibility < this.TAB_INDICES[v.id];
+            v.complete = completionStatus.steps[v.id];
         }
 
         return tabs;
@@ -250,7 +253,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         context.domains = CONFIG.DH.DOMAIN.allDomains();
         await this.setup.initialize();
 
+        context.completion = this.setup.checkCompletionStatus();
         context.tabs = this._getTabs(this.constructor.TABS);
+
         const availableTraitModifiers = game.settings
             .get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew)
             .traitArray.map(trait => ({ key: trait, name: trait }));
@@ -285,7 +290,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             })
         };
         context.traits.nrTotal = Object.keys(context.traits.values).length;
-        context.traits.nrSelected = this.getNrSelectedTrait();
+        context.traits.nrSelected = this.setup.getNrSelectedTrait();
 
         context.experience = {
             values: this.setup.experiences,
@@ -353,11 +358,13 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async _preparePartContext(partId, context) {
+        const completion = this.setup.checkCompletionStatus();
+
         switch (partId) {
             case 'footer':
                 // todo: replace with a logic to check that the *current* tab is complete
                 context.isLastTab = this.tabGroups.setup === 'equipment';
-                context.nextDisabled = this.setup.visibility === this.TAB_INDICES[this.tabGroups.setup]
+                context.nextDisabled = !completion.steps[this.tabGroups.setup];
                 break;
             case 'ancestry':
             case 'ancestrySelections': {
@@ -466,20 +473,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         if (this.setup.ancestry) return 3;
         if (this.setup.class && this.setup.subclass) return 2;
         return 1;
-    }
-
-    getNrSelectedTrait() {
-        const traitCompareArray = [
-            ...game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew).traitArray
-        ];
-        return Object.values(this.setup.traits).reduce((acc, x) => {
-            const index = traitCompareArray.indexOf(x.value);
-            if (index === -1) return acc;
-
-            traitCompareArray.splice(index, 1);
-            acc += 1;
-            return acc;
-        }, 0);
     }
 
     async getEquipmentSuggestions() {
@@ -629,6 +622,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             this.selectedTable = equipmentGroups[equipmentGroups.selectedTable];
             this.render();
         });
+    }
+
+    changeTab(tab, group, options) {
+        super.changeTab(tab, group, options);
+        this.render({ parts: ['footer'] });
     }
 
     formatLabel(item, field) {

@@ -1,8 +1,11 @@
 <section class="creation-action-footer">
     <button data-action="close">{{localize "COMMON.Cancel"}}</button>
-    {{#if isLastTab}}
-        <button data-action="finish">{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.finishCreation"}}</button>
-    {{else}}
-        <button data-action="setupGoNext" {{disabled nextDisabled}}>{{localize "DAGGERHEART.GENERAL.next"}}</button>
-    {{/if}}
+    <div class="flexrow">
+        {{#if (or isLastTab completion.isCompletelyFinished)}}
+            <button data-action="finish" {{disabled (not completion.canFinish)}}>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.finishCreation"}}</button>
+        {{/if}}
+        {{#unless isLastTab}}
+            <button data-action="setupGoNext" {{disabled nextDisabled}}>{{localize "DAGGERHEART.GENERAL.next"}}</button>
+        {{/unless}}
+    </div>
 </section>
