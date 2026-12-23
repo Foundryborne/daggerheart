@@ -154,8 +154,8 @@
         "changes": [
           {
             "key": "system.difficulty",
-            "type": "add",
-            "value": "-@stack",
+            "type": "subtract",
+            "value": "@stacks",
             "priority": null,
             "phase": "initial"
           }

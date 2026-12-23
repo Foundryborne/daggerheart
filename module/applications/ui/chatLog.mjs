@@ -87,11 +87,10 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
 
                 const { value: fateType, label: fateTypeLabel } = fateTypeData;
                 const target = getCommandTarget({ allowNull: true });
-                const title = flavor ?? game.i18n.localize('DAGGERHEART.GENERAL.fateRoll');
 
                 enrichedFateRoll({
                     target,
-                    title,
+                    title: flavor,
                     label: fateTypeLabel,
                     fateType
                 });
@@ -158,11 +157,14 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
     };
 
     setupHooks() {
-        Hooks.on('renderChatMessageHTML', this.addChatListeners.bind());
+        // Note: bind(this) returns a new function wrapping the old, which will prevent off() from working
+        Hooks.on('renderChatMessageHTML', this.addChatListeners);
+        Hooks.on('controlToken', this.onControlToken);
     }
 
     close(options) {
         Hooks.off('renderChatMessageHTML', this.addChatListeners);
+        Hooks.off('controlToken', this.onControlToken)
         super.close(options);
     }
 
@@ -303,5 +305,11 @@ export default class DhpChatLog extends foundry.applications.sidebar.tabs.ChatLo
 
         const { rollValue } = (await message.system.action.handleReload?.({ awaitRoll: true })) ?? {};
         await message.update({ 'system.reloadCheckValue': rollValue });
+    }
+
+    onControlToken = () => {
+        for (const message of game.messages) {
+            message.system?.syncSelectedTokens?.();
+        }
     }
 }

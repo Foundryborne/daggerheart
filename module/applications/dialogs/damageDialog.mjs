@@ -1,7 +1,15 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/** @import DamageRoll from "../../dice/damageRoll.mjs" */
+
 export default class DamageDialog extends HandlebarsApplicationMixin(ApplicationV2) {
-    constructor(roll, config = {}, options = {}) {
+    /**
+     * 
+     * @param {DamageRoll} roll 
+     * @param {MoveContext} config 
+     * @param {object} options 
+     */
+    constructor(roll, config, options = {}) {
         super(options);
 
         this.roll = roll;
@@ -11,7 +19,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
          * Used for checking if the state has been altered 
          */  
         this.originalIsCritical = config.isCritical;
-        this.selectedEffects = this.config.bonusEffects;
+        this.selectedEffects = this.config.damageEffects;
 
         this.actionCloneActor = config.actor?.getActionClone(config.action, { role: 'origin' });
         this.canChooseDamageType = this.actionCloneActor?.system.rules?.attack?.canChooseDamageType;
@@ -32,10 +40,10 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             icon: 'fa-solid fa-dice'
         },
         actions: {
-            toggleSelectedEffect: this.toggleSelectedEffect,
+            toggleSelectedEffect: this.#onToggleSelectedEffect,
             updateDamageType: DamageDialog.#onUpdateDamageType,
             updateGroupAttack: this.updateGroupAttack,
-            toggleCritical: this.toggleCritical,
+            toggleCritical: this.#onToggleCritical,
             submitRoll: this.submitRoll
         },
         form: {
@@ -60,15 +68,19 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
     }
 
     async _prepareContext(_options) {
+        // Re-initialize if required first, then get the roll data
+        await this.config.initialize();
+
         const context = await super._prepareContext(_options);
         context.config = CONFIG.DH;
         context.title = this.config.title ?? this.title;
 
-        const { damageFormula, resourceFormulas } = this.roll.constructFormulas(this.config); 
-        context.damageFormula = damageFormula;
-        context.resourceFormulas = resourceFormulas;
-        const damageTypes = damageFormula?.damageTypes ?? new Set();
+        const damage = this.config.calculateDamage();
+        context.damage = damage;
+        const damageTypes = new Set(damage.main?.damageTypes);
 
+        context.damageFormula = this.config.damageFormula;
+        context.resourceFormulas = this.config.resourceFormulas;
         context.hasHealing = this.config.hasHealing;
         context.directDamage = this.config.directDamage;
         context.selectedMessageMode = this.config.selectedMessageMode;
@@ -78,12 +90,20 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             label,
             icon
         }));
-        context.modifiers = this.config.modifiers;
-        context.hasSelectedEffects = Boolean(Object.keys(this.selectedEffects).length);
+        context.tempModifiers = this.config.damageOptions.tempModifiers;
+        context.hasSelectedEffects = Boolean(this.selectedEffects.size);
         context.selectedEffects = this.selectedEffects;
 
         context.damageOptions = this.config.damageOptions;
         context.rangeOptions = CONFIG.DH.GENERAL.groupAttackRange;
+
+        const hasAltFormula = [this.config.damageFormula, ...Object.values(this.config.resourceFormulas)]
+            .some(p => p?.altFormula?.fear)
+        context.showDuality = hasAltFormula || this.config.damageEffects.some(e => e.conditionalTypes.includes('duality'));
+        context.dualityOptions = {
+            hope: 'DAGGERHEART.GENERAL.hope',
+            fear: 'DAGGERHEART.GENERAL.fear'
+        };
         
         if (this.canChooseDamageType) {
             const previousDamageType = 
@@ -109,17 +129,15 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
 
     static updateRollConfiguration(_event, _, formData) {
         const data = foundry.utils.expandObject(formData.object);
+        this.config.selectedMessageMode = data.selectedMessageMode;
 
         if (this.config.damageFormula) 
             foundry.utils.mergeObject(this.config.damageFormula, data.damageFormula);
-        
         foundry.utils.mergeObject(this.config.resourceFormulas, data.resourceFormulas);
-        foundry.utils.mergeObject(this.config.modifiers, data.modifiers);
-        this.config.selectedMessageMode = data.selectedMessageMode;
 
         if (data.damageOptions) {
             const numAttackers = data.damageOptions.groupAttack?.numAttackers;
-            if (typeof numAttackers !== 'number' || numAttackers % 1 !== 0) {
+            if (data.damageOptions.groupAttack && (typeof numAttackers !== 'number' || numAttackers % 1 !== 0)) {
                 data.damageOptions.groupAttack.numAttackers = null;
             }
 
@@ -142,13 +160,20 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         this.render();
     }
 
-    static toggleCritical() {
+    /** @this DamageDialog */
+    static #onToggleCritical() {
         this.config.isCritical = !this.config.isCritical;
+        if (this.config.damageOptions?.duality) {
+            this.config.damageOptions.duality = this.config.isCritical 
+                ? 'hope'
+                : (this.config.evaluated?.duality ?? this.config.damageOptions.duality);
+        }
         this.render();
     }
 
-    static toggleSelectedEffect(_event, button) {
-        this.selectedEffects[button.dataset.key].selected = !this.selectedEffects[button.dataset.key].selected;
+    /** @this DamageDialog */
+    static #onToggleSelectedEffect(_event, button) {
+        this.selectedEffects.toggle(button.dataset.key);
         this.render();
     }
 
@@ -164,23 +189,6 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
     }
 
     static async submitRoll() {
-        /* Sideeffect occuring in constructFormulas that sets this.config.isCritical to the false value. Can remove the below if it can be prevented */
-        const sideEffectSafeIsCritical = this.config.isCritical;
-        const { damageFormula, resourceFormulas } = this.roll.constructFormulas({ ...this.config, isCritical: false }); 
-
-        this.config.isCritical = sideEffectSafeIsCritical;
-
-        /* If the isCritical state has been altered in the dialog, we update the roll options */
-        if (this.config.isCritical !== this.originalIsCritical) {
-            damageFormula.roll.options.isCritical = this.config.isCritical;
-
-            for (const formula of resourceFormulas)
-                formula.roll.optionsisCritical = this.config.isCritical;
-        }
-
-        this.config.damageFormula = damageFormula;
-        this.config.resourceFormulas = resourceFormulas;
-
         await this.close({ submitted: true });
     }
 

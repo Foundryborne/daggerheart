@@ -4,7 +4,6 @@ import DHFeature from '../data/item/feature.mjs';
 import { createScrollText, damageKeyToNumber, getDamageKey, createShallowProxy, pick, itemIsIdentical, convertDamageToThreshold } from '../helpers/utils.mjs';
 import DhCompanionLevelUp from '../applications/levelup/companionLevelup.mjs';
 import { ResourceUpdateMap } from '../data/actor/resource-update-map.mjs';
-import { abilities } from '../config/actorConfig.mjs';
 import { DHDamageData } from '../data/fields/action/damageField.mjs';
 
 import { MoveContext } from '../data/action/move-context.mjs';
@@ -25,13 +24,21 @@ export default class DhActor extends Actor {
     }
 
     /**
-     * Return the first Actor active owner.
+     * Return a user owning the actor. Priority goes by assigned character --> player owner --> active GM
      */
     get owner() {
-        const user =
-            this.hasPlayerOwner && game.users.players.find(u => this.testUserPermission(u, 'OWNER') && u.active);
-        if (!user) return game.users.activeGM;
-        return user;
+        const { assignedUser, playerOwner, gmOwner } = game.users.reduce((data, user) => {
+            if (!user.active) return data;
+
+            if (!data.assignedUser && user.character?.id === this.id)
+                data.assignedUser = user;
+            else if (!data.playerOwner && !user.isGM && this.testUserPermission(user, 'OWNER'))
+                data.playerOwner = user;
+
+            return data;
+        }, { assignedUser: null, playerOwner: null, gmOwner: game.users.activeGM });
+
+        return assignedUser ?? playerOwner ?? gmOwner;
     }
 
     /**
@@ -258,13 +265,13 @@ export default class DhActor extends Actor {
 
     /**
      * Makes a clone for the actor with only ActiveEffects that pass their conditionals applied.
-     * @param {BaseAction} action The action relevant to needing the data
+     * @param {BaseAction | MoveContext} action The action relevant to needing the data
      * @param {object} options
      * @param {"origin" | "target"} options.role whether to evaluate conditionals as the origin or as the target
      * @returns {DhActor}
      */
-    getActionClone(action, { role = 'origin' } = {}) {
-        const rollData = (action ?? this).getRollData();
+    getActionClone(moveOrAction, { role = 'origin' } = {}) {
+        const rollData = (moveOrAction ?? this).getRollData();
         /** @param {DhActiveEffect} effect */
         const effectFilter = effect => {
             const conditionalRollPassed = effect.system.testConditionals(rollData, { 
@@ -330,12 +337,13 @@ export default class DhActor extends Actor {
     }
 
     /**
-     * Get the bools for if the actor is resistant or immune to damage carrying certain damageTypes.
+     * Get whether the actor is resistant or immune to damage carrying certain damageTypes.
      * An actor has to be resistant or immune to -all- related damageTypes for it to count.
      * @param {string[]} damageTypes 
-     * @returns { resistant: bool, immune: bool }
+     * @param {object} options options for cloning. This accepts move contexts and chat messages
+     * @param {DHBaseAction} [options.action]
      */
-    getResistanceStatus(damageTypes = []) {
+    getDamageTotalModifications(damageTypes = [], { action } = {}) {
         let resistant = null;
         let immune = null;
         
@@ -348,7 +356,15 @@ export default class DhActor extends Actor {
             }
         }
 
-        return { resistant: Boolean(resistant), immune: Boolean(immune) }
+        const actionClone = this.getActionClone(action);
+        const hpDamageTakenMultiplier = actionClone?.system.rules?.attack?.damage?.hpDamageTakenMultiplier;
+
+        return { 
+            resistant: Boolean(resistant), 
+            immune: Boolean(immune),
+            damageTakenMultiplier: hpDamageTakenMultiplier && hpDamageTakenMultiplier !== 1 
+                ? hpDamageTakenMultiplier : null
+        }
     }
 
     async updateLevel(newLevel) {
@@ -734,11 +750,7 @@ export default class DhActor extends Actor {
     }
 
     async rollTrait(trait, options = {}) {
-        const abilityLabel = game.i18n.localize(abilities[trait].label);
         const config = await MoveContext.build({
-            title: _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                ability: abilityLabel
-            }),
             headerTitle: `${game.i18n.localize('DAGGERHEART.GENERAL.dualityRoll')}: ${this.name}`,
             roll: {
                 type: 'trait',
@@ -929,8 +941,10 @@ export default class DhActor extends Actor {
         if (args.main && this.type === 'companion') {
             updates.push({ value: 1, key: 'stress' });
         } else if (args.main) {
+            const action = await fromUuid(actionUuid);
+            const actionActorClone = action.actor.getActionClone(action, { role: 'origin' });
             const hpDamage = { 
-                value: convertDamageToThreshold(args.main.value, this.system.damageThresholds),
+                value: convertDamageToThreshold(args.main.value, this.system.damageThresholds, actionActorClone),
                 damageTypes: new Set(args.main.damageTypes), 
                 key: CONFIG.DH.GENERAL.healingTypes.hitPoints.id
             };
@@ -1002,6 +1016,7 @@ export default class DhActor extends Actor {
                 (this.system?.resources?.[u.key] && !this.system.resources[u.key].isReversed)
             );
             u.value = shouldFlip ? u.value * -1 : u.value;
+            u.isReversed = !shouldFlip;
         }
 
         await this.modifyResource(updates);
@@ -1023,6 +1038,7 @@ export default class DhActor extends Actor {
                 (this.system?.resources?.[u.key] && !this.system.resources[u.key].isReversed)
             );
             u.value = shouldFlip ? u.value * -1 : u.value;
+            u.isReversed = shouldFlip;
         }
 
         await this.modifyResource(updates);
@@ -1050,7 +1066,7 @@ export default class DhActor extends Actor {
     }
 
     calculateDamage(baseDamage, type) {
-        const { resistant, immune } = this.getResistanceStatus(type);
+        const { resistant, immune } = this.getDamageTotalModifications(type);
         if (immune) baseDamage = 0;
         else if (resistant) baseDamage = Math.ceil(baseDamage / 2);
 
@@ -1090,6 +1106,8 @@ export default class DhActor extends Actor {
                     target: r.target,
                     resources: { [path]: value }
                 };
+            } else if (r.isTag) {
+                updates.actor.resources[`system.tags.${r.key}.pool`] = Math.max(this.system.tags[r.key].pool + r.value, 0);
             } else {
                 const valueFunc = (base, resource, baseMax) => {
                     if (resource.clear) return baseMax && !base.isReversed ? baseMax : 0;

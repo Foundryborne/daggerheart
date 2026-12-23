@@ -173,7 +173,8 @@
                     "dice": "Dice Type",
                     "flatMultiplier": "Flat Multiplier",
                     "multiplier": "Dice Number",
-                    "threshold": "Threshold"
+                    "threshold": "Threshold",
+                    "custom": "Custom Formula"
                 }
             },
             "Settings": {
@@ -360,7 +361,9 @@
                 "adversaryReactionRoll": {
                     "headerTitle": "Adversary Reaction Roll"
                 },
-                "stats": "Stats"
+                "stats": "Stats",
+                "adversaryPools": "Pools",
+                "adversaryPoolsDisabled": "Adversary Pools can only be altered from a token on the canvas"
             },
             "Base": {
                 "CannotAddType": "Cannot add {itemType} items to {actorType} actors.",
@@ -1697,7 +1700,8 @@
                 "dataCompare": "Data Compare",
                 "weaponRestriction": "Weapon Restriction",
                 "actionType": "Action Type",
-                "damageType": "Damage Type"
+                "damageType": "Damage Type",
+                "duality": "Duality"
             },
             "ConditionalWeaponRestrictionType": {
                 "sameWeapon": "Same Weapon",
@@ -2940,6 +2944,41 @@
                         }
                     }
                 },
+                "bonus": {
+                    "name": "Bonus",
+                    "FIELDS": {
+                        "affects": {
+                            "label": "Affects",
+                            "choices": {
+                                "roll": "Roll",
+                                "damage": "Damage",
+                                "healing": "Healing"
+                            }
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "damageType": {
+                            "label": "Damage Type"
+                        }
+                    }
+                },
+                "bonusAdjustment": {
+                    "name": "Bonus Adjustment",
+                    "FIELDS": {
+                        "mode": {
+                            "label": "Mode"
+                        },
+                        "identifier": {
+                            "label": "Identifier"
+                        },
+                        "change": {
+                            "type": {
+                                "label": "Property"
+                            }
+                        }
+                    }
+                },
                 "standardAttack": {
                     "name": "Standard Attack",
                     "FIELDS": {
@@ -2974,6 +3013,9 @@
                 },
                 "damageType": {
                     "damageType": "Damage Type"
+                },
+                "duality": {
+                    "dualityType": "Duality Result"
                 }
             },
             "Duration": {
@@ -3222,6 +3264,20 @@
                 "reaction": "Reaction Roll"
             },
             "Rules": {
+                "attack": {
+                    "damage": {
+                        "modifyDamageThresholds": {
+                            "major": {  
+                                "label": "Modify target's Damage Thresholds On Attack: Major",
+                                "hint": "Damage dealt treats the target's Major threshold as adjusted"
+                            },
+                            "severe": {  
+                                "label": "Modify Target's Damage Thresholds On Attack: Severe",
+                                "hint": "Damage dealt treats the target's Severe threshold as adjusted"
+                            }
+                        }
+                    }
+                },
                 "conditionImmunities": {
                     "hidden": "Condition Immunity: Hidden",
                     "restrained": "Condition Immunity: Restrained",
@@ -3295,7 +3351,7 @@
                 "compendiumPacks": "Compendium packs",
                 "conditionals": "Conditionals",
                 "configuration": "Configuration",
-                "deathMoves": "Deathmoves",
+                "deathMoves": "Death Moves",
                 "description": "Description",
                 "details": "Details",
                 "domains": "Domains",
@@ -3381,6 +3437,7 @@
             "damage": "Damage",
             "damageModifier": "Base Modifier",
             "damageRoll": "Damage Roll",
+            "damageTakenMultiplier": "{damage}X Damage",
             "damageType": "Damage Type",
             "description": "Description",
             "difficulty": "Difficulty",
@@ -3496,6 +3553,10 @@
             "summon": {
                 "single": "Summon",
                 "plural": "Summons"
+            },
+            "tag": {
+                "single": "Tag",
+                "plural": "Tags"
             },
             "take": "Take",
             "Target": {
@@ -3738,7 +3799,12 @@
                 "activeWhenEvolved": "Active When Evolved",
                 "evolutionFeature": "Evolution Feature",
                 "evolutionLocked": "Features with an evolution action must be of evolution type",
-                "actorResources": "Actor Resources"
+                "actorResources": "Actor Resources",
+                "adversaryPools": "Adversary Pools",
+                "characterVariables": "Character Variables",
+                "characterVariablesTooltip": "Variables are defined values that are added to characters and then used by other features",
+                "variableProperty": "Property",
+                "variableInitialValue": "Initial Value"
             },
             "Item": {
                 "FIELDS": {
@@ -3802,9 +3868,6 @@
                     },
                     "displayCountdownUI": {
                         "label": "Display Countdown UI"
-                    },
-                    "showGenericStatusEffects": {
-                        "label": "Show Foundry Status Effects"
                     },
                     "showTokenDistance": {
                         "label": "Show Token Distance on Highlight",
@@ -4153,6 +4216,11 @@
                     "hint": "Apply variant rules from the Daggerheart system",
                     "name": "Variant Rules",
                     "actionTokens": "Action Tokens"
+                },
+                "ShowGenericStatusEffects": {
+                    "name": "Show Foundry Status Effects",
+                    "label": "Show Foundry Status Effects",
+                    "hint": "Adds the generic foundry status effects to the canvas token status select"
                 },
                 "SpotlightRequestQueue": {
                     "name": "Spotlight Request Queue",

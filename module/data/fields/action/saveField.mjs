@@ -117,10 +117,10 @@ export default class SaveField extends fields.SchemaField {
      */
     static async rollSave(actor, event) {
         if (!actor) return;
-        const title = actor.isNPC
-            ? game.i18n.localize('DAGGERHEART.GENERAL.reactionRoll')
-            : game.i18n.format('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                ability: game.i18n.localize(abilities[this.save.trait]?.label)
+        const title = actor.isNPC || !this.save?.trait
+            ? null
+            : _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
+                ability: _loc(abilities[this.save.trait]?.label)
             });
         const rollConfig = {
             actor,

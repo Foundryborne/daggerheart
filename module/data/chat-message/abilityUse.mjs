@@ -1,4 +1,6 @@
-export default class DHAbilityUse extends foundry.abstract.TypeDataModel {
+import DhBaseChatData from './base.mjs';
+
+export default class DHAbilityUse extends DhBaseChatData {
     static defineSchema() {
         const fields = foundry.data.fields;
 

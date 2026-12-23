@@ -8,78 +8,10 @@
         --text-color: @dark-blue;
         --bg-color: @dark-blue-40;
 
-        .chat-message {
+        .chat-message:not(.theme-dark) {
             .roll-formula {
                 background: @dark-15;
                 color: @dark;
-            }
-
-            &.fate,
-            &.duality {
-                background-image: url(../assets/parchments/dh-parchment-dark.png);
-
-                .message-content {
-                    color: @beige;
-                }
-
-                .roll-formula {
-                    background: @dark-15;
-                    color: @dark;
-                }
-
-                .message-header {
-                    .message-sub-header-container {
-                        color: @beige;
-                        h4 {
-                            color: @golden;
-                        }
-                    }
-                    .message-header-metadata {
-                        .message-metadata {
-                            color: @beige;
-                        }
-                    }
-                }
-
-                &.hope {
-                    --text-color: @golden;
-                    --bg-color: @golden-40;
-                    .message-header,
-                    .message-content {
-                        background-color: @golden-bg;
-                    }
-                    .roll-formula {
-                        background: var(--bg-color);
-                        color: var(--text-color);
-                    }
-                }
-
-                &.fear {
-                    --text-color: @chat-blue;
-                    --bg-color: @chat-blue-40;
-                    .message-header,
-                    .message-content {
-                        background-color: @chat-blue-bg;
-                    }
-                    .roll-formula {
-                        background: var(--bg-color);
-                        color: var(--text-color);
-                    }
-                }
-
-                &.fate,
-                &.critical {
-                    --text-color: @chat-purple;
-                    --bg-color: @chat-purple-40;
-                    .message-header,
-                    .message-content {
-                        background-color: @chat-purple-bg;
-                    }
-                    .roll-formula {
-                        background: var(--bg-color);
-                        color: var(--text-color);
-                    }
-                }
             }
 
             &:not(.duality):not(.fate) {
@@ -302,7 +234,6 @@
 
                         > :first-child:not(.target-selector) {
                             margin-top: 5px;
-                            text-align: center;
                         }
 
                         .roll-die {
@@ -436,10 +367,6 @@
                     text-shadow: 0px 0px 8px var(--text-color);
                 }
             }
-        }
-
-        i {
-            text-align: center;
         }
 
         .selected-targets-container {
@@ -674,6 +601,10 @@
         }
 
         .chat-roll .description-section {
+            .description-content {
+                cursor: initial;
+            }
+
             .roll-part-content {
                 .dice-tooltip {
                     .wrapper {

@@ -34,6 +34,7 @@ export class DHActionRollData extends foundry.abstract.DataModel {
                     initial: 1,
                     label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.flatMultiplier'
                 }),
+                custom: new FormulaField({ label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.custom' }),
                 dice: new fields.StringField({
                     choices: CONFIG.DH.GENERAL.diceTypes,
                     initial: CONFIG.DH.GENERAL.diceTypes.d6,
@@ -60,24 +61,24 @@ export class DHActionRollData extends foundry.abstract.DataModel {
 
     getFormula() {
         if (!this.type) return;
-        let formula;
-        switch (this.type) {
-            case 'diceSet':
+
+        if (this.type === 'diceSet') {
+            if (this.diceRolling.multiplier === 'custom') {
+                return this.diceRolling.custom;
+            } else {
                 const multiplier =
                     this.diceRolling.multiplier === 'flat'
                         ? this.diceRolling.flatMultiplier
                         : `@${this.diceRolling.multiplier}`;
+                let formula = `${multiplier}${this.diceRolling.dice}`;
                 if (this.diceRolling.compare && this.diceRolling.treshold) {
-                    formula = `${multiplier}${this.diceRolling.dice}cs${CONFIG.DH.ACTIONS.diceCompare[this.diceRolling.compare].operator}${this.diceRolling.treshold}`;
-                } else {
-                    formula = `${multiplier}${this.diceRolling.dice}`;
+                    formula = `(${formula}cs${CONFIG.DH.ACTIONS.diceCompare[this.diceRolling.compare].operator}${this.diceRolling.treshold})`;
                 }
-                break;
-            default:
-                formula = '';
-                break;
+                return formula;
+            }
         }
-        return formula;
+        
+        return '';
     }
 
     getModifier() {

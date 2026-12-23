@@ -37,7 +37,10 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             return acc;
         }, []);
 
-        const rules = this.#getRulesData(actor, action);
+        this.targetActor = actor.getActionClone(action, { role: 'target' });
+        this.originActor = actor.getActionClone(action, { role: 'origin' });
+
+        const rules = this.#getRulesData(action);
         this.marks = { armor, stress: rules.stress };
         this.maxArmorUsed = rules.maxArmorUsed;
         this.increasePerArmorMark = rules.increasePerArmorMark;
@@ -45,6 +48,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
         this.reduceSeverity = rules.reduceSeverity;
         this.thresholdImmunities = rules.thresholdImmunities;
         this.reductions = rules.reductions;
+
     }
 
     static DEFAULT_OPTIONS = {
@@ -89,12 +93,9 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
      * @param {*} action 
      */
     #getRulesData(baseActor, action) {
-        const targetActor = baseActor.getActionClone(action, { role: 'target' });
-        const originActor = baseActor.getActionClone(action, { role: 'origin' });
-
-        const maxArmorUsed = targetActor.system.rules.damageReduction.maxArmorMarked;
-        const increasePerArmorMark = targetActor.system.rules.damageReduction.increasePerArmorMark;
-        const reduceSeverity = targetActor.system.rules.damageReduction.reduceSeverity;
+        const maxArmorUsed = this.targetActor.system.rules.damageReduction.maxArmorMarked;
+        const increasePerArmorMark = this.targetActor.system.rules.damageReduction.increasePerArmorMark;
+        const reduceSeverity = this.targetActor.system.rules.damageReduction.reduceSeverity;
 
         const stress = [...Array(maxArmorUsed.stressExtra ?? 0).keys()].reduce(
             (acc, _) => {
@@ -104,10 +105,10 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             {}
         );
 
-        const availableStressReductions = Object.keys(targetActor.system.rules.damageReduction.stressDamageReduction)
-            .reduce(
+        const availableStressReductions = 
+            Object.keys(this.targetActor.system.rules.damageReduction.stressDamageReduction).reduce(
                 (acc, key) => {
-                    const dr = targetActor.system.rules.damageReduction.stressDamageReduction[key];
+                    const dr = this.targetActor.system.rules.damageReduction.stressDamageReduction[key];
                     if (dr.cost) {
                         if (acc === null) acc = {};
 
@@ -126,21 +127,22 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
                 null
             );
 
-        const thresholdImmunities = Object.keys(targetActor.system.rules.damageReduction.thresholdImmunities).reduce(
-            (acc, key) => {
-                if (targetActor.system.rules.damageReduction.thresholdImmunities[key])
-                    acc[damageKeyToNumber(key)] = game.i18n.format(`DAGGERHEART.GENERAL.DamageThresholds.with`, {
-                        threshold: game.i18n.localize(`DAGGERHEART.GENERAL.DamageThresholds.${key}`)
-                    });
-                return acc;
-            },
-            {}
-        );
+        const thresholdImmunities = 
+            Object.keys(this.targetActor.system.rules.damageReduction.thresholdImmunities).reduce(
+                (acc, key) => {
+                    if (this.targetActor.system.rules.damageReduction.thresholdImmunities[key])
+                        acc[damageKeyToNumber(key)] = game.i18n.format(`DAGGERHEART.GENERAL.DamageThresholds.with`, {
+                            threshold: game.i18n.localize(`DAGGERHEART.GENERAL.DamageThresholds.${key}`)
+                        });
+                    return acc;
+                },
+                {}
+            );
 
-        const reductions = originActor.system.rules.damageReduction.reductions.map(x => ({
+        const reductions = this.originActor.system.rules.damageReduction.reductions.map(x => ({
             ...x,
             label: _loc(x.label),
-            value: itemAbleRollParse(x.value, originActor),
+            value: itemAbleRollParse(x.value, this.originActor),
             enabled: !x.costs || !Object.keys(x.costs).length,
             isDeterministic: (new Roll(x.value)).isDeterministic,
             costs: x.costs ? x.costs.reduce((acc, cost) => { 
@@ -213,7 +215,8 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
 
         context.damage = this.damage;
         context.reducedDamage = this.getReducedDamage();
-        const damageMarks = convertDamageToThreshold(context.damage, this.actor.system.damageThresholds);
+        const damageMarks = 
+            convertDamageToThreshold(context.damage, this.actor.system.damageThresholds, this.originActor);
         context.damageMarks = getDamageLabel(damageMarks);
 
         context.reducedDamageMarks = currentDamage !== damageMarks ? getDamageLabel(currentDamage) : null;
@@ -250,7 +253,11 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             }, 0);
 
         const reducedDamage = this.getReducedDamage();
-        const damageMarks = convertDamageToThreshold(reducedDamage ?? this.damage, this.actor.system.damageThresholds);
+        const damageMarks = convertDamageToThreshold(
+            reducedDamage ?? this.damage, 
+            this.actor.system.damageThresholds, 
+            this.originActor
+        );
         const armorMarkReduction =
             selectedArmorMarks.length * this.increasePerArmorMark;
         let currentDamage = Math.max(damageMarks - armorMarkReduction - stressReductions.length, 0);
@@ -390,7 +397,8 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
                 return;
             }
 
-            const damageMarks = convertDamageToThreshold(this.damage, this.actor.system.damageThresholds);
+            const damageMarks = 
+                convertDamageToThreshold(this.damage, this.actor.system.damageThresholds, this.originActor);
             const reducedDamage = currentDamage !== damageMarks ? getDamageLabel(currentDamage) : null;
             const currentDamageLabel = reducedDamage ?? getDamageLabel(damageMarks);
 

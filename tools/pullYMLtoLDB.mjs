@@ -2,6 +2,7 @@ import { compilePack } from '@foundryvtt/foundryvtt-cli';
 import readline from 'node:readline/promises';
 import { promises as fs } from 'fs';
 import systemJSON from '../system.json' with { type: 'json' };
+import { slugify } from './util.mjs';
 
 const MODULE_ID = process.cwd();
 
@@ -39,31 +40,28 @@ async function pullToLDB() {
         await compilePack(`${MODULE_ID}/src/${pack}`, `${MODULE_ID}/${pack}`, { yaml: false, transformEntry });
     }
 
-    function transformEntry(entry) {
-        const stats = {
+    function transformEntry(entry, isTopLevel = true) {
+        const compendiumSource = entry._stats?.compendiumSource ?? null;
+        entry._stats = {
             coreVersion: systemJSON.compatibility.minimum,
             systemId: 'daggerheart',
             systemVersion: systemJSON.version
         };
+        if (!isTopLevel) {
+            entry._stats.compendiumSource = compendiumSource
+        }
 
-        entry._stats = { ...stats };
+        for (const change of entry.system?.changes ?? []) {
+            if (change?.type === 'bonus' && entry.name) {
+                change.identifier ??= slugify(entry.name);
+            }
+        }
+
         for (const effect of entry.effects ?? []) {
-            effect._stats = {
-                compendiumSource: effect._stats?.compendiumSource ?? null,
-                ...stats
-            };
+            transformEntry(effect, false);
         }
         for (const item of entry.items ?? []) {
-            item._stats = {
-                compendiumSource: item._stats?.compendiumSource ?? null,
-                ...stats
-            };
-            for (const effect of item.effects ?? []) {
-                effect._stats = {
-                    compendiumSource: effect._stats?.compendiumSource ?? null,
-                    ...stats
-                };
-            }
+            transformEntry(item, false);
         }
     }
 

@@ -46,18 +46,18 @@ export default class DHAncestry extends BaseDataItem {
 
     /**
      * Gets the primary feature.
-     * @type {foundry.documents.Item|null} Returns the item of the first feature with type "primary" or null if none is found.
+     * @type {string|null} Returns the uuid of the item of the first feature with type "primary" or null if none is found.
      */
     get primaryFeature() {
-        return this.features.find(x => x.type === CONFIG.DH.ITEM.featureSubTypes.primary)?.item;
+        return this.features.find(x => x.type === CONFIG.DH.ITEM.featureSubTypes.primary)?.item ?? null;
     }
 
     /**
      * Gets the secondary feature.
-     * @type {foundry.documents.Item|null} Returns the item of the first feature with type "secondary" or null if none is found.
+     * @type {string|null} Returns the uuid of the item of the first feature with type "secondary" or null if none is found.
      */
     get secondaryFeature() {
-        return this.features.find(x => x.type === CONFIG.DH.ITEM.featureSubTypes.secondary)?.item;
+        return this.features.find(x => x.type === CONFIG.DH.ITEM.featureSubTypes.secondary)?.item ?? null;
     }
 
     /** @inheritdoc */

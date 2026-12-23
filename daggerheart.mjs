@@ -119,20 +119,6 @@ CONFIG.ux.TooltipManager = documents.DhTooltipManager;
 CONFIG.ux.TokenManager = new TokenManager();
 CONFIG.debug.triggers = false;
 
-// Fix on Foundry native formula replacement for DH
-// @todo: this should maybe be roll data bolt ons
-const nativeReplaceFormulaData = Roll.replaceFormulaData;
-Roll.replaceFormulaData = function (formula, data = {}, { missing, warn = false } = {}) {
-    /* Inserting global data */
-    const defaultingTypes = [
-        ...Object.keys(CONFIG.DH.GENERAL.multiplierTypes).map(x => ({ term: x, default: 1 })),
-        { term: 'partySize', default: game.actors?.party?.system.partyMembers.length ?? 0 }
-    ];
-
-    formula = defaultingTypes.reduce((a, c) => a.replaceAll(`@${c.term}`, data[c.term] ?? c.default), formula);
-    return nativeReplaceFormulaData(formula, data, { missing, warn });
-};
-
 Hooks.once('init', () => {
     game.system.api = {
         applications,
@@ -144,6 +130,7 @@ Hooks.once('init', () => {
         fields
     };
 
+    game.system.tagManager = new data.TagManager();
     game.system.registeredTriggers = new game.system.api.data.RegisteredTriggers();
 
     const { DocumentSheetConfig } = foundry.applications.apps;
@@ -343,7 +330,7 @@ Hooks.on('setup', () => {
     };
     CONFIG.Actor.trackableAttributes = {
         character: {
-            bar: [...actorCommon.bar, 'resources.hitPoints', 'resources.hope'],
+            bar: [...actorCommon.bar, 'resources.hitPoints', 'resources.hope', 'resources.armor'],
             value: [
                 ...actorCommon.value,
                 ...traits,
@@ -423,6 +410,14 @@ Hooks.on('ready', async () => {
             ...homebrewSettings.toObject(true),
             domains: pick(homebrewSettings.domains, validKeys)
         });
+    }
+
+    // Register artist fields for compendium art. These are used in _preUpdate when changing images.
+    // First time application occurs in the applyCompendiumArt hook
+    for (const entry of game.compendiumArt.values()) {
+        if (entry.artist && entry.img?.startsWith('modules/')) {
+            CONFIG.DH.artistMap[entry.img] ||= entry.artist;
+        }
     }
 
     runMigrations();
@@ -633,5 +628,12 @@ Hooks.on('renderRollResolver', (document, html) => {
         if (!legend) continue;
         
         legend.childNodes[0].nodeValue = `${dualityLabel} `;
+    }
+});
+
+// Apply compendium art to new ones
+Hooks.on('applyCompendiumArt', (_cls, source, _pack, art) => {
+    if (art?.artist && source.system?.attribution) {
+        source.system.attribution.artist = art.artist;
     }
 });

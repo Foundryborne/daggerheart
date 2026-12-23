@@ -1,12 +1,12 @@
 import DHAbilityUse from './abilityUse.mjs';
-import DHActorRoll from './actorRoll.mjs';
+import DhActorRoll from './actorRoll.mjs';
 import DHSystemMessage from './systemMessage.mjs';
 
 export const config = {
     abilityUse: DHAbilityUse,
-    adversaryRoll: DHActorRoll,
-    damageRoll: DHActorRoll,
-    dualityRoll: DHActorRoll,
-    fateRoll: DHActorRoll,
+    adversaryRoll: DhActorRoll,
+    damageRoll: DhActorRoll,
+    dualityRoll: DhActorRoll,
+    fateRoll: DhActorRoll,
     systemMessage: DHSystemMessage
 };

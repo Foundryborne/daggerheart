@@ -1,6 +1,8 @@
 import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
 import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
+import { BonusEffectCollection } from './bonus-effects.mjs';
+import { getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
 
@@ -8,6 +10,9 @@ import D20Roll from '../../dice/d20Roll.mjs';
  * Action specific state/context for a specific use of an action.
  */
 export class MoveContext {
+    /** @type {DhActiveEffect[]} */
+    #effects;
+
     /**
      * 
      * @param {import('./_types').MoveContextParams} data RollConfig data or creation data for one 
@@ -39,7 +44,14 @@ export class MoveContext {
         }
 
         // Passthrough certain props. This allows RollConfigs to be recreated
-        this.title = data.title ?? _loc(action?.name);
+        this.title = data.title 
+            ?? _loc(action?.name) 
+            ?? (data.roll?.trait && actor?.system?.traits?.[data.roll.trait]
+                ? _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
+                    ability: _loc(CONFIG.DH.ACTOR.traits[data.roll?.trait]?.label)
+                }) : null
+            );
+        /** The title of the dialog used to roll */
         this.headerTitle = data.headerTitle;
         this.actionType = data.actionType ?? action?.actionType ?? 'action';
         this.groupAction = data.groupAction;
@@ -49,13 +61,16 @@ export class MoveContext {
         this.modifications = data.modifications;
         this.targets = data.targets ?? [];
         this.countdowns = data.countdowns;
+        /** @type {import('./_types').MoveContextParams['skips']} */
         this.skips = foundry.utils.mergeObject({
-            // @todo remove and make it a diceRoll() prop instead. This is not used in move context, just specific roll functions
             resources: false,
             triggers: false,
             createMessage: false,
             updateCountdowns: false,
-            reaction: false
+            reaction: false,
+            // If effects are given, don't override with new ones
+            bonusEffects: Boolean(!data.evaluated && (data.skips?.bonusEffects ?? data.bonusEffects)),
+            damageEffects: Boolean(data.skips?.damageEffects || data.damageEffects)
         }, data.skips ?? {});
         this.damageOptions = data.damageOptions ?? {};
 
@@ -64,14 +79,18 @@ export class MoveContext {
         /** The list of selected costs. Consumed via spendResources() and changes in the dialog */
         this.costs = data.costs ?? [];
         /** The uses that will be spent by this context */
-        this.uses = data.uses ?? {};
+        this.uses = data.uses;
+        /** Resolved bonus effect data, mostly to restore selected status */
+        this.bonusEffects = new BonusEffectCollection(data.bonusEffects ?? {}, { type: 'roll' });
+        /** Resolved bonus effect data for damage, mostly to restore selected status */
+        this.damageEffects = new BonusEffectCollection(data.damageEffects ?? {});
         
         // Initialize props based on the documents and action
         // todo: determine which ones we can kill. hasTarget may need an alternative solution
         this.hasSave = Boolean(action?.hasSave);
-        this.hasDamage = Boolean(action?.hasDamage || data.damageFormula);
+        this.hasDamage = Boolean(action?.hasDamage || data.damageFormula); // todo: doesn't check resources
         this.hasEffect = Boolean(action?.hasEffect);
-        this.hasTarget = data.hasTarget ?? Boolean(action?.hasTarget); // targetField sets it to true, even though the action has it to false TODO: can we check targets?
+        this.hasTarget = data.hasTarget ?? Boolean(action?.hasTarget) ?? data.targets?.length; // targetField sets it to true, even though the action has it to false TODO: can we check targets?
         this.hasHealing = Boolean(action?.hasHealing);
         this.onSave = action?.save?.damageMod;
         this.isDirect = false;
@@ -132,15 +151,24 @@ export class MoveContext {
      * @returns {typeof CONFIG.Dice.daggerheart[keyof typeof CONFIG.Dice.daggerheart]}
      */
     get rollClass() {
-        return CONFIG.Dice.daggerheart[this.roll?.rollClass] ?? CONFIG.Dice.daggerheart['DHRoll'];
+        if (!this.roll) return CONFIG.Dice.daggerheart['DHRoll'];
+
+        const rollClass = this.roll.lite
+            ? 'DHRoll'
+            : this.roll.fateType
+                ? 'FateRoll'
+                : this.actor?.rollClass?.name ?? (this.roll.type === 'trait' ? 'DualityRoll' : 'DHRoll');
+        return CONFIG.Dice.daggerheart[rollClass] ?? CONFIG.Dice.daggerheart['DHRoll'];
     }
 
     getRollData() {
         const data = this.action?.getRollData() ?? this.item?.getRollData() ?? this.actor?.getRollData() ?? {};
+        data.damageOptions = this.damageOptions;
         data.experiences = this.companion?.system?.experiences ?? this.actor?.system.experiences ?? {};
         data.traits ??= {};
         data.rules ??= {};
-        data.action ??= {
+        data.action = {
+            ...(data.action ?? {}),
             actionType: this.actionType, 
             roll: this.roll
         };
@@ -160,16 +188,44 @@ export class MoveContext {
      * Can be called after making changes to data in order to re-initialize using new data.
      */
     async initialize() {
+        // Preset certain properties before effect and modifier extraction
         if (this.roll) {
-            this.roll.rollClass = this.roll?.lite
-                ? 'DHRoll'
-                : this.roll.fateType
-                    ? 'FateRoll'
-                    : this.actor?.rollClass?.name ?? (this.roll?.type === 'trait' ? 'DualityRoll' : 'DHRoll');
+            if (this.actor?.system && 'criticalThreshold' in this.actor.system) {
+                this.roll.criticalThreshold ??= this.actor.system?.criticalThreshold;
+            }
+
+            const evaluated = this.evaluated;
+            if (this.hasDamage) this.damageOptions.duality ??= evaluated?.duality;
         }
 
+        // Extract effects, and test conditionals
+        const rollData = this.getRollData();
+        const applicableEffects = this.actor?.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true }) ?? [];
+        this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
+            const conditionalPassed = effect.system.testConditionals(rollData, { 
+                phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id,
+                failureMode: 'hide'
+            });
+            if (conditionalPassed)
+                acc.push(effect);
 
-        this.effects = await this.getActionRelevantEffects();
+            return acc;
+        }, []);
+
+        // Acquire bonus effects for the main roll and damage, so that we can start getting modifiers
+        if (!this.skips.bonusEffects) {
+            const extracted = this.roll ? this.#extractBonusEffects('roll', { rollData }) : {};
+            this.bonusEffects.update(extracted);
+        }
+        if (!this.skips.damageEffects) {
+            const damageVariant = this.hasHealing ? 'healing' : this.hasDamage ? 'damage' : null;
+            const extracted = damageVariant ? this.#extractBonusEffects(damageVariant, { rollData }) : {};
+            this.damageEffects.type = damageVariant;
+            this.damageEffects.update(extracted);
+        }
+
+        // Create temporary modifiers, but only once - these don't rely on other configurations
+        this.damageOptions.tempModifiers ??= this.#extractTemporaryModifers();
 
         this.guaranteedCritical = this.actor?.appliedEffects.reduce((a, c) => {
             const change = c.system.changes.find(ch => ch.key === 'system.rules.roll.guaranteedCritical');
@@ -221,26 +277,6 @@ export class MoveContext {
                     ? D20Roll.ADV_MODE.DISADVANTAGE
                     : D20Roll.ADV_MODE.NORMAL;
         }
-    }
-
-    /**
-     * Get all potentially applicable effects on the actor for the action's RollDialog
-     * @returns {Promise<DhActiveEffect[]>}
-     */
-    async getActionRelevantEffects() {
-        if (!this.actor) return [];
-
-        const rollData = this.getRollData();
-        const applicableEffects = this.actor.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true });
-        return [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
-            const conditionalPassed = effect.system.testConditionals(rollData, { 
-                phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id 
-            });
-            if (conditionalPassed)
-                acc.push(effect);
-
-            return acc;
-        }, []);
     }
 
     /** 
@@ -310,7 +346,11 @@ export class MoveContext {
                 value: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
                 max: game.system.settings.homebrew.maxFear,
                 reversed: false
-            }
+            },
+            ...Object.entries(actor.system.tags ?? {}).reduce((acc, [identifier, tag]) => {
+                acc[identifier] = { value: tag.pool, isTag: true };
+                return acc;
+            }, {})
         };
 
         // Include item costs
@@ -342,7 +382,8 @@ export class MoveContext {
                         key: c.key,
                         value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
                         target: resource.target,
-                        itemId: resource.itemId
+                        itemId: resource.itemId,
+                        isTag: Boolean(resource.isTag)
                     });
                 }
 
@@ -363,6 +404,107 @@ export class MoveContext {
         }
 
         this.flags.resourcesSpent = true;
+    }
+
+    /**
+     * Using this config, calculates the damage roll and resource rolls. 
+     * It does not assign to this.damage, that has to be done after its evaluated.
+     */
+    calculateDamage() {
+        const DamageRoll = CONFIG.Dice.daggerheart.DamageRoll;
+        const rollData = this.getRollData();
+        const modifiers = this.damageEffects.getModifiers(rollData);
+        const damageTypes = new Set(this.damageFormula?.damageTypes ?? []);
+
+        const calculateRoll = (data, isDamage) => {
+            if (!data) return null;
+
+            const duality = data.altFormula ? this.damageOptions.duality ?? this.evaluated?.duality : null;
+            const baseFormula = duality === 'fear'
+                ? data.altFormula?.fear ?? data.formula
+                : data.formula;
+            const parts = [baseFormula, data.extraFormula].filter(Boolean);
+            if (isDamage) parts.push(...modifiers.map(m => m.value));
+            let roll = new DamageRoll(parts.join(' + '), rollData);
+
+            if (isDamage) {
+                const tempModifiers = this.damageOptions.tempModifiers;
+
+                // Add any damage types the modifier might add unless damage type is choosable. 
+                // In Daggerheart, types combine, but otherworldly forces a choice.
+                if (!rollData.rules?.attack?.canChooseDamageType) {
+                    for (const m of modifiers) {
+                        if (m.damageType) damageTypes.add(m.damageType);
+                    }
+                }
+
+                /* To Remove When Reaction System */
+                for (const mod in tempModifiers) {
+                    const modifier = tempModifiers[mod];
+                    if (
+                        modifier.beforeCrit === true && 
+                        (modifier.enabled || modifier.value)
+                    ) modifier.callback({ ...data, roll });
+                }
+
+                /* To Remove When Reaction System */
+                for (const mod in tempModifiers) {
+                    const modifier = tempModifiers[mod];
+                    if (!modifier.beforeCrit && (modifier.enabled || modifier.value)) {
+                        modifier.callback({ ...data, roll });
+                    }
+                }
+
+                if (this.damageOptions.groupAttack?.numAttackers > 1) {
+                    const damageTermTypes = [foundry.dice.terms.Die, foundry.dice.terms.NumericTerm];
+                    for (const term of roll.terms) {
+                        if (damageTermTypes.some(type => term instanceof type)) {
+                            term.number *= this.damageOptions.groupAttack.numAttackers;
+                        }
+                    }
+                }
+
+                if (this.isCritical && this.dialog.configure !== false) {
+                    const total = getCritDamageBonus(roll.terms)
+                    if (total > 0) {
+                        roll.terms.push(...roll.formatModifier(total));
+                    }
+                }
+
+                const damageTakenMultiplier = this.damageEffects.getTotalBonus('system.rules.attack.damage.hpDamageMultiplier', { initial: 1 });
+                if (damageTakenMultiplier && damageTakenMultiplier !== 1) {
+                    // The fully built up roll needs to be set inside of a paranthetical term, so we build the dice anew with all the pushed in terms.
+                    // We clone it to avoid infinite recursion.
+                    roll = Roll.fromTerms(roll.terms);
+
+                    roll.terms = [
+                        new foundry.dice.terms.ParentheticalTerm({ 
+                            roll: roll.clone(), 
+                            term: roll.formula 
+                        }),
+                        new foundry.dice.terms.OperatorTerm({ operator: '*' }),
+                        new foundry.dice.terms.NumericTerm({ number: damageTakenMultiplier })
+                    ];
+                }
+            }
+
+            roll.options = {
+                damageTypes: isDamage ? [...damageTypes] : [],
+                breakdown: DamageRoll.getRollBreakdown(roll, { modifiers }, this.action),
+                fullRestore: !!data.fullRestore,
+                itemId: data.itemId,
+                duality
+            };
+
+            return roll;
+        };
+
+        return {
+            main: calculateRoll(this.damageFormula, true),
+            resources: Object.fromEntries(
+                this.resourceFormulas.map(x => ([x.applyTo, calculateRoll(x, false)]))
+            )
+        };
     }
 
     static async build(data, options = {}) {
@@ -389,8 +531,91 @@ export class MoveContext {
 
     toJSON() {
         // MoveContext is pasted to roll.options. We don't want certain properties to get serialized in the roll
-        // We can't omit "data" yet until we reduce reliance on it
-        return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated']);
+        // In theory it should be possible to store target token uuids and restore in build, but we don't need that
+        return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated', 'targets']);
+    }
+
+    /** 
+     * Extracts bonus effects from the list of applicable effects. 
+     * @returns {import('./_types').BonusEffect[]} */
+    #extractBonusEffects(type, { rollData }) {
+        if (!this.actor) return {};
+
+        const changeKeys = [`system.bonuses.${type}`];
+        if (type === 'damage' || type === 'healing') changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
+
+        return (this.#effects ?? []).reduce((acc, effect) => {
+            if (!(effect instanceof ActiveEffect)) return acc;
+
+            // Test if this should be disabled by default. 
+            // "hidden" type conditioanls are filtered out earlier during #effects extraction
+            const conditionalsPassed = effect.system?.testConditionals?.(rollData, { phase: 'roll' });
+
+            // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
+            const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.affects === type);
+            if (bonuses?.length || effect.system.changes?.some(x => changeKeys.some(key => x.key?.includes(key)))) {
+                acc.push({
+                    id: effect.id,
+                    name: effect.name,
+                    description: effect.description,
+                    conditionalTypes: effect.system?.conditionals?.map(c => c.type) ?? [],
+                    changes: effect.system.changes,
+                    bonuses,
+                    origEffect: effect,
+                    conditionalsPassed: conditionalsPassed,
+                    selected: conditionalsPassed && !effect.disabled
+                });
+            }
+
+            return acc;
+        }, []);
+    }
+
+    /** 
+     * Extracts all temporary modifiers, include dice modifiers, used for the roll.
+     * Some of these like bard ralley are harcoded and could be made generic.
+     */
+    #extractTemporaryModifers() {
+        const actor = this.actor;
+        if (!actor) return {};
+
+        const mods = {};
+        
+        // Bardic Rally
+        const rallyChoices = (actor.appliedEffects ?? []).reduce((a, c) => {
+            const change = c.system.changes.find(ch => ch.key === 'system.bonuses.rally');
+            if (change) a.push({ value: c.id, label: parseRallyDice(change.value, c) });
+            return a;
+        }, []);
+        if (rallyChoices.length) {
+            mods.rally = {
+                label: 'DAGGERHEART.CLASS.Feature.rallyDice',
+                values: rallyChoices,
+                value: null,
+                beforeCrit: true,
+                callback: part => {
+                    const tempModifiers = this.damageOptions.tempModifiers;
+                    const rallyFaces = tempModifiers.rally.values.find(
+                        r => r.value === tempModifiers.rally.value
+                    )?.label;
+                    part.roll.terms.push(
+                        new foundry.dice.terms.OperatorTerm({ operator: '+' }),
+                        ...Roll.parse(`1${rallyFaces}`)
+                    );
+                }
+            };
+        }
+
+        const item = actor.items.get(this.source.item);
+        for (const [key, data] of Object.entries(item?.system.rollModifiers ?? {})) {
+            mods[key] = {
+                label: data.label,
+                enabled: true,
+                callback: part => part.roll.terms[0].modifiers.push(...data.modifiers)
+            };
+        }
+
+        return mods;
     }
 }
 

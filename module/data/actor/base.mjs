@@ -1,5 +1,6 @@
 import { prepareFeatureData, simplifyDescriptionForEmbed } from '../../applications/sheets/sheet-helpers.mjs';
 import { createShallowProxy, getScrollTextData } from '../../helpers/utils.mjs';
+import BonusAdjustment from '../activeEffect/changeTypes/bonusAdjustment.mjs';
 import FormulaField from '../fields/formulaField.mjs';
 
 const fields = foundry.data.fields;
@@ -82,9 +83,28 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
                 label: 'DAGGERHEART.GENERAL.Attack.hpDamageTakenMultiplier.label',
                 hint: 'DAGGERHEART.GENERAL.Attack.hpDamageTakenMultiplier.hint'
             }),
+            modifyDamageThresholds: new fields.SchemaField({
+                major: new fields.NumberField({ 
+                    integer: true, 
+                    nullable: false, 
+                    initial: 0, 
+                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.major.label', 
+                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.major.hint'
+                }),
+                severe: new fields.NumberField({ 
+                    integer: true, 
+                    nullable: false, 
+                    initial: 0, 
+                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.severe.label', 
+                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.severe.hint'
+                })
+            }),
             ...(extendedData.attack?.damage ?? {})
         })
-    })
+    }),
+    bonusAdjustments: new fields.TypedObjectField(
+        new fields.EmbeddedDataField(BonusAdjustment)
+    )
 });
 
 /**
@@ -101,6 +121,7 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
  * @property {boolean} hasInventory whether this actor supports inventory items a display of them. A gold field will still be necessary.
  * @property {string[]} unquantifiable The inventory items that are never quantifiable on this actor type
  * @property {boolean} transferrableWithoutOwner if true, item transfers done by players without permissions will be sent to the GM
+ * @property {boolean} targetable Whether this actor is a valid target type for actions
  */
 
 /** Base actor type data model for all actors in Daggerheart */
@@ -118,7 +139,8 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
             usesSize: false,
             hasInventory: false,
             unquantifiable: [],
-            transferrableWithoutOwner: false
+            transferrableWithoutOwner: false,
+            targetable: false
         };
     }
 

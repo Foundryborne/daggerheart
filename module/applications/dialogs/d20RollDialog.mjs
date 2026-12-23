@@ -1,4 +1,3 @@
-import { abilities } from '../../config/actorConfig.mjs';
 import { getAllResources } from '../../helpers/utils.mjs';
 
 /** @import DHRoll from '../../dice/dhRoll.mjs'; */
@@ -44,7 +43,8 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
     };
 
     get title() {
-        return `${this.config.title}${this.actor ? `: ${this.actor.name}` : ''}`;
+        const baseTitle = [this.config.title, this.actor?.name].filter(Boolean).join(': ')
+        return baseTitle || (this.config.roll?.fateType ? _loc('DAGGERHEART.GENERAL.fateRoll') : _loc('DAGGERHEART.GENERAL.Roll.basic'));
     }
 
     get actor() {
@@ -88,15 +88,18 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
             icon
         }));
 
-        context.hasSelectedEffects = Boolean(this.selectedEffects && Object.keys(this.selectedEffects).length);
+        context.hasSelectedEffects = Boolean(this.selectedEffects.size);
         context.selectedEffects = this.selectedEffects;
 
         if (this.config.costs.length) {
+            // todo: move label construction to config
             context.costs = this.config.costs.map(x => ({
                 ...x,
-                label: x.itemId
-                    ? this.action.parent.parent.name
-                    : game.i18n.localize(getAllResources()[x.key].label)
+                label: x.itemId 
+                    ? this.config.item.name
+                    : x.isTag 
+                        ? this.config.actor.system.tags[x.key]?.label
+                        : _loc(getAllResources()[x.key].label)
             }));
             context.canRoll = this.config.testSufficientResources();
         }
@@ -135,8 +138,19 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
         return context;
     }
 
+    /** @inheritdoc */
+    _attachPartListeners(partId, htmlElement, options) {
+        super._attachPartListeners(partId, htmlElement, options);
+
+        for (const element of htmlElement.querySelectorAll('select[data-change-die]')) {
+            element.addEventListener('change', event => {
+                this.#onChangeDie(event, element);
+            });
+        }
+    }
+
     getTraitModifiers() {
-        return Object.values(abilities).map(a => ({
+        return Object.values(CONFIG.DH.ACTOR.traits).map(a => ({
             id: a.id,
             label: `${game.i18n.localize(a.label)} (${this.actor.system.traits[a.id]?.value.signedString() ?? 0})`
         }));
@@ -155,11 +169,18 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
             this.roll = foundry.utils.mergeObject(this.roll, rest.roll.dice);
         }
         if (rest.hasOwnProperty('trait')) {
+            // Get previous should-be title to check against
+            const previousTrait = this.config.roll.trait;
+            const previousTraitTitle = _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
+                ability: _loc(CONFIG.DH.ACTOR.traits[previousTrait]?.label)
+            });
+
             this.config.roll.trait = rest.trait;
-            if (!this.config.source.item && this.config.roll.trait)
-                this.config.title = game.i18n.format('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                    ability: game.i18n.localize(abilities[this.config.roll.trait]?.label)
+            if (!this.config.source.item && this.config.roll.trait && this.config.title === previousTraitTitle) {
+                this.config.title = _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
+                    ability: _loc(CONFIG.DH.ACTOR.traits[this.config.roll.trait]?.label)
                 });
+            }
         }
         this.config.extraFormula = rest.extraFormula;
         this.render();
@@ -219,13 +240,20 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
 
     /** @this D20RollDialog */
     static #onToggleSelectedEffect(_event, button) {
-        this.selectedEffects[button.dataset.key].selected = !this.selectedEffects[button.dataset.key].selected;
+        this.selectedEffects.toggle(button.dataset.key);
         this.render();
     }
 
     /** @this D20RollDialog */
     static async #onSubmitRoll(event) {
         await this.close({ submitted: true });
+    }
+
+    async #onChangeDie(event, target) {
+        const denomination = Number(target.value.slice(1));
+        const type = target.dataset.type;
+        this.config.roll[`${type}Dice`] = denomination;
+        this.render();
     }
 
     /** @override */

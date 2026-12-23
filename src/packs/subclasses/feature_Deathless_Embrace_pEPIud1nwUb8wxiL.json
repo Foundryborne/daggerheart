@@ -14,9 +14,13 @@
     "gmNotes": "",
     "resource": null,
     "actions": {
-      "MESGNBGIReGomg5u": {
-        "type": "effect",
-        "_id": "MESGNBGIReGomg5u",
+      "86gWkEtite8etStL": {
+        "type": "attack",
+        "damage": {
+          "main": null,
+          "resources": {}
+        },
+        "_id": "86gWkEtite8etStL",
         "systemPath": "actions",
         "baseAction": false,
         "description": "",
@@ -32,21 +36,43 @@
             "scalable": true,
             "key": "favor",
             "value": 1,
-            "step": 1,
             "itemId": null,
+            "isTag": false,
+            "step": null,
             "consumeOnSuccess": false
           }
         ],
         "uses": {
-          "value": null,
+          "value": 0,
           "max": "1",
           "recovery": "shortRest",
           "consumeOnSuccess": false
         },
-        "effects": [],
         "target": {
           "type": "any",
           "amount": null
+        },
+        "effects": [],
+        "roll": {
+          "type": "diceSet",
+          "trait": null,
+          "difficulty": null,
+          "bonus": null,
+          "advState": "neutral",
+          "diceRolling": {
+            "multiplier": "custom",
+            "flatMultiplier": 1,
+            "dice": "d6",
+            "compare": null,
+            "treshold": null,
+            "custom": "(@scale)d(@system.rules.variables.patronDie)cs>4"
+          },
+          "useDefault": false
+        },
+        "save": {
+          "trait": null,
+          "difficulty": null,
+          "damageMod": "none"
         },
         "name": "Spend Favor",
         "range": ""

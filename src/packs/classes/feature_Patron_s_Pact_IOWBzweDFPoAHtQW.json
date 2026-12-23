@@ -59,11 +59,12 @@
           "bonus": null,
           "advState": "neutral",
           "diceRolling": {
-            "multiplier": "flat",
+            "multiplier": "custom",
             "flatMultiplier": 1,
             "dice": "d6",
             "compare": null,
-            "treshold": null
+            "treshold": null,
+            "custom": "d@system.rules.variables.patronDie"
           },
           "useDefault": false
         },
@@ -78,7 +79,13 @@
     },
     "featureForm": "passive",
     "granter": null,
-    "actorResources": []
+    "actorResources": [],
+    "variables": [
+      {
+        "key": "patronDie",
+        "initialValue": "6 + min(1, floor(@system.level / 5)) * 2"
+      }
+    ]
   },
   "effects": [],
   "sort": 0,

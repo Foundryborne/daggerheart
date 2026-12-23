@@ -1,3 +1,4 @@
+import { evaluateFormula } from '../../helpers/utils.mjs';
 import BaseDataItem from './base.mjs';
 
 export default class DHFeature extends BaseDataItem {
@@ -43,13 +44,31 @@ export default class DHFeature extends BaseDataItem {
             actorResources: new fields.SetField(new fields.StringField({
                 required: true,
                 nullable: false
-            }))
+            })),
+            pools: new fields.ArrayField(new fields.SchemaField({
+                tag: new fields.StringField({ nullable: false })
+            })),
+            variables: new fields.ArrayField(
+                new fields.SchemaField({
+                    key: new fields.StringField({ required: true, blank: false }),
+                    initialValue: new fields.StringField({ required: true, initial: '0' })
+                })
+            )
         };
     }
     
     prepareBaseData() {
         super.prepareBaseData();
         this.inactive = false; // May be set by other features
+
+        // Include tokens in actor data
+        const actor = this.actor;
+        if (actor && actor.system?.rules?.variables) {
+            const rollData = this.getRollData();
+            for (const variable of this.variables) {
+                actor.system.rules.variables[variable.key] = evaluateFormula(variable.initialValue, { rollData });
+            }
+        }
     }
 
     prepareDerivedData() {

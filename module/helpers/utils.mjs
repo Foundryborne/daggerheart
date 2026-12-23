@@ -85,7 +85,7 @@ export const chunkify = (array, chunkSize, mappingFunc) => {
 };
 
 export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}) => {
-    const { maxTags } = tagifyOptions;
+    const { maxTags, ...restTagifyOptions } = tagifyOptions;
     const options = Array.isArray(baseOptions)
         ? baseOptions
         : Object.keys(baseOptions).map(optionKey => ({
@@ -131,7 +131,8 @@ export const tagifyElement = (element, baseOptions, onChange, tagifyOptions = {}
                     </div>
                 </tag>`;
             }
-        }
+        },
+        ...restTagifyOptions
     });
 
     tagifyElement.on('add', event => {
@@ -170,10 +171,15 @@ export const getDeleteKeys = (property, innerProperty, innerPropertyDefaultValue
     }, {});
 };
 
-export const convertDamageToThreshold = (damage, damageThresholds) => {
+export const convertDamageToThreshold = (damage, damageThresholds, actor) => {
     if (damage <= 0) return 0;
 
-    const { major, severe } = damageThresholds;
+    const modifyThresholds = actor.system.rules?.attack?.damage?.modifyDamageThresholds;
+
+    const { major: baseMajor, severe: baseSevere } = damageThresholds;
+    const major = baseMajor + (modifyThresholds?.major ?? 0);
+    const severe = baseSevere + (modifyThresholds?.severe ?? 0);
+
     const massiveDamageEnabled = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules)
         .massiveDamage.enabled;
     if (massiveDamageEnabled && damage >= damageThresholds.severe * 2) {
@@ -352,13 +358,16 @@ export function updateLinkedItemApps(options, sheet) {
     }
 }
 
-export const itemAbleRollParse = (value, actor, item) => {
+/** 
+ * Helper that performs a formula replacement, handling DH specific special syntax.
+ */
+export const itemAbleRollParse = (value, actor, item, rollData) => {
     if (!value) return value;
 
     const isItemTarget = value.toLowerCase().includes('item.@');
     const slicedValue = isItemTarget ? value.replaceAll(/item\.@/gi, '@') : value;
     const model = isItemTarget || item instanceof Item ? item : actor;
-    const rollData = isItemTarget || !model?.getRollData ? model : model.getRollData();
+    rollData ??= isItemTarget || !model?.getRollData ? model : model.getRollData();
 
     try {
         // The AE may be referring to a field (like a config value) that also refers to a field
@@ -463,6 +472,8 @@ export function expireActiveEffects(actor, allowedTypes = null) {
 }
 
 export function getCritDamageBonus(terms) {
+    if (terms.length === 0) return 0;
+
     const critRoll = Roll.fromTerms(terms);
 
     const modifiers = game.system.api.dice.BaseDie.MODIFIERS;
@@ -471,10 +482,10 @@ export function getCritDamageBonus(terms) {
     const modifierPattern = new RegExp(String.raw`(${modifierUnion})${modifierRegexp}`, 'gi');
 
     return critRoll.dice.reduce((acc, dice) => {
-        if (dice.evaluated) {
+        if (dice._evaluated) {
             acc += dice.faces * dice.results.filter(r => r.active).length
         } else {
-            let nrDice = dice._number;
+            let nrDice = dice.number;
             let numericalChange = 0;
             for (const sequence of dice.modifiers) {
                 for (const [modifier, command] of sequence.matchAll(modifierPattern)) {
@@ -557,6 +568,7 @@ export async function getFeaturesHTMLData(features) {
  * Given a simple flavor-less formula with only +/- operators, returns a list of damage partial terms.
  * All subtracted terms become negative terms.
  * If there are no dice, it returns 0d1 for that term.
+ * @returns {{ bonus: number; diceQuantity: number; faces: number }[]}
  */
 export function parseTermsFromSimpleFormula(formula) {
     const roll = formula instanceof Roll ? formula : new Roll(formula);
@@ -1018,6 +1030,16 @@ export async function getWorldActor(baseActor) {
     }
 
     return baseActor;
+}
+
+export function evaluateFormula(evaluateValue, { rollData }) {
+    const value = Roll.replaceFormulaData(evaluateValue, rollData);
+    try {
+        return Roll.safeEval(value);
+    } catch (ex) {
+        console.warn(ex);
+        return value;
+    }
 }
 
 /**

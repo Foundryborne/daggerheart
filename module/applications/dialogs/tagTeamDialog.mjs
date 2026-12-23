@@ -746,7 +746,8 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
         /* This could assumably be done better. For some reason rolls don't get correctly done through rollData.toJSON */
         const systemData = {
             ...mainRoll.options,
-            damage: joinedRoll.damageRollData?.toJSON()
+            damage: joinedRoll.damageRollData?.toObject(false),
+            hasDamage: !!joinedRoll.damageRollData.main || !foundry.utils.isEmpty(joinedRoll.damageRollData.resources)
         };
 
         if (joinedRoll.damageRollData.main) {

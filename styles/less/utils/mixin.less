@@ -1,12 +1,11 @@
 /**
- * Applies theme-specific styles.
+ * Applies theme-specific styles. These apply to the application directly, and not sub-elements
  * @param {Rules}    @darkRules  - Styles to apply when `.theme-dark` is present
  * @param {Rules}    @lightRules - Styles to apply when `.theme-light` is present
  */
 .appTheme(@darkRules, @lightRules) {
     // Dark theme selectors
     @scope (.theme-dark) to (.themed) {
-        .application.daggerheart :scope,
         :scope.application.daggerheart,
         .application.daggerheart {
             @darkRules();
@@ -15,7 +14,6 @@
 
     // Light theme selectors
     @scope (.theme-light) to (.themed) {
-        .application.daggerheart :scope,
         :scope.application.daggerheart,
         .application.daggerheart {    
             @lightRules();
@@ -165,7 +163,6 @@
         padding: 0 0 0 1.25rem;
 
         li {
-            margin-bottom: var(--paragraph-spacing);
             p {
                 margin: 0;
             }
@@ -252,11 +249,13 @@
 /** More card like typography styles, minus font. Some of these may become part of dh-typography later */
 .card-typography() {
     ul, ol {
-        margin: 0.5em 0;
         padding-left: 0.60em;
         ::marker {
             content: "• ";
             font-weight: 700;
+        }
+        li {
+            font-size: 0.93em;
         }
     }
 

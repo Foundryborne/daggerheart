@@ -4,7 +4,12 @@
             {{#if hasHealing}}
                 <span>{{localize "DAGGERHEART.ACTIONS.TYPES.healing.name"}}</span>
             {{else}}
-                <span>{{localize (ifThen damage.main.isCritical "DAGGERHEART.ACTIONS.TYPES.damage.critical" "DAGGERHEART.ACTIONS.TYPES.damage.name")}}</span>
+                <span>
+                    {{localize (ifThen damage.main.isCritical "DAGGERHEART.ACTIONS.TYPES.damage.critical" "DAGGERHEART.ACTIONS.TYPES.damage.name")}}
+                    {{#if (and damage.main.options.duality (ne damage.main.options.duality roll.duality))}}
+                        ({{localize (ifThen (eq damage.main.options.duality "hope") "DAGGERHEART.GENERAL.hope" "DAGGERHEART.GENERAL.fear")}})
+                    {{/if}}
+                </span>
             {{/if}}
         </div>
     </div>

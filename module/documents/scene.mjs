@@ -58,7 +58,7 @@ export default class DhScene extends Scene {
         // When viewing a scene, reset all colossus actors, to allow them find their frameworkActor/partActor links
         for (const token of this.tokens) {
             const actor = token.actor;
-            if (actor?.type === 'adversary' || actor.system?.type === 'colossus') {
+            if (actor?.type === 'adversary' || actor?.system?.type === 'colossus') {
                 actor.reset();
             }
         }

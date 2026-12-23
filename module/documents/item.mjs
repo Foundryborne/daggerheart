@@ -305,16 +305,19 @@ export default class DhItem extends foundry.documents.Item {
             description: await this.system.getEnrichedDescription()
         };
 
+        const embed = item instanceof Item ? await item.system.toEmbed() : null;
+        const content = embed?.[0]?.outerHTML ?? await foundry.applications.handlebars.renderTemplate(
+            'systems/daggerheart/templates/ui/chat/ability-use.hbs',
+            systemData
+        );
+
         const msg = {
             type: 'abilityUse',
             user: game.user.id,
             actor: item.actor,
             speaker: cls.getSpeaker({ actor: item.actor }),
             system: systemData,
-            content: await foundry.applications.handlebars.renderTemplate(
-                'systems/daggerheart/templates/ui/chat/ability-use.hbs',
-                systemData
-            ),
+            content,
             flags: {
                 daggerheart: {
                     cssClass: 'dh-chat-message dh-style'
@@ -419,6 +422,9 @@ export default class DhItem extends foundry.documents.Item {
             }
         }
 
+        // Also delete invalid effects
+        effectsToDelete.push(...this.effects.invalidDocumentIds);
+
         /** @type {foundry.abstract.types.DatabaseWriteOperation[]} */
         const batch = [{
             parent: this.parent,
@@ -465,6 +471,29 @@ export default class DhItem extends foundry.documents.Item {
         } else {
             return batch;
         }
+    }
+
+    /* -------------------------------------------- */
+    /*  Event Handlers                              */
+    /* -------------------------------------------- */
+
+    async _preUpdate(changes, options, user) {
+        const isFullReplace = !((options.diff ?? true) && (options.recursive ?? true));
+        if (isFullReplace) return super._preUpdate(changes, options, user);
+
+        // If the image changes, change artist attribution.
+        // We need to be careful that there are no misattributions    
+        // First time application occurs in the applyCompendiumArt hook
+        if (this.system.attribution && changes.img && changes.img !== this._source.img) {
+            const artist = CONFIG.DH.artistMap[changes.img] ?? '';
+            if (artist || this.img in CONFIG.DH.artistMap) {
+                changes.system = foundry.utils.mergeObject(changes.system, {
+                    attribution: { artist }
+                });
+            }
+        }
+
+        return super._preUpdate(changes, options, user);
     }
 
     /** @inheritdoc */

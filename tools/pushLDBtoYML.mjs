@@ -1,6 +1,7 @@
 import { extractPack } from '@foundryvtt/foundryvtt-cli';
 import { promises as fs } from 'fs';
 import path from 'path';
+import { slugify } from './util.mjs';
 
 const MODULE_ID = process.cwd();
 const yaml = false;
@@ -74,6 +75,13 @@ function transformDocument(entry) {
         // Remove any origin flags that accidentally got in there. Effect origins are meant for in-world use
         if ('changes' in entry.system && 'origin' in entry) {
             delete entry.origin;
+        }
+
+        for (const change of entry.system.changes ?? []) {
+            // Remove identifiers that match the slug. These are added back during pull
+            if (change.type === 'bonus' && slugify(entry.name) === change.identifier) {
+                delete change.identifier;
+            }
         }
     }
     if (entry.prototypeToken) {

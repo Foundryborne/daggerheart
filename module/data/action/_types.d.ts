@@ -1,4 +1,5 @@
-import DhpChatMessage from '../../documents/chatMessage.mjs';
+import DhChatMessage from '../../documents/chatMessage.mjs';
+import BonusChange from '../activeEffect/changeTypes/bonus.mjs';
 import { DHDamageData, DHResourceData } from '../fields/action/damageField.mjs';
 import * as dice from './_module.mjs';
 
@@ -12,7 +13,7 @@ interface MoveContextParams {
     item: DhItem;
     action: DHBaseAction;
     /** Not persisted, but if set, informs followup events of what message to update */
-    message: DhpChatMessage;
+    message: DhChatMessage;
 
     title: string;
     headerTitle: string;
@@ -40,6 +41,8 @@ interface MoveContextParams {
     damage: unknown;
     damageOptions: {
         groupAttack?: boolean;
+        duality?: 'hope' | 'fear';
+        tempModifiers?: Record<string, unknown>;
     };
     skips: {
         resources?: boolean;
@@ -47,6 +50,8 @@ interface MoveContextParams {
         createMessage?: boolean;
         updateCountdowns?: boolean;
         reaction?: boolean;
+        bonusEffects?: boolean;
+        damageEffects?: boolean;
     };        
     source: {
         /** uuid of the actor this roll is coming from */
@@ -68,6 +73,8 @@ export interface MoveRollProps {
     trait?: string;
     fateType?: string;
     difficulty?: number;
+    hopeDice?: number;
+    fearDice?: number;
 }
 
 /** Processing flags. Not part of the move, but tracks information about its usage */
@@ -88,6 +95,17 @@ export interface MoveCost {
     enabled: boolean; 
     max: number; 
     maxStep: number;
+}
+
+export interface BonusEffect {
+    id: string;
+    name: string;
+    description: string;
+    conditionalTypes: string[];
+    changes: unknown[];
+    bonuses: BonusChange[];
+    conditionalsPassed: boolean;
+    selected: boolean;
 }
 
 declare module './baseAction.mjs' {
