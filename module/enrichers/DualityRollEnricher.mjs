@@ -112,9 +112,11 @@ export const enrichedDualityRoll = async (
     if (target) {
         const result = await target.diceRoll(config);
         if (!result) return;
+
         result.resourceUpdates.updateResources();
+        return result;
     } else {
         await CONFIG.Dice.daggerheart.DualityRoll.build(config);
+        return config;
     }
-    return config;
 };
