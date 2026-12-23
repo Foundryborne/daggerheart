@@ -1,4 +1,5 @@
 import { attributeField } from '../../data/fields/actorField.mjs';
+import { omit } from '../../helpers/functional.mjs';
 
 const fields = foundry.data.fields;
 
@@ -87,6 +88,40 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
         this.equipment.inventory.choiceB = await fromUuid(source.equipment.inventory.choiceB.uuid) ?? null;
 
         return this;
+    }
+
+    checkCompletionStatus() {
+        const inventory = this.equipment.inventory;
+        const bothChoicesMade = inventory?.choiceA && inventory?.choiceB;
+        const steps = {
+            class: this.class && this.subclass,
+            ancestry: this.ancestry && (!this.mixedAncestry || this.mixedAncestry?.second),
+            community: this.community,
+            traits: this.getNrSelectedTrait() === Object.keys(this.traits).length,
+            experience: Object.values(this.experiences).every(e => e.name),
+            domainCards: this.domainCards.length >= this.totalDomainCards,
+            equipment: bothChoicesMade && this.equipment?.armor && this.equipment?.primaryWeapon
+        }
+
+        return {
+            steps,
+            isCompletelyFinished: Object.values(steps).every(Boolean),
+            canFinish: Object.values(omit(steps, ['experiences', 'equipment'])).every(Boolean)
+        };
+    }
+
+    getNrSelectedTrait() {
+        const traitCompareArray = [
+            ...game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew).traitArray
+        ];
+        return Object.values(this.traits).reduce((acc, x) => {
+            const index = traitCompareArray.indexOf(x.value);
+            if (index === -1) return acc;
+
+            traitCompareArray.splice(index, 1);
+            acc += 1;
+            return acc;
+        }, 0);
     }
 
     createAncestryItem() {
