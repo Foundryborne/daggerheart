@@ -21,7 +21,7 @@ interface MoveContextParams {
     selectedMessageMode: unknown;
     tierLimit: number;
     modifications: unknown;
-    targets: unknown[];
+    targets: DhTokenDocument[];
     countdowns: unknown;
     hasRoll: boolean;
 

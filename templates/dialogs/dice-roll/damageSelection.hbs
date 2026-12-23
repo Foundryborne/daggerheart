@@ -71,23 +71,26 @@
         {{/with}}
     {{/if}}
 
-    {{#each @root.damage.resources as |roll|}}
-        <div class="damage-formula">
-            <span class="damage-resource">
-                <b>{{localize "DAGGERHEART.GENERAL.formula"}}:</b> 
-                {{#if fullRestore}}{{localize "DAGGERHEART.ACTIONS.Settings.fullRestore.inFormula"}}{{else}}{{roll.formula}}{{/if}}
-            </span>
-            <span class="damage-details">
-                {{#with (lookup @root.config.GENERAL.healingTypes applyTo)}}
-                    {{localize label}}
-                {{/with}}
-            </span>
-        </div>
-        {{#unless fullRestore}}
-            <div class="bonuses form-group flexrow">
-                <input type="text" value="{{extraFormula}}" name={{concat "resourceFormulas." @key ".extraFormula"}} placeholder="{{localize "DAGGERHEART.GENERAL.situationalBonus"}}">
+    {{#each @root.resourceFormulas as |part idx|}}
+        {{#with (lookup @root.damage.resources part.applyTo) as |roll|}}
+            <div class="damage-formula">
+                <span class="damage-resource">
+                    <b>{{localize "DAGGERHEART.GENERAL.formula"}}:</b> 
+                    {{#if part.fullRestore}}{{localize "DAGGERHEART.ACTIONS.Settings.fullRestore.inFormula"}}{{else}}{{roll.formula}}{{/if}}
+                </span>
+                <span class="damage-details">
+                    {{#with (lookup @root.config.GENERAL.healingTypes part.applyTo)}}
+                        {{localize label}}
+                    {{/with}}
+                </span>
             </div>
-        {{/unless}}
+            
+            {{#unless part.fullRestore}}
+                <div class="bonuses form-group flexrow">
+                    <input type="text" value="{{part.extraFormula}}" name={{concat "resourceFormulas." @key ".extraFormula"}} placeholder="{{localize "DAGGERHEART.GENERAL.situationalBonus"}}">
+                </div>
+            {{/unless}}
+        {{/with}}
     {{/each}}
 
     {{#unless (empty @root.tempModifiers)}}

@@ -95,6 +95,7 @@ export const enrichedDualityRoll = async (
         title,
         headerTitle: label,
         actionType: reaction ? 'reaction' : null,
+        actor: target,
         roll: {
             type: 'trait',
             trait: traitValue && target ? traitValue : null,
@@ -112,9 +113,11 @@ export const enrichedDualityRoll = async (
     if (target) {
         const result = await target.diceRoll(config);
         if (!result) return;
+
         result.resourceUpdates.updateResources();
+        return result;
     } else {
         await CONFIG.Dice.daggerheart.DualityRoll.build(config);
+        return config;
     }
-    return config;
 };

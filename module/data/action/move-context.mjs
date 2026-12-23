@@ -496,6 +496,7 @@ export class MoveContext {
                 duality
             };
 
+            roll.resetFormula();
             return roll;
         };
 
