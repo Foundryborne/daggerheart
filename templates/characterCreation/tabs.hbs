@@ -5,10 +5,10 @@
     </h2>
     <ol class='sheet-tabs tabs' data-group='primary'>
         {{#> step tab=tabs.class}}
-            {{#if class}}
+            {{#if class.img}}
                 <div class="selection"><img src="{{class.img}}" /> {{class.name}}</div>
             {{/if}}
-            {{#if subclass}}
+            {{#if subclass.img}}
                 <div class="selection"><img src="{{subclass.img}}" /> {{subclass.name}}</div>
             {{/if}}
         {{/step}}
@@ -25,9 +25,15 @@
         {{#> step tab=tabs.traits}}{{/step}}
 
         {{#> step tab=tabs.experience}}
-            {{#each experience.values as |experience|}}
-                <span class="selection">- {{experience.name}}</span>
-            {{/each}}
+            {{#if (and class.img subclass.img)}}
+                {{#each experience.values as |experience|}}
+                    {{#if experience.name}}
+                        <span class="selection">- {{experience.name}}</span>
+                    {{else}}
+                        <span class="selection placeholder">- {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.experienceTab.experiencePlaceholder"}}</span>
+                    {{/if}}
+                {{/each}}
+            {{/if}}
         {{/step}}
 
         {{#> step tab=tabs.domainCards}}
