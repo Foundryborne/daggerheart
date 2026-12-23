@@ -3,24 +3,22 @@
     data-tab='{{tabs.ancestry.id}}'
     data-group='{{tabs.ancestry.group}}'
 >
-    <div class="main-selections-container">
+    <div class="main-selections-container flex-col">
         <div data-application-part="ancestrySelections"></div>
-
-        <line-div></line-div>
 
         <div class="ancestry-list card-list scroll-container {{#if ancestriesFull}}full{{/if}}">
             {{#each choosableAncestries as |ancestry|}}
+            <div class="card-container">
                 <div 
                     class="card {{#if (includes @root.selectedAncestries ancestry.uuid)}}selected{{/if}}"
                     data-uuid="{{ancestry.uuid}}" data-type="ancestry" data-action="selectItem"
                 >
                     {{{ancestry.embedCard}}}
-                    {{#if ancestry.loreReferencePath}}
-                        <a class="lore-reference" data-action="viewLore" data-reference="{{ancestry.loreReferencePath}}">
-                            <i class="fa-solid fa-book"></i>
-                        </a>
-                    {{/if}}
                 </div>
+                {{#if ancestry.loreReferencePath}}
+                    <a data-action="viewLore" data-reference="{{ancestry.loreReferencePath}}"><i class="fa-solid fa-book"></i> more info</a>
+                {{/if}}
+            </div>
             {{/each}}
         </div>
     </div>

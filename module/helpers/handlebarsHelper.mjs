@@ -11,6 +11,7 @@ export default class RegisterHandlebarsHelpers {
             formulaValue: this.formulaValue,
             getProperty: foundry.utils.getProperty,
             hasProperty: this.hasProperty,
+            hasAny: this.hasAny,
             includes: this.includes,
             isNullish: this.isNullish,
             pluralize: this.pluralize,
@@ -103,5 +104,13 @@ export default class RegisterHandlebarsHelpers {
         } catch {
             return false;
         }
+    }
+
+    static hasAny(object, property) {
+        if (!object || typeof object !== 'object') return false;
+
+        return Object.values(object).some(value => {
+            return Object.values(object ?? {}).some(value => value[property]);
+        });
     }
 }

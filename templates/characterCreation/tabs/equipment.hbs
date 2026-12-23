@@ -5,7 +5,7 @@
 >
     <div class="main-selections-container">
         <div class="step-sidebar">
-            <h1 class="title-section">6. {{localize tabs.equipment.label}}</h1>
+            <h1 class="title-section">7. {{localize tabs.equipment.label}}</h1>
 
             <div class="compendium-list equipment">
                 <div class="items item-list">
@@ -80,7 +80,39 @@
 
         <line-div></line-div>
 
-        <div class="floating-container">
+        <div class="floating-container flex-col" style="gap: 1rem; overflow-y: auto;">
+            <div class="suggested-equipments">
+                <h2 class="subtitle-section">
+                    {{localize "DAGGERHEART.ITEMS.Class.guide.suggestedEquipment"}}
+                    <side-line-div></side-line-div>
+                </h2>
+
+                <div class="item-list">
+                    {{#if primaryWeapon.suggestion.name}}
+                        <span class="equip-items" data-tooltip="#item#{{primaryWeapon.suggestion.uuid}}">
+                            <img src="{{primaryWeapon.suggestion.img}}" alt="{{primaryWeapon.suggestion.name}}">
+                            <span>{{primaryWeapon.suggestion.name}}</span>
+                        </span>
+                    {{/if}}
+                    {{#if secondaryWeapon.suggestion.name}}
+                        <span class="equip-items" data-tooltip="#item#{{secondaryWeapon.suggestion.uuid}}">
+                            <img src="{{secondaryWeapon.suggestion.img}}" alt="{{secondaryWeapon.suggestion.name}}">
+                            <span>{{secondaryWeapon.suggestion.name}}</span>
+                        </span>
+                    {{/if}}
+                    {{#if armor.suggestion.name}}
+                        <span class="equip-items" data-tooltip="#item#{{armor.suggestion.uuid}}">
+                            <img src="{{armor.suggestion.img}}" alt="{{armor.suggestion.name}}">
+                            <span>{{armor.suggestion.name}}</span>
+                        </span>
+                    {{/if}}
+                </div>
+
+                <button class="m-top-10" data-action="applySuggestedEquips">
+                    <span>Apply Suggested Equipment</span>
+                </button>
+            </div>
+
             <div class="equipment-list">
                 <h2 class="subtitle-section">
                     {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentList"}}
@@ -128,38 +160,6 @@
                         {{/each}}
                     </div>
                 {{/if}}
-            </div>
-
-            <div class="suggested-equipments">
-                <h2 class="subtitle-section">
-                    {{localize "DAGGERHEART.ITEMS.Class.guide.suggestedEquipment"}}
-                    <side-line-div></side-line-div>
-                </h2>
-
-                <div class="item-list">
-                    {{#if primaryWeapon.suggestion.name}}
-                        <span class="equip-items">
-                            <img src="{{primaryWeapon.suggestion.img}}" alt="{{primaryWeapon.suggestion.name}}">
-                            <span>{{primaryWeapon.suggestion.name}}</span>
-                        </span>
-                    {{/if}}
-                    {{#if secondaryWeapon.suggestion.name}}
-                        <span class="equip-items">
-                            <img src="{{secondaryWeapon.suggestion.img}}" alt="{{secondaryWeapon.suggestion.name}}">
-                            <span>{{secondaryWeapon.suggestion.name}}</span>
-                        </span>
-                    {{/if}}
-                    {{#if armor.suggestion.name}}
-                        <span class="equip-items">
-                            <img src="{{armor.suggestion.img}}" alt="{{armor.suggestion.name}}">
-                            <span>{{armor.suggestion.name}}</span>
-                        </span>
-                    {{/if}}
-                </div>
-
-                <button class="m-top-20" data-action="applySuggestedEquips">
-                    Apply Suggested Equipment
-                </button>
             </div>
         </div>
     </div>

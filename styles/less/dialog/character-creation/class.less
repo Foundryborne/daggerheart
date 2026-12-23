@@ -85,5 +85,27 @@
                 border: 1px solid light-dark(@dark-blue-40, @golden-40);
             }
         }
+
+        .empty-message {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            height: -webkit-fill-available;
+            width: 100%;
+            margin: 0;
+
+            .title {
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .hint {
+                flex: unset;
+                color: light-dark(@dark-blue-50, @beige-50);
+                font-style: italic;
+            }
+        }
     }
 }
