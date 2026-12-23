@@ -942,7 +942,7 @@ export default class DhActor extends Actor {
             updates.push({ value: 1, key: 'stress' });
         } else if (args.main) {
             const action = await fromUuid(actionUuid);
-            const actionActorClone = action.actor.getActionClone(action, { role: 'origin' });
+            const actionActorClone = action?.actor?.getActionClone(action, { role: 'origin' });
             const hpDamage = { 
                 value: convertDamageToThreshold(args.main.value, this.system.damageThresholds, actionActorClone),
                 damageTypes: new Set(args.main.damageTypes), 

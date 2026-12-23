@@ -506,7 +506,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         // Inner function to create the base item data
         function createEmbeddedItemData(baseData) {
             if (!baseData || !(typeof baseData === 'object')) throw new Error('Unexpected missing baseData');
-            const uuid = baseData.uuid ?? baseData._stats?.compendiumSource ?? baseData.stats?.duplicateSource;
+            const uuid = baseData.uuid ?? baseData._stats?.compendiumSource ?? baseData._stats?.duplicateSource;
             if (!uuid) throw new Error('Unexpected non-existing uuid', baseData);
             
             const compendiumSource = baseData._stats?.compendiumSource ?? (uuid.startsWith('Compendium.') ? uuid : null);

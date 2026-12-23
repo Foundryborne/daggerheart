@@ -2,7 +2,7 @@ import DamageDialog from '../applications/dialogs/damageDialog.mjs';
 import { BonusEffectCollection } from '../data/action/bonus-effects.mjs';
 import { ChatDamageData } from '../data/chat-message/chatDamageData.mjs';
 import { updateChatTargetData } from '../data/chat-message/helpers.mjs';
-import { getCritDamageBonus, triggerChatRollFx } from '../helpers/utils.mjs';
+import { triggerChatRollFx } from '../helpers/utils.mjs';
 import DHRoll from './dhRoll.mjs';
 
 export default class DamageRoll extends DHRoll {
@@ -22,16 +22,6 @@ export default class DamageRoll extends DHRoll {
 
     get isCritical() {
         return this.options.isCritical;
-    }
-
-    get modifierTotal() {
-        const criticalDamageBonus = this.isCritical ? getCritDamageBonus(this.terms) : 0;
-        return super.modifierTotal + criticalDamageBonus;
-    }
-
-    get total() {
-        const criticalDamageBonus = this.isCritical ? getCritDamageBonus(this.terms) : 0;
-        return super.total + criticalDamageBonus;
     }
 
     /** @inheritdoc */

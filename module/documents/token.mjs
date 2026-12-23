@@ -468,7 +468,10 @@ export default class DhTokenDocument extends foundry.documents.TokenDocument {
         }
         // If the created actor has tags, sync their values with the canvas state
         if (actor?.system.tags) {
-            game.system.tagManager.syncNewAdversaryPools(actor); // copy values from other pools
+            if (game.user.id === userId) {
+                game.system.tagManager.syncNewAdversaryPools(actor); // copy values from other pools
+            }
+            
             game.system.tagManager.refreshPoolActors(this); // this actor might introduce a pool
         }
     }

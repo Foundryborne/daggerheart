@@ -586,14 +586,11 @@ export default class DhCharacter extends DhCreature {
                 'system.armor.current': source.system.armor.current + value
             });
         } else {
-            const effectValue = source.system.armorChange.value;
             await source.update({
-                'system.changes': [
-                    {
-                        ...source.system.armorChange,
-                        value: { ...effectValue, current: effectValue.current + value }
-                    }
-                ]
+                'system.changes': source._source.system.changes.map(c => ({
+                    ...c,
+                    value: c.type === 'armor' ? { ...c.value, current: c.value.current + value } : c.value
+                }))
             });
         }
     }
