@@ -14,44 +14,6 @@
 </section>
 --}}
 
-{{#*inline "stepSelection"}}
-    {{#if (eq dataTab "class")}}
-        <span class="d-flex"><img src="{{subclassData.img}}" width="16" height="16"> {{classData.name}} {{subclassData.name}}</span>
-    {{/if}}
-    {{#if (eq dataTab "ancestry")}}
-        {{#if ancestryData1.name}}<span class="d-flex"><img src="{{ancestryData1.img}}" width="16" height="16"> {{ancestryData1.name}}</span>{{/if}}
-        {{#if ancestryData2.name}}<span class="d-flex"><img src="{{ancestryData2.img}}" width="16" height="16"> {{ancestryData2.name}}</span>{{/if}}
-    {{/if}}
-    {{#if (eq dataTab "community")}}
-        <span class="d-flex"><img src="{{communityData.img}}" width="16" height="16"> {{communityData.name}}</span>
-    {{/if}}
-    {{#if (eq dataTab "traits")}}
-        <div class="d-flex col">
-            {{#each traitData as |trait|}}
-                <span>- {{trait.name}}: {{trait.value}}</span>
-            {{/each}}
-        </div>
-    {{/if}}
-    {{#if (eq dataTab "experience")}}
-        <div class="d-flex col">
-            {{#each experienceData as |experience|}}
-                <span>- {{experience.name}}</span>
-            {{/each}}
-        </div>
-    {{/if}}
-    {{#if (eq dataTab "domainCards")}}
-        {{#each domainData as |card|}}
-            <span class="d-flex"><img src="{{card.img}}" width="16" height="16">{{card.name}}</span>
-        {{/each}}
-    {{/if}}
-    {{#if (eq dataTab "equipment")}}
-        <span class="d-flex"><img src="{{equipments.primaryWeapon.img}}" width="16" height="16">{{equipments.primaryWeapon.name}}</span>
-        <span class="d-flex"><img src="{{equipments.secondaryWeapon.img}}" width="16" height="16">{{equipments.secondaryWeapon.name}}</span>
-        <span class="d-flex"><img src="{{equipments.choices.choiceA.img}}" width="16" height="16">{{equipments.choices.choiceA.name}}</span>
-        <span class="d-flex"><img src="{{equipments.choices.choiceB.img}}" width="16" height="16">{{equipments.choices.choiceB.name}}</span>
-    {{/if}}
-{{/inline}}
-
 <section class="sidebar-navigation">
     <h2 class="subtitle-section">
         Steps
@@ -65,19 +27,56 @@
                 <div class="finish-marker {{#if (eq tab.cssClass 'active')}}active{{/if}}">{{#if tab.finished}}<i class="fa-solid fa-check"></i>{{/if}}</div>
                 {{#if tab.optional}}<div class="descriptor">{{localize "DAGGERHEART.GENERAL.Tabs.optional"}}</div>{{/if}}
             </a>
-            {{> stepSelection
-                dataTab=tab.id
-                classData=../class
-                subclassData=../subclass
-                ancestryData1=../primaryAncestry
-                ancestryData2=../secondaryAncestry
-                communityData=../community
-                traitData=../traits.values
-                experienceData=../experience.values
-                domainData=../domainCards
-                equipments=../selectedEquipment
-            }}
+                {{> stepSelection
+                    dataTab=tab.id
+                    classData=../class
+                    subclassData=../subclass
+                    ancestryData1=../primaryAncestry
+                    ancestryData2=../secondaryAncestry
+                    communityData=../community
+                    experienceData=../experience.values
+                    domainData=../domainCards
+                    equipments=../selectedEquipment
+                }}
         </li>
         {{/each}}
     </ol>
 </section>
+
+{{#*inline "stepSelection"}}
+<div class="step-selection">
+    {{#if (eq dataTab "class")}}
+        {{#if subclassData.name}}<span class="d-flex"><img src="{{subclassData.img}}" width="16" height="16">{{classData.name}} {{subclassData.name}}</span>{{/if}}
+    {{/if}}
+    {{#if (eq dataTab "ancestry")}}
+        {{#if ancestryData1.name}}<span class="d-flex"><img src="{{ancestryData1.img}}" width="16" height="16">{{ancestryData1.name}}</span>{{/if}}
+        {{#if ancestryData2.name}}<span class="d-flex"><img src="{{ancestryData2.img}}" width="16" height="16">{{ancestryData2.name}}</span>{{/if}}
+    {{/if}}
+    {{#if (eq dataTab "community")}}
+        {{#if communityData}}<span class="d-flex"><img src="{{communityData.img}}" width="16" height="16">{{communityData.name}}</span>{{/if}}
+    {{/if}}
+    {{#if (eq dataTab "experience")}}
+        {{#if (hasAny experienceData "name")}}
+        <div class="d-flex col">
+            {{#each experienceData as |experience|}}
+                <span>- {{experience.name}}</span>
+            {{/each}}
+        </div>
+        {{/if}}
+    {{/if}}
+    {{#if (eq dataTab "domainCards")}}
+        {{#if domainData}}
+        {{#each domainData as |card|}}
+            <span class="d-flex"><img src="{{card.img}}" width="16" height="16">{{card.name}}</span>
+        {{/each}}
+        {{/if}}
+    {{/if}}
+    {{#if (eq dataTab "equipment")}}
+        {{#if equipments.primaryWeapon.name}}<span class="d-flex" data-tooltip="#item#{{equipments.primaryWeapon.uuid}}"><img src="{{equipments.primaryWeapon.img}}" width="16" height="16">{{equipments.primaryWeapon.name}}</span>{{/if}}
+        {{#if equipments.secondaryWeapon.name}}<span class="d-flex" data-tooltip="#item#{{equipments.secondaryWeapon.uuid}}"><img src="{{equipments.secondaryWeapon.img}}" width="16" height="16">{{equipments.secondaryWeapon.name}}</span>{{/if}}
+        {{#if equipments.armor.name}}<span class="d-flex" data-tooltip="#item#{{equipments.armor.uuid}}"><img src="{{equipments.armor.img}}" width="16" height="16">{{equipments.armor.name}}</span>{{/if}}
+        {{#if equipments.choices.choiceA.name}}<span class="d-flex" data-tooltip="#item#{{equipments.choices.choiceA.img}}"><img src="{{equipments.choices.choiceA.img}}" width="16" height="16">{{equipments.choices.choiceA.name}}</span>{{/if}}
+        {{#if equipments.choices.choiceB.name}}<span class="d-flex" data-tooltip="#item#{{equipments.choices.choiceB.img}}"><img src="{{equipments.choices.choiceB.img}}" width="16" height="16">{{equipments.choices.choiceB.name}}</span>{{/if}}
+    {{/if}}
+</div>
+{{/inline}}

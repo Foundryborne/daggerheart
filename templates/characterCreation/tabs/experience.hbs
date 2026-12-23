@@ -3,12 +3,11 @@
     data-tab='{{tabs.experience.id}}'
     data-group='{{tabs.experience.group}}'
 >
-    <div class="main-selections-container">
-        <div class="step-sidebar">
+    <div class="main-selections-container flex-col">
+        <div class="step-header">
             <h1 class="title-section">5. {{localize tabs.experience.label}}</h1>
         </div>
-        <line-div></line-div>
-        <div class="floating-container">
+        <div class="floating-container" style="height: -webkit-fill-available; width: 100%; overflow-y: auto;">
             <div class="experience-info">
                 <h1 class="subtitle-section">
                     {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.experienceTab.createYourExperiences"}}
@@ -36,7 +35,7 @@
                             </div>
                         </div>
                     {{/each}}
-                    <blockquote class="m-top-20">
+                    <blockquote>
                         <p>{{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.experienceTab.tip"}}}</p>
                     </blockquote>
                 </div>

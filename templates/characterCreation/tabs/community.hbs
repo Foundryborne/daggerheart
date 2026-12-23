@@ -3,21 +3,19 @@
     data-tab='{{tabs.community.id}}'
     data-group='{{tabs.community.group}}'
 >
-    <div class="main-selections-container">
+    <div class="main-selections-container flex-col">
         <div data-application-part="communitySelections"></div>
-
-        <line-div></line-div>
 
         <div class="community-list card-list scroll-container {{#if community}}full{{/if}}">
             {{#each choosableCommunities as |community|}}
+            <div class="card-container">
                 <div class="card {{#if (eq @root.community.uuid community.uuid)}}selected{{/if}}" data-uuid="{{community.uuid}}" data-type="community" data-action="selectItem">
                     {{{community.embedCard}}}
-                    {{#if community.loreReferencePath}}
-                        <a class="lore-reference" data-action="viewLore" data-reference="{{community.loreReferencePath}}">
-                            <i class="fa-solid fa-book"></i>
-                        </a>
-                    {{/if}}
                 </div>
+                {{#if community.loreReferencePath}}
+                    <a data-action="viewLore" data-reference="{{ancestry.loreReferencePath}}"><i class="fa-solid fa-book"></i> more info</a>
+                {{/if}}
+            </div>
             {{/each}}
         </div>
     </div>

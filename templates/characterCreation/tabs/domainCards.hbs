@@ -3,11 +3,11 @@
     data-tab='{{tabs.domainCards.id}}'
     data-group='{{tabs.domainCards.group}}'
 >
-    <div class="main-selections-container">
-        <div class="step-sidebar">
+    <div class="main-selections-container flex-col">
+        <div class="step-header">
             <h1 class="title-section">6. {{localize tabs.domainCards.label}}</h1>
 
-            <div class="compendium-list domains">
+            {{!-- <div class="compendium-list domains">
                 <h1 class="subtitle-section">
                     {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.selectedDomains'}}
                     {{selectedDomainCards.length}}/{{totalDomainCards}}
@@ -29,9 +29,8 @@
                         {{/"systems/daggerheart/templates/components/card-preview.hbs"}}
                     </div>
                 {{/times}}
-            </div>
+            </div> --}}
         </div>
-        <line-div></line-div>
         <div class="domain-card-list card-list scroll-container {{#if (gte selectedDomainCards.length totalDomainCards)}}full{{/if}}">
             {{#each choosableDomainCards as |card|}}
                 <a class="card {{#if (includes @root.selectedDomainCards card.uuid)}}selected{{/if}}" data-uuid="{{card.uuid}}" data-type="domainCard" data-action="selectItem">

@@ -1,28 +1,35 @@
-<div class="step-sidebar">
+<div class="step-header">
+    <div class="acestry-header">
     <h1 class="title-section">2. {{localize tabs.ancestry.label}}</h1>
     <label>
         <input type="checkbox" data-action="mixedAncestryToggle" {{checked mixedAncestry}}/>
         <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.mixedAncestry"}}</span>
     </label>
+    </div>
 
-    <div class="ancestry compendium-list m-top-10">
-        <h2 class="subtitle-section">
-            {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.ancestry'}}
-            <side-line-div></side-line-div>
-        </h2>
-        {{> selectedItem
-            item=primaryAncestry
-            type='primaryAncestry'
-            emptyMessage='Select a Ancestry'
-        }}
-        {{#if mixedAncestry}}
+    {{#if mixedAncestry}}
+    <div class="ancestry compendium-list m-top-10 flex-row">
+        <div class="ancestry-list">
+            <h2 class="subtitle-section">
+                {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.ancestry'}}
+                <side-line-div></side-line-div>
+            </h2>
             {{> selectedItem
-                item=secondaryAncestry
-                type='secondaryAncestry'
+                item=primaryAncestry
+                type='primaryAncestry'
                 emptyMessage='Select a Ancestry'
             }}
-
+            {{#if mixedAncestry}}
+                {{> selectedItem
+                    item=secondaryAncestry
+                    type='secondaryAncestry'
+                    emptyMessage='Select a Ancestry'
+                }}
+            {{/if}}
+        </div>
+        {{#if mixedAncestry}}
             {{#each selections as |group|}}
+            <div class="ancestry-features">
                 <h2 class="subtitle-section m-top-20">
                     {{#if (eq group.ancestryType "primary")}}
                         {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.selectPrimaryAncestry'}}
@@ -42,9 +49,11 @@
                         featureType=choice.featureType
                     }}
                 {{/each}}
+            </div>
             {{/each}}
         {{/if}}
     </div>
+    {{/if}}
 </div>
 
 {{#*inline "ancestryFeature"}}
@@ -61,7 +70,7 @@
                 {{checked selected}}
             >
         {{/if}}
-        <label for="creator-{{ancestryType}}-{{featureType}}">
+        <label for="creator-{{ancestryType}}-{{featureType}}" data-tooltip="{{{feature.system.description}}}">
             <strong>{{feature.name}}</strong>
         </label>
     </div>

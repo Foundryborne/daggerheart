@@ -130,6 +130,12 @@
             {{> subclassFeatures subtitle='DAGGERHEART.ITEMS.Subclass.masteryFeature' type='mastery' list=subclass.masteryFeatures}}
         </div>
         {{/if}}
+        {{#unless class.name}}
+        <div class="empty-message">
+            <h2 class="title">Character Creator</h2>
+            <p class="hint">Select a Subclass to start</p>
+        </div>
+        {{/unless}}
     </div>
 </section>
 
