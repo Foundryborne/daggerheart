@@ -270,7 +270,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         context.suggestedTraits = this.setup.class?.system
             ? Object.keys(this.setup.class.system.characterGuide.suggestedTraits).map(traitKey => {
                 const trait = this.setup.class.system.characterGuide.suggestedTraits[traitKey];
-                return `${game.i18n.localize(`DAGGERHEART.CONFIG.Traits.${traitKey}.short`)} ${trait > 0 ? `+${trait}` : trait}`;
+                return { label: _loc(`DAGGERHEART.CONFIG.Traits.${traitKey}.name`), value: trait };
             })
             : [];
         context.traits = {
