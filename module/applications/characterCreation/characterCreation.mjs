@@ -19,7 +19,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
          * @type {import('./_types').LoadedCharacterCreatorData}
          */
         this.setup;
-        
+
         try {
             // Load from previous data. If there isn't any or the data errors, this gets handled separately
             this.setup = character.flags.daggerheart.characterSetup
@@ -28,6 +28,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         } catch (ex) {
             console.error(ex);
         }
+        
         this.setup ??= new CharacterCreatorData({
             traits: Object.keys(this.character.system.traits).reduce((acc, key) => {
                 acc[key] = { value: null };
