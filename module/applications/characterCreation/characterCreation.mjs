@@ -28,7 +28,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         } catch (ex) {
             console.error(ex);
         }
-        
+
         this.setup ??= new CharacterCreatorData({
             traits: Object.keys(this.character.system.traits).reduce((acc, key) => {
                 acc[key] = { value: null };

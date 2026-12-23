@@ -1,5 +1,5 @@
 <div class="step-header">
-    <div class="acestry-header">
+    <div class="ancestry-header">
     <h1 class="title-section">2. {{localize tabs.ancestry.label}}</h1>
     <label>
         <input type="checkbox" data-action="mixedAncestryToggle" {{checked mixedAncestry}}/>
@@ -8,7 +8,7 @@
     </div>
 
     {{#if mixedAncestry}}
-    <div class="ancestry compendium-list m-top-10 flex-row">
+    <div class="ancestry mixed-ancestry flex-row">
         <div class="ancestry-list">
             <h2 class="subtitle-section">
                 {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.ancestry'}}
@@ -70,7 +70,7 @@
                 {{checked selected}}
             >
         {{/if}}
-        <label for="creator-{{ancestryType}}-{{featureType}}" data-tooltip="{{{feature.system.description}}}">
+        <label for="creator-{{ancestryType}}-{{featureType}}" data-tooltip="{{feature.system.description}}">
             <strong>{{feature.name}}</strong>
         </label>
     </div>
@@ -80,7 +80,7 @@
     {{#if item.name}}
         <div class="equip-items">
             <img src="{{item.img}}" alt="{{item.name}}">
-            <p>{{item.name}}</p>
+            <span>{{item.name}}</span>
             <a class="delete"><i class="fa-solid fa-xmark" data-id="{{id}}" data-type="{{type}}" data-item-type="ancestry" data-action="removeSelectedItem"></i></a>
         </div>
     {{else}}
