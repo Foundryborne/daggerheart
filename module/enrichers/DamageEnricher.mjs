@@ -69,9 +69,7 @@ export const rollDamageButton = async event => {
         event,
         title: _loc('DAGGERHEART.GENERAL.damageRoll'),
         hasTarget: true,
-        targets: Array.from(game.user.targets).map(t =>
-            game.system.api.fields.ActionFields.TargetField.formatTarget(t)
-        ),
+        targets: Array.from(game.user.targets).map(t => t.document),
         damageFormula,
         resourceFormulas
     });
