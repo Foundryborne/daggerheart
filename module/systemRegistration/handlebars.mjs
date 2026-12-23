@@ -4,7 +4,7 @@ export const preloadHandlebarsTemplates = async function () {
             'systems/daggerheart/templates/sheets/global/partials/inventory-item-compact.hbs',
         'daggerheart.inventory-items':
             'systems/daggerheart/templates/sheets/global/partials/inventory-fieldset-items-V2.hbs',
-        'daggerheart.inventory-item': 'systems/daggerheart/templates/sheets/global/partials/inventory-item-V2.hbs'
+        'daggerheart.inventory-item': 'systems/daggerheart/templates/sheets/global/partials/inventory-item-V2.hbs',
     });
     return foundry.applications.handlebars.loadTemplates([
         'templates/generic/tab-navigation.hbs',
@@ -75,6 +75,6 @@ export const preloadHandlebarsTemplates = async function () {
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/actionTypeConditional.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/damageTypeConditional.hbs',
         'systems/daggerheart/templates/sheets/activeEffect/conditionals/dualityConditional.hbs',
-        'systems/daggerheart/templates/ui/chat/parts/target-tokens-part.hbs'
+        'systems/daggerheart/templates/ui/chat/parts/target-tokens-part.hbs',
     ]);
 };

@@ -26,7 +26,7 @@ const spotlightCombatantMacro = async token => {
         if (!isSpotlighted) await clearPreviousSpotlight();
 
         spotlightTracker.updateSource({
-            spotlightedTokens: isSpotlighted ? [] : [token.document.uuid]
+            spotlightedTokens: isSpotlighted ? [] : [token.document.uuid],
         });
 
         await game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.SpotlightTracker, spotlightTracker);

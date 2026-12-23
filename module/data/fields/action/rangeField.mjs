@@ -7,7 +7,7 @@ export default class RangeField extends fields.StringField {
             choices: CONFIG.DH.GENERAL.range,
             required: false,
             blank: true,
-            label: 'DAGGERHEART.GENERAL.range'
+            label: 'DAGGERHEART.GENERAL.range',
         };
         super(options, context);
     }

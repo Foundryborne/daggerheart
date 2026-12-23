@@ -18,7 +18,7 @@ export default class DhpAdversary extends DhCreature {
             type: 'adversary',
             settingSheet: DHAdversarySettings,
             hasAttribution: true,
-            usesSize: true
+            usesSize: true,
         });
     }
 
@@ -30,20 +30,20 @@ export default class DhpAdversary extends DhCreature {
                 required: true,
                 integer: true,
                 choices: CONFIG.DH.GENERAL.tiers,
-                initial: CONFIG.DH.GENERAL.tiers[1].id
+                initial: CONFIG.DH.GENERAL.tiers[1].id,
             }),
             type: new fields.StringField({
                 required: true,
                 choices: CONFIG.DH.ACTOR.allAdversaryTypes,
-                initial: CONFIG.DH.ACTOR.adversaryTypes.standard.id
+                initial: CONFIG.DH.ACTOR.adversaryTypes.standard.id,
             }),
             subTypes: new fields.TypedObjectField(new fields.SchemaField({
                 value: new fields.StringField({ required: true, nullable: false }),
                 featureIds: new fields.ArrayField(new fields.StringField({ required: true })),
-                effectIds: new fields.ArrayField(new fields.StringField({ required: true }))
+                effectIds: new fields.ArrayField(new fields.StringField({ required: true })),
             })),
-            typeData: new fields.TypedSchemaField(CONFIG.DH.ACTOR.adversaryTypeModels, 
-                { nullable: true, initial: null }
+            typeData: new fields.TypedSchemaField(CONFIG.DH.ACTOR.adversaryTypeModels,
+                { nullable: true, initial: null },
             ),
             motivesAndTactics: new fields.StringField(),
             notes: new fields.HTMLField(),
@@ -54,22 +54,22 @@ export default class DhpAdversary extends DhCreature {
                 min: 1,
                 max: 20,
                 initial: 20,
-                label: 'DAGGERHEART.ACTIONS.Settings.criticalThreshold'
+                label: 'DAGGERHEART.ACTIONS.Settings.criticalThreshold',
             }),
             damageThresholds: new fields.SchemaField({
                 major: new fields.NumberField({
                     required: true,
                     initial: 0,
-                    integer: true
+                    integer: true,
                 }),
                 severe: new fields.NumberField({
                     required: true,
                     initial: 0,
-                    integer: true
-                })
+                    integer: true,
+                }),
             }),
             rules: new fields.SchemaField({
-                ...commonActorRules()
+                ...commonActorRules(),
             }, { persisted: false }),
             attack: new ActionField({
                 type: 'attack',
@@ -84,37 +84,37 @@ export default class DhpAdversary extends DhCreature {
                     range: 'melee',
                     target: {
                         type: 'any',
-                        amount: 1
+                        amount: 1,
                     },
                     roll: {
-                        type: 'attack'
+                        type: 'attack',
                     },
                     damage: {
                         main: {
                             type: ['physical'],
                             applyTo: 'hitPoints',
                             value: {
-                                multiplier: 'flat'
-                            }
-                        }
-                    }
-                }
+                                multiplier: 'flat',
+                            },
+                        },
+                    },
+                },
             }),
             experiences: new fields.TypedObjectField(
                 new fields.SchemaField({
                     name: new fields.StringField(),
                     value: new fields.NumberField({ required: true, integer: true, initial: 1 }),
-                    description: new fields.StringField()
-                })
+                    description: new fields.StringField(),
+                }),
             ),
             bonuses: new fields.SchemaField({
                 roll: bonusField('DAGGERHEART.GENERAL.roll'),
-                damage: bonusField('DAGGERHEART.GENERAL.damage')
+                damage: bonusField('DAGGERHEART.GENERAL.damage'),
             }, { persisted: false }),
             tags: new fields.TypedObjectField(new fields.SchemaField({
                 label: new fields.StringField({ nullable: false }),
-                pool: new fields.NumberField({ initial: 0, min: 0 })
-            }))
+                pool: new fields.NumberField({ initial: 0, min: 0 }),
+            })),
         };
     }
 
@@ -150,7 +150,7 @@ export default class DhpAdversary extends DhCreature {
         const tags = [
             game.i18n.localize(`DAGGERHEART.GENERAL.Tiers.${this.tier}`),
             `${game.i18n.localize(`DAGGERHEART.CONFIG.AdversaryType.${this.type}.label`)}`,
-            `${game.i18n.localize('DAGGERHEART.GENERAL.difficulty')}: ${this.difficulty}`
+            `${game.i18n.localize('DAGGERHEART.GENERAL.difficulty')}: ${this.difficulty}`,
         ];
         return tags;
     }
@@ -170,11 +170,11 @@ export default class DhpAdversary extends DhCreature {
             name: this.attack.name,
             range: _loc(CONFIG.DH.GENERAL.range[this.attack.range]?.label),
             bonus: signedNumber(this.attack.roll?.bonus),
-            damage: this.attack.getDamageFormula()
+            damage: this.attack.getDamageFormula(),
         } : null;
 
-        const isColossusPart = 
-            this.type === CONFIG.DH.ACTOR.adversaryTypes.colossus.id && 
+        const isColossusPart =
+            this.type === CONFIG.DH.ACTOR.adversaryTypes.colossus.id &&
             this.typeData?.role === 'part';
         const colossusAdjacentParts = isColossusPart ? this.typeData.adjacentParts : null;
 
@@ -184,8 +184,8 @@ export default class DhpAdversary extends DhCreature {
             type: _loc(adversaryTypes[this.type]?.label),
             attack,
             experiences: Object.values(this.experiences).map(e => ({ name: e.name, value: signedNumber(e.value) })),
-            colossusAdjacentParts
-        }
+            colossusAdjacentParts,
+        };
     }
 
     /** 
@@ -201,14 +201,14 @@ export default class DhpAdversary extends DhCreature {
             texture: {
                 src: data.token,
                 scaleY: data.tokenScale,
-                scaleX: data.tokenScale
+                scaleX: data.tokenScale,
             },
             ring: {
                 subject: {
                     texture: data.dynamicToken,
-                    scale: data.dynamicTokenScale
-                }
-            }
+                    scale: data.dynamicTokenScale,
+                },
+            },
         };
     }
 
@@ -237,8 +237,8 @@ export default class DhpAdversary extends DhCreature {
             Object.defineProperty(this.attack, 'altDamageFormula', {
                 get: () => {
                     return Roll.replaceFormulaData(this.typeData.hordeDamage, this.getRollData());
-                }
-            })
+                },
+            });
         }
 
         this.typeData?.prepareBaseData?.();
@@ -257,7 +257,7 @@ export default class DhpAdversary extends DhCreature {
                     const isEvolvedFeature = state === CONFIG.DH.ACTIONS.evolutionStates.evolved.id;
                     const isUnevolvedFeature = state === CONFIG.DH.ACTIONS.evolutionStates.unevolved.id;
                     const feature = this.parent.items.get(id);
-                    feature.system.inactive = 
+                    feature.system.inactive =
                         (isEvolvedFeature && !evolutionActive) || (isUnevolvedFeature && evolutionActive);
                 }
             }
@@ -279,7 +279,7 @@ export default class DhpAdversary extends DhCreature {
         const { img, texture, ring } = DhpAdversary.getTypeDefaultArtwork(this.type);
         const shouldUpdateArtwork = (current, currentDefault) => {
             return current === currentDefault || current === DhpAdversary.DEFAULT_ICON || !current;
-        } 
+        };
 
         if (shouldUpdateArtwork(this.parent.img, img)) {
             await this.parent.updateSource({ img });
@@ -291,24 +291,24 @@ export default class DhpAdversary extends DhCreature {
                 texture: {
                     src: texture.src,
                     scaleY: texture.scaleY,
-                    scaleX: texture.scaleX
-                }
+                    scaleX: texture.scaleX,
+                },
             });
         }
 
         if (
-            shouldUpdateToken && 
+            shouldUpdateToken &&
             shouldUpdateArtwork(this.parent.prototypeToken.ring.subject.texture, ring.subject.texture)
         ) {
             await this.parent.prototypeToken.updateSource({
                 ring: {
                     subject: {
                         texture: ring.subject.texture,
-                        scale: ring.subject.scale
-                    }
-                }
+                        scale: ring.subject.scale,
+                    },
+                },
             });
-        }        
+        }
 
         this.typeData?._preCreate?.(data, options, user);
     }
@@ -330,20 +330,20 @@ export default class DhpAdversary extends DhCreature {
             changes.system.typeData = _replace(newTypeData);
 
             if (!this.parent.isToken) {
-                const { img: currentDefaultImg, texture: currentDefaultTexture, ring: currentRing } = 
+                const { img: currentDefaultImg, texture: currentDefaultTexture, ring: currentRing } =
                     this.parent.constructor.getDefaultArtwork(this.parent.toObject());
-                const { img: changedDefaultImg, texture: changedDefaultTexture, ring: changedRing } = 
+                const { img: changedDefaultImg, texture: changedDefaultTexture, ring: changedRing } =
                     DhpAdversary.getTypeDefaultArtwork(changes.system.type);
 
                 const shouldUpdateArtwork = (current, currentDefault) => {
                     return current === currentDefault || current === DhpAdversary.DEFAULT_ICON || !current;
-                } 
+                };
 
                 if (shouldUpdateArtwork(this.parent.img, currentDefaultImg)) {
                     foundry.utils.setProperty(changes, 'img', changedDefaultImg);
                 }
 
-                const shouldUpdateToken = 
+                const shouldUpdateToken =
                     shouldUpdateArtwork(this.parent.prototypeToken.texture.src, currentDefaultTexture.src);
                 if (shouldUpdateToken) {
                     foundry.utils.setProperty(changes, 'prototypeToken.texture.src', changedDefaultTexture.src);
@@ -352,12 +352,12 @@ export default class DhpAdversary extends DhCreature {
                 }
 
                 if (
-                    shouldUpdateToken && 
+                    shouldUpdateToken &&
                     shouldUpdateArtwork(this.parent.prototypeToken.ring.subject.texture, currentRing.subject.texture)
                 ) {
                     foundry.utils.setProperty(changes, 'prototypeToken.ring.subject.texture', changedRing.subject.texture);
                     foundry.utils.setProperty(changes, 'prototypeToken.ring.subject.scale', changedRing.subject.scale);
-                } 
+                }
             }
         } else if (this.typeData) {
             await this.typeData._preUpdate?.(changes, options, user);
@@ -382,7 +382,7 @@ export default class DhpAdversary extends DhCreature {
         }
 
         if (game.user.id === userId && changes.system?.type && !options?.isRefresh) {
-            const existingHordeFeature = 
+            const existingHordeFeature =
                 this.parent.items.find(x => x.getFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.actorFlags.hordeFeature));
             if (changes.system.type === CONFIG.DH.ACTOR.adversaryTypes.horde.id) {
                 if (!existingHordeFeature) {
@@ -395,7 +395,7 @@ export default class DhpAdversary extends DhCreature {
                                 type: 'dataCompare',
                                 key: 'system.resources.hitPoints.value',
                                 comparator: 'greaterEquals',
-                                value: '@system.resources.hitPoints.max / 2'
+                                value: '@system.resources.hitPoints.max / 2',
                             }],
                             changes: [{
                                 type: 'standardAttack',
@@ -405,11 +405,11 @@ export default class DhpAdversary extends DhCreature {
                                     attackRange: null,
                                     trait: null,
                                     damageFormula: '@system.typeData.hordeDamage',
-                                    img: null
+                                    img: null,
                                 },
-                                priority: 0
-                            }]
-                        }
+                                priority: 0,
+                            }],
+                        },
                     };
                     this.parent.createEmbeddedDocuments('Item', [{
                         type: 'feature',
@@ -417,10 +417,10 @@ export default class DhpAdversary extends DhCreature {
                         name: _loc('DAGGERHEART.CONFIG.AdversaryType.horde.label'),
                         img: 'icons/creatures/magical/humanoid-silhouette-aliens-green.webp',
                         system: {
-                            description: `When the @Lookup[@name] have marked half or more of their HP, their standard attack deals @Lookup[@system.typeData.hordeDamage] @Lookup[@system.attackDamageType] damage instead.`
+                            description: `When the @Lookup[@name] have marked half or more of their HP, their standard attack deals @Lookup[@system.typeData.hordeDamage] @Lookup[@system.attackDamageType] damage instead.`,
                         },
                         flags: { [CONFIG.DH.id]: { [CONFIG.DH.FLAGS.actorFlags.hordeFeature]: true } },
-                        effects: [hordeEffectData]
+                        effects: [hordeEffectData],
                     }]);
                 }
             } else {

@@ -18,5 +18,5 @@ gulp.task(
     gulp.series('less', function (cb) {
         gulp.watch('styles/**/*.less', gulp.series('less'));
         cb();
-    })
+    }),
 );

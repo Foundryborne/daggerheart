@@ -10,10 +10,10 @@ export default class DhLevelData extends foundry.abstract.DataModel {
                     required: true,
                     integer: true,
                     initial: 1,
-                    label: 'DAGGERHEART.GENERAL.currentLevel'
+                    label: 'DAGGERHEART.GENERAL.currentLevel',
                 }),
                 changed: new fields.NumberField({ required: true, integer: true, initial: 1 }),
-                bonuses: new fields.TypedObjectField(new fields.NumberField({ integer: true, nullable: false }))
+                bonuses: new fields.TypedObjectField(new fields.NumberField({ integer: true, nullable: false })),
             }),
             levelups: new fields.TypedObjectField(
                 new fields.SchemaField({
@@ -22,18 +22,18 @@ export default class DhLevelData extends foundry.abstract.DataModel {
                             experiences: new fields.TypedObjectField(
                                 new fields.SchemaField({
                                     name: new fields.StringField({ required: true }),
-                                    modifier: new fields.NumberField({ required: true, integer: true })
-                                })
+                                    modifier: new fields.NumberField({ required: true, integer: true }),
+                                }),
                             ),
                             domainCards: new fields.ArrayField(
                                 new fields.SchemaField({
                                     uuid: new fields.StringField({ required: true }),
-                                    itemUuid: new fields.StringField({ required: true })
-                                })
+                                    itemUuid: new fields.StringField({ required: true }),
+                                }),
                             ),
-                            proficiency: new fields.NumberField({ integer: true })
+                            proficiency: new fields.NumberField({ integer: true }),
                         },
-                        { nullable: true, initial: null }
+                        { nullable: true, initial: null },
                     ),
                     selections: new fields.ArrayField(
                         new fields.SchemaField({
@@ -52,13 +52,13 @@ export default class DhLevelData extends foundry.abstract.DataModel {
                             features: new fields.ArrayField(
                                 new fields.SchemaField({
                                     onPartner: new fields.BooleanField(),
-                                    id: new fields.StringField()
-                                })
-                            )
-                        })
-                    )
-                })
-            )
+                                    id: new fields.StringField(),
+                                }),
+                            ),
+                        }),
+                    ),
+                }),
+            ),
         };
     }
 

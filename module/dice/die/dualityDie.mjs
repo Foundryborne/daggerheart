@@ -19,7 +19,7 @@ export default class DualityDie extends BaseDie {
             if (game.dice3d) {
                 const diceSoNiceRoll = {
                     _evaluated: true,
-                    dice: [this]
+                    dice: [this],
                 };
 
                 diceSoNiceRoll.dice[0].results = diceSoNiceRoll.dice[0].results.filter(x => x.active);

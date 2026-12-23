@@ -16,13 +16,13 @@ export default class IterableTypedObjectField extends foundry.data.fields.TypedO
             for (const value of Object.values(this)) {
                 yield value;
             }
-        }
+        };
         Object.defineProperties(object, {
             map: {
                 value: function (func) {
                     return Array.from(this, func);
-                }
-            }
+                },
+            },
         });
         return object;
     }

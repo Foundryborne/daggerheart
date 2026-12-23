@@ -4,29 +4,29 @@ import DHBaseItemSheet from '../api/base-item.mjs';
 /** @import { DHTransformation } from '../../../data/item/_module.mjs'; */
 
 /** @extends {DHBaseItemSheet<DhItem<DHTransformation>>} */
-export default class TransformationSheet extends DHBaseItemSheet {    
+export default class TransformationSheet extends DHBaseItemSheet {
     /**@inheritdoc */
     static DEFAULT_OPTIONS = {
         position: { width: 450, height: 700 },
-        classes: ['transformation']
+        classes: ['transformation'],
     };
 
     /**@override */
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/sheets/items/transformation/header.hbs' },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
-        description: { 
+        description: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-description.hbs',
-            scrollable: ['.description-section']
+            scrollable: ['.description-section'],
         },
-        features: { 
+        features: {
             template: 'systems/daggerheart/templates/sheets/items/transformation/features.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
-        questions: { 
+        questions: {
             template: 'systems/daggerheart/templates/sheets/items/transformation/questions.hbs',
-            scrollable: ['.questions-container']
-        }
+            scrollable: ['.questions-container'],
+        },
     };
 
     /** @override*/
@@ -34,10 +34,10 @@ export default class TransformationSheet extends DHBaseItemSheet {
         primary: {
             tabs: [{ id: 'description' }, { id: 'features' }, { id: 'questions' }],
             initial: 'description',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
-    
+
     /** @inheritdoc */
     hasHeaderAttribution = false;
 
@@ -50,11 +50,11 @@ export default class TransformationSheet extends DHBaseItemSheet {
                 break;
             case 'questions':
                 const { TextEditor } = foundry.applications.ux;
-                context.enrichedQuestions = 
+                context.enrichedQuestions =
                     await TextEditor.implementation.enrichHTML(this.document.system.questions, {
                         secrets: this.document.isOwner,
                         relativeTo: this.document,
-                        rollData: this.document.getRollData()
+                        rollData: this.document.getRollData(),
                     });
                 break;
         }

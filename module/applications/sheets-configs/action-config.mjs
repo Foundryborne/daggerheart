@@ -8,8 +8,8 @@ export default class DHActionConfig extends DHActionBaseConfig {
             addEffect: this.addEffect,
             removeEffect: this.removeEffect,
             editEffect: this.editEffect,
-            toggleEvolutionTokenData: this.#onToggleEvolutionTokenData
-        }
+            toggleEvolutionTokenData: this.#onToggleEvolutionTokenData,
+        },
     };
 
     async _prepareContext(options) {
@@ -25,7 +25,7 @@ export default class DHActionConfig extends DHActionBaseConfig {
         if (!this.action.effects) return;
         const data = this.action.toObject();
         const effectData = game.system.api.data.activeEffects.BaseEffect.getDefaultObject({
-            transfer: false
+            transfer: false,
         });
 
         const [created] = await this.item.createEmbeddedDocuments('ActiveEffect', [effectData]);

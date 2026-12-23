@@ -15,7 +15,7 @@ export default class DamageField extends fields.SchemaField {
     constructor(options, context = {}) {
         super({
             main: new fields.EmbeddedDataField(DHDamageData, { nullable: true }),
-            resources: new IterableTypedObjectField(DHResourceData)
+            resources: new IterableTypedObjectField(DHResourceData),
         }, options, context);
     }
 
@@ -48,7 +48,7 @@ export default class DamageField extends fields.SchemaField {
         const damageConfig = await MoveContext.build({
             ...config,
             damageFormula,
-            resourceFormulas
+            resourceFormulas,
         });
         damageConfig.isCritical = Boolean(config.evaluated?.isCritical);
 
@@ -91,31 +91,31 @@ export default class DamageField extends fields.SchemaField {
             const actor = foundry.utils.fromUuidSync(target.actorId);
             if (!actor) {
                 ui.notifications.error(
-                    _loc('DAGGERHEART.UI.Notifications.actorMissing', { actorName: target.name })
+                    _loc('DAGGERHEART.UI.Notifications.actorMissing', { actorName: target.name }),
                 );
                 continue;
             }
-            
+
             const actorTokens = actor.getDependentTokens();
             const token = actorTokens.find(x => x.id === target.id) ?? actor.prototypeToken;
-            
+
             if (config.hasHealing)
                 damagePromises.push(
-                    actor.takeHealing(config.damage).then(updates => targetDamage.push({ 
-                        token: { 
+                    actor.takeHealing(config.damage).then(updates => targetDamage.push({
+                        token: {
                             id: token.id,
                             name: token.prototypeToken?.name ?? token.name,
-                            img: token.texture.src  
-                        }, 
-                        updates 
-                    }))
+                            img: token.texture.src,
+                        },
+                        updates,
+                    })),
                 );
             else {
                 const configDamage = config.damage.clone();
                 configDamage.main &&= configDamage.main.toJSON();
 
                 if (configDamage.main) {
-                    if (target.damageTakenMultiplier) 
+                    if (target.damageTakenMultiplier)
                         configDamage.main.total = Math.ceil(config.damage.main.total * target.damageTakenMultiplier);
 
                     if (config.onSave) {
@@ -134,23 +134,23 @@ export default class DamageField extends fields.SchemaField {
                 damagePromises.push(
                     actor
                         .takeDamage(configDamage, { actionUuid: this.uuid, isDirect: config.isDirect})
-                        .then(updates => { 
+                        .then(updates => {
                             if (!updates?.length) return;
 
                             const tokenData = {
-                                id: token.id, 
-                                name: token.prototype?.name ?? token.name, 
+                                id: token.id,
+                                name: token.prototype?.name ?? token.name,
                                 img: token.texture.src,
                                 resistant: target.resistant,
                                 immune: target.immune,
-                                damageTakenMultiplier: target.damageTakenMultiplier
+                                damageTakenMultiplier: target.damageTakenMultiplier,
                             };
-                            
+
                             targetDamage.push({
                                 token: tokenData,
-                                updates 
-                            })
-                        })
+                                updates,
+                            });
+                        }),
                 );
             }
         }
@@ -159,13 +159,13 @@ export default class DamageField extends fields.SchemaField {
         Promise.all(damagePromises).then(async _ => {
             const summaryMessageSettings = game.settings.get(
                 CONFIG.DH.id,
-                CONFIG.DH.SETTINGS.gameSettings.Automation
+                CONFIG.DH.SETTINGS.gameSettings.Automation,
             ).summaryMessages;
             if (!summaryMessageSettings.damage || !targetDamage.length) return;
 
             const { hideObserverPermissionInChat } = game.settings.get(
                 CONFIG.DH.id,
-                CONFIG.DH.SETTINGS.gameSettings.Metagaming
+                CONFIG.DH.SETTINGS.gameSettings.Metagaming,
             );
 
             const cls = getDocumentClass('ChatMessage');
@@ -175,24 +175,24 @@ export default class DamageField extends fields.SchemaField {
                 speaker: cls.getSpeaker({ actor: speakerActor }),
                 flags: { [CONFIG.DH.id]: { resourcesUpdates: targetDamage } },
                 title: game.i18n.localize(
-                    `DAGGERHEART.UI.Chat.damageSummary.${config.hasHealing ? 'healingTitle' : 'title'}`
+                    `DAGGERHEART.UI.Chat.damageSummary.${config.hasHealing ? 'healingTitle' : 'title'}`,
                 ),
                 content: await foundry.applications.handlebars.renderTemplate(
                     'systems/daggerheart/templates/ui/chat/damageSummary.hbs',
                     {
-                        targets: targetDamage.map(x => ({ 
-                            ...x, 
-                            updates: x.updates.map(u => ({ 
-                                ...u, 
-                                value: (u.isReversed || u.value === 0) ? u.value : -u.value 
-                            })) 
+                        targets: targetDamage.map(x => ({
+                            ...x,
+                            updates: x.updates.map(u => ({
+                                ...u,
+                                value: (u.isReversed || u.value === 0) ? u.value : -u.value,
+                            })),
                         })),
                         allResourceLabels: getAllResourceLabels(),
                         hideObserverPermissionInChat,
                         isGM: game.user.isGM,
-                        type: config.hasHealing ? 'healing' : 'damage'
-                    }
-                )
+                        type: config.hasHealing ? 'healing' : 'damage',
+                    },
+                ),
             };
 
             cls.create(msg);
@@ -210,12 +210,12 @@ export default class DamageField extends fields.SchemaField {
         const formulas = damageData.map(part => ({
             formula: part.fullRestore ? '0' : part.value.getFormula(this.actor),
             altFormula: part.resultBased && part.valueAlt ? {
-                fear: part.valueAlt.getFormula(this.actor)
+                fear: part.valueAlt.getFormula(this.actor),
             } : null,
             damageTypes: part.type ?? new Set(),
             applyTo: part.applyTo,
             fullRestore: !!part.fullRestore,
-            itemId: part.itemId
+            itemId: part.itemId,
         }));
 
         const formattedFormulas = [];
@@ -223,7 +223,7 @@ export default class DamageField extends fields.SchemaField {
             if (isNaN(formula.formula))
                 formula.formula = Roll.replaceFormulaData(formula.formula, this.getRollData(data));
             const same = formattedFormulas.find(
-                f => setsEqual(f.damageTypes, formula.damageTypes) && f.applyTo === formula.applyTo
+                f => setsEqual(f.damageTypes, formula.damageTypes) && f.applyTo === formula.applyTo,
             );
             if (same) {
                 same.formula += ` + ${formula.formula}`;
@@ -262,7 +262,7 @@ export default class DamageField extends fields.SchemaField {
         const targets = Array.from(game.user.targets);
         const rangeSettings = canvas.scene?.rangeSettings;
         if (!rangeSettings) return [];
-        
+
         return canvas.scene.tokens.filter(x => {
             if (x.actor?.id !== actorId) return false;
             return targets.some(target => x.object.isWithinRange(target, range));
@@ -279,25 +279,25 @@ export class DHActionDiceData extends foundry.abstract.DataModel {
                 initial: 'flat',
                 label: 'DAGGERHEART.ACTIONS.Config.damage.multiplier',
                 nullable: false,
-                required: true
+                required: true,
             }),
             flatMultiplier: new fields.NumberField({
                 nullable: true,
                 initial: 1,
-                label: 'DAGGERHEART.ACTIONS.Config.damage.flatMultiplier'
+                label: 'DAGGERHEART.ACTIONS.Config.damage.flatMultiplier',
             }),
             dice: new fields.StringField({
                 choices: CONFIG.DH.GENERAL.diceTypes,
                 initial: CONFIG.DH.GENERAL.diceTypes.d6,
                 label: 'DAGGERHEART.GENERAL.Dice.single',
                 nullable: false,
-                required: true
+                required: true,
             }),
             bonus: new fields.NumberField({ nullable: true, initial: null, label: 'DAGGERHEART.GENERAL.bonus' }),
             custom: new fields.SchemaField({
                 enabled: new fields.BooleanField({ label: 'DAGGERHEART.ACTIONS.Config.general.customFormula' }),
-                formula: new FormulaField({ label: 'DAGGERHEART.ACTIONS.Config.general.formula', initial: '' })
-            })
+                formula: new FormulaField({ label: 'DAGGERHEART.ACTIONS.Config.general.formula', initial: '' }),
+            }),
         };
     }
 
@@ -331,18 +331,18 @@ export class DHResourceData extends foundry.abstract.DataModel {
                 required: true,
                 blank: false,
                 initial: CONFIG.DH.GENERAL.healingTypes.hitPoints.id,
-                label: 'DAGGERHEART.ACTIONS.Settings.applyTo.label'
+                label: 'DAGGERHEART.ACTIONS.Settings.applyTo.label',
             }),
             resultBased: new fields.BooleanField({
                 initial: false,
-                label: 'DAGGERHEART.ACTIONS.Settings.resultBased.label'
+                label: 'DAGGERHEART.ACTIONS.Settings.resultBased.label',
             }),
             fullRestore: new fields.BooleanField({
                 initial: false,
-                label: 'DAGGERHEART.ACTIONS.Settings.fullRestore.label'
+                label: 'DAGGERHEART.ACTIONS.Settings.fullRestore.label',
             }),
             value: new fields.EmbeddedDataField(DHActionDiceData),
-            valueAlt: new fields.EmbeddedDataField(DHActionDiceData, { nullable: true, initial: null })
+            valueAlt: new fields.EmbeddedDataField(DHActionDiceData, { nullable: true, initial: null }),
         };
     }
 }
@@ -354,25 +354,25 @@ export class DHDamageData extends DHResourceData {
             ...super.defineSchema(),
             includeBase: new fields.BooleanField({
                 initial: false,
-                label: 'DAGGERHEART.ACTIONS.Settings.includeBase.label'
+                label: 'DAGGERHEART.ACTIONS.Settings.includeBase.label',
             }),
             direct: new fields.BooleanField({ initial: false, label: 'DAGGERHEART.CONFIG.DamageType.direct.name' }),
             groupAttack: new fields.StringField({
                 choices: CONFIG.DH.GENERAL.groupAttackRange,
                 blank: true,
-                label: 'DAGGERHEART.ACTIONS.Settings.groupAttack.label'
+                label: 'DAGGERHEART.ACTIONS.Settings.groupAttack.label',
             }),
             type: new fields.SetField(
                 new fields.StringField({
                     choices: CONFIG.DH.GENERAL.damageTypes,
                     initial: 'physical',
                     nullable: false,
-                    required: true
+                    required: true,
                 }),
                 {
-                    label: game.i18n.localize('DAGGERHEART.GENERAL.type')
-                }
-            )
+                    label: game.i18n.localize('DAGGERHEART.GENERAL.type'),
+                },
+            ),
         };
     }
 }

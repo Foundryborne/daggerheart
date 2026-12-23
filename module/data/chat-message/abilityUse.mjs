@@ -12,8 +12,8 @@ export default class DHAbilityUse extends DhBaseChatData {
             source: new fields.SchemaField({
                 actor: new fields.StringField(),
                 item: new fields.StringField(),
-                action: new fields.StringField()
-            })
+                action: new fields.StringField(),
+            }),
         };
     }
 

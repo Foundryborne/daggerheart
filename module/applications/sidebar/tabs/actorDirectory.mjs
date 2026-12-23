@@ -1,6 +1,6 @@
 export default class DhActorDirectory extends foundry.applications.sidebar.tabs.ActorDirectory {
     static DEFAULT_OPTIONS = {
-        renderUpdateKeys: ['system.levelData.level.current', 'system.partner', 'system.tier', 'system.type']
+        renderUpdateKeys: ['system.levelData.level.current', 'system.partner', 'system.tier', 'system.type'],
     };
 
     static _entryPartial = 'systems/daggerheart/templates/ui/sidebar/actor-document-partial.hbs';
@@ -92,7 +92,7 @@ export default class DhActorDirectory extends foundry.applications.sidebar.tabs.
                             option.value = t;
                             option.textContent = game.i18n.localize(`DAGGERHEART.GENERAL.Tiers.${t}`);
                             return option;
-                        })
+                        }),
                     );
                     content.append(select);
 
@@ -102,8 +102,8 @@ export default class DhActorDirectory extends foundry.applications.sidebar.tabs.
                         content,
                         ok: {
                             label: 'DAGGERHEART.UI.Sidebar.actorDirectory.createAdversary',
-                            callback: (event, button, dialog) => Number(button.form.elements.tier.value)
-                        }
+                            callback: (event, button, dialog) => Number(button.form.elements.tier.value),
+                        },
                     });
 
                     if (tier === actor.system.tier) {
@@ -113,7 +113,7 @@ export default class DhActorDirectory extends foundry.applications.sidebar.tabs.
                         await Actor.create(source);
                         ui.notifications.info(`Tier ${tier} ${actor.name} created`);
                     }
-                }
+                },
             },
             {
                 label: 'DAGGERHEART.UI.Sidebar.actorDirectory.activateParty',
@@ -128,8 +128,8 @@ export default class DhActorDirectory extends foundry.applications.sidebar.tabs.
 
                     await game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.ActiveParty, actor.id);
                     ui.actors.render();
-                }
-            }
+                },
+            },
         );
 
         return options;

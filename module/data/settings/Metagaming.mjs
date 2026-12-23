@@ -7,7 +7,7 @@ export default class DhMetagaming extends foundry.abstract.DataModel {
             hideObserverPermissionInChat: new fields.BooleanField({
                 initial: false,
                 label: 'DAGGERHEART.SETTINGS.Metagaming.FIELDS.hideObserverPermissionInChat.label',
-                hint: 'DAGGERHEART.SETTINGS.Metagaming.FIELDS.hideObserverPermissionInChat.hint'
+                hint: 'DAGGERHEART.SETTINGS.Metagaming.FIELDS.hideObserverPermissionInChat.hint',
             }),
             hidePartyStats: new fields.StringField({
                 initial: 'never',
@@ -18,9 +18,9 @@ export default class DhMetagaming extends foundry.abstract.DataModel {
                 choices: {
                     never: 'DAGGERHEART.SETTINGS.Metagaming.FIELDS.hidePartyStats.choices.never',
                     players: 'DAGGERHEART.SETTINGS.Metagaming.FIELDS.hidePartyStats.choices.players',
-                    always: 'DAGGERHEART.SETTINGS.Metagaming.FIELDS.hidePartyStats.choices.always'
-                }
-            })
+                    always: 'DAGGERHEART.SETTINGS.Metagaming.FIELDS.hidePartyStats.choices.always',
+                },
+            }),
         };
     }
 

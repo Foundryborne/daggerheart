@@ -21,15 +21,15 @@ export default class LevelupOptionsDialog extends HandlebarsApplicationMixin(App
         window: { icon: 'fa-solid fa-angles-up fa-fw' },
         actions: {
             addTierOption: LevelupOptionsDialog.#addTierOption,
-            removeTierOption: LevelupOptionsDialog.#removeTierOption
+            removeTierOption: LevelupOptionsDialog.#removeTierOption,
         },
-        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false }
+        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false },
     };
 
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/dialogs/levelupOptionsDialog/header.hbs' },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
-        tiers: { template: 'systems/daggerheart/templates/dialogs/levelupOptionsDialog/tiers.hbs' }
+        tiers: { template: 'systems/daggerheart/templates/dialogs/levelupOptionsDialog/tiers.hbs' },
     };
 
     /** @inheritdoc */
@@ -38,10 +38,10 @@ export default class LevelupOptionsDialog extends HandlebarsApplicationMixin(App
             tabs: [
                 { id: 'tier2', label: 'DAGGERHEART.GENERAL.Tiers.2', tier: 2 },
                 { id: 'tier3', label: 'DAGGERHEART.GENERAL.Tiers.3', tier: 3 },
-                { id: 'tier4', label: 'DAGGERHEART.GENERAL.Tiers.4', tier: 4 }
+                { id: 'tier4', label: 'DAGGERHEART.GENERAL.Tiers.4', tier: 4 },
             ],
-            initial: 'tier2'
-        }
+            initial: 'tier2',
+        },
     };
 
     _attachPartListeners(partId, htmlElement, options) {
@@ -61,7 +61,7 @@ export default class LevelupOptionsDialog extends HandlebarsApplicationMixin(App
                 const option = tier[key];
                 acc[key] = {
                     ...option,
-                    typeData: option.type ? LevelOptionType[option.type] : null
+                    typeData: option.type ? LevelOptionType[option.type] : null,
                 };
 
                 return acc;
@@ -93,8 +93,8 @@ export default class LevelupOptionsDialog extends HandlebarsApplicationMixin(App
         await this.item.update({
             [`system.levelupOptionTiers.${tier}.${foundry.utils.randomID()}`]: {
                 label: LevelOptionType[this.selectedOption].label,
-                type: this.selectedOption
-            }
+                type: this.selectedOption,
+            },
         });
 
         this.selectedOption = null;

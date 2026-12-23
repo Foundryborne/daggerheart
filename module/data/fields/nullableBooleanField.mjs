@@ -24,7 +24,7 @@ export class NullableBooleanField extends foundry.data.fields.BooleanField {
         const options = [
             { value: 'true', label: _loc('COMMON.Yes'), selected: value === 'true' },
             { value: 'false', label: _loc('COMMON.No'), selected: value === 'false' },
-            { value: 'null', label: this.nullLabel ?? '', selected: value === 'null' }
+            { value: 'null', label: this.nullLabel ?? '', selected: value === 'null' },
         ];
         const data = foundry.utils.mergeObject(config, { value, options, dataset: { data: 'JSON' } });
         return foundry.applications.fields.createSelectInput(data);

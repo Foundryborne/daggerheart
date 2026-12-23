@@ -6,7 +6,7 @@ export default class DhCreature extends BaseDataActor {
     /** @inheritdoc */
     static get metadata() {
         return foundry.utils.mergeObject(super.metadata, {
-            targetable: true
+            targetable: true,
         });
     }
 
@@ -19,12 +19,12 @@ export default class DhCreature extends BaseDataActor {
             resources: new ResourcesField(this.metadata.type),
             advantageSources: new fields.ArrayField(new fields.StringField(), {
                 label: 'DAGGERHEART.ACTORS.Character.advantageSources.label',
-                hint: 'DAGGERHEART.ACTORS.Character.advantageSources.hint'
+                hint: 'DAGGERHEART.ACTORS.Character.advantageSources.hint',
             }),
             disadvantageSources: new fields.ArrayField(new fields.StringField(), {
                 label: 'DAGGERHEART.ACTORS.Character.disadvantageSources.label',
-                hint: 'DAGGERHEART.ACTORS.Character.disadvantageSources.hint'
-            })
+                hint: 'DAGGERHEART.ACTORS.Character.disadvantageSources.hint',
+            }),
         };
     }
 
@@ -36,7 +36,7 @@ export default class DhCreature extends BaseDataActor {
 
     get isAutoVulnerableActive() {
         const vulnerableAppliedByOther = this.parent.effects.some(
-            x => x.statuses.has('vulnerable') && !x.flags.daggerheart?.autoApplyFlagId
+            x => x.statuses.has('vulnerable') && !x.flags.daggerheart?.autoApplyFlagId,
         );
         return !vulnerableAppliedByOther;
     }
@@ -44,10 +44,10 @@ export default class DhCreature extends BaseDataActor {
     get availableExtraResources() {
         const homebrewResources = game.system.settings.homebrew.toObject();
         const applicableHomebrewResources = homebrewResources.resources[this.metadata.type]?.resources ?? {};
-        
+
         return {
             ...applicableHomebrewResources,
-            ...pickBy(this.resources, v => v.isExtra)
+            ...pickBy(this.resources, v => v.isExtra),
         };
     }
 
@@ -59,7 +59,7 @@ export default class DhCreature extends BaseDataActor {
         if (vulnerableAutomation && this.parent.type !== 'companion' && typeof changes.system?.resources?.stress?.value === 'number') {
             const { name, description, img, autoApplyFlagId } = CONFIG.DH.GENERAL.conditions().vulnerable;
             const autoEffects = this.parent.effects.filter(
-                x => x.flags.daggerheart?.autoApplyFlagId === autoApplyFlagId
+                x => x.flags.daggerheart?.autoApplyFlagId === autoApplyFlagId,
             );
             // If stress is higher or equal than max, perform automation, but only if max has a value
             if (changes.system.resources.stress.value >= this.resources.stress.max) {
@@ -70,14 +70,14 @@ export default class DhCreature extends BaseDataActor {
                             description: game.i18n.localize(description),
                             img: img,
                             statuses: ['vulnerable'],
-                            flags: { daggerheart: { autoApplyFlagId } }
-                        }
+                            flags: { daggerheart: { autoApplyFlagId } },
+                        },
                     ]);
                 }
             } else if (changes.system.resources.stress.value < this.resources.stress.max) {
                 this.parent.deleteEmbeddedDocuments(
                     'ActiveEffect',
-                    autoEffects.map(x => x.id)
+                    autoEffects.map(x => x.id),
                 );
             }
         }
@@ -100,7 +100,7 @@ export default class DhCreature extends BaseDataActor {
             if (this.availableOptionalResourceKeys.has(key)) {
                 acc[key] = data;
             }
-            
+
             return acc;
         }, foundry.utils.deepClone(CONFIG.DH.RESOURCE[this.metadata.type].all));
 

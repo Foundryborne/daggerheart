@@ -20,39 +20,39 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
             removeAttack: this.#onRemoveAttack,
             addDamage: this.#onAddDamage,
             removeDamage: this.#onRemoveDamage,
-            removeColossusPart: this.#onRemoveColossusPart
-        }
+            removeColossusPart: this.#onRemoveColossusPart,
+        },
     };
 
     /**@override */
     static PARTS = {
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/header.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/header.hbs',
         },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         details: {
             id: 'details',
-            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/details.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/details.hbs',
         },
         colossus: {
             id: 'colossus',
-            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/colossus.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/colossus.hbs',
         },
         attack: {
             id: 'attack',
-            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/attack.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/attack.hbs',
         },
         experiences: {
             id: 'experiences',
             template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/experiences.hbs',
-            scrollable: ['.scroll-container']
+            scrollable: ['.scroll-container'],
         },
         features: {
             id: 'features',
             template: 'systems/daggerheart/templates/sheets-settings/adversary-settings/features.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     /** @override */
@@ -60,8 +60,8 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         primary: {
             tabs: [{ id: 'details' }, { id: 'colossus' }, { id: 'attack' }, { id: 'experiences' }, { id: 'features' }],
             initial: 'details',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /**@inheritdoc */
@@ -71,10 +71,10 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         const element = htmlElement.querySelector('.adversary-tag-input');
         if (element) {
             tagifyElement(
-                element, 
-                game.system.tagManager.getCategory('adversary'), 
-                this.#onUpdateAdversaryTags.bind(this), 
-                { enforceWhitelist: false }
+                element,
+                game.system.tagManager.getCategory('adversary'),
+                this.#onUpdateAdversaryTags.bind(this),
+                { enforceWhitelist: false },
             );
         }
 
@@ -93,7 +93,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
                     const parts = this.actor.system.toObject()?.typeData?.parts ?? [];
                     parts[idx].quantity = Number(element.value);
                     this.actor.update({ 'system.typeData.parts': parts });
-                })
+                });
             }
         }
     }
@@ -101,16 +101,16 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
     async #onUpdateAdversaryTags(options) {
         const document = this.document;
         const selectedTags = options.map(x => ({ identifier: x.name.slugify(), label: x.name }));
-        const toRemove = 
+        const toRemove =
             Object.keys(document._source.system.tags)
                 .filter(x => !selectedTags.some(t => t.identifier === x));
-        const toAdd = selectedTags.filter(t => !(t.identifier in document._source.system.tags)); 
+        const toAdd = selectedTags.filter(t => !(t.identifier in document._source.system.tags));
 
-        await document.update({ 
+        await document.update({
             'system.tags': {
                 ...Object.fromEntries(toAdd.map(t => [t.identifier, t])),
-                ...Object.fromEntries(toRemove.map(t => [t, _del]))
-            }
+                ...Object.fromEntries(toRemove.map(t => [t, _del])),
+            },
         });
     }
 
@@ -118,12 +118,12 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         const document = this.document;
         const selectedSubTypes = options.map(x => x.value);
         const toRemove = Object.keys(document._source.system.subTypes).filter(f => !selectedSubTypes.includes(f));
-        const toAdd = selectedSubTypes.filter(f => !(f in document._source.system.subTypes)); 
-        await document.update({ 
+        const toAdd = selectedSubTypes.filter(f => !(f in document._source.system.subTypes));
+        await document.update({
             'system.subTypes': {
                 ...Object.fromEntries(toAdd.map(f => [f, { value: f }])),
-                ...Object.fromEntries(toRemove.map(f => [f, _del]))
-            }
+                ...Object.fromEntries(toRemove.map(f => [f, _del])),
+            },
         });
     }
 
@@ -139,7 +139,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
             if (colossusRole !== 'framework') delete result.parts;
             if (colossusRole === 'part') delete result.experiences;
         }
-        
+
         return result;
     }
 
@@ -153,11 +153,11 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         const featureGroups = featureFormsTypes.map(t => ({
             featureForm: t,
             label: _loc(CONFIG.DH.ITEM.featureForm[t]),
-            features: features.filter(f => f.system.featureForm === t)
+            features: features.filter(f => f.system.featureForm === t),
         }));
         featureGroups[1].features.push(...features.filter(f => !featureFormsTypes.includes(f.system.featureForm)));
         context.featureGroups = featureGroups;
-        context.typeDataFields = this.document.system.typeData ? 
+        context.typeDataFields = this.document.system.typeData ?
             context.systemFields.typeData.types[this.document.system.typeData.type]?.fields : null;
         context.availableSubTypes = Boolean(Object.keys(CONFIG.DH.ACTOR.adversarySubTypes).length);
         context.selectedSubTypes = Object.keys(this.document.system.subTypes);
@@ -190,9 +190,9 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
                         role: typeData?.role,
                         framework: {
                             actor: framework,
-                            linked: await typeData.isLinkedFramework(framework)
+                            linked: await typeData.isLinkedFramework(framework),
                         },
-                        parts: await typeData.fetchParts()
+                        parts: await typeData.fetchParts(),
                     };
                 }
 
@@ -207,9 +207,9 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
         if (actor.system.typeData && submitData.system?.type && submitData.system?.type !== actor.system.type) {
             const confirm = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: _loc('DAGGERHEART.ACTORS.Adversary.changeType.title')
+                    title: _loc('DAGGERHEART.ACTORS.Adversary.changeType.title'),
                 },
-                content: _loc('DAGGERHEART.ACTORS.Adversary.changeType.content')
+                content: _loc('DAGGERHEART.ACTORS.Adversary.changeType.content'),
             });
             if (!confirm) {
                 this.render();
@@ -251,13 +251,13 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
                 if (parts.some(p => p.uuid === uuid)) {
                     ui.notifications.warn(_loc('DAGGERHEART.ACTORS.Adversary.colossus.Notifications.AlreadyAddedPart'));
                     return false;
-                } 
+                }
                 parts.push({ uuid: document.uuid, quantity: 1 });
                 return this.actor.update({ 'system.typeData.parts': parts });
             }
         }
 
-        return super._onDropActor(event, document)
+        return super._onDropActor(event, document);
     }
 
     /* -------------------------------------------- */
@@ -269,7 +269,7 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
     static async #onAddExperience() {
         const newExperience = {
             name: 'Experience',
-            modifier: 0
+            modifier: 0,
         };
         await this.actor.update({ [`system.experiences.${foundry.utils.randomID()}`]: newExperience });
     }
@@ -284,10 +284,10 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
             window: {
                 title: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.title', {
                     type: game.i18n.localize(`DAGGERHEART.GENERAL.Experience.single`),
-                    name: experience.name
-                })
+                    name: experience.name,
+                }),
             },
-            content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: experience.name })
+            content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: experience.name }),
         });
         if (!confirmed) return;
 
@@ -303,18 +303,18 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
             'system.attack.damage.main': {
                 ...DHDamageData.schema.getInitialValue(),
                 applyTo: 'hitPoints',
-                type: 'physical'
-            }
+                type: 'physical',
+            },
         });
     }
-    
+
     /**
      * @this DHAdversarySettings 
      * @type {ApplicationClickAction}
      */
     static #onRemoveDamage() {
         this.actor.update({
-            'system.attack.damage.main': null
+            'system.attack.damage.main': null,
         });
     }
 
@@ -324,8 +324,8 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
      */
     static #onAddAttack() {
         this.actor.update({
-            'system.attack': _replace(this.document.system.schema.fields.attack.getInitialValue())
-        })
+            'system.attack': _replace(this.document.system.schema.fields.attack.getInitialValue()),
+        });
     }
 
     /**
@@ -333,12 +333,12 @@ export default class DHAdversarySettings extends DHBaseActorSettings {
      * @type {ApplicationClickAction}
      */
     static async #onRemoveAttack(event) {
-        const confirm = event.shiftKey 
+        const confirm = event.shiftKey
             || await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: _loc('COMMON.AreYouSure')
+                    title: _loc('COMMON.AreYouSure'),
                 },
-                content: _loc('DAGGERHEART.ACTORS.Adversary.confirmDeleteAttack')
+                content: _loc('DAGGERHEART.ACTORS.Adversary.confirmDeleteAttack'),
             });
 
         if (confirm) {

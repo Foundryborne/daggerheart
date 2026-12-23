@@ -21,7 +21,7 @@ export default class DhCharacter extends DhCreature {
             settingSheet: DHCharacterSettings,
             isNPC: false,
             hasInventory: true,
-            unquantifiable: ['weapon', 'armor']
+            unquantifiable: ['weapon', 'armor'],
         });
     }
 
@@ -37,33 +37,33 @@ export default class DhCharacter extends DhCreature {
                 finesse: attributeField('DAGGERHEART.CONFIG.Traits.finesse.name'),
                 instinct: attributeField('DAGGERHEART.CONFIG.Traits.instinct.name'),
                 presence: attributeField('DAGGERHEART.CONFIG.Traits.presence.name'),
-                knowledge: attributeField('DAGGERHEART.CONFIG.Traits.knowledge.name')
+                knowledge: attributeField('DAGGERHEART.CONFIG.Traits.knowledge.name'),
             }),
             proficiency: new fields.NumberField({
                 initial: 1,
                 integer: true,
-                label: 'DAGGERHEART.GENERAL.proficiency'
+                label: 'DAGGERHEART.GENERAL.proficiency',
             }),
             evasion: new fields.NumberField({ initial: 0, integer: true, label: 'DAGGERHEART.GENERAL.evasion' }),
             damageThresholds: new fields.SchemaField({
                 major: new fields.NumberField({
                     integer: true,
                     initial: 0,
-                    label: 'DAGGERHEART.GENERAL.DamageThresholds.majorThreshold'
+                    label: 'DAGGERHEART.GENERAL.DamageThresholds.majorThreshold',
                 }),
                 severe: new fields.NumberField({
                     integer: true,
                     initial: 0,
-                    label: 'DAGGERHEART.GENERAL.DamageThresholds.severeThreshold'
-                })
+                    label: 'DAGGERHEART.GENERAL.DamageThresholds.severeThreshold',
+                }),
             }),
             experiences: new fields.TypedObjectField(
                 new fields.SchemaField({
                     name: new fields.StringField(),
                     value: new fields.NumberField({ integer: true, initial: 0 }),
                     description: new fields.StringField(),
-                    core: new fields.BooleanField({ initial: false })
-                })
+                    core: new fields.BooleanField({ initial: false }),
+                }),
             ),
             gold: new GoldField({
                 initial: () => {
@@ -73,9 +73,9 @@ export default class DhCharacter extends DhCreature {
                         coins: coins.enabled ? coins.initialAmount : 0,
                         handfuls: handfuls.enabled ? handfuls.initialAmount : 0,
                         bags: bags.enabled ? bags.initialAmount : 0,
-                        chests: chests.enabled ? chests.initialAmount : 0
+                        chests: chests.enabled ? chests.initialAmount : 0,
                     };
-                }
+                },
             }),
             scars: new fields.NumberField({ initial: 0, integer: true, label: 'DAGGERHEART.GENERAL.scars' }),
             biography: new fields.SchemaField({
@@ -84,8 +84,8 @@ export default class DhCharacter extends DhCreature {
                 characteristics: new fields.SchemaField({
                     pronouns: new fields.StringField({}),
                     age: new fields.StringField({}),
-                    faith: new fields.StringField({})
-                })
+                    faith: new fields.StringField({}),
+                }),
             }),
             attack: new ActionField({
                 type: 'attack',
@@ -100,11 +100,11 @@ export default class DhCharacter extends DhCreature {
                     range: 'melee',
                     target: {
                         type: 'any',
-                        amount: 1
+                        amount: 1,
                     },
                     roll: {
                         type: 'attack',
-                        trait: 'strength'
+                        trait: 'strength',
                     },
                     damage: {
                         main: {
@@ -113,12 +113,12 @@ export default class DhCharacter extends DhCreature {
                             value: {
                                 custom: {
                                     enabled: true,
-                                    formula: '@profd4'
-                                }
-                            }
-                        }
-                    }
-                })
+                                    formula: '@profd4',
+                                },
+                            },
+                        },
+                    },
+                }),
             }),
             levelData: new fields.EmbeddedDataField(DhLevelData),
             bonuses: new fields.SchemaField({
@@ -129,21 +129,21 @@ export default class DhCharacter extends DhCreature {
                     weapon: new fields.NumberField({
                         integer: true,
                         initial: 0,
-                        label: 'DAGGERHEART.GENERAL.Range.weapon'
+                        label: 'DAGGERHEART.GENERAL.Range.weapon',
                     }),
                     spell: new fields.NumberField({
                         integer: true,
                         initial: 0,
-                        label: 'DAGGERHEART.GENERAL.Range.spell'
+                        label: 'DAGGERHEART.GENERAL.Range.spell',
                     }),
                     other: new fields.NumberField({
                         integer: true,
                         initial: 0,
-                        label: 'DAGGERHEART.GENERAL.Range.other'
-                    })
+                        label: 'DAGGERHEART.GENERAL.Range.other',
+                    }),
                 }),
                 rally: new fields.ArrayField(new fields.StringField(), {
-                    label: 'DAGGERHEART.CLASS.Feature.rallyDice'
+                    label: 'DAGGERHEART.CLASS.Feature.rallyDice',
                 }),
                 rest: new fields.SchemaField({
                     shortRest: new fields.SchemaField({
@@ -152,15 +152,15 @@ export default class DhCharacter extends DhCreature {
                             integer: true,
                             initial: 0,
                             label: 'DAGGERHEART.GENERAL.Bonuses.rest.shortRest.shortRestMoves.label',
-                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.shortRest.shortRestMoves.hint'
+                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.shortRest.shortRestMoves.hint',
                         }),
                         longMoves: new fields.NumberField({
                             required: true,
                             integer: true,
                             initial: 0,
                             label: 'DAGGERHEART.GENERAL.Bonuses.rest.shortRest.longRestMoves.label',
-                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.shortRest.longRestMoves.hint'
-                        })
+                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.shortRest.longRestMoves.hint',
+                        }),
                     }),
                     longRest: new fields.SchemaField({
                         shortMoves: new fields.NumberField({
@@ -168,22 +168,22 @@ export default class DhCharacter extends DhCreature {
                             integer: true,
                             initial: 0,
                             label: 'DAGGERHEART.GENERAL.Bonuses.rest.longRest.shortRestMoves.label',
-                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.longRest.shortRestMoves.hint'
+                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.longRest.shortRestMoves.hint',
                         }),
                         longMoves: new fields.NumberField({
                             required: true,
                             integer: true,
                             initial: 0,
                             label: 'DAGGERHEART.GENERAL.Bonuses.rest.longRest.longRestMoves.label',
-                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.longRest.longRestMoves.hint'
-                        })
-                    })
+                            hint: 'DAGGERHEART.GENERAL.Bonuses.rest.longRest.longRestMoves.hint',
+                        }),
+                    }),
                 }),
                 maxLoadout: new fields.NumberField({
                     integer: true,
                     initial: 0,
-                    label: 'DAGGERHEART.GENERAL.Bonuses.maxLoadout.label'
-                })
+                    label: 'DAGGERHEART.GENERAL.Bonuses.maxLoadout.label',
+                }),
             }, { persisted: false }),
             companion: new ForeignDocumentUUIDField({ type: 'Actor', nullable: true, initial: null }),
             rules: new fields.SchemaField({
@@ -193,53 +193,53 @@ export default class DhCharacter extends DhCreature {
                             label: new fields.StringField(),
                             value: new FormulaField(),
                             costs: new fields.ArrayField(new fields.SchemaField({
-                                value: new fields.NumberField({ initial: 1, min: 0 })
-                            }))
+                                value: new fields.NumberField({ initial: 1, min: 0 }),
+                            })),
                         })),
                         magical: new fields.BooleanField({
                             initial: false,
                             label: 'DAGGERHEART.GENERAL.Rules.damageReduction.magical.label',
-                            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.magical.hint'
+                            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.magical.hint',
                         }),
                         physical: new fields.BooleanField({
                             initial: false,
                             label: 'DAGGERHEART.GENERAL.Rules.damageReduction.physical.label',
-                            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.physical.hint'
+                            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.physical.hint',
                         }),
                         maxArmorMarked: new fields.SchemaField({
                             value: new fields.NumberField({
                                 required: true,
                                 integer: true,
                                 initial: 1,
-                                label: 'DAGGERHEART.GENERAL.Rules.damageReduction.maxArmorMarkedBonus'
+                                label: 'DAGGERHEART.GENERAL.Rules.damageReduction.maxArmorMarkedBonus',
                             }),
                             stressExtra: new fields.NumberField({
                                 required: true,
                                 integer: true,
                                 initial: 0,
                                 label: 'DAGGERHEART.GENERAL.Rules.damageReduction.maxArmorMarkedStress.label',
-                                hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.maxArmorMarkedStress.hint'
-                            })
+                                hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.maxArmorMarkedStress.hint',
+                            }),
                         }),
                         stressDamageReduction: new fields.SchemaField({
                             severe: stressDamageReductionRule(
-                                'DAGGERHEART.GENERAL.Rules.damageReduction.stress.severe'
+                                'DAGGERHEART.GENERAL.Rules.damageReduction.stress.severe',
                             ),
                             major: stressDamageReductionRule('DAGGERHEART.GENERAL.Rules.damageReduction.stress.major'),
                             minor: stressDamageReductionRule('DAGGERHEART.GENERAL.Rules.damageReduction.stress.minor'),
-                            any: stressDamageReductionRule('DAGGERHEART.GENERAL.Rules.damageReduction.stress.any')
+                            any: stressDamageReductionRule('DAGGERHEART.GENERAL.Rules.damageReduction.stress.any'),
                         }),
                         increasePerArmorMark: new fields.NumberField({
                             integer: true,
                             initial: 1,
                             label: 'DAGGERHEART.GENERAL.Rules.damageReduction.increasePerArmorMark.label',
-                            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.increasePerArmorMark.hint'
+                            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.increasePerArmorMark.hint',
                         }),
                         disabledArmor: new fields.BooleanField({
                             intial: false,
-                            label: 'DAGGERHEART.GENERAL.Rules.damageReduction.disabledArmor.label'
-                        })
-                    }
+                            label: 'DAGGERHEART.GENERAL.Rules.damageReduction.disabledArmor.label',
+                        }),
+                    },
                 }),
                 dualityRoll: new fields.SchemaField({
                     defaultHopeDice: new fields.NumberField({
@@ -248,7 +248,7 @@ export default class DhCharacter extends DhCreature {
                         integer: true,
                         choices: CONFIG.DH.GENERAL.dieFaces,
                         initial: 12,
-                        label: 'DAGGERHEART.ACTORS.Character.defaultHopeDice'
+                        label: 'DAGGERHEART.ACTORS.Character.defaultHopeDice',
                     }),
                     defaultFearDice: new fields.NumberField({
                         nullable: false,
@@ -256,16 +256,16 @@ export default class DhCharacter extends DhCreature {
                         integer: true,
                         choices: CONFIG.DH.GENERAL.dieFaces,
                         initial: 12,
-                        label: 'DAGGERHEART.ACTORS.Character.defaultFearDice'
-                    })
+                        label: 'DAGGERHEART.ACTORS.Character.defaultFearDice',
+                    }),
                 }),
                 burden: new fields.SchemaField({
-                    ignore: new fields.BooleanField({ label: 'DAGGERHEART.ACTORS.Character.burden.ignore.label' })
+                    ignore: new fields.BooleanField({ label: 'DAGGERHEART.ACTORS.Character.burden.ignore.label' }),
                 }),
                 roll: new fields.SchemaField({
                     guaranteedCritical: new fields.BooleanField({
                         label: 'DAGGERHEART.ACTORS.Character.roll.guaranteedCritical.label',
-                        hint: 'DAGGERHEART.ACTORS.Character.roll.guaranteedCritical.hint'
+                        hint: 'DAGGERHEART.ACTORS.Character.roll.guaranteedCritical.hint',
                     }),
                     defaultAdvantageDice: new fields.NumberField({
                         nullable: true,
@@ -273,7 +273,7 @@ export default class DhCharacter extends DhCreature {
                         integer: true,
                         choices: CONFIG.DH.GENERAL.dieFaces,
                         initial: null,
-                        label: 'DAGGERHEART.ACTORS.Character.defaultAdvantageDice'
+                        label: 'DAGGERHEART.ACTORS.Character.defaultAdvantageDice',
                     }),
                     defaultDisadvantageDice: new fields.NumberField({
                         nullable: true,
@@ -281,7 +281,7 @@ export default class DhCharacter extends DhCreature {
                         integer: true,
                         choices: CONFIG.DH.GENERAL.dieFaces,
                         initial: null,
-                        label: 'DAGGERHEART.ACTORS.Character.defaultDisadvantageDice'
+                        label: 'DAGGERHEART.ACTORS.Character.defaultDisadvantageDice',
                     }),
                     comboDieIndex: new fields.NumberField({
                         integer: true,
@@ -289,16 +289,16 @@ export default class DhCharacter extends DhCreature {
                         max: 5,
                         initial: 0,
                         label: 'DAGGERHEART.ACTORS.Character.comboDieIndex.label',
-                        hint: 'DAGGERHEART.ACTORS.Character.comboDieIndex.hint'
-                    })
+                        hint: 'DAGGERHEART.ACTORS.Character.comboDieIndex.hint',
+                    }),
                 }),
-                variables: new fields.TypedObjectField(new fields.NumberField())
+                variables: new fields.TypedObjectField(new fields.NumberField()),
             }, { persisted: false }),
             /** Accumulated armor score from all sources */
             armorScore: new fields.SchemaField({
                 value: new fields.NumberField(),
-                max: new fields.NumberField()
-            }, { persisted: false })
+                max: new fields.NumberField(),
+            }, { persisted: false }),
         };
     }
 
@@ -309,7 +309,7 @@ export default class DhCharacter extends DhCreature {
         return currentLevel === 1
             ? 1
             : Object.values(game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.LevelTiers).tiers).find(
-                tier => currentLevel >= tier.levels.start && currentLevel <= tier.levels.end
+                tier => currentLevel >= tier.levels.start && currentLevel <= tier.levels.end,
             ).tier;
     }
 
@@ -328,7 +328,7 @@ export default class DhCharacter extends DhCreature {
 
         return {
             value,
-            subclass
+            subclass,
         };
     }
 
@@ -339,7 +339,7 @@ export default class DhCharacter extends DhCreature {
 
         return {
             value,
-            subclass
+            subclass,
         };
     }
 
@@ -371,7 +371,7 @@ export default class DhCharacter extends DhCreature {
     get spellcastingModifiers() {
         return {
             main: this.class.subclass?.system?.spellcastingTrait,
-            multiclass: this.multiclass.subclass?.system?.spellcastingTrait
+            multiclass: this.multiclass.subclass?.system?.spellcastingTrait,
         };
     }
 
@@ -389,7 +389,7 @@ export default class DhCharacter extends DhCreature {
             return {
                 id: key,
                 ...domain,
-                label: game.i18n.localize(domain?.label) ?? key
+                label: game.i18n.localize(domain?.label) ?? key,
             };
         });
     }
@@ -402,7 +402,7 @@ export default class DhCharacter extends DhCreature {
         return {
             loadout: loadout,
             vault: vault,
-            total: [...loadout, ...vault]
+            total: [...loadout, ...vault],
         };
     }
 
@@ -413,7 +413,7 @@ export default class DhCharacter extends DhCreature {
 
         return {
             current: loadoutCount,
-            available: loadoutCount < limit
+            available: loadoutCount < limit,
         };
     }
 
@@ -446,7 +446,7 @@ export default class DhCharacter extends DhCreature {
                     tierData.tiers[tierKey].options[optionKey] = option;
                 }
             }
-        }
+        };
 
         setTierData(this.class?.value?.system.levelupOptionTiers);
         setTierData(this.multiclass?.value?.system.levelupOptionTiers);
@@ -540,14 +540,14 @@ export default class DhCharacter extends DhCreature {
             const usedArmorChange = handleArmorData(
                 armorSource.type === 'armor' ? armorUpdates : effectUpdates,
                 armorSource.parent,
-                armorSource.type === 'armor' ? armorSource.system.armor : armorSource.system.armorData
+                armorSource.type === 'armor' ? armorSource.system.armor : armorSource.system.armorData,
             );
             if (!usedArmorChange) continue;
 
             if (armorSource.type === 'armor') {
                 armorUpdates[armorSource.parent.id].updates.push({
                     _id: armorSource.id,
-                    'system.armor.current': armorSource.system.armor.current + usedArmorChange
+                    'system.armor.current': armorSource.system.armor.current + usedArmorChange,
                 });
             } else {
                 effectUpdates[armorSource.parent.id].updates.push({
@@ -558,10 +558,10 @@ export default class DhCharacter extends DhCreature {
                             change.type === 'armor'
                                 ? {
                                     ...change.value,
-                                    current: armorSource.system.armorChange.value.current + usedArmorChange
+                                    current: armorSource.system.armorChange.value.current + usedArmorChange,
                                 }
-                                : change.value
-                    }))
+                                : change.value,
+                    })),
                 });
             }
 
@@ -575,7 +575,7 @@ export default class DhCharacter extends DhCreature {
         const effectUpdateValues = Object.values(effectUpdates);
         for (const [index, { doc, updates }] of effectUpdateValues.entries())
             await doc.updateEmbeddedDocuments('ActiveEffect', updates, {
-                render: index === effectUpdateValues.length - 1
+                render: index === effectUpdateValues.length - 1,
             });
     }
 
@@ -583,7 +583,7 @@ export default class DhCharacter extends DhCreature {
         const source = await foundry.utils.fromUuid(uuid);
         if (source.type === 'armor') {
             await source.update({
-                'system.armor.current': source.system.armor.current + value
+                'system.armor.current': source.system.armor.current + value,
             });
         } else {
             const effectValue = source.system.armorChange.value;
@@ -591,9 +591,9 @@ export default class DhCharacter extends DhCreature {
                 'system.changes': [
                     {
                         ...source.system.armorChange,
-                        value: { ...effectValue, current: effectValue.current + value }
-                    }
-                ]
+                        value: { ...effectValue, current: effectValue.current + value },
+                    },
+                ],
             });
         }
     }
@@ -618,10 +618,10 @@ export default class DhCharacter extends DhCreature {
     get deathMoveViable() {
         const { characterDefault } = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.Automation
+            CONFIG.DH.SETTINGS.gameSettings.Automation,
         ).defeated;
         const deathMoveOutcomeStatuses = Object.keys(CONFIG.DH.GENERAL.defeatedConditionChoices).filter(
-            key => key !== characterDefault
+            key => key !== characterDefault,
         );
         const deathMoveNotResolved = this.parent.statuses.every(status => !deathMoveOutcomeStatuses.includes(status));
 
@@ -633,7 +633,7 @@ export default class DhCharacter extends DhCreature {
     get armorApplicableDamageTypes() {
         return {
             physical: !this.rules.damageReduction.magical,
-            magical: !this.rules.damageReduction.physical
+            magical: !this.rules.damageReduction.physical,
         };
     }
 
@@ -663,7 +663,7 @@ export default class DhCharacter extends DhCreature {
         super.prepareBaseData();
         this.armorScore = {
             max: this.armor?.system.armor.max ?? 0,
-            value: this.armor?.system.armor.current ?? 0
+            value: this.armor?.system.armor.current ?? 0,
         };
         this.evasion += this.class.value?.system?.evasion ?? 0;
 
@@ -672,7 +672,7 @@ export default class DhCharacter extends DhCreature {
             currentLevel === 1
                 ? null
                 : Object.values(game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.LevelTiers).tiers).find(
-                    tier => currentLevel >= tier.levels.start && currentLevel <= tier.levels.end
+                    tier => currentLevel >= tier.levels.start && currentLevel <= tier.levels.end,
                 ).tier;
         if (game.system.settings.automation.levelupAuto) {
             for (let levelKey in this.levelData.levelups) {
@@ -721,7 +721,7 @@ export default class DhCharacter extends DhCreature {
         const severeThresholdMulitplier =
             this.armor ||
             this.parent.appliedEffects.some(x =>
-                x.system.changes.some(x => x.type === 'armor' && x.value.damageThresholds)
+                x.system.changes.some(x => x.type === 'armor' && x.value.damageThresholds),
             )
                 ? 1
                 : 2;
@@ -732,7 +732,7 @@ export default class DhCharacter extends DhCreature {
                 : this.levelData.level.current,
             severe: this.armor
                 ? this.armor.system.baseThresholds.severe + this.levelData.level.current
-                : this.levelData.level.current * severeThresholdMulitplier
+                : this.levelData.level.current * severeThresholdMulitplier,
         };
 
         const globalHopeMax = game.system.settings.homebrew.maxHope;
@@ -741,7 +741,7 @@ export default class DhCharacter extends DhCreature {
 
         /* Companion Related Data */
         this.companionData = {
-            levelupChoices: this.levelData.level.current - 1
+            levelupChoices: this.levelData.level.current - 1,
         };
     }
 
@@ -765,7 +765,7 @@ export default class DhCharacter extends DhCreature {
         this.resources.armor = {
             ...this.armorScore,
             label: 'DAGGERHEART.GENERAL.armor',
-            isReversed: true
+            isReversed: true,
         };
 
         /* Add convience <dice>Faces properties for all diceIndexes */
@@ -786,7 +786,7 @@ export default class DhCharacter extends DhCreature {
         return {
             ...data,
             tier: this.tier,
-            level: this.levelData.level.current
+            level: this.levelData.level.current,
         };
     }
 
@@ -815,9 +815,9 @@ export default class DhCharacter extends DhCreature {
                 changes.system = foundry.utils.mergeObject(changes.system ?? {}, {
                     resources: {
                         hope: {
-                            value: (changes.system?.resources?.hope?.value ?? 0) + newHopeMax
-                        }
-                    }
+                            value: (changes.system?.resources?.hope?.value ?? 0) + newHopeMax,
+                        },
+                    },
                 });
             }
         }
@@ -853,7 +853,7 @@ export default class DhCharacter extends DhCreature {
 
     _getTags() {
         return [this.class.value?.name, this.class.subclass?.name, this.community?.name, this.ancestry?.name].filter(
-            t => !!t
+            t => !!t,
         );
     }
 

@@ -10,29 +10,29 @@ export default class DHCompanionSettings extends DHBaseActorSettings {
         position: { width: 455, height: 'auto' },
         actions: {
             addExperience: DHCompanionSettings.#addExperience,
-            removeExperience: DHCompanionSettings.#removeExperience
-        }
+            removeExperience: DHCompanionSettings.#removeExperience,
+        },
     };
 
     /**@inheritdoc */
     static PARTS = {
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/header.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/header.hbs',
         },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         details: {
             id: 'details',
-            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/details.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/details.hbs',
         },
         experiences: {
             id: 'experiences',
-            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/experiences.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/experiences.hbs',
         },
         attack: {
             id: 'attack',
-            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/attack.hbs'
-        }
+            template: 'systems/daggerheart/templates/sheets-settings/companion-settings/attack.hbs',
+        },
     };
 
     /** @inheritdoc */
@@ -40,8 +40,8 @@ export default class DHCompanionSettings extends DHBaseActorSettings {
         primary: {
             tabs: [{ id: 'details' }, { id: 'attack' }, { id: 'experiences' }],
             initial: 'details',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /**@inheritdoc */
@@ -76,8 +76,8 @@ export default class DHCompanionSettings extends DHBaseActorSettings {
                 data: {
                     action: GMUpdateEvent.UpdateDocument,
                     uuid: partnerDocument.uuid,
-                    update: partnerUpdate
-                }
+                    update: partnerUpdate,
+                },
             });
         } else {
             await partnerDocument.update(partnerUpdate);
@@ -95,7 +95,7 @@ export default class DHCompanionSettings extends DHBaseActorSettings {
     static async #addExperience() {
         const newExperience = {
             name: 'Experience',
-            modifier: 0
+            modifier: 0,
         };
         await this.actor.update({ [`system.experiences.${foundry.utils.randomID()}`]: newExperience });
     }
@@ -110,10 +110,10 @@ export default class DHCompanionSettings extends DHBaseActorSettings {
             window: {
                 title: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.title', {
                     type: game.i18n.localize(`DAGGERHEART.GENERAL.Experience.single`),
-                    name: experience.name
-                })
+                    name: experience.name,
+                }),
             },
-            content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: experience.name })
+            content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: experience.name }),
         });
         if (!confirmed) return;
 

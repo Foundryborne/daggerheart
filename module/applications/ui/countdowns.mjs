@@ -14,7 +14,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
 
     constructor(options = {}) {
         super(options);
-        this.previousCountdownData = 
+        this.previousCountdownData =
             game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns).countdowns;
     }
 
@@ -29,7 +29,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             title: 'DAGGERHEART.UI.Countdowns.title',
             positioned: false,
             resizable: false,
-            minimizable: false
+            minimizable: false,
         },
         actions: {
             toggleViewMode: DhCountdowns.#onToggleViewMode,
@@ -37,13 +37,13 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             editCountdowns: DhCountdowns.#onEditCountdowns,
             loopCountdown: DhCountdowns.#onLoopCountdown,
             decreaseCountdown: (_, target) => this.editCountdown(false, target),
-            increaseCountdown: (_, target) => this.editCountdown(true, target)
+            increaseCountdown: (_, target) => this.editCountdown(true, target),
         },
         position: {
             width: 400,
             height: 222,
-            top: 50
-        }
+            top: 50,
+        },
     };
 
     /** @override */
@@ -51,8 +51,8 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
         resources: {
             root: true,
             template: 'systems/daggerheart/templates/ui/countdowns/countdowns-view.hbs',
-            scrollable: ['.countdowns-container']
-        }
+            scrollable: ['.countdowns-container'],
+        },
     };
 
     /** 
@@ -61,7 +61,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
      */
     get visibleCountdownTypes() {
         const { encounter, narrative, misc } = CONFIG.DH.GENERAL.countdownTypes;
-        return game.user.getFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.userFlags.countdownTypeModes) 
+        return game.user.getFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.userFlags.countdownTypeModes)
             ?? [encounter.id, narrative.id, misc];
     }
 
@@ -81,10 +81,10 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
     async _onFirstRender(context, options) {
         await super._onFirstRender(context, options);
         this._createContextMenu(this._getCountdownContextOptions, '.countdown-container[data-countdown]', {
-            parentClassHooks: false, fixed: true
+            parentClassHooks: false, fixed: true,
         });
     }
-    
+
     /** @inheritdoc */
     async _onRender(context, options) {
         await super._onRender(context, options);
@@ -103,11 +103,11 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
         for (const countdownKey of options.animate ?? []) {
             const shimmerAnimation = [
                 { backgroundPositionX: '98%' },
-                { backgroundPositionX: '0%' }
+                { backgroundPositionX: '0%' },
             ];
             const shimmerTiming = {
                 duration: 1000,
-                iterations: 1
+                iterations: 1,
             };
 
             const element = this.element.querySelector(`.countdown-container[data-countdown="${countdownKey}"]`);
@@ -115,18 +115,18 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
 
             const countdown = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns)
                 .countdowns[countdownKey];
-            if (!this.visibleCountdownTypes.includes(countdown?.type)) 
+            if (!this.visibleCountdownTypes.includes(countdown?.type))
                 typesToAnimate.add(countdown.type);
         }
 
         for (const type of typesToAnimate) {
             const pulseAnimation = [
                 { boxShadow: '0 0 1px 1px var(--golden)' },
-                { boxShadow: '0 0 2px 2px var(--golden)' }
+                { boxShadow: '0 0 2px 2px var(--golden)' },
             ];
             const pulseTiming = {
                 duration: 1000,
-                iterations: 3
+                iterations: 3,
             };
 
             const element = this.element.querySelector(`.header-type-toggles .header-type[data-type="${type}"]`);
@@ -142,7 +142,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             countdown,
             ownership: countdown.getUserLevel(game.user),
             hidden: countdown.hidden,
-            visible: countdown.visible
+            visible: countdown.visible,
         }));
         return values.filter(v => v.visible);
     }
@@ -162,7 +162,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
                 !countdownEditable ||
                 (isLooping && (countdown.progress.current > 0 || countdown.progress.start === '0'));
 
-            const playersCountdownIsVisibleTo = game.users.filter(x => 
+            const playersCountdownIsVisibleTo = game.users.filter(x =>
                 !x.isGM && (!countdown.hidden || countdown.ownership[x.id] > CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE));
             const visiblePlayersText = playersCountdownIsVisibleTo.length
                 ? game.i18n.getListFormatter({ style: 'narrow' }).format(playersCountdownIsVisibleTo.map(u => u.name))
@@ -174,7 +174,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
                 visiblePlayersText,
                 shouldLoop: isLooping && countdown.progress.current === 0 && countdown.progress.start > 0,
                 loopDisabled: isLooping ? loopDisabled : null,
-                loopTooltip: isLooping && game.i18n.localize(loopTooltip)
+                loopTooltip: isLooping && game.i18n.localize(loopTooltip),
             };
             return acc;
         }, Object.keys(CONFIG.DH.GENERAL.countdownTypes).reduce((acc, key) => {
@@ -189,7 +189,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
         context.isGM = game.user.isGM;
 
         context.iconOnly =
-            game.user.getFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.userFlags.countdownMode) 
+            game.user.getFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.userFlags.countdownMode)
             === CONFIG.DH.GENERAL.countdownAppMode.iconOnly;
 
         context.userCountdownTypes = this.visibleCountdownTypes;
@@ -199,17 +199,17 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             label: _loc(type.label),
             shortLabel: _loc(type.shortLabel),
             icon: type.icon,
-            active: context.userCountdownTypes.includes(type.id)
+            active: context.userCountdownTypes.includes(type.id),
         }));
 
         context.countdowns = this.#prepareCountdownData();
         context.countdownTypesWithVisibleEntries = this.#getCountdowns().reduce((acc, data) => {
-            if (context.userCountdownTypes.includes(data.countdown.type) && !acc.includes(data.countdown.type)) 
+            if (context.userCountdownTypes.includes(data.countdown.type) && !acc.includes(data.countdown.type))
                 acc.push(data.countdown.type);
 
             return acc;
         }, []);
-        
+
 
         return context;
     }
@@ -242,8 +242,8 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
     static async #onToggleCountdownTypes(event, target) {
         const currentTypes = this.visibleCountdownTypes;
         const { type } = target.dataset;
-        const newTypes = event.shiftKey ? 
-            [type] : 
+        const newTypes = event.shiftKey ?
+            [type] :
             currentTypes.includes(type) ? currentTypes.filter(x => x !== type) : [...currentTypes, type];
         await game.user.setFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.userFlags.countdownTypeModes, newTypes);
 
@@ -269,7 +269,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             const roll = await new Roll(countdown.progress.startFormula).evaluate();
             progressMax = roll.total;
             message = await roll.toMessage({
-                flags: { daggerheart: { noButtons: true } }
+                flags: { daggerheart: { noButtons: true } },
             });
         }
 
@@ -284,11 +284,11 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
         await settings.updateSource({
             [`countdowns.${countdownId}.progress`]: {
                 current: newMax,
-                start: newMax
-            }
+                start: newMax,
+            },
         });
         await emitGMUpdate(GMUpdateEvent.UpdateCountdowns, DhCountdowns.gmSetSetting.bind(settings), settings, null, {
-            refreshType: RefreshType.Countdown
+            refreshType: RefreshType.Countdown,
         });
     }
 
@@ -303,7 +303,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             : Math.max(countdown.progress.current - 1, 0);
         await settings.updateSource({ [`countdowns.${countdownId}.progress.current`]: newCurrent });
         await emitGMUpdate(GMUpdateEvent.UpdateCountdowns, DhCountdowns.gmSetSetting.bind(settings), settings, null, {
-            refreshType: RefreshType.Countdown
+            refreshType: RefreshType.Countdown,
         });
     }
 
@@ -311,7 +311,7 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
         await game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns, data);
         game.socket.emit(`system.${CONFIG.DH.id}`, {
             action: socketEvent.Refresh,
-            data: { refreshType: RefreshType.Countdown }
+            data: { refreshType: RefreshType.Countdown },
         });
     }
 
@@ -355,10 +355,10 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
 
                 acc[key] = countdown;
                 return acc;
-            }, {})
+            }, {}),
         };
         await emitGMUpdate(GMUpdateEvent.UpdateCountdowns, DhCountdowns.gmSetSetting.bind(settings), settings, null, {
-            refreshType: RefreshType.Countdown
+            refreshType: RefreshType.Countdown,
         });
     }
 
@@ -372,28 +372,28 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
             if (!id) return null;
             const setting = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns);
             return setting.countdowns[id ?? ''];
-        }
+        };
 
         return [
             {
                 label: 'DAGGERHEART.UI.Countdowns.reveal',
                 icon: 'fa-solid fa-eye',
                 visible: element => {
-                    return game.user.isGM && getCountdownFromElement(element).hidden
+                    return game.user.isGM && getCountdownFromElement(element).hidden;
                 },
                 onClick: (_, target) => {
                     getCountdownFromElement(target)?.toggleVisibility();
-                }
+                },
             },
             {
                 label: 'DAGGERHEART.UI.Countdowns.hide',
                 icon: 'fa-solid fa-eye-slash',
                 visible: element => {
-                    return game.user.isGM && !getCountdownFromElement(element).hidden
+                    return game.user.isGM && !getCountdownFromElement(element).hidden;
                 },
                 onClick: (_, target) => {
                     getCountdownFromElement(target)?.toggleVisibility();
-                }
+                },
             },
             {
                 label: 'CONTROLS.CommonDelete',
@@ -403,8 +403,8 @@ export default class DhCountdowns extends HandlebarsApplicationMixin(Application
                 },
                 onClick: (_, target) => {
                     getCountdownFromElement(target)?.delete();
-                }
-            }
+                },
+            },
         ];
     }
 }

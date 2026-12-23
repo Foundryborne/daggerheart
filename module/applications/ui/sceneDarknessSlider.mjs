@@ -7,25 +7,25 @@ export class SceneDarknessSlider extends HandlebarsApplicationMixin(ApplicationV
         classes: ['application'],
         window: {
             frame: false,
-            positioned: false
+            positioned: false,
         },
         position: {
-            height: 38
-        }
-    }
+            height: 38,
+        },
+    };
 
     static PARTS = {
         main: {
             template: 'systems/daggerheart/templates/ui/scene-darkness-slider.hbs',
-            root: true
-        }
-    }
+            root: true,
+        },
+    };
 
     scene = null;
 
     _prepareContext() {
         return {
-            darknessLevel: canvas.scene._source.environment.darknessLevel
+            darknessLevel: canvas.scene._source.environment.darknessLevel,
         };
     }
 
@@ -38,7 +38,7 @@ export class SceneDarknessSlider extends HandlebarsApplicationMixin(ApplicationV
         const thisBounds = this.element.getBoundingClientRect();
         if (bounds) {
             element.style.left = `${bounds.right + 8}px`;
-            
+
             const heightDiff = thisBounds ? thisBounds.height - bounds.height : 0;
             element.style.top = `${bounds.top - heightDiff / 2}px`; // shift it a bit down so that the tooltip doesn't obscure
         }
@@ -49,7 +49,7 @@ export class SceneDarknessSlider extends HandlebarsApplicationMixin(ApplicationV
             const duration = 3000; // perhaps make configurable
             canvas.scene.update(
                 { 'environment.darknessLevel': value },
-                { animateDarkness: Math.round(duration * Math.abs(canvas.scene.environment.darknessLevel - value)) }
+                { animateDarkness: Math.round(duration * Math.abs(canvas.scene.environment.darknessLevel - value)) },
             );
         });
     }

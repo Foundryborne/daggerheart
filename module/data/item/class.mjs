@@ -10,7 +10,7 @@ export default class DHClass extends BaseDataItem {
             label: 'TYPES.Item.class',
             type: 'class',
             hasDescription: true,
-            hasLevelUpOptions: true
+            hasLevelUpOptions: true,
         });
     }
 
@@ -27,14 +27,14 @@ export default class DHClass extends BaseDataItem {
                 integer: true,
                 min: 1,
                 initial: 5,
-                label: 'DAGGERHEART.GENERAL.HitPoints.plural'
+                label: 'DAGGERHEART.GENERAL.HitPoints.plural',
             }),
             evasion: new fields.NumberField({ initial: 0, integer: true, label: 'DAGGERHEART.GENERAL.evasion' }),
             features: new ItemLinkFields(),
             inventory: new fields.SchemaField({
                 take: createItemUuidArray(),
                 choiceA: createItemUuidArray(),
-                choiceB: createItemUuidArray()
+                choiceB: createItemUuidArray(),
             }),
             characterGuide: new fields.SchemaField({
                 suggestedTraits: new fields.SchemaField({
@@ -43,11 +43,11 @@ export default class DHClass extends BaseDataItem {
                     finesse: new fields.NumberField({ initial: 0, integer: true }),
                     instinct: new fields.NumberField({ initial: 0, integer: true }),
                     presence: new fields.NumberField({ initial: 0, integer: true }),
-                    knowledge: new fields.NumberField({ initial: 0, integer: true })
+                    knowledge: new fields.NumberField({ initial: 0, integer: true }),
                 }),
                 suggestedPrimaryWeapon: new fields.DocumentUUIDField({ type: 'Item' }),
                 suggestedSecondaryWeapon: new fields.DocumentUUIDField({ type: 'Item' }),
-                suggestedArmor: new fields.DocumentUUIDField({ type: 'Item' })
+                suggestedArmor: new fields.DocumentUUIDField({ type: 'Item' }),
             }),
             backgroundQuestions: new fields.ArrayField(new fields.StringField(), { initial: ['', '', ''] }),
             connections: new fields.ArrayField(new fields.StringField(), { initial: ['', '', ''] }),
@@ -55,9 +55,9 @@ export default class DHClass extends BaseDataItem {
             levelupOptionTiers: new fields.TypedObjectField(
                 new fields.TypedObjectField(new fields.EmbeddedDataField(DhLevelOption)),
                 {
-                    initial: { 2: {}, 3: {}, 4: {} }
-                }
-            )
+                    initial: { 2: {}, 3: {}, 4: {} },
+                },
+            ),
         };
     }
 
@@ -83,16 +83,16 @@ export default class DHClass extends BaseDataItem {
         return {
             primaryWeapon: await fromUuid(data.suggestedPrimaryWeapon),
             secondaryWeapon: await fromUuid(data.suggestedSecondaryWeapon),
-            armor: await fromUuid(data.suggestedArmor)
-        }
+            armor: await fromUuid(data.suggestedArmor),
+        };
     }
 
     async fetchInventoryChoices() {
         return {
             take: await fromUuids(this.inventory.take),
             choiceA: await fromUuids(this.inventory.choiceA),
-            choiceB: await fromUuids(this.inventory.choiceB)
-        }
+            choiceB: await fromUuids(this.inventory.choiceB),
+        };
     }
 
     async fetchSubclasses() {
@@ -127,14 +127,14 @@ export default class DHClass extends BaseDataItem {
                 if (this.actor.system.class.value) {
                     if (this.actor.system.multiclass.value) {
                         ui.notifications.warn(
-                            game.i18n.localize('DAGGERHEART.UI.Notifications.multiclassAlreadyPresent')
+                            game.i18n.localize('DAGGERHEART.UI.Notifications.multiclassAlreadyPresent'),
                         );
                         return false;
                     } else {
                         const selectedDomain =
                             await game.system.api.applications.dialogs.MulticlassChoiceDialog.configure(
                                 this.actor,
-                                this
+                                this,
                             );
                         if (!selectedDomain) return false;
 
@@ -152,8 +152,8 @@ export default class DHClass extends BaseDataItem {
                 await this.actor.update({
                     'system.biography': {
                         background: addQuestions(this.actor.system.biography.background, backgroundQuestions),
-                        connections: addQuestions(this.actor.system.biography.connections, connections)
-                    }
+                        connections: addQuestions(this.actor.system.biography.connections, connections),
+                    },
                 });
             }
         }
@@ -190,7 +190,7 @@ export default class DHClass extends BaseDataItem {
             'characterGuide.suggestedArmor',
             'inventory.take',
             'inventory.choiceA',
-            'inventory.choiceB'
+            'inventory.choiceB',
         ];
 
         for (let path of paths) {
@@ -232,7 +232,7 @@ export default class DHClass extends BaseDataItem {
                 const lastDomain = getDomainLabel(this.domains[this.domains.length - 1]);
                 domainsLabel = game.i18n.format('DAGGERHEART.GENERAL.thingsAndThing', {
                     things: firstDomains,
-                    thing: lastDomain
+                    thing: lastDomain,
                 });
             }
         }
@@ -254,8 +254,8 @@ export default class DHClass extends BaseDataItem {
                 domains: domainsLabel,
                 classItems,
                 hopeFeatures,
-                classFeatures
-            }
+                classFeatures,
+            },
         );
 
         return { prefix: null, value: baseDescription, suffix };

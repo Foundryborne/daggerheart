@@ -12,7 +12,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
 
     #getDefaultAdversaryType = () => ({
         domain: null,
-        adversaryType: null
+        adversaryType: null,
     });
 
     get title() {
@@ -25,7 +25,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         classes: ['daggerheart', 'dh-style', 'dialog', 'setting', 'homebrew-settings'],
         position: { width: '600', height: 'auto' },
         window: {
-            icon: 'fa-solid fa-gears'
+            icon: 'fa-solid fa-gears',
         },
         actions: {
             editCurrencyIcon: this.#onChangeCurrencyIcon,
@@ -47,26 +47,26 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             save: this.save,
             resetTokenSizes: this.#onResetTokenSizes,
             resetDamageTypes: this.#onResetDamageTypes,
-            reset: this.reset
+            reset: this.reset,
         },
-        form: { handler: this.updateData, submitOnChange: true }
+        form: { handler: this.updateData, submitOnChange: true },
     };
 
     static PARTS = {
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
-        settings: { 
+        settings: {
             template: 'systems/daggerheart/templates/settings/homebrew-settings/settings.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         domains: { template: 'systems/daggerheart/templates/settings/homebrew-settings/domains.hbs' },
         types: { template: 'systems/daggerheart/templates/settings/homebrew-settings/types.hbs' },
         resources: {
             template: 'systems/daggerheart/templates/settings/homebrew-settings/resources.hbs',
-            scrollable: ['.resource-types-container']
+            scrollable: ['.resource-types-container'],
         },
         itemTypes: { template: 'systems/daggerheart/templates/settings/homebrew-settings/itemFeatures.hbs' },
         downtime: { template: 'systems/daggerheart/templates/settings/homebrew-settings/downtime.hbs' },
-        footer: { template: 'systems/daggerheart/templates/settings/homebrew-settings/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/settings/homebrew-settings/footer.hbs' },
     };
 
     /** @inheritdoc */
@@ -78,11 +78,11 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                 { id: 'types' },
                 { id: 'resources' },
                 { id: 'itemFeatures' },
-                { id: 'downtime' }
+                { id: 'downtime' },
             ],
             initial: 'settings',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     changeTab(tab, group, options) {
@@ -119,7 +119,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                     icon: source.damageTypes[k].icon ?? CONFIG.DH.GENERAL.defaultDamageTypes[k].icon,
                     label: source.damageTypes[k].label,
                     abbreviation: source.damageTypes[k].abbreviation,
-                    fields: this.settings.schema.fields.damageTypes.fields[k].fields
+                    fields: this.settings.schema.fields.damageTypes.fields[k].fields,
                 }));
                 break;
             }
@@ -143,7 +143,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             case 'downtime':
                 context.restOptions = {
                     shortRest: CONFIG.DH.GENERAL.defaultRestOptions.shortRest(),
-                    longRest: CONFIG.DH.GENERAL.defaultRestOptions.longRest()
+                    longRest: CONFIG.DH.GENERAL.defaultRestOptions.longRest(),
                 };
                 break;
         }
@@ -156,7 +156,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
 
         await this.settings.updateSource({
             ...updatedSettings,
-            traitArray: Object.values(updatedSettings.traitArray)
+            traitArray: Object.values(updatedSettings.traitArray),
         });
         this.render();
     }
@@ -169,8 +169,8 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         await this.settings.updateSource({
             [`resources.${actorType}.resources.${resourceKey}.images.${imageKey}`]: {
                 isIcon: !current.isIcon,
-                value: ''
-            }
+                value: '',
+            },
         });
 
         this.render();
@@ -182,7 +182,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
 
         await this.settings.updateSource({
             [`resources.${actorType}.resources.${resourceKey}.images.${imageKey}`]:
-                Resource.getDefaultImageData(imageKey)
+                Resource.getDefaultImageData(imageKey),
         });
 
         this.render();
@@ -196,11 +196,11 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             classes: ['daggerheart', 'dh-style', 'change-setting-icon'],
             content: await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/settings/homebrew-settings/change-setting-icon.hbs',
-                { currentIcon }
+                { currentIcon },
             ),
             window: {
                 title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.currency.changeIcon'),
-                icon: 'fa-solid fa-coins'
+                icon: 'fa-solid fa-coins',
             },
             render: (_, dialog) => {
                 const icon = dialog.element.querySelector('.displayed-icon i');
@@ -216,18 +216,18 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                 });
             },
             ok: {
-                callback: (_, button) => button.form.elements.icon.value
-            }
+                callback: (_, button) => button.form.elements.icon.value,
+            },
         });
 
         if (icon !== null) {
             await this.settings.updateSource({
-                [`currency.${type}.icon`]: icon
+                [`currency.${type}.icon`]: icon,
             });
             this.render();
         }
     }
-    
+
     /** @this {DhHomebrewSettings} */
     static async #onChangeDamageTypeIcon(_, target) {
         const type = target.dataset.damageType;
@@ -237,11 +237,11 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             classes: ['daggerheart', 'dh-style', 'change-setting-icon'],
             content: await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/settings/homebrew-settings/change-setting-icon.hbs',
-                { currentIcon }
+                { currentIcon },
             ),
             window: {
                 title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.damageTypes.changeIcon'),
-                icon: 'fa-solid fa-hand-fist'
+                icon: 'fa-solid fa-hand-fist',
             },
             render: (_, dialog) => {
                 const icon = dialog.element.querySelector('.displayed-icon i');
@@ -255,13 +255,13 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                 });
             },
             ok: {
-                callback: (_, button) => button.form.elements.icon.value ?? defaultIcon
-            }
+                callback: (_, button) => button.form.elements.icon.value ?? defaultIcon,
+            },
         });
 
         if (icon !== null) {
             await this.settings.updateSource({
-                [`damageTypes.${type}.icon`]: icon === defaultIcon ? null : icon
+                [`damageTypes.${type}.icon`]: icon === defaultIcon ? null : icon,
             });
             this.render();
         }
@@ -275,8 +275,8 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                     img: 'icons/magic/life/cross-worn-green.webp',
                     description: '',
                     actions: [],
-                    effects: []
-                }
+                    effects: [],
+                },
             });
         } else if (['armorFeatures', 'weaponFeatures'].includes(type)) {
             await this.settings.updateSource({
@@ -285,8 +285,8 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                     img: 'icons/magic/life/cross-worn-green.webp',
                     description: '',
                     actions: [],
-                    effects: []
-                }
+                    effects: [],
+                },
             });
         }
 
@@ -311,7 +311,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             featureBase,
             path,
             this.settings,
-            { hasIcon: isDowntime, hasEffects: !isDowntime }
+            { hasIcon: isDowntime, hasEffects: !isDowntime },
         );
         if (!editedBase) return;
 
@@ -327,8 +327,8 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                 name: data.name,
                 icon: data.icon,
                 img: data.img,
-                description: data.description
-            }
+                description: data.description,
+            },
         });
 
         game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, this.settings.toObject());
@@ -338,9 +338,9 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
     static async removeItem(_, target) {
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: game.i18n.localize(`DAGGERHEART.SETTINGS.Homebrew.deleteItemTitle`)
+                title: game.i18n.localize(`DAGGERHEART.SETTINGS.Homebrew.deleteItemTitle`),
             },
-            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.deleteItemText')
+            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.deleteItemText'),
         });
 
         if (!confirmed) return;
@@ -349,7 +349,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         const isDowntime = ['shortRest', 'longRest'].includes(type);
         const path = isDowntime ? `restMoves.${type}.moves` : `itemFeatures.${type}`;
         await this.settings.updateSource({
-            [`${path}.${id}`]: _del
+            [`${path}.${id}`]: _del,
         });
 
         game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, this.settings.toObject());
@@ -361,11 +361,11 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             window: {
                 title: game.i18n.format('DAGGERHEART.SETTINGS.Homebrew.resetMovesTitle', {
                     type: game.i18n.localize(
-                        `DAGGERHEART.APPLICATIONS.Downtime.${target.dataset.type === 'shortRest' ? 'shortRest' : 'longRest'}.title`
-                    )
-                })
+                        `DAGGERHEART.APPLICATIONS.Downtime.${target.dataset.type === 'shortRest' ? 'shortRest' : 'longRest'}.title`,
+                    ),
+                }),
             },
-            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.resetMovesText')
+            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.resetMovesText'),
         });
 
         if (!confirmed) return;
@@ -388,21 +388,21 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                         const action = move.actions[key];
                         acc[key] = {
                             ...action,
-                            name: game.i18n.localize(action.name)
+                            name: game.i18n.localize(action.name),
                         };
                         return acc;
-                    }, {})
+                    }, {}),
                 };
 
                 return acc;
-            }, {})
+            }, {}),
         };
 
         await this.settings.updateSource({
             [`restMoves.${target.dataset.type}`]: {
                 ...update,
-                moves: _replace(update.moves)
-            }
+                moves: _replace(update.moves),
+            },
         });
 
         this.render();
@@ -412,22 +412,22 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
                 title: game.i18n.format('DAGGERHEART.SETTINGS.Homebrew.resetItemFeaturesTitle', {
-                    type: game.i18n.localize(`DAGGERHEART.GENERAL.${target.dataset.type}`)
-                })
+                    type: game.i18n.localize(`DAGGERHEART.GENERAL.${target.dataset.type}`),
+                }),
             },
-            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.resetMovesText')
+            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.resetMovesText'),
         });
 
         if (!confirmed) return;
 
         await this.settings.updateSource({
             [`itemFeatures.${target.dataset.type}`]: Object.keys(
-                this.settings.itemFeatures[target.dataset.type]
+                this.settings.itemFeatures[target.dataset.type],
             ).reduce((acc, key) => {
                 acc[key] = _del;
 
                 return acc;
-            }, {})
+            }, {}),
         });
 
         this.render();
@@ -438,7 +438,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         const content = new foundry.data.fields.StringField({
             label: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.domains.newDomainInputLabel'),
             hint: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.domains.newDomainInputHint'),
-            required: true
+            required: true,
         }).toFormGroup({}, { name: 'domainName', localize: true }).outerHTML;
 
         async function callback(_, button) {
@@ -448,7 +448,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             const newSlug = domainName.slugify();
             const existingDomains = [
                 ...Object.values(this.settings.domains),
-                ...Object.values(CONFIG.DH.DOMAIN.domains)
+                ...Object.values(CONFIG.DH.DOMAIN.domains),
             ];
             if (existingDomains.find(x => x.id === newSlug)) {
                 ui.notifications.warn(game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.domains.duplicateDomain'));
@@ -459,8 +459,8 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
                 [`domains.${newSlug}`]: {
                     id: newSlug,
                     label: domainName,
-                    src: 'icons/svg/portal.svg'
-                }
+                    src: 'icons/svg/portal.svg',
+                },
             });
 
             this.selected.domain = newSlug;
@@ -473,9 +473,9 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             modal: true,
             ok: { callback: callback.bind(this) },
             window: {
-                title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.domains.newDomainInputTitle')
+                title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.domains.newDomainInputTitle'),
             },
-            position: { width: 400 }
+            position: { width: 400 },
         });
     }
 
@@ -487,17 +487,17 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
     static async deleteDomain() {
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.domains.deleteDomain')
+                title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.domains.deleteDomain'),
             },
             content: game.i18n.format('DAGGERHEART.SETTINGS.Homebrew.domains.deleteDomainText', {
-                name: this.settings.domains[this.selected.domain].label
-            })
+                name: this.settings.domains[this.selected.domain].label,
+            }),
         });
 
         if (!confirmed) return;
 
         await this.settings.updateSource({
-            [`domains.${this.selected.domain}`]: _del
+            [`domains.${this.selected.domain}`]: _del,
         });
 
         const currentSettings = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew);
@@ -523,7 +523,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         }
 
         const updateDomainCards = game.items.filter(
-            x => x.type === 'domainCard' && x.system.domain === this.selected.domain
+            x => x.type === 'domainCard' && x.system.domain === this.selected.domain,
         );
         for (let d of updateDomainCards) {
             await d.update({ 'system.domain': CONFIG.DH.DOMAIN.domains.arcana.id });
@@ -539,8 +539,8 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         await this.settings.updateSource({
             [`adversaryTypes.${newId}`]: {
                 id: newId,
-                label: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.adversaryType.newType')
-            }
+                label: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.adversaryType.newType'),
+            },
         });
 
         this.selected.adversaryType = newId;
@@ -550,9 +550,9 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
     static async deleteAdversaryType(_, target) {
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: game.i18n.localize(`DAGGERHEART.SETTINGS.Homebrew.deleteAdversaryTypeTitle`)
+                title: game.i18n.localize(`DAGGERHEART.SETTINGS.Homebrew.deleteAdversaryTypeTitle`),
             },
-            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.deleteAdversaryTypeText')
+            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.deleteAdversaryTypeText'),
         });
 
         if (!confirmed) return;
@@ -573,7 +573,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
         const { actorType } = target.dataset;
         const content = new foundry.data.fields.StringField({
             label: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.resources.resourceIdentifier'),
-            required: true
+            required: true,
         }).toFormGroup({}, { name: 'identifier', localize: true }).outerHTML;
 
         async function callback(_, button) {
@@ -583,7 +583,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             const sluggedIdentifier = identifier.slugify();
 
             await this.settings.updateSource({
-                [`resources.${actorType}.resources.${sluggedIdentifier}`]: Resource.getDefaultResourceData(identifier)
+                [`resources.${actorType}.resources.${sluggedIdentifier}`]: Resource.getDefaultResourceData(identifier),
             });
 
             game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, this.settings.toObject());
@@ -596,25 +596,25 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
             modal: true,
             ok: { callback: callback.bind(this) },
             window: {
-                title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.resources.setResourceIdentifier')
+                title: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.resources.setResourceIdentifier'),
             },
-            position: { width: 400 }
+            position: { width: 400 },
         });
     }
 
     static async #onRemoveActorResource(_, target) {
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: game.i18n.localize(`DAGGERHEART.SETTINGS.Homebrew.deleteResourceTitle`)
+                title: game.i18n.localize(`DAGGERHEART.SETTINGS.Homebrew.deleteResourceTitle`),
             },
-            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.deleteResourceText')
+            content: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.deleteResourceText'),
         });
 
         if (!confirmed) return;
 
         const { actorType, resourceKey } = target.dataset;
         await this.settings.updateSource({
-            [`resources.${actorType}.resources.${resourceKey}`]: _del
+            [`resources.${actorType}.resources.${resourceKey}`]: _del,
         });
 
         game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, this.settings.toObject());
@@ -629,7 +629,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
     /** @this DhHomebrewSettings */
     static async #onResetTokenSizes() {
         await this.settings.updateSource({
-            tokenSizes: this.settings.schema.fields.tokenSizes.initial
+            tokenSizes: this.settings.schema.fields.tokenSizes.initial,
         });
         this.render();
     }
@@ -637,7 +637,7 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
     /** @this DhHomebrewSettings */
     static async #onResetDamageTypes() {
         await this.settings.updateSource({
-            damageTypes: this.settings.schema.fields.damageTypes.initial
+            damageTypes: this.settings.schema.fields.damageTypes.initial,
         });
         this.render();
     }
@@ -645,11 +645,11 @@ export default class DhHomebrewSettings extends HandlebarsApplicationMixin(Appli
     static async reset() {
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: game.i18n.format('DAGGERHEART.SETTINGS.ResetSettings.resetConfirmationTitle')
+                title: game.i18n.format('DAGGERHEART.SETTINGS.ResetSettings.resetConfirmationTitle'),
             },
             content: game.i18n.format('DAGGERHEART.SETTINGS.ResetSettings.resetConfirmationText', {
-                settings: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.homebrew.name')
-            })
+                settings: game.i18n.localize('DAGGERHEART.SETTINGS.Menu.homebrew.name'),
+            }),
         });
         if (!confirmed) return;
 

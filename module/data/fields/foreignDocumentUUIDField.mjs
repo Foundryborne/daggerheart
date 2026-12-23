@@ -16,7 +16,7 @@ export default class ForeignDocumentUUIDField extends foundry.data.fields.Docume
         return foundry.utils.mergeObject(super._defaults, {
             nullable: true,
             readonly: false,
-            idOnly: false
+            idOnly: false,
         });
     }
 
@@ -44,7 +44,7 @@ export default class ForeignDocumentUUIDField extends foundry.data.fields.Docume
         if (typeof value === 'string') return value;
         if (value instanceof foundry.abstract.Document) return value.uuid;
         throw new Error(
-            `The value provided to a ForeignDocumentUUIDField must be a ${foundry.abstract.Document.name} instance or a UUID string.`
+            `The value provided to a ForeignDocumentUUIDField must be a ${foundry.abstract.Document.name} instance or a UUID string.`,
         );
     }
 }

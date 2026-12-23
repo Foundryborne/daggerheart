@@ -8,8 +8,8 @@ export const traits = {
         verbs: [
             'DAGGERHEART.CONFIG.Traits.agility.verb.sprint',
             'DAGGERHEART.CONFIG.Traits.agility.verb.leap',
-            'DAGGERHEART.CONFIG.Traits.agility.verb.maneuver'
-        ]
+            'DAGGERHEART.CONFIG.Traits.agility.verb.maneuver',
+        ],
     },
     strength: {
         id: 'strength',
@@ -18,8 +18,8 @@ export const traits = {
         verbs: [
             'DAGGERHEART.CONFIG.Traits.strength.verb.lift',
             'DAGGERHEART.CONFIG.Traits.strength.verb.smash',
-            'DAGGERHEART.CONFIG.Traits.strength.verb.grapple'
-        ]
+            'DAGGERHEART.CONFIG.Traits.strength.verb.grapple',
+        ],
     },
     finesse: {
         id: 'finesse',
@@ -28,8 +28,8 @@ export const traits = {
         verbs: [
             'DAGGERHEART.CONFIG.Traits.finesse.verb.control',
             'DAGGERHEART.CONFIG.Traits.finesse.verb.hide',
-            'DAGGERHEART.CONFIG.Traits.finesse.verb.tinker'
-        ]
+            'DAGGERHEART.CONFIG.Traits.finesse.verb.tinker',
+        ],
     },
     instinct: {
         id: 'instinct',
@@ -38,8 +38,8 @@ export const traits = {
         verbs: [
             'DAGGERHEART.CONFIG.Traits.instinct.verb.perceive',
             'DAGGERHEART.CONFIG.Traits.instinct.verb.sense',
-            'DAGGERHEART.CONFIG.Traits.instinct.verb.navigate'
-        ]
+            'DAGGERHEART.CONFIG.Traits.instinct.verb.navigate',
+        ],
     },
     presence: {
         id: 'presence',
@@ -48,8 +48,8 @@ export const traits = {
         verbs: [
             'DAGGERHEART.CONFIG.Traits.presence.verb.charm',
             'DAGGERHEART.CONFIG.Traits.presence.verb.perform',
-            'DAGGERHEART.CONFIG.Traits.presence.verb.deceive'
-        ]
+            'DAGGERHEART.CONFIG.Traits.presence.verb.deceive',
+        ],
     },
     knowledge: {
         id: 'knowledge',
@@ -58,9 +58,9 @@ export const traits = {
         verbs: [
             'DAGGERHEART.CONFIG.Traits.knowledge.verb.recall',
             'DAGGERHEART.CONFIG.Traits.knowledge.verb.analyze',
-            'DAGGERHEART.CONFIG.Traits.knowledge.verb.comprehend'
-        ]
-    }
+            'DAGGERHEART.CONFIG.Traits.knowledge.verb.comprehend',
+        ],
+    },
 };
 
 export const abilities = traits;
@@ -70,32 +70,32 @@ export const standardAttackId = '000BASEATTACK000';
 export const featureProperties = {
     agility: {
         name: 'DAGGERHEART.CONFIG.Traits.agility.name',
-        path: actor => actor.system.traits.agility.data.value
+        path: actor => actor.system.traits.agility.data.value,
     },
     strength: {
         name: 'DAGGERHEART.CONFIG.Traits.strength.name',
-        path: actor => actor.system.traits.strength.data.value
+        path: actor => actor.system.traits.strength.data.value,
     },
     finesse: {
         name: 'DAGGERHEART.CONFIG.Traits.finesse.name',
-        path: actor => actor.system.traits.finesse.data.value
+        path: actor => actor.system.traits.finesse.data.value,
     },
     instinct: {
         name: 'DAGGERHEART.CONFIG.Traits.instinct.name',
-        path: actor => actor.system.traits.instinct.data.value
+        path: actor => actor.system.traits.instinct.data.value,
     },
     presence: {
         name: 'DAGGERHEART.CONFIG.Traits.presence.name',
-        path: actor => actor.system.traits.presence.data.value
+        path: actor => actor.system.traits.presence.data.value,
     },
     knowledge: {
         name: 'DAGGERHEART.CONFIG.Traits.knowledge.name',
-        path: actor => actor.system.traits.knowledge.data.value
+        path: actor => actor.system.traits.knowledge.data.value,
     },
     spellcastingTrait: {
         name: 'DAGGERHEART.FeatureProperty.SpellcastingTrait',
-        path: actor => actor.system.traits[actor.system.class.subclass.system.spellcastingTrait].data.value
-    }
+        path: actor => actor.system.traits[actor.system.class.subclass.system.spellcastingTrait].data.value,
+    },
 };
 
 export const adversaryTypes = {
@@ -109,8 +109,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     colossus: {
         id: 'colossus',
@@ -122,8 +122,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     horde: {
         id: 'horde',
@@ -135,8 +135,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     leader: {
         id: 'leader',
@@ -149,8 +149,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     minion: {
         id: 'minion',
@@ -163,8 +163,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     ranged: {
         id: 'ranged',
@@ -176,8 +176,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     skulk: {
         id: 'skulk',
@@ -189,8 +189,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     social: {
         id: 'social',
@@ -202,8 +202,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     solo: {
         id: 'solo',
@@ -215,8 +215,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     standard: {
         id: 'standard',
@@ -228,8 +228,8 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
+            dynamicTokenScale: 1,
+        },
     },
     support: {
         id: 'support',
@@ -241,9 +241,9 @@ export const adversaryTypes = {
             token: 'systems/daggerheart/assets/icons/documents/actors/dragon-head.svg',
             dynamicToken: null,
             tokenScale: 1,
-            dynamicTokenScale: 1
-        }
-    }
+            dynamicTokenScale: 1,
+        },
+    },
 };
 
 /* Currently only for modules to assign to. Format: 
@@ -263,144 +263,144 @@ export const adversarySubTypes = {};
 
 export const adversaryTypeModels = {
     colossus: ColossusAdversaryType,
-    horde: HordeAdversaryType
-}
+    horde: HordeAdversaryType,
+};
 
 export const allAdversaryTypes = () => ({ ...adversaryTypes, ...game.system.settings.homebrew.adversaryTypes });
 
 export const environmentTypes = {
     exploration: {
         label: 'DAGGERHEART.CONFIG.EnvironmentType.exploration.label',
-        description: 'DAGGERHEART.CONFIG.EnvironmentType.exploration.description'
+        description: 'DAGGERHEART.CONFIG.EnvironmentType.exploration.description',
     },
     social: {
         label: 'DAGGERHEART.CONFIG.EnvironmentType.social.label',
-        description: 'DAGGERHEART.CONFIG.EnvironmentType.social.description'
+        description: 'DAGGERHEART.CONFIG.EnvironmentType.social.description',
     },
     traversal: {
         label: 'DAGGERHEART.CONFIG.EnvironmentType.traversal.label',
-        description: 'DAGGERHEART.CONFIG.EnvironmentType.traversal.description'
+        description: 'DAGGERHEART.CONFIG.EnvironmentType.traversal.description',
     },
     event: {
         label: 'DAGGERHEART.CONFIG.EnvironmentType.event.label',
-        description: 'DAGGERHEART.CONFIG.EnvironmentType.event.description'
-    }
+        description: 'DAGGERHEART.CONFIG.EnvironmentType.event.description',
+    },
 };
 
 export const adversaryTraits = {
     relentless: {
         name: 'DAGGERHEART.CONFIG.AdversaryTrait.relentless.name',
         description: 'DAGGERHEART.CONFIG.AdversaryTrait.relentless.description',
-        tip: 'DAGGERHEART.CONFIG.AdversaryTrait.relentless.tip'
+        tip: 'DAGGERHEART.CONFIG.AdversaryTrait.relentless.tip',
     },
     slow: {
         name: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.name',
         description: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.description',
-        tip: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.tip'
+        tip: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.tip',
     },
     minion: {
         name: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.name',
         description: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.description',
-        tip: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.tip'
-    }
+        tip: 'DAGGERHEART.CONFIG.AdversaryTrait.slow.tip',
+    },
 };
 
 export const tokenSize = {
     custom: {
         id: 'custom',
         value: 0,
-        label: 'DAGGERHEART.GENERAL.custom'
+        label: 'DAGGERHEART.GENERAL.custom',
     },
     tiny: {
         id: 'tiny',
         value: 1,
-        label: 'DAGGERHEART.CONFIG.TokenSize.tiny'
+        label: 'DAGGERHEART.CONFIG.TokenSize.tiny',
     },
     small: {
         id: 'small',
         value: 2,
-        label: 'DAGGERHEART.CONFIG.TokenSize.small'
+        label: 'DAGGERHEART.CONFIG.TokenSize.small',
     },
     medium: {
         id: 'medium',
         value: 3,
-        label: 'DAGGERHEART.CONFIG.TokenSize.medium'
+        label: 'DAGGERHEART.CONFIG.TokenSize.medium',
     },
     large: {
         id: 'large',
         value: 4,
-        label: 'DAGGERHEART.CONFIG.TokenSize.large'
+        label: 'DAGGERHEART.CONFIG.TokenSize.large',
     },
     huge: {
         id: 'huge',
         value: 5,
-        label: 'DAGGERHEART.CONFIG.TokenSize.huge'
+        label: 'DAGGERHEART.CONFIG.TokenSize.huge',
     },
     gargantuan: {
         id: 'gargantuan',
         value: 6,
-        label: 'DAGGERHEART.CONFIG.TokenSize.gargantuan'
-    }
+        label: 'DAGGERHEART.CONFIG.TokenSize.gargantuan',
+    },
 };
 
 export const activeEffectExtraPaths = {
     adversary: [],
     character: [
         { value: '@prof', label: 'DAGGERHEART.GENERAL.proficiency', group: 'TYPES.Actor.character' },
-        { value: '@cast', label: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.cast.label', group: 'TYPES.Actor.character' }
+        { value: '@cast', label: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.cast.label', group: 'TYPES.Actor.character' },
     ],
     companion: [],
     allActors: [
         { value: '@fear', label: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.fear.label', group: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.allCategory' },
-        { value: '@partySize', label: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.partySize.label', group: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.allCategory' }
-    ]
-}
+        { value: '@partySize', label: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.partySize.label', group: 'DAGGERHEART.CONFIG.ActiveEffectExtraPaths.allCategory' },
+    ],
+};
 
 export const levelChoices = {
     attributes: {
         name: 'attributes',
         title: '',
-        choices: []
+        choices: [],
     },
     hitPointSlots: {
         name: 'hitPointSlots',
         title: '',
-        choices: []
+        choices: [],
     },
     stressSlots: {
         name: 'stressSlots',
         title: '',
-        choices: []
+        choices: [],
     },
     experiences: {
         name: 'experiences',
         title: '',
         choices: 'system.experiences',
-        nrChoices: 2
+        nrChoices: 2,
     },
     proficiency: {
         name: 'proficiency',
         title: '',
-        choices: []
+        choices: [],
     },
     armorOrEvasionSlot: {
         name: 'armorOrEvasionSlot',
         title: 'Permanently add one Armor Slot or take +1 to your Evasion',
         choices: [
             { name: 'Armor Marks +1', path: 'armor' },
-            { name: 'Evasion +1', path: 'evasion' }
+            { name: 'Evasion +1', path: 'evasion' },
         ],
-        nrChoices: 1
+        nrChoices: 1,
     },
     majorDamageThreshold2: {
         name: 'majorDamageThreshold2',
         title: '',
-        choices: []
+        choices: [],
     },
     severeDamageThreshold2: {
         name: 'severeDamageThreshold2',
         title: '',
-        choices: []
+        choices: [],
     },
     // minorDamageThreshold2: {
     //     name: 'minorDamageThreshold2',
@@ -410,7 +410,7 @@ export const levelChoices = {
     severeDamageThreshold3: {
         name: 'severeDamageThreshold3',
         title: '',
-        choices: []
+        choices: [],
     },
     // major2OrSevere4DamageThreshold: {
     //     name: 'major2OrSevere4DamageThreshold',
@@ -427,7 +427,7 @@ export const levelChoices = {
     severeDamageThreshold4: {
         name: 'severeDamageThreshold4',
         title: '',
-        choices: []
+        choices: [],
     },
     // majorDamageThreshold1: {
     //     name: 'majorDamageThreshold2',
@@ -437,13 +437,13 @@ export const levelChoices = {
     subclass: {
         name: 'subclass',
         title: 'Select subclass to upgrade',
-        choices: []
+        choices: [],
     },
     multiclass: {
         name: 'multiclass',
         title: '',
-        choices: [{}]
-    }
+        choices: [{}],
+    },
 };
 
 export const levelupData = {
@@ -458,37 +458,37 @@ export const levelupData = {
         choices: {
             [levelChoices.attributes.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.attributes',
-                maxChoices: 3
+                maxChoices: 3,
             },
             [levelChoices.hitPointSlots.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.hitPointSlots',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.stressSlots.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.stressSlots',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.experiences.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.experiences',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.proficiency.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.proficiency',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.armorOrEvasionSlot.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.armorOrEvasionSlot',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.majorDamageThreshold2.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.majorDamageThreshold2',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.severeDamageThreshold2.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.severeDamageThreshold2',
-                maxChoices: 1
-            }
-        }
+                maxChoices: 1,
+            },
+        },
     },
     tier2: {
         id: '5_7',
@@ -501,46 +501,46 @@ export const levelupData = {
         choices: {
             [levelChoices.attributes.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.attributes',
-                maxChoices: 3
+                maxChoices: 3,
             },
             [levelChoices.hitPointSlots.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.hitPointSlots',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.stressSlots.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.stressSlots',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.experiences.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.experiences',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.proficiency.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.proficiency',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.armorOrEvasionSlot.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.armorOrEvasionSlot',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.majorDamageThreshold2.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.majorDamageThreshold2',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.severeDamageThreshold3.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.severeDamageThreshold3',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.subclass.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.subclass',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.multiclass.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.multiclass',
                 maxChoices: 1,
-                cost: 2
-            }
-        }
+                cost: 2,
+            },
+        },
     },
     tier3: {
         id: '8_10',
@@ -553,53 +553,53 @@ export const levelupData = {
         choices: {
             [levelChoices.attributes.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.attributes',
-                maxChoices: 3
+                maxChoices: 3,
             },
             [levelChoices.hitPointSlots.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.hitPointSlots',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.stressSlots.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.stressSlots',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.experiences.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.experiences',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.proficiency.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.proficiency',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.armorOrEvasionSlot.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.armorOrEvasionSlot',
-                maxChoices: 2
+                maxChoices: 2,
             },
             [levelChoices.majorDamageThreshold2.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.majorDamageThreshold2',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.severeDamageThreshold4.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.severeDamageThreshold4',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.subclass.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.subclass',
-                maxChoices: 1
+                maxChoices: 1,
             },
             [levelChoices.multiclass.name]: {
                 description: 'DAGGERHEART.APPLICATIONS.Levelup.choiceDescriptions.multiclass',
                 maxChoices: 1,
-                cost: 2
-            }
-        }
-    }
+                cost: 2,
+            },
+        },
+    },
 };
 
 export const subclassFeatureLabels = {
     1: 'DAGGERHEART.ITEMS.DomainCard.foundationTitle',
     2: 'DAGGERHEART.ITEMS.DomainCard.specializationTitle',
-    3: 'DAGGERHEART.ITEMS.DomainCard.masteryTitle'
+    3: 'DAGGERHEART.ITEMS.DomainCard.masteryTitle',
 };
 
 /**
@@ -625,7 +625,7 @@ export const adversaryScalingData = {
             severeThreshold: 10,
             hp: 1,
             stress: 2,
-            attack: 2
+            attack: 2,
         },
         3: {
             difficulty: 2,
@@ -633,7 +633,7 @@ export const adversaryScalingData = {
             severeThreshold: 15,
             hp: 1,
             stress: 0,
-            attack: 2
+            attack: 2,
         },
         4: {
             difficulty: 2,
@@ -641,8 +641,8 @@ export const adversaryScalingData = {
             severeThreshold: 25,
             hp: 1,
             stress: 0,
-            attack: 2
-        }
+            attack: 2,
+        },
     },
     horde: {
         2: {
@@ -651,7 +651,7 @@ export const adversaryScalingData = {
             severeThreshold: 8,
             hp: 2,
             stress: 0,
-            attack: 0
+            attack: 0,
         },
         3: {
             difficulty: 2,
@@ -659,7 +659,7 @@ export const adversaryScalingData = {
             severeThreshold: 12,
             hp: 0,
             stress: 1,
-            attack: 1
+            attack: 1,
         },
         4: {
             difficulty: 2,
@@ -667,8 +667,8 @@ export const adversaryScalingData = {
             severeThreshold: 15,
             hp: 2,
             stress: 0,
-            attack: 0
-        }
+            attack: 0,
+        },
     },
     leader: {
         2: {
@@ -677,7 +677,7 @@ export const adversaryScalingData = {
             severeThreshold: 10,
             hp: 0,
             stress: 0,
-            attack: 1
+            attack: 1,
         },
         3: {
             difficulty: 2,
@@ -685,7 +685,7 @@ export const adversaryScalingData = {
             severeThreshold: 15,
             hp: 1,
             stress: 0,
-            attack: 2
+            attack: 2,
         },
         4: {
             difficulty: 2,
@@ -693,8 +693,8 @@ export const adversaryScalingData = {
             severeThreshold: 25,
             hp: 1,
             stress: 1,
-            attack: 3
-        }
+            attack: 3,
+        },
     },
     minion: {
         2: {
@@ -703,7 +703,7 @@ export const adversaryScalingData = {
             severeThreshold: 0,
             hp: 0,
             stress: 0,
-            attack: 1
+            attack: 1,
         },
         3: {
             difficulty: 2,
@@ -711,7 +711,7 @@ export const adversaryScalingData = {
             severeThreshold: 0,
             hp: 0,
             stress: 1,
-            attack: 1
+            attack: 1,
         },
         4: {
             difficulty: 2,
@@ -719,8 +719,8 @@ export const adversaryScalingData = {
             severeThreshold: 0,
             hp: 0,
             stress: 0,
-            attack: 1
-        }
+            attack: 1,
+        },
     },
     ranged: {
         2: {
@@ -729,7 +729,7 @@ export const adversaryScalingData = {
             severeThreshold: 6,
             hp: 1,
             stress: 0,
-            attack: 1
+            attack: 1,
         },
         3: {
             difficulty: 2,
@@ -737,7 +737,7 @@ export const adversaryScalingData = {
             severeThreshold: 14,
             hp: 1,
             stress: 1,
-            attack: 2
+            attack: 2,
         },
         4: {
             difficulty: 2,
@@ -745,8 +745,8 @@ export const adversaryScalingData = {
             severeThreshold: 10,
             hp: 1,
             stress: 1,
-            attack: 1
-        }
+            attack: 1,
+        },
     },
     skulk: {
         2: {
@@ -755,7 +755,7 @@ export const adversaryScalingData = {
             severeThreshold: 8,
             hp: 1,
             stress: 1,
-            attack: 1
+            attack: 1,
         },
         3: {
             difficulty: 2,
@@ -763,7 +763,7 @@ export const adversaryScalingData = {
             severeThreshold: 12,
             hp: 1,
             stress: 1,
-            attack: 1
+            attack: 1,
         },
         4: {
             difficulty: 2,
@@ -771,8 +771,8 @@ export const adversaryScalingData = {
             severeThreshold: 10,
             hp: 1,
             stress: 1,
-            attack: 1
-        }
+            attack: 1,
+        },
     },
     solo: {
         2: {
@@ -781,7 +781,7 @@ export const adversaryScalingData = {
             severeThreshold: 10,
             hp: 0,
             stress: 1,
-            attack: 2
+            attack: 2,
         },
         3: {
             difficulty: 2,
@@ -789,7 +789,7 @@ export const adversaryScalingData = {
             severeThreshold: 15,
             hp: 2,
             stress: 1,
-            attack: 2
+            attack: 2,
         },
         4: {
             difficulty: 2,
@@ -797,8 +797,8 @@ export const adversaryScalingData = {
             severeThreshold: 25,
             hp: 0,
             stress: 1,
-            attack: 3
-        }
+            attack: 3,
+        },
     },
     standard: {
         2: {
@@ -807,7 +807,7 @@ export const adversaryScalingData = {
             severeThreshold: 8,
             hp: 0,
             stress: 0,
-            attack: 1
+            attack: 1,
         },
         3: {
             difficulty: 2,
@@ -815,7 +815,7 @@ export const adversaryScalingData = {
             severeThreshold: 15,
             hp: 1,
             stress: 1,
-            attack: 1
+            attack: 1,
         },
         4: {
             difficulty: 2,
@@ -823,8 +823,8 @@ export const adversaryScalingData = {
             severeThreshold: 15,
             hp: 0,
             stress: 1,
-            attack: 1
-        }
+            attack: 1,
+        },
     },
     support: {
         2: {
@@ -833,7 +833,7 @@ export const adversaryScalingData = {
             severeThreshold: 8,
             hp: 1,
             stress: 1,
-            attack: 1
+            attack: 1,
         },
         3: {
             difficulty: 2,
@@ -841,7 +841,7 @@ export const adversaryScalingData = {
             severeThreshold: 12,
             hp: 0,
             stress: 0,
-            attack: 1
+            attack: 1,
         },
         4: {
             difficulty: 2,
@@ -849,9 +849,9 @@ export const adversaryScalingData = {
             severeThreshold: 10,
             hp: 1,
             stress: 1,
-            attack: 1
-        }
-    }
+            attack: 1,
+        },
+    },
 };
 
 /**
@@ -864,12 +864,12 @@ export const adversaryExpectedDamage = {
         1: { mean: 7.321428571428571, deviation: 1.962519002770912 },
         2: { mean: 12.444444444444445, deviation: 2.0631069425529676 },
         3: { mean: 15.722222222222221, deviation: 2.486565208464823 },
-        4: { mean: 26, deviation: 5.2 }
+        4: { mean: 26, deviation: 5.2 },
     },
     minion: {
         1: { mean: 2.142857142857143, deviation: 1.0690449676496976 },
         2: { mean: 5, deviation: 0.816496580927726 },
         3: { mean: 6.5, deviation: 2.1213203435596424 },
-        4: { mean: 11, deviation: 1 }
-    }
+        4: { mean: 11, deviation: 1 },
+    },
 };

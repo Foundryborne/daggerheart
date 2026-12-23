@@ -20,8 +20,8 @@ export class Migration_2_9_1 extends MigrationHandlerBase {
         await homebrew.updateSource({
             restMoves: {
                 shortMoves: { moves: updateMoves(homebrew.restMoves.shortRest.moves, shortMoves) },
-                longMoves: { moves: updateMoves(homebrew.restMoves.longRest.moves, longMoves) }
-            }
+                longMoves: { moves: updateMoves(homebrew.restMoves.longRest.moves, longMoves) },
+            },
         });
         game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, homebrew.toObject());
     }

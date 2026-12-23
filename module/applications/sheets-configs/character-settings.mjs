@@ -9,30 +9,30 @@ export default class DHCharacterSettings extends DHBaseActorSettings {
         position: { width: 455, height: 'auto' },
         actions: {
             addExperience: DHCharacterSettings.#addExperience,
-            removeExperience: DHCharacterSettings.#removeExperience
+            removeExperience: DHCharacterSettings.#removeExperience,
         },
         dragDrop: [
             { dragSelector: null, dropSelector: '.tab.features' },
-            { dragSelector: '.feature-item', dropSelector: null }
-        ]
+            { dragSelector: '.feature-item', dropSelector: null },
+        ],
     };
 
     /**@override */
     static PARTS = {
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/sheets-settings/character-settings/header.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/character-settings/header.hbs',
         },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         details: {
             id: 'details',
-            template: 'systems/daggerheart/templates/sheets-settings/character-settings/details.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/character-settings/details.hbs',
         },
         experiences: {
             id: 'experiences',
             template: 'systems/daggerheart/templates/sheets-settings/character-settings/experiences.hbs',
-            scrollable: ['.scroll-container']
-        }
+            scrollable: ['.scroll-container'],
+        },
     };
 
     /** @override */
@@ -40,8 +40,8 @@ export default class DHCharacterSettings extends DHBaseActorSettings {
         primary: {
             tabs: [{ id: 'details' }, { id: 'experiences' }],
             initial: 'details',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /**@inheritdoc */
@@ -61,7 +61,7 @@ export default class DHCharacterSettings extends DHBaseActorSettings {
     static async #addExperience() {
         const newExperience = {
             name: 'Experience',
-            modifier: 0
+            modifier: 0,
         };
         await this.actor.update({ [`system.experiences.${foundry.utils.randomID()}`]: newExperience });
     }
@@ -84,7 +84,7 @@ export default class DHCharacterSettings extends DHBaseActorSettings {
                 relinkAchievementData.push({ levelKey: key, experience: target.dataset.experience });
 
             const selectionIndex = level.selections.findIndex(
-                x => x.optionKey === 'experience' && x.data[0] === target.dataset.experience
+                x => x.optionKey === 'experience' && x.data[0] === target.dataset.experience,
             );
             if (selectionIndex !== -1)
                 relinkSelectionData.push({ levelKey: key, selectionIndex, experience: target.dataset.experience });
@@ -93,9 +93,9 @@ export default class DHCharacterSettings extends DHBaseActorSettings {
         if (relinkAchievementData.length > 0 || relinkSelectionData.length > 0) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.ACTORS.Character.experienceDataRemoveConfirmation.title')
+                    title: game.i18n.localize('DAGGERHEART.ACTORS.Character.experienceDataRemoveConfirmation.title'),
                 },
-                content: game.i18n.localize('DAGGERHEART.ACTORS.Character.experienceDataRemoveConfirmation.text')
+                content: game.i18n.localize('DAGGERHEART.ACTORS.Character.experienceDataRemoveConfirmation.text'),
             });
             if (!confirmed) return;
         }
@@ -128,17 +128,17 @@ export default class DHCharacterSettings extends DHBaseActorSettings {
                 window: {
                     title: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.title', {
                         type: game.i18n.localize(`DAGGERHEART.GENERAL.Experience.single`),
-                        name: experience.name
-                    })
+                        name: experience.name,
+                    }),
                 },
-                content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: experience.name })
+                content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: experience.name }),
             });
             if (!confirmed) return;
         }
 
         await this.actor.update({
             ...updates,
-            [`system.experiences.${target.dataset.experience}`]: _del
+            [`system.experiences.${target.dataset.experience}`]: _del,
         });
     }
 }

@@ -17,20 +17,20 @@ const resistanceField = (resistanceLabel, immunityLabel, reductionLabel) =>
             initial: false,
             label: `${resistanceLabel}.label`,
             hint: `${resistanceLabel}.hint`,
-            isAttributeChoice: true
+            isAttributeChoice: true,
         }),
         immunity: new fields.BooleanField({
             initial: false,
             label: `${immunityLabel}.label`,
             hint: `${immunityLabel}.hint`,
-            isAttributeChoice: true
+            isAttributeChoice: true,
         }),
         reduction: new fields.NumberField({
             integer: true,
             initial: 0,
             label: `${reductionLabel}.label`,
-            hint: `${reductionLabel}.hint`
-        })
+            hint: `${reductionLabel}.hint`,
+        }),
     });
 
 /* Common rules applying to Characters and Adversaries */
@@ -38,32 +38,32 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
     conditionImmunities: new fields.SchemaField({
         hidden: new fields.BooleanField({
             initial: false,
-            label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.hidden'
+            label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.hidden',
         }),
         restrained: new fields.BooleanField({
             initial: false,
-            label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.restrained'
+            label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.restrained',
         }),
         vulnerable: new fields.BooleanField({
             initial: false,
-            label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.vulnerable'
-        })
+            label: 'DAGGERHEART.GENERAL.Rules.conditionImmunities.vulnerable',
+        }),
     }),
     damageReduction: new fields.SchemaField({
         thresholdImmunities: new fields.SchemaField({
             minor: new fields.BooleanField({
                 initial: false,
                 label: 'DAGGERHEART.GENERAL.Rules.damageReduction.thresholdImmunities.minor.label',
-                hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.thresholdImmunities.minor.hint'
-            })
+                hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.thresholdImmunities.minor.hint',
+            }),
         }),
         reduceSeverity: new fields.NumberField({
             initial: 0,
             min: 0,
             label: 'DAGGERHEART.GENERAL.Rules.damageReduction.reduceSeverity.label',
-            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.reduceSeverity.hint'
+            hint: 'DAGGERHEART.GENERAL.Rules.damageReduction.reduceSeverity.hint',
         }),
-        ...(extendedData.damageReduction ?? {})
+        ...(extendedData.damageReduction ?? {}),
     }),
     attack: new fields.SchemaField({
         ...extendedData.attack,
@@ -74,37 +74,37 @@ export const commonActorRules = (extendedData = { damageReduction: {}, attack: {
                 nullable: false,
                 initial: 1,
                 label: 'DAGGERHEART.GENERAL.Attack.hpDamageMultiplier.label',
-                hint: 'DAGGERHEART.GENERAL.Attack.hpDamageMultiplier.hint'
+                hint: 'DAGGERHEART.GENERAL.Attack.hpDamageMultiplier.hint',
             }),
             hpDamageTakenMultiplier: new fields.NumberField({
                 required: true,
                 nullable: false,
                 initial: 1,
                 label: 'DAGGERHEART.GENERAL.Attack.hpDamageTakenMultiplier.label',
-                hint: 'DAGGERHEART.GENERAL.Attack.hpDamageTakenMultiplier.hint'
+                hint: 'DAGGERHEART.GENERAL.Attack.hpDamageTakenMultiplier.hint',
             }),
             modifyDamageThresholds: new fields.SchemaField({
-                major: new fields.NumberField({ 
-                    integer: true, 
-                    nullable: false, 
-                    initial: 0, 
-                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.major.label', 
-                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.major.hint'
+                major: new fields.NumberField({
+                    integer: true,
+                    nullable: false,
+                    initial: 0,
+                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.major.label',
+                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.major.hint',
                 }),
-                severe: new fields.NumberField({ 
-                    integer: true, 
-                    nullable: false, 
-                    initial: 0, 
-                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.severe.label', 
-                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.severe.hint'
-                })
+                severe: new fields.NumberField({
+                    integer: true,
+                    nullable: false,
+                    initial: 0,
+                    label: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.severe.label',
+                    hint: 'DAGGERHEART.GENERAL.Rules.attack.damage.modifyDamageThresholds.severe.hint',
+                }),
             }),
-            ...(extendedData.attack?.damage ?? {})
-        })
+            ...(extendedData.attack?.damage ?? {}),
+        }),
     }),
     bonusAdjustments: new fields.TypedObjectField(
-        new fields.EmbeddedDataField(BonusAdjustment)
-    )
+        new fields.EmbeddedDataField(BonusAdjustment),
+    ),
 });
 
 /**
@@ -140,7 +140,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
             hasInventory: false,
             unquantifiable: [],
             transferrableWithoutOwner: false,
-            targetable: false
+            targetable: false,
         };
     }
 
@@ -159,7 +159,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
                 page: new fields.NumberField(),
                 campaignFrame: new fields.StringField(),
                 artist: new fields.StringField(),
-                srd: new fields.BooleanField({ nullable: false, initial: false })
+                srd: new fields.BooleanField({ nullable: false, initial: false }),
             });
         }
         if (this.metadata.isNPC) schema.description = new fields.HTMLField({ required: true, nullable: true });
@@ -168,20 +168,20 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
                 physical: resistanceField(
                     'DAGGERHEART.GENERAL.DamageResistance.physicalResistance',
                     'DAGGERHEART.GENERAL.DamageResistance.physicalImmunity',
-                    'DAGGERHEART.GENERAL.DamageResistance.physicalReduction'
+                    'DAGGERHEART.GENERAL.DamageResistance.physicalReduction',
                 ),
                 magical: resistanceField(
                     'DAGGERHEART.GENERAL.DamageResistance.magicalResistance',
                     'DAGGERHEART.GENERAL.DamageResistance.magicalImmunity',
-                    'DAGGERHEART.GENERAL.DamageResistance.magicalReduction'
-                )
+                    'DAGGERHEART.GENERAL.DamageResistance.magicalReduction',
+                ),
             });
         if (this.metadata.usesSize)
             schema.size = new fields.StringField({
                 required: true,
                 nullable: false,
                 choices: CONFIG.DH.ACTOR.tokenSize,
-                initial: CONFIG.DH.ACTOR.tokenSize.custom.id
+                initial: CONFIG.DH.ACTOR.tokenSize.custom.id,
             });
         return schema;
     }
@@ -196,7 +196,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
 
     get attributionLabel() {
         if (!this.attribution) return null;
-        
+
         const { source, page, campaignFrame, srd } = this.attribution;
         const srdTag = srd ? `(${_loc('DAGGERHEART.APPLICATIONS.Attribution.srd')})` : null;
         return [campaignFrame || source, srdTag, page ? `pg ${page}.` : null].filter(x => x).join(' ');
@@ -263,22 +263,22 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
         const prototypeName = actor.prototypeToken?.name;
         const prototypeImg = actor.prototypeToken?.texture.src;
         const isPrototypeNameChanging = changes.prototypeToken?.name && changes.prototypeToken?.name !== prototypeName;
-        const isPrototypeImgChanging = changes.prototypeToken?.texture?.src && 
+        const isPrototypeImgChanging = changes.prototypeToken?.texture?.src &&
             changes.prototypeToken?.texture?.src !== prototypeName;
         if (!actor.token && isNameChanged && actor.name === prototypeName && !isPrototypeNameChanging) {
             changes.prototypeToken = foundry.utils.mergeObject(changes.prototypeToken ?? {}, { name: changes.name });
         }
         if (!actor.token && isImgChanged && actor.img === prototypeImg && !isPrototypeImgChanging) {
             changes.prototypeToken = foundry.utils.mergeObject(
-                changes.prototypeToken ?? {}, 
-                { texture: { src: changes.img } }
+                changes.prototypeToken ?? {},
+                { texture: { src: changes.img } },
             );
         }
 
         if (changes.system?.resources) {
             const defeatedSettings = game.settings.get(
                 CONFIG.DH.id,
-                CONFIG.DH.SETTINGS.gameSettings.Automation
+                CONFIG.DH.SETTINGS.gameSettings.Automation,
             ).defeated;
             const typeForDefeated = ['character', 'adversary', 'companion'].find(x => x === this.parent.type);
             if (defeatedSettings.enabled && typeForDefeated) {
@@ -321,7 +321,7 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
         const description = await TextEditor.implementation.enrichHTML(this.description, {
             secrets: true,
             relativeTo: actor,
-            ...options
+            ...options,
         });
 
         async function prepareFeatureViewData(f) {
@@ -333,9 +333,9 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
                     secrets: true,
                     relativeTo: actor,
                     rollData: f.getRollData(),
-                    ...options
+                    ...options,
                 }),
-                children: []
+                children: [],
             };
         }
 
@@ -343,20 +343,20 @@ export default class BaseDataActor extends foundry.abstract.TypeDataModel {
         // We don't handle recursive features here
         const featureContext = prepareFeatureData(actor);
         const topLevel = await Promise.all(
-            featureContext.filter(f => !f.childFeatures.length).map(f => prepareFeatureViewData(f.feature))
+            featureContext.filter(f => !f.childFeatures.length).map(f => prepareFeatureViewData(f.feature)),
         );
         const grouped = await Promise.all(
             featureContext.filter(f => f.childFeatures.length).map(async f => ({
                 ...(await prepareFeatureViewData(f.feature)),
-                children: await Promise.all(f.childFeatures.map(f => prepareFeatureViewData(f.feature)))
-            }))
-        )
+                children: await Promise.all(f.childFeatures.map(f => prepareFeatureViewData(f.feature))),
+            })),
+        );
         const featureGroups = [...topLevel, ...grouped];
 
         return {
             actor,
             description,
-            featureGroups
+            featureGroups,
         };
     }
 

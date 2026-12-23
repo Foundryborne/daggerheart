@@ -11,8 +11,8 @@ export default class DhHotbar extends foundry.applications.ui.Hotbar {
             return ui.notifications.warn('WARNING.ObjectDoesNotExist', {
                 format: {
                     name: game.i18n.localize('Document'),
-                    identifier: uuid
-                }
+                    identifier: uuid,
+                },
             });
         }
 
@@ -25,8 +25,8 @@ export default class DhHotbar extends foundry.applications.ui.Hotbar {
             return ui.notifications.warn('WARNING.ObjectDoesNotExist', {
                 format: {
                     name: game.i18n.localize('Document'),
-                    identifier: itemUuid
-                }
+                    identifier: itemUuid,
+                },
             });
         }
 
@@ -44,8 +44,8 @@ export default class DhHotbar extends foundry.applications.ui.Hotbar {
             return ui.notifications.warn('WARNING.ObjectDoesNotExist', {
                 format: {
                     name: game.i18n.localize('Document'),
-                    identifier: actorUuid
-                }
+                    identifier: actorUuid,
+                },
             });
         }
 
@@ -102,7 +102,7 @@ export default class DhHotbar extends foundry.applications.ui.Hotbar {
             name: data.name,
             type: CONST.MACRO_TYPES.SCRIPT,
             img: data.img,
-            command: `await game.system.api.applications.ui.DhHotbar.useItem("${data.uuid}");`
+            command: `await game.system.api.applications.ui.DhHotbar.useItem("${data.uuid}");`,
         });
         await game.user.assignHotbarMacro(macro, slot);
     }
@@ -112,7 +112,7 @@ export default class DhHotbar extends foundry.applications.ui.Hotbar {
             name: data.data.name,
             type: CONST.MACRO_TYPES.SCRIPT,
             img: data.data.img,
-            command: `await game.system.api.applications.ui.DhHotbar.useAction("${data.data.itemUuid}", "${data.data.id}");`
+            command: `await game.system.api.applications.ui.DhHotbar.useAction("${data.data.itemUuid}", "${data.data.id}");`,
         });
         await game.user.assignHotbarMacro(macro, slot);
     }
@@ -122,7 +122,7 @@ export default class DhHotbar extends foundry.applications.ui.Hotbar {
             name: data.name,
             type: CONST.MACRO_TYPES.SCRIPT,
             img: data.img,
-            command: `await game.system.api.applications.ui.DhHotbar.useAttack("${data.actorUuid}");`
+            command: `await game.system.api.applications.ui.DhHotbar.useAttack("${data.actorUuid}");`,
         });
         await game.user.assignHotbarMacro(macro, slot);
     }

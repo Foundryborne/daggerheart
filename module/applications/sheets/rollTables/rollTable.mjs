@@ -6,8 +6,8 @@ export default class DhRollTableSheet extends foundry.applications.sheets.RollTa
             drawResult: DhRollTableSheet.#onDrawResult,
             resetResults: DhRollTableSheet.#onResetResults,
             addFormula: DhRollTableSheet.#addFormula,
-            removeFormula: DhRollTableSheet.#removeFormula
-        }
+            removeFormula: DhRollTableSheet.#removeFormula,
+        },
     };
 
     static buildParts() {
@@ -15,17 +15,17 @@ export default class DhRollTableSheet extends foundry.applications.sheets.RollTa
         return {
             sheet: {
                 ...sheet,
-                template: 'systems/daggerheart/templates/sheets/rollTable/sheet.hbs'
+                template: 'systems/daggerheart/templates/sheets/rollTable/sheet.hbs',
             },
             header: { template: 'systems/daggerheart/templates/sheets/rollTable/header.hbs' },
             ...parts,
             results: {
                 template: 'systems/daggerheart/templates/sheets/rollTable/results.hbs',
                 templates: ['templates/sheets/roll-table/result-details.hbs'],
-                scrollable: ['table[data-results] tbody']
+                scrollable: ['table[data-results] tbody'],
             },
             summary: { template: 'systems/daggerheart/templates/sheets/rollTable/summary.hbs' },
-            footer
+            footer,
         };
     }
 
@@ -55,7 +55,7 @@ export default class DhRollTableSheet extends foundry.applications.sheets.RollTa
                 context.usesAltFormula = Object.keys(this.daggerheartFlag.altFormula).length > 0;
                 context.altFormulaOptions = {
                     '': { name: this.daggerheartFlag.formulaName },
-                    ...this.daggerheartFlag.altFormula
+                    ...this.daggerheartFlag.altFormula,
                 };
                 context.activeAltFormula = this.daggerheartFlag.activeAltFormula;
                 context.selectedFormula = this.daggerheartFlag.getActiveFormula(this.document.formula);
@@ -66,7 +66,7 @@ export default class DhRollTableSheet extends foundry.applications.sheets.RollTa
                 context.usesAltFormula = Object.keys(this.daggerheartFlag.altFormula).length > 0;
                 context.altFormulaOptions = {
                     '': { name: this.daggerheartFlag.formulaName },
-                    ...this.daggerheartFlag.altFormula
+                    ...this.daggerheartFlag.altFormula,
                 };
                 context.activeAltFormula = this.daggerheartFlag.activeAltFormula;
                 break;
@@ -91,7 +91,7 @@ export default class DhRollTableSheet extends foundry.applications.sheets.RollTa
 
         return results.map(x => ({
             ...x,
-            displayImg: isDarkMode && x.img === 'icons/svg/d20-black.svg' ? 'icons/svg/d20.svg' : x.img
+            displayImg: isDarkMode && x.img === 'icons/svg/d20-black.svg' ? 'icons/svg/d20.svg' : x.img,
         }));
     }
 
@@ -112,7 +112,7 @@ export default class DhRollTableSheet extends foundry.applications.sheets.RollTa
 
                 return acc;
             },
-            { altFormula: {} }
+            { altFormula: {} },
         );
 
         const flagData = this.daggerheartFlag.toObject();
@@ -121,14 +121,14 @@ export default class DhRollTableSheet extends foundry.applications.sheets.RollTa
 
     static async #addFormula() {
         await this.daggerheartFlag.updateSource({
-            [`altFormula.${foundry.utils.randomID()}`]: game.system.api.data.DhRollTable.getDefaultFormula()
+            [`altFormula.${foundry.utils.randomID()}`]: game.system.api.data.DhRollTable.getDefaultFormula(),
         });
         this.render({ internalRefresh: true });
     }
 
     static async #removeFormula(_event, target) {
         await this.daggerheartFlag.updateSource({
-            [`altFormula.${target.dataset.key}`]: _del
+            [`altFormula.${target.dataset.key}`]: _del,
         });
         this.render({ internalRefresh: true });
     }

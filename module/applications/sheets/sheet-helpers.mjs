@@ -16,13 +16,13 @@ export function prepareFeatureData(actor) {
     const featureData = actor.system.features.sort((a, b) =>
         a.system.featureForm !== b.system.featureForm
             ? featureForms.indexOf(a.system.featureForm) - featureForms.indexOf(b.system.featureForm)
-            : a.sort - b.sort
+            : a.sort - b.sort,
     ).map(feature => ({ feature, childFeatures: [] }));
 
     const { evolved } = CONFIG.DH.ACTIONS.evolutionStates;
     for (const { feature, childFeatures } of featureData) {
         if (feature.system.featureForm === 'evolution') {
-            const evolutionActions = 
+            const evolutionActions =
                 feature.system.actions.filter(x => x.type === CONFIG.DH.ACTIONS.actionTypes.evolution.id);
             for (const action of evolutionActions) {
                 for (const [id, featureState] of Object.entries(action.evolution.evolutionFeatures)) {
@@ -50,5 +50,5 @@ export function simplifyDescriptionForEmbed(value) {
     // Currently only replaces standalone lines with certain embed types
     return value
         .replaceAll(/<p>@(Template|Effect|UUID)\[([^[\]]*)\](?:{([^}]*)})?<\/p>/g, '')
-        .replaceAll(/<p>\[\[\/(fr|dr)\]\]<\/p>/g, '')
+        .replaceAll(/<p>\[\[\/(fr|dr)\]\]<\/p>/g, '');
 }

@@ -10,7 +10,7 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
         this.levelTiers = this.addBonusChoices(defaultCompanionTier);
         const playerLevelupData = actor.system.levelData;
         this.levelup = new DhLevelup(
-            DhLevelup.initializeData(this.levelTiers, playerLevelupData, actor.system.levelupChoicesLeft)
+            DhLevelup.initializeData(this.levelTiers, playerLevelupData, actor.system.levelupChoicesLeft),
         );
     }
 
@@ -26,7 +26,7 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                         const data = {
                             ...checkbox,
                             path: `levels.${this.levelup.currentLevel}.choices.${choiceKey}.${checkboxNr}`,
-                            level: this.levelup.currentLevel
+                            level: this.levelup.currentLevel,
                         };
 
                         if (!acc[choiceKey]) acc[choiceKey] = [];
@@ -45,8 +45,8 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                     active: experienceIncreases.length > 0,
                     progress: {
                         selected: experienceIncreaseValues.length,
-                        max: experienceIncreases.reduce((acc, exp) => acc + exp.amount, 0)
-                    }
+                        max: experienceIncreases.reduce((acc, exp) => acc + exp.amount, 0),
+                    },
                 };
 
                 context.newExperiences = Object.keys(currentLevel.achievements.experiences).map(key => {
@@ -54,14 +54,14 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                     return {
                         ...experience,
                         level: this.levelup.currentLevel,
-                        key: key
+                        key: key,
                     };
                 });
 
                 context.vicious = advancementChoices.vicious ? Object.values(advancementChoices.vicious) : null;
                 context.viciousChoices = {
                     damage: game.i18n.localize('DAGGERHEART.APPLICATIONS.Levelup.selections.viciousDamage'),
-                    range: game.i18n.localize('DAGGERHEART.APPLICATIONS.Levelup.selections.viciousRange')
+                    range: game.i18n.localize('DAGGERHEART.APPLICATIONS.Levelup.selections.viciousRange'),
                 };
 
                 break;
@@ -85,8 +85,8 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                 context.achievements = {
                     experiences: {
                         values: achievementExperiences,
-                        shown: achievementExperiences.length > 0
-                    }
+                        shown: achievementExperiences.length > 0,
+                    },
                 };
 
                 context.achievements = context.achievements.experiences.shown ? context.achievements : undefined;
@@ -110,7 +110,7 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                                     if (!advancement[choiceKey]) advancement[choiceKey] = [];
                                     const data = checkbox.data.map(data => {
                                         const experience = Object.keys(this.actor.system.experiences).find(
-                                            x => x === data
+                                            x => x === data,
                                         );
                                         return this.actor.system.experiences[experience]?.name ?? '';
                                     });
@@ -131,7 +131,7 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                                 default:
                                     if (!advancement.simple) advancement.simple = {};
                                     advancement.simple[choiceKey] = game.i18n.localize(
-                                        LevelOptionType[checkbox.type].label
+                                        LevelOptionType[checkbox.type].label,
                                     );
                                     break;
                             }
@@ -143,12 +143,12 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                     statistics: {
                         stress: {
                             old: this.actor.system.resources.stress.max,
-                            new: this.actor.system.resources.stress.max + (advancement.stress ?? 0)
+                            new: this.actor.system.resources.stress.max + (advancement.stress ?? 0),
                         },
                         evasion: {
                             old: this.actor.system.evasion,
-                            new: this.actor.system.evasion + (advancement.evasion ?? 0)
-                        }
+                            new: this.actor.system.evasion + (advancement.evasion ?? 0),
+                        },
                     },
                     experiences:
                         advancement.experience?.flatMap(x => x.data.map(data => ({ name: data, modifier: x.value }))) ??
@@ -157,17 +157,17 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                         damage: advancement.vicious?.damage
                             ? {
                                 old: actorDamageDice,
-                                new: advancement.vicious.damage
+                                new: advancement.vicious.damage,
                             }
                             : null,
                         range: advancement.vicious?.range
                             ? {
                                 old: game.i18n.localize(`DAGGERHEART.CONFIG.Range.${actorRange}.name`),
-                                new: game.i18n.localize(advancement.vicious.range.label)
+                                new: game.i18n.localize(advancement.vicious.range.label),
                             }
-                            : null
+                            : null,
                     },
-                    simple: advancement.simple ?? {}
+                    simple: advancement.simple ?? {},
                 };
 
                 context.advancements.statistics.stress.shown =

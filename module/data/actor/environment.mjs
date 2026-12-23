@@ -19,7 +19,7 @@ export default class DhEnvironment extends BaseDataActor {
             type: 'environment',
             settingSheet: DHEnvironmentSettings,
             hasResistances: false,
-            hasAttribution: true
+            hasAttribution: true,
         });
     }
 
@@ -32,7 +32,7 @@ export default class DhEnvironment extends BaseDataActor {
                 required: true,
                 integer: true,
                 choices: CONFIG.DH.GENERAL.tiers,
-                initial: CONFIG.DH.GENERAL.tiers[1].id
+                initial: CONFIG.DH.GENERAL.tiers[1].id,
             }),
             type: new fields.StringField({ choices: CONFIG.DH.ACTOR.environmentTypes }),
             impulses: new fields.StringField(),
@@ -41,10 +41,10 @@ export default class DhEnvironment extends BaseDataActor {
                 new fields.SchemaField({
                     label: new fields.StringField(),
                     /* @todo replace with DocumentUUIDField, this type isn't good with compendium actors */
-                    adversaries: new ForeignDocumentUUIDArrayField({ type: 'Actor' })
-                })
+                    adversaries: new ForeignDocumentUUIDArrayField({ type: 'Actor' }),
+                }),
             ),
-            notes: new fields.HTMLField()
+            notes: new fields.HTMLField(),
         };
     }
 
@@ -75,7 +75,7 @@ export default class DhEnvironment extends BaseDataActor {
         for (const scene of this.scenes) {
             if (game.user.isActiveGM) {
                 const newSceneEnvironments = scene.flags.daggerheart.sceneEnvironments.filter(
-                    x => x !== this.parent.uuid
+                    x => x !== this.parent.uuid,
                 );
                 scene.update({ 'flags.daggerheart.sceneEnvironments': newSceneEnvironments }).then(() => {
                     Hooks.callAll(socketEvent.Refresh, { refreshType: RefreshType.Scene });
@@ -91,15 +91,15 @@ export default class DhEnvironment extends BaseDataActor {
         // get a consensus on what we should do, or accept that it will not match
         // Use source data since these are often compendium actors, which we really shouldn't use foreign document uuid for
         const groupSources = Object.values(this._source.potentialAdversaries ?? {});
-        const adversaryGroups = await Promise.all(groupSources.map(async group => 
-            `${group.label} (${(await fromUuids(group.adversaries)).map(a => a?.name).join(', ')})`
+        const adversaryGroups = await Promise.all(groupSources.map(async group =>
+            `${group.label} (${(await fromUuids(group.adversaries)).map(a => a?.name).join(', ')})`,
         ));
 
         return {
             ...(await super._prepareEmbedContext(config, options)),
             type: _loc(environmentTypes[this.type]?.label),
             difficulty: this.difficulty || _loc('DAGGERHEART.ACTORS.Environment.Embed.special'),
-            potentialAdversaries: adversaryGroups.join(', ') || _loc('DAGGERHEART.ACTORS.Environment.Embed.any')
+            potentialAdversaries: adversaryGroups.join(', ') || _loc('DAGGERHEART.ACTORS.Environment.Embed.any'),
         };
     }
 }

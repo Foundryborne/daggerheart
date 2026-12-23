@@ -18,7 +18,7 @@ export default class DhProgress {
     }
 
     finish() {
-        this.advance({ by: this.max - (this.value ?? 0) })
+        this.advance({ by: this.max - (this.value ?? 0) });
     }
 
     close({ label = '' } = {}) {

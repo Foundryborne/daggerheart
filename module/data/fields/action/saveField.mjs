@@ -14,15 +14,15 @@ export default class SaveField extends fields.SchemaField {
             trait: new fields.StringField({
                 nullable: true,
                 initial: null,
-                choices: CONFIG.DH.ACTOR.abilities
+                choices: CONFIG.DH.ACTOR.abilities,
             }),
             difficulty: new fields.NumberField({ nullable: true, initial: null, integer: true, min: 0 }),
             damageMod: new fields.StringField({
                 initial: CONFIG.DH.ACTIONS.damageOnSave.none.id,
                 choices: CONFIG.DH.ACTIONS.damageOnSave,
                 nullable: false,
-                required: true
-            })
+                required: true,
+            }),
         };
         super(saveFields, options, context);
     }
@@ -49,11 +49,11 @@ export default class SaveField extends fields.SchemaField {
         if (SaveField.getAutomation() !== CONFIG.DH.SETTINGS.actionAutomationChoices.never.id || force) {
             targets ??= config.targets.filter(t => !config.hasRoll || t.hitResult?.success);
             await SaveField.rollAllSave.call(this, targets, config.event, message);
-            
+
             /* Update config with the saveRoll results, could probably be done in a neater way */
             for (const target of config.targets) {
                 const saveData = message.system.targetSaves[target.id];
-                const saveSuccessfull = saveData === undefined ? false : 
+                const saveSuccessfull = saveData === undefined ? false :
                     saveData.isCritical || (saveData.value >= (this.save.difficulty ?? this.actor?.system.difficulty));
                 target.saveResult = { success: saveSuccessfull };
             }
@@ -86,22 +86,22 @@ export default class SaveField extends fields.SchemaField {
                                         actionId: this.uuid,
                                         actorId: actor.uuid,
                                         event,
-                                        message
+                                        message,
                                     });
                             const result = await rollSave;
                             if (result?.evaluated) {
                                 await SaveField.updateSaveMessage.call(
-                                    this, 
-                                    result.evaluated.total, 
-                                    result.evaluated.isCritical, 
-                                    message, 
-                                    target.id
+                                    this,
+                                    result.evaluated.total,
+                                    result.evaluated.isCritical,
+                                    message,
+                                    target.id,
                                 );
-                            } 
-                            
+                            }
+
                             subResolve();
                         } else subResolve();
-                    })
+                    }),
                 );
             });
             Promise.all(aPromise).then(result => resolve());
@@ -120,7 +120,7 @@ export default class SaveField extends fields.SchemaField {
         const title = actor.isNPC || !this.save?.trait
             ? null
             : _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                ability: _loc(abilities[this.save.trait]?.label)
+                ability: _loc(abilities[this.save.trait]?.label),
             });
         const rollConfig = {
             actor,
@@ -129,10 +129,10 @@ export default class SaveField extends fields.SchemaField {
             roll: {
                 trait: this.save.trait,
                 difficulty: this.save.difficulty ?? this.actor?.baseSaveDifficulty,
-                type: 'trait'
+                type: 'trait',
             },
             actionType: 'reaction',
-            hasRoll: true
+            hasRoll: true,
         };
         if (SaveField.getAutomation() === CONFIG.DH.SETTINGS.actionAutomationChoices.always.id)
             rollConfig.dialog = { configure: false };
@@ -151,7 +151,7 @@ export default class SaveField extends fields.SchemaField {
 
         const chatMessage = ui.chat.collection.get(message._id);
         await chatMessage.update({
-            [`system.targetSaves.${targetId}`]: { value: saveTotal, isCritical: Boolean(isCritical) }
+            [`system.targetSaves.${targetId}`]: { value: saveTotal, isCritical: Boolean(isCritical) },
         });
     }
 

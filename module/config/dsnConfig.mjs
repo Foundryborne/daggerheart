@@ -7,7 +7,7 @@ const dhHopeColorset = {
     outline: '#000000',
     edge: '#ffffff',
     texture: 'astralsea',
-    material: 'metal'
+    material: 'metal',
 };
 
 const dhFearColorset = {
@@ -19,7 +19,7 @@ const dhFearColorset = {
     outline: '#ffffff',
     edge: '#000000',
     texture: 'astralsea',
-    material: 'metal'
+    material: 'metal',
 };
 
 const dhAdvantageColorset = {
@@ -31,7 +31,7 @@ const dhAdvantageColorset = {
     outline: '#000000',
     edge: '#ffffff',
     texture: 'astralsea',
-    material: 'metal'
+    material: 'metal',
 };
 
 const dhDisadvantageColorset = {
@@ -43,7 +43,7 @@ const dhDisadvantageColorset = {
     outline: '#ffffff',
     edge: '#000000',
     texture: 'astralsea',
-    material: 'metal'
+    material: 'metal',
 };
 
 export const dhColorsets = [dhHopeColorset, dhFearColorset, dhAdvantageColorset, dhDisadvantageColorset];
@@ -52,15 +52,15 @@ export const colorsetDefaults = {
     hope: dhHopeColorset.name,
     fear: dhFearColorset.name,
     advantage: dhAdvantageColorset.name,
-    disadvantage: dhDisadvantageColorset.name
+    disadvantage: dhDisadvantageColorset.name,
 };
 
 export const systemDefaults = {
     hope: 'standard',
     fear: 'standard',
     advantage: 'standard',
-    disadvantage: 'standard'
-}
+    disadvantage: 'standard',
+};
 
 export const getDiceRoles = () => ([
     {
@@ -70,7 +70,7 @@ export const getDiceRoles = () => ([
         customizable: true,
         dieTypes: ['d2', 'd4', 'd6', 'd8', 'd10', 'd12', 'd20'],
         detectors: { modifiers: ['h'] },
-        defaults: { global: { colorset: colorsetDefaults.hope, system: systemDefaults.hope }}
+        defaults: { global: { colorset: colorsetDefaults.hope, system: systemDefaults.hope }},
     },
     {
         id: 'fear',
@@ -79,7 +79,7 @@ export const getDiceRoles = () => ([
         customizable: true,
         dieTypes: ['d2', 'd4', 'd6', 'd8', 'd10', 'd12', 'd20'],
         detectors: { modifiers: ['f'] },
-        defaults: { global: { colorset: colorsetDefaults.fear, system: systemDefaults.fear }}
+        defaults: { global: { colorset: colorsetDefaults.fear, system: systemDefaults.fear }},
     },
     {
         id: 'advantage',
@@ -88,7 +88,7 @@ export const getDiceRoles = () => ([
         customizable: true,
         dieTypes: ['d2', 'd4', 'd6', 'd8', 'd10', 'd12', 'd20'],
         detectors: { modifiers: ['a'] },
-        defaults: { global: { colorset: colorsetDefaults.advantage, system: systemDefaults.advantage }}
+        defaults: { global: { colorset: colorsetDefaults.advantage, system: systemDefaults.advantage }},
     },
     {
         id: 'disadvantage',
@@ -97,34 +97,34 @@ export const getDiceRoles = () => ([
         customizable: true,
         dieTypes: ['d2', 'd4', 'd6', 'd8', 'd10', 'd12', 'd20'],
         detectors: { modifiers: ['d'] },
-        defaults: { global: { colorset: colorsetDefaults.disadvantage, system: systemDefaults.disadvantage }}
-    }
+        defaults: { global: { colorset: colorsetDefaults.disadvantage, system: systemDefaults.disadvantage }},
+    },
 ]);
 
 export const dualityTrigger = {
-    name: 'daggerheart-duality-trigger', 
+    name: 'daggerheart-duality-trigger',
     label: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.dualityRoll.label',
     ids: [
         { id: 'hope', name: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.dualityRoll.results.hope' },
         { id: 'fear', name: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.dualityRoll.results.fear' },
-        { id: 'critical', name: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.dualityRoll.results.critical' }
+        { id: 'critical', name: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.dualityRoll.results.critical' },
     ],
-    sfxTriggers: { 
+    sfxTriggers: {
         critical: { id: 'daggerheart-duality-trigger', result: 'critical' },
         hope: { id: 'daggerheart-duality-trigger', result: 'hope' },
-        fear: { id: 'daggerheart-duality-trigger', result: 'fear' }     
-    }
+        fear: { id: 'daggerheart-duality-trigger', result: 'fear' },
+    },
 };
 
 export const gmRollTrigger = {
-    name: 'daggerheart-gm-roll-trigger', 
+    name: 'daggerheart-gm-roll-trigger',
     label: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.gmRoll.label',
     ids: [
-        { id: 'critical', name: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.gmRoll.results.critical' }
+        { id: 'critical', name: 'DAGGERHEART.CONFIG.DiceSoNice.triggers.gmRoll.results.critical' },
     ],
-    sfxTriggers: { 
-        critical: { id: 'daggerheart-gm-roll-trigger', result: 'critical' }    
-    }
+    sfxTriggers: {
+        critical: { id: 'daggerheart-gm-roll-trigger', result: 'critical' },
+    },
 };
 
 

@@ -20,10 +20,10 @@ export class Migration_2_10_10_FixMoves extends MigrationHandlerBase {
                 const currentMove = currentMoves[key];
                 const defaultActions = value.actions;
                 if (foundry.utils.isEmpty(defaultActions)) continue; // nothing to do
-                
+
                 // If a move was purposefully deleted entirely, ignore it
                 if (!currentMove) continue;
-                
+
                 if (foundry.utils.isEmpty(currentMoves.actions)) {
                     shouldUpdate = true;
                     currentMove.actions = defaultActions;

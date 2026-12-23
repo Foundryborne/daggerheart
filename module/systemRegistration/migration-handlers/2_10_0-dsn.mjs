@@ -8,12 +8,12 @@ export class Migration_2_10_0_DSN extends MigrationHandlerBase {
     async migrate() {
         if (!game.dice3d) return;
 
-        const appearanceSetting = 
+        const appearanceSetting =
             game.settings.storage.get('client').getItem(`${CONFIG.DH.id}.${CONFIG.DH.SETTINGS.gameSettings.appearance}`);
         if (!appearanceSetting) return;
         const rawAppearanceData = JSON.parse(appearanceSetting);
 
-        const globalSetting = 
+        const globalSetting =
             game.settings.storage.get('world').getSetting(`${CONFIG.DH.id}.GlobalOverrides`);
         if (!globalSetting) return;
         const rawGlobalData = JSON.parse(globalSetting.toJSON().value);
@@ -25,16 +25,16 @@ export class Migration_2_10_0_DSN extends MigrationHandlerBase {
         const migrateTrigger = (key, animation) => {
             if (animation.class) {
                 const effect = diceSoNiceSFXClasses[animation.class].id;
-                sfxList.push({  
+                sfxList.push({
                     diceType: triggerName,
                     mode: 'basic',
                     onResult: [key],
                     options: { isGlobal: overrideEnabled, muteSound: Boolean(animation.options?.muteSound) },
-                    specialEffect: effect    
+                    specialEffect: effect,
                 });
             }
         };
-        
+
         migrateTrigger('hope', rawAppearanceData.diceSoNice.hope.sfx.higher);
         migrateTrigger('fear', rawAppearanceData.diceSoNice.fear.sfx.higher);
         migrateTrigger('critical', rawAppearanceData.diceSoNice.sfx.critical);
@@ -47,42 +47,42 @@ export class Migration_2_10_0_DSN extends MigrationHandlerBase {
 const diceSoNiceSFXClasses = {
     PlayAnimationBright: {
         id: 'PlayAnimationBright',
-        label: 'DICESONICE.PlayAnimationBright'
+        label: 'DICESONICE.PlayAnimationBright',
     },
     PlayAnimationDark: {
         id: 'PlayAnimationDark',
-        label: 'DICESONICE.PlayAnimationDark'
+        label: 'DICESONICE.PlayAnimationDark',
     },
     PlayAnimationOutline: {
         id: 'PlayAnimationOutline',
-        label: 'DICESONICE.PlayAnimationOutline'
+        label: 'DICESONICE.PlayAnimationOutline',
     },
     PlayAnimationImpact: {
         id: 'PlayAnimationImpact',
-        label: 'DICESONICE.PlayAnimationImpact'
+        label: 'DICESONICE.PlayAnimationImpact',
     },
     PlayAnimationThormund: {
         id: 'PlayAnimationThormund',
-        label: 'DICESONICE.PlayAnimationThormund'
+        label: 'DICESONICE.PlayAnimationThormund',
     },
     PlayAnimationParticleSpiral: {
         id: 'PlayAnimationParticleSpiral',
-        label: 'DICESONICE.PlayAnimationParticleSpiral'
+        label: 'DICESONICE.PlayAnimationParticleSpiral',
     },
     PlayAnimationParticleSparkles: {
         id: 'PlayAnimationParticleSparkles',
-        label: 'DICESONICE.PlayAnimationParticleSparkles'
+        label: 'DICESONICE.PlayAnimationParticleSparkles',
     },
     PlayAnimationParticleVortex: {
         id: 'PlayAnimationParticleVortex',
-        label: 'DICESONICE.PlayAnimationParticleVortex'
+        label: 'DICESONICE.PlayAnimationParticleVortex',
     },
     PlaySoundEpicWin: {
         id: 'PlaySoundEpicWin',
-        label: 'DICESONICE.PlaySoundEpicWin'
+        label: 'DICESONICE.PlaySoundEpicWin',
     },
     PlaySoundEpicFail: {
         id: 'PlaySoundEpicFail',
-        label: 'DICESONICE.PlaySoundEpicFail'
-    }
+        label: 'DICESONICE.PlaySoundEpicFail',
+    },
 };

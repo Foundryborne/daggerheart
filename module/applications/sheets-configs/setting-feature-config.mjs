@@ -28,7 +28,7 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
         classes: ['daggerheart', 'setting', 'dh-style'],
         position: { width: 440, height: 'auto' },
         window: {
-            icon: 'fa-solid fa-gears'
+            icon: 'fa-solid fa-gears',
         },
         actions: {
             editImage: this.onEditImage,
@@ -37,9 +37,9 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
             removeItem: this.removeItem,
             addEffect: this.addEffect,
             resetMoves: this.resetMoves,
-            saveForm: this.saveForm
+            saveForm: this.saveForm,
         },
-        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false }
+        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false },
     };
 
     static PARTS = {
@@ -48,7 +48,7 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
         main: { template: 'systems/daggerheart/templates/settings/downtime-config/main.hbs' },
         actions: { template: 'systems/daggerheart/templates/settings/downtime-config/actions.hbs' },
         effects: { template: 'systems/daggerheart/templates/settings/downtime-config/effects.hbs' },
-        footer: { template: 'systems/daggerheart/templates/settings/downtime-config/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/settings/downtime-config/footer.hbs' },
     };
 
     /** @inheritdoc */
@@ -56,8 +56,8 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
         primary: {
             tabs: [{ id: 'main' }, { id: 'actions' }, { id: 'effects' }],
             initial: 'main',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     async _prepareContext(_options) {
@@ -67,7 +67,7 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
         context.hasEffects = this.hasEffects;
         context.move = this.move;
         context.move.enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(
-            context.move.description
+            context.move.description,
         );
 
         return context;
@@ -76,7 +76,7 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
     static async updateData(_event, _element, formData) {
         const data = foundry.utils.expandObject(formData.object);
         await this.updateMove({
-            [`${this.movePath}`]: data
+            [`${this.movePath}`]: data,
         });
 
         this.render();
@@ -95,7 +95,7 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
                 this.render();
             },
             top: this.position.top + 40,
-            left: this.position.left + 10
+            left: this.position.left + 10,
         });
         return fp.browse();
     }
@@ -110,13 +110,13 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
                 classes: ['daggerheart', 'dh-style'],
                 content: await foundry.applications.handlebars.renderTemplate(
                     'systems/daggerheart/templates/actionTypes/actionType.hbs',
-                    { types: types }
+                    { types: types },
                 ),
                 ok: {
                     label: game.i18n.format('DOCUMENT.Create', {
-                        type: game.i18n.localize('DAGGERHEART.GENERAL.Action.single')
-                    })
-                }
+                        type: game.i18n.localize('DAGGERHEART.GENERAL.Action.single'),
+                    }),
+                },
             })) ?? {}
         );
     }
@@ -132,11 +132,11 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
                     name: game.i18n.localize(CONFIG.DH.ACTIONS.actionTypes[actionType].name),
                     img: 'icons/magic/life/cross-worn-green.webp',
                     actionType: 'action',
-                    systemPath: this.actionsPath
+                    systemPath: this.actionsPath,
                 },
                 {
-                    parent: this.settings
-                }
+                    parent: this.settings,
+                },
             );
 
         await this.updateMove({ [`${this.actionsPath}.${action.id}`]: action });
@@ -156,7 +156,7 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
                 [`${this.movePath}.effects`]: this.move.effects.reduce((acc, effect, index) => {
                     acc.push(index === effectIndex ? { ...updatedEffect, id: effect.id } : effect);
                     return acc;
-                }, [])
+                }, []),
             });
             this.render();
         } else {
@@ -173,7 +173,7 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
                             ? [...currentEffects, effectData]
                             : currentEffects.with(existingEffectIndex, effectData);
                     await this.updateMove({
-                        [`${this.movePath}.effects`]: updatedEffects
+                        [`${this.movePath}.effects`]: updatedEffects,
                     });
                 }
 
@@ -197,15 +197,15 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
                         effects: remainingEffects.map(x => {
                             const { _id, ...rest } = x;
                             return { ...rest, _id: _id };
-                        })
+                        }),
                     });
                 }
             }
             await this.updateMove({
                 [this.movePath]: {
                     effects: move.effects.filter(x => x.id !== id),
-                    actions: move.actions
-                }
+                    actions: move.actions,
+                },
             });
         } else {
             await this.updateMove({ [`${this.actionsPath}.${target.dataset.id}`]: _del });
@@ -220,8 +220,8 @@ export default class SettingFeatureConfig extends HandlebarsApplicationMixin(App
         await this.updateMove({
             [`${this.movePath}.effects`]: [
                 ...currentEffects,
-                game.system.api.data.activeEffects.BaseEffect.getDefaultObject()
-            ]
+                game.system.api.data.activeEffects.BaseEffect.getDefaultObject(),
+            ],
         });
         this.render();
     }

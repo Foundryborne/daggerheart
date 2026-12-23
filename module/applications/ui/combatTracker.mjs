@@ -7,20 +7,20 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
         actions: {
             requestSpotlight: this.requestSpotlight,
             toggleSpotlight: this.toggleSpotlight,
-            setActionTokens: this.setActionTokens
-        }
+            setActionTokens: this.setActionTokens,
+        },
     };
 
     static PARTS = {
         header: {
-            template: 'systems/daggerheart/templates/ui/combatTracker/combatTrackerHeader.hbs'
+            template: 'systems/daggerheart/templates/ui/combatTracker/combatTrackerHeader.hbs',
         },
         tracker: {
-            template: 'systems/daggerheart/templates/ui/combatTracker/combatTracker.hbs'
+            template: 'systems/daggerheart/templates/ui/combatTracker/combatTracker.hbs',
         },
         footer: {
-            template: 'systems/daggerheart/templates/ui/combatTracker/combatTrackerFooter.hbs'
-        }
+            template: 'systems/daggerheart/templates/ui/combatTracker/combatTrackerFooter.hbs',
+        },
     };
 
     /** @inheritDoc */
@@ -54,7 +54,7 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
 
         Object.assign(context, {
             fear: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
-            battlepoints: { max: maxBP, current: currentBP, hasModifierBP: modifierBP !== null }
+            battlepoints: { max: maxBP, current: currentBP, hasModifierBP: modifierBP !== null },
         });
     }
 
@@ -67,7 +67,7 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
         const characters = context.turns?.filter(x => !x.isNPC) ?? [];
         const spotlightQueueEnabled = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.SpotlightRequestQueue
+            CONFIG.DH.SETTINGS.gameSettings.SpotlightRequestQueue,
         );
 
         const spotlightRequests = characters
@@ -85,7 +85,7 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
             friendlies,
             allCharacters: characters,
             characters: characters.filter(x => !spotlightQueueEnabled || x.system.spotlight.requestOrderIndex == 0),
-            spotlightRequests
+            spotlightRequests,
         });
     }
 
@@ -102,7 +102,7 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
         const formData = await foundry.applications.api.DialogV2.input({
             window: { icon: 'fa-solid fa-tag', title: 'COMBAT.ACTIONS.EditNameTitle' },
             position: { width: 480 },
-            content: inputHTML
+            content: inputHTML,
         });
         await combat.update({ name: formData.name || '' });
     }
@@ -113,26 +113,26 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
                 label: 'COMBAT.ACTIONS.EditName',
                 icon: 'fa-solid fa-tag',
                 visible: () => game.user.isGM && !!this.viewed,
-                onClick: () => DhCombatTracker.#onEditName.call(this)
+                onClick: () => DhCombatTracker.#onEditName.call(this),
             },
             {
                 label: 'COMBAT.ACTIONS.LinkToScene',
                 icon: '<i class="fa-solid fa-link"></i>',
                 visible: () => game.user.isGM && !this.scene,
-                onClick: () => this.viewed.toggleSceneLink()
+                onClick: () => this.viewed.toggleSceneLink(),
             },
             {
                 label: 'COMBAT.ACTIONS.UnlinkFromScene',
                 icon: '<i class="fa-solid fa-unlink"></i>',
                 visible: () => game.user.isGM && !!this.scene,
-                onClick: () => this.viewed.toggleSceneLink()
+                onClick: () => this.viewed.toggleSceneLink(),
             },
             {
                 label: 'COMBAT.End',
                 icon: 'fa-solid fa-xmark',
                 visible: () => game.user.isGM && !!this.viewed,
-                onClick: () => this.viewed.endCombat()
-            }
+                onClick: () => this.viewed.endCombat(),
+            },
         ];
     }
 
@@ -168,11 +168,11 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
             canPing: combatant.sceneId === canvas.scene?.id && game.user.hasPermission('PING_CANVAS'),
             type: combatant.actor?.system?.type,
             img: await this._getCombatantThumbnail(combatant),
-            disposition: combatant.token?.disposition
+            disposition: combatant.token?.disposition,
         };
 
         turn.css = [turn.active ? 'active' : null, hidden ? 'hide' : null, isDefeated ? 'defeated' : null].filterJoin(
-            ' '
+            ' ',
         );
 
         const defeatedId = this.getDefeatedId(combatant);
@@ -183,7 +183,7 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
         }
         turn.effects = {
             icons: effects,
-            tooltip: this._formatEffectsTooltip(effects)
+            tooltip: this._formatEffectsTooltip(effects),
         };
 
         return { ...turn, isNPC: combatant.isNPC, system: combatant.system.toObject() };
@@ -194,8 +194,8 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
         const update = {
             system: {
                 'spotlight.requesting': false,
-                'spotlight.requestOrderIndex': 0
-            }
+                'spotlight.requestOrderIndex': 0,
+            },
         };
 
         const toggleTurn = this.viewed.combatants.contents
@@ -208,13 +208,13 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
             if (combatant.actor?.type === 'character') {
                 await updateCountdowns(
                     CONFIG.DH.GENERAL.countdownProgressionTypes.spotlight.id,
-                    CONFIG.DH.GENERAL.countdownProgressionTypes.characterSpotlight.id
+                    CONFIG.DH.GENERAL.countdownProgressionTypes.characterSpotlight.id,
                 );
             } else {
                 await updateCountdowns(CONFIG.DH.GENERAL.countdownProgressionTypes.spotlight.id);
             }
 
-            const autoPoints = 
+            const autoPoints =
                 game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules).actionTokens.automation;
             if (autoPoints) {
                 update.system.actionTokens = Math.max(combatant.system.actionTokens - 1, 0);
@@ -225,7 +225,7 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
 
         await this.viewed.update({
             turn: this.viewed.turn === toggleTurn ? null : toggleTurn,
-            round: this.viewed.round + 1
+            round: this.viewed.round + 1,
         });
         await combatant.update(update);
         if (combatant.token) clearPreviousSpotlight();
@@ -234,7 +234,7 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
     async clearTurn() {
         await this.viewed.update({
             turn: null,
-            round: this.viewed.round + 1
+            round: this.viewed.round + 1,
         });
     }
 
@@ -247,8 +247,8 @@ export default class DhCombatTracker extends foundry.applications.sidebar.tabs.C
         await combatant.update({
             'system.spotlight': {
                 requesting: !combatant.system.spotlight.requesting,
-                requestOrderIndex: !combatant.system.spotlight.requesting ? maxRequestIndex + 1 : 0
-            }
+                requestOrderIndex: !combatant.system.spotlight.requesting ? maxRequestIndex + 1 : 0,
+            },
         });
 
         this.render();

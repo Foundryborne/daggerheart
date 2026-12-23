@@ -7,17 +7,17 @@ import DHHeritageSheet from '../api/heritage-sheet.mjs';
 export default class AncestrySheet extends DHHeritageSheet {
     /**@inheritdoc */
     static DEFAULT_OPTIONS = {
-        classes: ['ancestry']
+        classes: ['ancestry'],
     };
 
     /**@inheritdoc */
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/sheets/items/ancestry/header.hbs' },
         ...super.PARTS,
-        features: { 
+        features: {
             template: 'systems/daggerheart/templates/sheets/items/ancestry/features.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     /** @inheritdoc */
@@ -34,10 +34,10 @@ export default class AncestrySheet extends DHHeritageSheet {
         // There can only be one primary/secondary but we show all in case something errors so the user can delete it.
         const features = this.item.system.features;
         context.primaryFeatures = await fromUuids(
-            features.filter(x => x.type === CONFIG.DH.ITEM.featureSubTypes.primary)
+            features.filter(x => x.type === CONFIG.DH.ITEM.featureSubTypes.primary),
         );
         context.secondaryFeatures = await fromUuids(
-            features.filter(x => x.type !== CONFIG.DH.ITEM.featureSubTypes.primary)
+            features.filter(x => x.type !== CONFIG.DH.ITEM.featureSubTypes.primary),
         );
         return context;
     }

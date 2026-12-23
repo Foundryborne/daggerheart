@@ -10,7 +10,7 @@ export default class DhRollTable extends foundry.abstract.TypeDataModel {
                 required: true,
                 nullable: false,
                 initial: 'Roll Formula',
-                label: 'DAGGERHEART.ROLLTABLES.FIELDS.formulaName.label'
+                label: 'DAGGERHEART.ROLLTABLES.FIELDS.formulaName.label',
             }),
             altFormula: new fields.TypedObjectField(
                 new fields.SchemaField({
@@ -18,12 +18,12 @@ export default class DhRollTable extends foundry.abstract.TypeDataModel {
                         required: true,
                         nullable: false,
                         initial: 'Roll Formula',
-                        label: 'DAGGERHEART.ROLLTABLES.FIELDS.formulaName.label'
+                        label: 'DAGGERHEART.ROLLTABLES.FIELDS.formulaName.label',
                     }),
-                    formula: new FormulaField({ label: 'Formula Roll', initial: '1d20' })
-                })
+                    formula: new FormulaField({ label: 'Formula Roll', initial: '1d20' }),
+                }),
             ),
-            activeAltFormula: new fields.StringField({ nullable: true, initial: null })
+            activeAltFormula: new fields.StringField({ nullable: true, initial: null }),
         };
     }
 
@@ -33,6 +33,6 @@ export default class DhRollTable extends foundry.abstract.TypeDataModel {
 
     static getDefaultFormula = () => ({
         name: game.i18n.localize('Roll Formula'),
-        formula: '1d20'
+        formula: '1d20',
     });
 }

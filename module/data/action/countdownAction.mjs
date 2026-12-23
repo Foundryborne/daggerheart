@@ -10,9 +10,9 @@ export default class DhCountdownAction extends DHBaseAction {
                 name: this.parent.parent.name,
                 img: this.img,
                 progress: {
-                    startFormula: '1'
-                }
-            }
+                    startFormula: '1',
+                },
+            },
         };
     }
 
@@ -26,9 +26,9 @@ export default class DhCountdownAction extends DHBaseAction {
                 name: parent.parent.name,
                 img: parent.parent.img,
                 progress: {
-                    startFormula: '1'
-                }
-            }
+                    startFormula: '1',
+                },
+            },
         ];
 
         return updateSource;

@@ -23,27 +23,27 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
         // id: 'roll-selection',
         classes: ['daggerheart', 'dialog', 'dh-style', 'views', 'roll-selection'],
         position: {
-            width: 'auto'
+            width: 'auto',
         },
         window: {
-            icon: 'fa-solid fa-dice'
+            icon: 'fa-solid fa-dice',
         },
         actions: {
             updateIsAdvantage: this.#onUpdateIsAdvantage,
             selectExperience: this.#onSelectExperience,
             toggleReaction: this.#onToggleReaction,
             toggleSelectedEffect: this.#onToggleSelectedEffect,
-            submitRoll: this.#onSubmitRoll
+            submitRoll: this.#onSubmitRoll,
         },
         form: {
             handler: this.updateRollConfiguration,
             submitOnChange: true,
-            submitOnClose: false
-        }
+            submitOnClose: false,
+        },
     };
 
     get title() {
-        const baseTitle = [this.config.title, this.actor?.name].filter(Boolean).join(': ')
+        const baseTitle = [this.config.title, this.actor?.name].filter(Boolean).join(': ');
         return baseTitle || (this.config.roll?.fateType ? _loc('DAGGERHEART.GENERAL.fateRoll') : _loc('DAGGERHEART.GENERAL.Roll.basic'));
     }
 
@@ -63,12 +63,12 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
     static PARTS = {
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/dialogs/dice-roll/header.hbs'
+            template: 'systems/daggerheart/templates/dialogs/dice-roll/header.hbs',
         },
         rollSelection: {
             id: 'rollSelection',
-            template: 'systems/daggerheart/templates/dialogs/dice-roll/rollSelection.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/dice-roll/rollSelection.hbs',
+        },
     };
 
     async _prepareContext(_options) {
@@ -85,7 +85,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
         context.rollModes = Object.entries(CONFIG.ChatMessage.modes).map(([action, { label, icon }]) => ({
             action,
             label,
-            icon
+            icon,
         }));
 
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
@@ -95,11 +95,11 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
             // todo: move label construction to config
             context.costs = this.config.costs.map(x => ({
                 ...x,
-                label: x.itemId 
+                label: x.itemId
                     ? this.config.item.name
-                    : x.isTag 
+                    : x.isTag
                         ? this.config.actor.system.tags[x.key]?.label
-                        : _loc(getAllResources()[x.key].label)
+                        : _loc(getAllResources()[x.key].label),
             }));
             context.canRoll = this.config.testSufficientResources();
         }
@@ -115,7 +115,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
             const experiences = rollData.experiences;
             context.experiences = Object.keys(experiences).map(id => ({
                 id,
-                ...experiences[id]
+                ...experiences[id],
             }));
 
             context.selectedExperiences = this.config.experiences;
@@ -152,7 +152,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
     getTraitModifiers() {
         return Object.values(CONFIG.DH.ACTOR.traits).map(a => ({
             id: a.id,
-            label: `${game.i18n.localize(a.label)} (${this.actor.system.traits[a.id]?.value.signedString() ?? 0})`
+            label: `${game.i18n.localize(a.label)} (${this.actor.system.traits[a.id]?.value.signedString() ?? 0})`,
         }));
     }
 
@@ -172,13 +172,13 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
             // Get previous should-be title to check against
             const previousTrait = this.config.roll.trait;
             const previousTraitTitle = _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                ability: _loc(CONFIG.DH.ACTOR.traits[previousTrait]?.label)
+                ability: _loc(CONFIG.DH.ACTOR.traits[previousTrait]?.label),
             });
 
             this.config.roll.trait = rest.trait;
             if (!this.config.source.item && this.config.roll.trait && this.config.title === previousTraitTitle) {
                 this.config.title = _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
-                    ability: _loc(CONFIG.DH.ACTOR.traits[this.config.roll.trait]?.label)
+                    ability: _loc(CONFIG.DH.ACTOR.traits[this.config.roll.trait]?.label),
                 });
             }
         }
@@ -222,8 +222,8 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
                         extKey: button.dataset.key,
                         key: this.config?.actor?.isNPC ? 'fear' : 'hope',
                         value: 1,
-                        name: rollData.experiences[button.dataset.key]?.name
-                    }
+                        name: rollData.experiences[button.dataset.key]?.name,
+                    },
                 ];
         this.render();
     }
@@ -232,7 +232,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
     static #onToggleReaction() {
         if (this.config.roll) {
             const overrideType = this.originalActionType === 'reaction' ? 'trait' : 'reaction';
-            this.config.actionType = 
+            this.config.actionType =
                 this.config.actionType === this.originalActionType ? overrideType : this.originalActionType;
             this.render();
         }

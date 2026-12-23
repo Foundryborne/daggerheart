@@ -7,5 +7,5 @@ export { BaseEffect, BeastformEffect };
 
 export const config = {
     base: BaseEffect,
-    beastform: BeastformEffect
+    beastform: BeastformEffect,
 };

@@ -12,7 +12,7 @@ import {
     addLinkedItemsDiff,
     getScrollTextData,
     createShallowProxy,
-    updateLinkedItemApps
+    updateLinkedItemApps,
 } from '../../helpers/utils.mjs';
 import { DHActionDiceData } from '../fields/action/damageField.mjs';
 import { ActionCollectionField } from '../fields/action-collection-field.mjs';
@@ -32,7 +32,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
             hasResource: false,
             isInventoryItem: false,
             hasActions: false,
-            hasAttribution: true
+            hasAttribution: true,
         };
     }
 
@@ -49,8 +49,8 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
                 page: new fields.NumberField(),
                 campaignFrame: new fields.StringField(),
                 artist: new fields.StringField(),
-                srd: new fields.BooleanField({ nullable: false, initial: false })
-            })
+                srd: new fields.BooleanField({ nullable: false, initial: false }),
+            }),
         };
 
         if (this.metadata.hasDescription) {
@@ -63,7 +63,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
                 {
                     type: new fields.StringField({
                         choices: CONFIG.DH.ITEM.itemResourceTypes,
-                        initial: CONFIG.DH.ITEM.itemResourceTypes.simple
+                        initial: CONFIG.DH.ITEM.itemResourceTypes.simple,
                     }),
                     value: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
                     max: new FormulaField({ nullable: true, initial: null, deterministic: true }),
@@ -71,25 +71,25 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
                     recovery: new fields.StringField({
                         choices: CONFIG.DH.GENERAL.refreshTypes,
                         initial: null,
-                        nullable: true
+                        nullable: true,
                     }),
                     progression: new fields.StringField({
                         required: true,
                         choices: CONFIG.DH.ITEM.itemResourceProgression,
-                        initial: CONFIG.DH.ITEM.itemResourceProgression.increasing.id
+                        initial: CONFIG.DH.ITEM.itemResourceProgression.increasing.id,
                     }),
                     diceStates: new fields.TypedObjectField(
                         new fields.SchemaField({
                             value: new fields.NumberField({ integer: true, initial: 1, min: 1 }),
-                            used: new fields.BooleanField({ initial: false })
-                        })
+                            used: new fields.BooleanField({ initial: false }),
+                        }),
                     ),
                     dieFaces: new fields.StringField({
                         choices: CONFIG.DH.GENERAL.diceTypes,
-                        initial: CONFIG.DH.GENERAL.diceTypes.d4
-                    })
+                        initial: CONFIG.DH.GENERAL.diceTypes.d4,
+                    }),
                 },
-                { nullable: true, initial: null }
+                { nullable: true, initial: null },
             );
         }
 
@@ -176,7 +176,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
             ...options,
             relativeTo: options.relativeTo ?? this.parent,
             rollData: this.getRollData(),
-            secrets: options.secrets ?? this.parent.isOwner
+            secrets: options.secrets ?? this.parent.isOwner,
         });
     }
 
@@ -214,11 +214,11 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
                     _id: foundry.utils.randomID(),
                     type: actionType,
                     name: game.i18n.localize(CONFIG.DH.ACTIONS.actionTypes[actionType].name),
-                    ...ActionClass.getSourceConfig(this.parent)
+                    ...ActionClass.getSourceConfig(this.parent),
                 },
                 {
-                    parent: this.parent
-                }
+                    parent: this.parent,
+                },
             );
 
             this.updateSource({ actions: [action] });
@@ -241,7 +241,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
             const armorData = getScrollTextData(
                 this.parent.parent,
                 { value: armorChangeValue + this.parent.parent.system.armorScore.value },
-                'armor'
+                'armor',
             );
             options.scrollingTextData = [armorData];
         }
@@ -249,10 +249,10 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
         if (changed.system?.actions) {
             const updateDamage = (changes, originData) => {
                 const resultBased = changes.resultBased ?? originData?.resultBased;
-                changes.valueAlt = resultBased 
+                changes.valueAlt = resultBased
                     ? (changes.valueAlt ?? originData?.valueAlt ?? DHActionDiceData.schema.getInitialValue())
                     : null;
-            }
+            };
 
             for (const [key, action] of Object.entries(changed.system.actions)) {
                 const existing = this.actions.get(key);
@@ -283,7 +283,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
                 for (const token of this.parent.parent.getActiveTokens()) {
                     game.system.registeredTriggers.unregisterTriggers(
                         triggersToRemove,
-                        `${token.document.uuid}.${this.parent.uuid}`
+                        `${token.document.uuid}.${this.parent.uuid}`,
                     );
                 }
             }
@@ -301,7 +301,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
 
     async _prepareEmbedContext(config = {}, options = {}) {
         return {
-            item: this.parent
+            item: this.parent,
         };
     }
 
@@ -316,7 +316,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
         config.inline ??= true;
 
         const context = await this._prepareEmbedContext(config, options);
-        const content = await foundry.applications.handlebars.renderTemplate(template, context)
+        const content = await foundry.applications.handlebars.renderTemplate(template, context);
         const container = document.createElement('div');
         container.innerHTML = content;
         if (['dark', 'light'].includes(config.theme)) {

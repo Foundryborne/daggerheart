@@ -36,13 +36,13 @@ export function getTierAdjustedAdversary(actor, tier) {
     const expectedDamageData = adversaryExpectedDamage[source.system.type] ?? adversaryExpectedDamage.basic;
     const damageMeta = {
         currentDamageRange: { tier: source.system.tier, ...expectedDamageData[source.system.tier] },
-        newDamageRange: { tier, ...expectedDamageData[tier] }
+        newDamageRange: { tier, ...expectedDamageData[tier] },
     };
 
     // Store initial attack damage for abilities that have you deal a "standard attack"
     const initialAttack = {
         type: source.system.attack.damage?.main?.type?.toSorted(),
-        value: getFormula(source.system.attack.damage?.main?.value)
+        value: getFormula(source.system.attack.damage?.main?.value),
     };
 
     // Update damage of base attack.
@@ -122,7 +122,7 @@ export function getTierAdjustedAdversary(actor, tier) {
                 // Override text in the description with those values
                 for (const { previousFormula, formula } of Object.values(result)) {
                     const oldFormulaRegexp = new RegExp(
-                        previousFormula.replace(' ', '').replace('+', '(?:\\s)?\\+(?:\\s)?')
+                        previousFormula.replace(' ', '').replace('+', '(?:\\s)?\\+(?:\\s)?'),
                     );
                     item.system.description = item.system.description.replace(oldFormulaRegexp, formula);
                     action.description = action.description.replace(oldFormulaRegexp, formula);
@@ -155,7 +155,7 @@ function calculateAdjustedDamage(formula, type, { currentDamageRange, newDamageR
     }
     const value = {
         ...(diceTerms[0] ?? { diceQuantity: 0, faces: 1 }),
-        bonus: flatTerms[0]?.bonus ?? 0
+        bonus: flatTerms[0]?.bonus ?? 0,
     };
     const previousExpected = calculateExpectedValue(value);
     if (previousExpected === 0) return value; // nothing to do

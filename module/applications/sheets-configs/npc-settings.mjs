@@ -10,26 +10,26 @@ export default class DHNPCSettings extends DHBaseActorSettings {
         actions: {},
         dragDrop: [
             { dragSelector: null, dropSelector: '.tab.features' },
-            { dragSelector: '.feature-item', dropSelector: null }
-        ]
+            { dragSelector: '.feature-item', dropSelector: null },
+        ],
     };
 
     /**@override */
     static PARTS = {
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/sheets-settings/npc-settings/header.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/npc-settings/header.hbs',
         },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         details: {
             id: 'details',
-            template: 'systems/daggerheart/templates/sheets-settings/npc-settings/details.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/npc-settings/details.hbs',
         },
         features: {
             id: 'features',
             template: 'systems/daggerheart/templates/sheets-settings/npc-settings/features.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     /** @override */
@@ -37,8 +37,8 @@ export default class DHNPCSettings extends DHBaseActorSettings {
         primary: {
             tabs: [{ id: 'details' }, { id: 'features' }],
             initial: 'details',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     async _prepareContext(options) {
@@ -50,7 +50,7 @@ export default class DHNPCSettings extends DHBaseActorSettings {
         const featureGroups = featureFormsTypes.map(t => ({
             featureForm: t,
             label: _loc(CONFIG.DH.ITEM.featureForm[t]),
-            features: features.filter(f => f.system.featureForm === t)
+            features: features.filter(f => f.system.featureForm === t),
         }));
         featureGroups[1].features.push(...features.filter(f => !featureFormsTypes.includes(f.system.featureForm)));
         context.featureGroups = featureGroups;

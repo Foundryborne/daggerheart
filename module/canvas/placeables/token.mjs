@@ -52,7 +52,7 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
         this.effects.overlay = null;
 
         // Categorize effects
-        const activeEffects = getIconVisibleActiveEffects(this.actor?.getActiveEffects() ?? [])
+        const activeEffects = getIconVisibleActiveEffects(this.actor?.getActiveEffects() ?? []);
         const overlayEffect = activeEffects.findLast(e => e.img && e.getFlag?.('core', 'overlay'));
 
         // Draw effects
@@ -66,7 +66,7 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
             promises.push(
                 promise.then(e => {
                     if (e) e.zIndex = i;
-                })
+                }),
             );
         }
         await Promise.allSettled(promises);
@@ -88,7 +88,7 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
                 fill: '#f3c267',
                 stroke: '#000000',
                 fontSize: 96,
-                strokeThickness: 4
+                strokeThickness: 4,
             });
             const nrDigits = Math.floor(Math.log10(effect.system.stacking.value)) + 1;
             stackOverlay.y = -8;
@@ -148,7 +148,7 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
             const targetRadius = (targetBounds.width * boundsCorrection) / 2;
             const measuredDistance = canvas.grid.measurePath([
                 { ...originPoint, elevation: 0 },
-                { ...targetPoint, elevation }
+                { ...targetPoint, elevation },
             ]).distance;
             const distance = Math.floor(measuredDistance - originRadius - targetRadius + canvas.grid.distance);
             return Math.min(distance, distance > adjacencyBuffer ? Infinity : canvas.grid.distance);
@@ -161,24 +161,24 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
         const adjustedOriginPoint = originEdge
             ? canvas.grid.getTopLeftPoint({
                 x: originEdge.x + Math.sign(originPoint.x - originEdge.x),
-                y: originEdge.y + Math.sign(originPoint.y - originEdge.y)
+                y: originEdge.y + Math.sign(originPoint.y - originEdge.y),
             })
             : originPoint;
         const adjustedDestinationPoint = targetEdge
             ? canvas.grid.getTopLeftPoint({
                 x: targetEdge.x + Math.sign(targetPoint.x - targetEdge.x),
-                y: targetEdge.y + Math.sign(targetPoint.y - targetEdge.y)
+                y: targetEdge.y + Math.sign(targetPoint.y - targetEdge.y),
             })
             : targetPoint;
         const distance = exact
             ? measureExact(
-                adjustedOriginPoint, 
+                adjustedOriginPoint,
                 { ...adjustedDestinationPoint, z: elevation },
-                { grid: canvas.grid }
+                { grid: canvas.grid },
             )
             : canvas.grid.measurePath([
                 { ...adjustedOriginPoint, elevation: 0 },
-                { ...adjustedDestinationPoint, elevation }
+                { ...adjustedDestinationPoint, elevation },
             ]).distance;
         return Math.min(distance, distance > adjacencyBuffer ? Infinity : canvas.grid.distance);
     }
@@ -296,13 +296,13 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
             { x: bounds.x, y: bounds.y },
             { x: bounds.x + bounds.width, y: bounds.y },
             { x: bounds.x + bounds.width, y: bounds.y + bounds.height },
-            { x: bounds.x, y: bounds.y + bounds.height }
+            { x: bounds.x, y: bounds.y + bounds.height },
         ];
         const pairsToTest = [
             [points[0], points[1]],
             [points[1], points[2]],
             [points[2], points[3]],
-            [points[3], points[0]]
+            [points[3], points[0]],
         ];
         for (const pair of pairsToTest) {
             const result = foundry.utils.lineSegmentIntersection(originPoint, destinationPoint, pair[0], pair[1]);
@@ -359,7 +359,7 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
 
         const helpText = new foundry.canvas.containers.PreciseText(
             `(${game.i18n.localize('DAGGERHEART.UI.Tooltip.previewTokenHelp')})`,
-            textStyle
+            textStyle,
         );
         helpText.anchor.set(helpText.width / 900, 1);
         helpText.scale.set(uiScale, uiScale);
@@ -381,7 +381,7 @@ export default class DhTokenPlaceable extends foundry.canvas.placeables.Token {
 
         const textContainer = new foundry.canvas.containers.PreciseText(
             subtext,
-            textStyle
+            textStyle,
         );
         textContainer.anchor.set(textContainer.width / 900, -(this.document.height * distance) - 0.5);
         textContainer.scale.set(uiScale, uiScale);

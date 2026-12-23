@@ -16,30 +16,30 @@ export default class FeatureSheet extends DHBaseItemSheet {
         classes: ['feature'],
         actions: {
             addPropertyVariable: this.#onAddPropertyVariable,
-            removePropertyVariable: this.#onRemovePropertyVariable
-        }
+            removePropertyVariable: this.#onRemovePropertyVariable,
+        },
     };
 
     /** @inheritdoc */
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/sheets/items/feature/header.hbs' },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
-        description: { 
+        description: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-description.hbs',
-            scrollable: ['.description-section']
+            scrollable: ['.description-section'],
         },
-        settings: { 
+        settings: {
             template: 'systems/daggerheart/templates/sheets/items/feature/settings.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         actions: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-actions.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     /** @inheritdoc */
@@ -47,8 +47,8 @@ export default class FeatureSheet extends DHBaseItemSheet {
         primary: {
             tabs: [{ id: 'description' }, { id: 'settings' }, { id: 'actions' }, { id: 'effects' }],
             initial: 'description',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /**@inheritdoc */
@@ -58,9 +58,9 @@ export default class FeatureSheet extends DHBaseItemSheet {
         const element = htmlElement.querySelector('.pool-tag-input');
         if (element) {
             tagifyElement(
-                element, 
-                game.system.tagManager.getCategory('adversary'), 
-                this.#onUpdatePoolTags.bind(this)
+                element,
+                game.system.tagManager.getCategory('adversary'),
+                this.#onUpdatePoolTags.bind(this),
             );
         }
     }
@@ -73,7 +73,7 @@ export default class FeatureSheet extends DHBaseItemSheet {
         context.featureFormData = {
             value: this.document.system.featureForm,
             disabled: evolutionLocked,
-            tooltip: evolutionLocked ? _loc('DAGGERHEART.ITEMS.Feature.evolutionLocked') : null
+            tooltip: evolutionLocked ? _loc('DAGGERHEART.ITEMS.Feature.evolutionLocked') : null,
         };
 
         context.featureActorResources = CONFIG.DH.RESOURCE.optionalResources;
@@ -89,11 +89,11 @@ export default class FeatureSheet extends DHBaseItemSheet {
             .filter(o => !document.system.pools.some(x => x.tag === o.value))
             .map(x => ({ tag: x.value }));
 
-        await document.update({ 
-            'system.pools': [...remaining, ...newPools]
+        await document.update({
+            'system.pools': [...remaining, ...newPools],
         });
     }
-    
+
     /** @this FeatureSheet */
     static #onAddPropertyVariable() {
         const newVariables = foundry.utils.deepClone(this.item._source.system.variables);

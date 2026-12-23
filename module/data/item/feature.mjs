@@ -9,7 +9,7 @@ export default class DHFeature extends BaseDataItem {
             type: 'feature',
             hasDescription: true,
             hasResource: true,
-            hasActions: true
+            hasActions: true,
         });
     }
 
@@ -30,33 +30,33 @@ export default class DHFeature extends BaseDataItem {
                 type: new fields.StringField({
                     choices: CONFIG.DH.ITEM.featureTypes,
                     nullable: true,
-                    initial: null
+                    initial: null,
                 }),
                 multiclass: new fields.BooleanField({ initial: false }),
-                identifier: new fields.StringField()
+                identifier: new fields.StringField(),
             }, { nullable: true, initial: null }),
             featureForm: new fields.StringField({
                 required: true,
                 initial: 'passive',
                 choices: CONFIG.DH.ITEM.featureForm,
-                label: 'DAGGERHEART.CONFIG.FeatureForm.label'
+                label: 'DAGGERHEART.CONFIG.FeatureForm.label',
             }),
             actorResources: new fields.SetField(new fields.StringField({
                 required: true,
-                nullable: false
+                nullable: false,
             })),
             pools: new fields.ArrayField(new fields.SchemaField({
-                tag: new fields.StringField({ nullable: false })
+                tag: new fields.StringField({ nullable: false }),
             })),
             variables: new fields.ArrayField(
                 new fields.SchemaField({
                     key: new fields.StringField({ required: true, blank: false }),
-                    initialValue: new fields.StringField({ required: true, initial: '0' })
-                })
-            )
+                    initialValue: new fields.StringField({ required: true, initial: '0' }),
+                }),
+            ),
         };
     }
-    
+
     prepareBaseData() {
         super.prepareBaseData();
         this.inactive = false; // May be set by other features

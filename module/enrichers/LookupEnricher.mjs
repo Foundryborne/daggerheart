@@ -23,7 +23,7 @@ export function DhLookupEnricher(match, { rollData }) {
         element.textContent = `&lt;Lookup table "${type}" does not exist&gt;`;
         return element;
     }
-    
+
     // Perform lookup/replacement, and handle lookup tables
     const lookupText = nestedReplaceFormulaData(String(params.formula), rollData);
     if (table && lookupText in table.entries) {

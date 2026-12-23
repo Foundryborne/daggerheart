@@ -3,7 +3,7 @@ import { triggerChatRollFx } from '../../helpers/utils.mjs';
 export class ChatDamageData extends foundry.abstract.DataModel {
     constructor(data = {}, options = {}) {
         super(data, options);
-        
+
         this._prepareRolls();
     }
 
@@ -23,10 +23,10 @@ export class ChatDamageData extends foundry.abstract.DataModel {
 
     static defineSchema() {
         const fields = foundry.data.fields;
-        
+
         return {
             main: new fields.JSONField({ nullable: true, validate: ChatDamageData.#validateRoll}),
-            resources: new fields.TypedObjectField(new fields.JSONField({validate: ChatDamageData.#validateRoll}))
+            resources: new fields.TypedObjectField(new fields.JSONField({validate: ChatDamageData.#validateRoll})),
         };
     }
 
@@ -43,12 +43,12 @@ export class ChatDamageData extends foundry.abstract.DataModel {
 
     _prepareRolls() {
         this.main &&= Roll.fromData({
-            ...this.main, 
-            options: { 
-                ...this.main.options, 
-                isCritical: 
-                    this.main.options.isCritical === false ? false : (this.main.options.isCritical || this.isCritical) 
-            } 
+            ...this.main,
+            options: {
+                ...this.main.options,
+                isCritical:
+                    this.main.options.isCritical === false ? false : (this.main.options.isCritical || this.isCritical),
+            },
         });
 
         for (const key of Object.keys(this.resources)) {
@@ -61,7 +61,7 @@ export class ChatDamageData extends foundry.abstract.DataModel {
         const rerollDice = reroll.dice[dice];
         const rerolledResult = await rerollDice.rerollResult(resultIndex);
         await reroll._evaluate();
-    
+
         if (rerolledResult) {
             const fakeRoll = {
                 _evaluated: true,
@@ -69,9 +69,9 @@ export class ChatDamageData extends foundry.abstract.DataModel {
                     ...rerollDice,
                     results: [rerolledResult],
                     total: rerolledResult.value,
-                    faces: rerollDice.faces
+                    faces: rerollDice.faces,
                 })],
-                options: { appearance: {} }
+                options: { appearance: {} },
             };
             await triggerChatRollFx([fakeRoll]);
         }

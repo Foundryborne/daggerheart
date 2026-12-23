@@ -25,10 +25,10 @@ export default class DhTokenManager {
                     ...(await actor.getTokenDocument()).toObject(),
                     actorId: actor.id,
                     displayName: 50,
-                    ...tokenData
-                }
+                    ...tokenData,
+                },
             ],
-            { create: false }
+            { create: false },
         );
 
         return placedData?.[0] ?? null;
@@ -53,12 +53,12 @@ export default class DhTokenManager {
                 name: data.tokenPreviewName,
                 level: game.user.viewedLevel,
                 elevation: createElevation,
-                flags: { 
-                    daggerheart: { 
+                flags: {
+                    daggerheart: {
                         createPlacement: true,
-                        previewSubtext: data.previewSubtext 
-                    } 
-                }
+                        previewSubtext: data.previewSubtext,
+                    },
+                },
             });
             if (!previewToken) return false;
 
@@ -66,13 +66,13 @@ export default class DhTokenManager {
                 ...previewToken.toObject(),
                 name: data.actor.prototypeToken.name,
                 displayName: data.actor.prototypeToken.displayName,
-                flags: data.actor.prototypeToken.flags
+                flags: data.actor.prototypeToken.flags,
             };
 
             await canvas.scene.createEmbeddedDocuments(
                 'Token',
                 [finalTokenData],
-                { controlObject: true, parent: canvas.scene }
+                { controlObject: true, parent: canvas.scene },
             );
         }
     }

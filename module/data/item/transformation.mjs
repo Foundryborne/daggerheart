@@ -9,7 +9,7 @@ export default class DHTransformation extends BaseDataItem {
         return foundry.utils.mergeObject(super.metadata, {
             label: 'TYPES.Item.transformation',
             type: 'transformation',
-            hasDescription: true
+            hasDescription: true,
         });
     }
 
@@ -21,7 +21,7 @@ export default class DHTransformation extends BaseDataItem {
             features: new fields.ArrayField(new fields.DocumentUUIDField({ required: true, nullable: false })),
             questions: new fields.HTMLField(),
             /** An id or path to the journal page that has the full description for this ancestry */
-            loreReference: new fields.StringField({ required: true, blank: false, nullable: true })
+            loreReference: new fields.StringField({ required: true, blank: false, nullable: true }),
         };
     }
 
@@ -40,13 +40,13 @@ export default class DHTransformation extends BaseDataItem {
         const referenceLink = showReferenceInline && reference?.includes('JournalEntry.')
             ? `<p>@UUID[${reference}]{${label}}</p>` : '';
 
-        const baseDescription = `${this.description}${referenceLink}`
+        const baseDescription = `${this.description}${referenceLink}`;
         const features = await getFeaturesHTMLData(await fromUuids(this._source.features));
         if (!features.length) return { prefix: null, value: baseDescription, suffix: null };
-        
+
         const suffix = await foundry.applications.handlebars.renderTemplate(
             'systems/daggerheart/templates/sheets/items/description.hbs',
-            { features }
+            { features },
         );
 
         return { prefix: null, value: baseDescription, suffix };
@@ -58,7 +58,7 @@ export default class DHTransformation extends BaseDataItem {
         return {
             item: this.parent,
             description,
-            type: _loc('TYPES.Item.transformation')
+            type: _loc('TYPES.Item.transformation'),
         };
     }
 }

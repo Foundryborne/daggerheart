@@ -11,7 +11,7 @@ const answer = await (async () => {
 
     const rl = readline.createInterface({
         input: process.stdin,
-        output: process.stdout
+        output: process.stdout,
     });
 
     return rl.question(
@@ -19,7 +19,7 @@ const answer = await (async () => {
         function (answer) {
             rl.close();
             return answer;
-        }
+        },
     );
 })();
 
@@ -45,10 +45,10 @@ async function pullToLDB() {
         entry._stats = {
             coreVersion: systemJSON.compatibility.minimum,
             systemId: 'daggerheart',
-            systemVersion: systemJSON.version
+            systemVersion: systemJSON.version,
         };
         if (!isTopLevel) {
-            entry._stats.compendiumSource = compendiumSource
+            entry._stats.compendiumSource = compendiumSource;
         }
 
         for (const change of entry.system?.changes ?? []) {

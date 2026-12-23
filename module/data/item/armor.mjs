@@ -11,7 +11,7 @@ export default class DHArmor extends BaseDataItem {
             hasDescription: true,
             isInventoryItem: true,
             hasActions: true,
-            hasResource: true
+            hasResource: true,
         });
     }
 
@@ -24,13 +24,13 @@ export default class DHArmor extends BaseDataItem {
             equipped: new fields.BooleanField({ initial: false }),
             armor: new fields.SchemaField({
                 current: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
-                max: new fields.NumberField({ required: true, integer: true, initial: 0, label: 'DAGGERHEART.ITEMS.Armor.baseScore' })
+                max: new fields.NumberField({ required: true, integer: true, initial: 0, label: 'DAGGERHEART.ITEMS.Armor.baseScore' }),
             }),
             baseThresholds: new fields.SchemaField({
                 major: new fields.NumberField({ integer: true, initial: 0 }),
-                severe: new fields.NumberField({ integer: true, initial: 0 })
+                severe: new fields.NumberField({ integer: true, initial: 0 }),
             }),
-            itemFeatures: new fields.TypedObjectField(new ConfigurableItemFeature({ itemType: 'armor' }))
+            itemFeatures: new fields.TypedObjectField(new ConfigurableItemFeature({ itemType: 'armor' })),
         };
     }
 
@@ -43,7 +43,7 @@ export default class DHArmor extends BaseDataItem {
 
     get customActions() {
         return this.actions.filter(
-            action => !this.armorFeatures.some(feature => feature.actionIds.includes(action.id))
+            action => !this.armorFeatures.some(feature => feature.actionIds.includes(action.id)),
         );
     }
 
@@ -60,7 +60,7 @@ export default class DHArmor extends BaseDataItem {
 
         const prefix = await foundry.applications.handlebars.renderTemplate(
             'systems/daggerheart/templates/sheets/items/description.hbs',
-            { features }
+            { features },
         );
 
         return { prefix, value: baseDescription, suffix: null };
@@ -75,7 +75,7 @@ export default class DHArmor extends BaseDataItem {
             await updateItemFeatures(
                 this.parent,
                 changes,
-                CONFIG.DH.ITEM.allArmorFeatures
+                CONFIG.DH.ITEM.allArmorFeatures,
             );
         }
     }
@@ -94,7 +94,7 @@ export default class DHArmor extends BaseDataItem {
     _getTags() {
         const tags = [
             `${game.i18n.localize('DAGGERHEART.ITEMS.Armor.baseScore')}: ${this.armor.max}`,
-            `${game.i18n.localize('DAGGERHEART.ITEMS.Armor.baseThresholds.base')}: ${this.baseThresholds.major} / ${this.baseThresholds.severe}`
+            `${game.i18n.localize('DAGGERHEART.ITEMS.Armor.baseThresholds.base')}: ${this.baseThresholds.major} / ${this.baseThresholds.severe}`,
         ];
 
         return tags;

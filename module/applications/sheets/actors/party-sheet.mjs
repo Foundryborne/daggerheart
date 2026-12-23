@@ -24,10 +24,10 @@ export default class PartySheet extends DHBaseActorSheet {
         classes: ['party'],
         position: {
             width: 600,
-            height: 900
+            height: 900,
         },
         window: {
-            resizable: true
+            resizable: true,
         },
         actions: {
             openDocument: PartySheet.#onOpenDocument,
@@ -40,14 +40,14 @@ export default class PartySheet extends DHBaseActorSheet {
             refreshActions: PartySheet.#onRefreshActions,
             triggerRest: PartySheet.#onTriggerRest,
             tagTeamRoll: PartySheet.#onTagTeamRoll,
-            groupRoll: PartySheet.#onGroupRoll
+            groupRoll: PartySheet.#onGroupRoll,
         },
         dragDrop: [
             {
                 dragSelector: '[data-item-id][draggable="true"], [data-item-id] [draggable="true"]',
-                dropSelector: null
-            }
-        ]
+                dropSelector: null,
+            },
+        ],
     };
 
     /**@override */
@@ -56,13 +56,13 @@ export default class PartySheet extends DHBaseActorSheet {
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         partyMembers: {
             template: 'systems/daggerheart/templates/sheets/actors/party/party-members.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         inventory: {
             template: 'systems/daggerheart/templates/sheets/actors/party/inventory.hbs',
-            scrollable: ['.tab.inventory .items-section']
+            scrollable: ['.tab.inventory .items-section'],
         },
-        notes: { template: 'systems/daggerheart/templates/sheets/actors/party/notes.hbs' }
+        notes: { template: 'systems/daggerheart/templates/sheets/actors/party/notes.hbs' },
     };
 
     /** @inheritdoc */
@@ -70,8 +70,8 @@ export default class PartySheet extends DHBaseActorSheet {
         primary: {
             tabs: [{ id: 'partyMembers' }, { id: 'inventory' }, { id: 'notes' }],
             initial: 'partyMembers',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     async _onRender(context, options) {
@@ -84,7 +84,7 @@ export default class PartySheet extends DHBaseActorSheet {
     _toggleDisabled(disabled) {
         // Overriden to only disable text inputs by default if the user is a member
         const isMember = this.actor.system.partyMembers.some(
-            m => m.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)
+            m => m.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER),
         );
         if (!isMember) return super._toggleDisabled(disabled);
 
@@ -107,7 +107,7 @@ export default class PartySheet extends DHBaseActorSheet {
         context.isGM = game.user.isGM;
         context.showStats =
             settings.hidePartyStats === 'never' || (settings.hidePartyStats === 'players' && game.user.isGM);
-            
+
         return context;
     }
 
@@ -140,7 +140,7 @@ export default class PartySheet extends DHBaseActorSheet {
 
         context.description = await TextEditor.implementation.enrichHTML(system.description, {
             secrets: this.document.isOwner,
-            relativeTo: this.document
+            relativeTo: this.document,
         });
         context.tagTeamActive = Boolean(this.document.system.tagTeam.initiator);
         context.groupRollActive = Boolean(this.document.system.groupRoll.leader);
@@ -178,7 +178,7 @@ export default class PartySheet extends DHBaseActorSheet {
                             subclass: subclass?.name,
                             partner: partner?.name,
                             ancestry: ancestry?.name,
-                            community: community?.name
+                            community: community?.name,
                         });
                     }
                 })(),
@@ -191,10 +191,10 @@ export default class PartySheet extends DHBaseActorSheet {
                 traits: actor.system.traits
                     ? traits.map(t => ({
                         label: game.i18n.localize(`DAGGERHEART.CONFIG.Traits.${t}.short`),
-                        value: actor.system.traits[t].value
+                        value: actor.system.traits[t].value,
                     }))
                     : null,
-                weapons
+                weapons,
             });
         }
     }
@@ -211,7 +211,7 @@ export default class PartySheet extends DHBaseActorSheet {
         const { TextEditor } = foundry.applications.ux;
 
         const paths = {
-            notes: 'notes'
+            notes: 'notes',
         };
 
         for (const [key, path] of Object.entries(paths)) {
@@ -221,12 +221,12 @@ export default class PartySheet extends DHBaseActorSheet {
                 value,
                 enriched: await TextEditor.implementation.enrichHTML(value, {
                     secrets: this.document.isOwner,
-                    relativeTo: this.document
-                })
+                    relativeTo: this.document,
+                }),
             };
         }
     }
-    
+
     /* -------------------------------------------- */
     /*  Event handlers                              */
     /* -------------------------------------------- */
@@ -314,15 +314,15 @@ export default class PartySheet extends DHBaseActorSheet {
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
                 title: 'New Section',
-                icon: 'fa-solid fa-campground'
+                icon: 'fa-solid fa-campground',
             },
             content: await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/sidebar/daggerheart-menu/main.hbs',
                 {
-                    refreshables: DaggerheartMenu.defaultRefreshSelections()
-                }
+                    refreshables: DaggerheartMenu.defaultRefreshSelections(),
+                },
             ),
-            classes: ['daggerheart', 'dialog', 'dh-style', 'tab', 'sidebar-tab', 'daggerheartMenu-sidebar']
+            classes: ['daggerheart', 'dialog', 'dh-style', 'tab', 'sidebar-tab', 'daggerheartMenu-sidebar'],
         });
 
         if (!confirmed) return;
@@ -336,10 +336,10 @@ export default class PartySheet extends DHBaseActorSheet {
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
                 title: game.i18n.localize(`DAGGERHEART.APPLICATIONS.Downtime.${button.dataset.type}.title`),
-                icon: button.dataset.type === 'shortRest' ? 'fa-solid fa-utensils' : 'fa-solid fa-bed'
+                icon: button.dataset.type === 'shortRest' ? 'fa-solid fa-utensils' : 'fa-solid fa-bed',
             },
             content: game.i18n.localize('DAGGERHEART.ACTORS.Party.triggerRestContent'),
-            classes: ['daggerheart', 'dialog', 'dh-style']
+            classes: ['daggerheart', 'dialog', 'dh-style'],
         });
 
         if (!confirmed) return;
@@ -349,8 +349,8 @@ export default class PartySheet extends DHBaseActorSheet {
                 action: socketEvent.DowntimeTrigger,
                 data: {
                     actorId: actor.uuid,
-                    downtimeType: button.dataset.type
-                }
+                    downtimeType: button.dataset.type,
+                },
             });
         });
     }
@@ -365,10 +365,10 @@ export default class PartySheet extends DHBaseActorSheet {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
                     title: game.i18n.format('DAGGERHEART.ACTORS.Party.RemoveConfirmation.title', {
-                        name: doc.name
-                    })
+                        name: doc.name,
+                    }),
                 },
-                content: game.i18n.format('DAGGERHEART.ACTORS.Party.RemoveConfirmation.text', { name: doc.name })
+                content: game.i18n.format('DAGGERHEART.ACTORS.Party.RemoveConfirmation.text', { name: doc.name }),
             });
 
             if (!confirmed) return;
@@ -383,7 +383,7 @@ export default class PartySheet extends DHBaseActorSheet {
         const actor = await foundry.utils.fromUuid(actorId);
         if (!actor || !actor?.isOwner) return;
         new game.system.api.applications.dialogs.Downtime(actor, downtimeType === 'shortRest').render({
-            force: true
+            force: true,
         });
     }
 
@@ -435,12 +435,12 @@ export default class PartySheet extends DHBaseActorSheet {
     #filteredItems = {
         inventory: {
             search: new Set(),
-            menu: new Set()
+            menu: new Set(),
         },
         loadout: {
             search: new Set(),
-            menu: new Set()
-        }
+            menu: new Set(),
+        },
     };
 
     /* -------------------------------------------- */
@@ -462,15 +462,15 @@ export default class PartySheet extends DHBaseActorSheet {
                 key: 'inventory',
                 input: 'input[type="search"].search-inventory',
                 content: '[data-application-part="inventory"] .items-section',
-                callback: this._onSearchFilterInventory.bind(this)
-            }
+                callback: this._onSearchFilterInventory.bind(this),
+            },
         ];
 
         for (const { key, input, content, callback } of filters) {
             const filter = new foundry.applications.ux.SearchFilter({
                 inputSelector: input,
                 contentSelector: content,
-                callback
+                callback,
             });
             filter.bind(this.element);
             this.#search[key] = filter;
@@ -491,7 +491,7 @@ export default class PartySheet extends DHBaseActorSheet {
         for (const li of html.querySelectorAll('.inventory-item')) {
             const item = await getDocFromElement(li);
             if (!item) continue;
-            
+
             const matchesSearch = !query || foundry.applications.ux.SearchFilter.testQuery(rgx, item.name);
             if (matchesSearch) this.#filteredItems.inventory.search.add(item.id);
             const { menu } = this.#filteredItems.inventory;
@@ -512,14 +512,14 @@ export default class PartySheet extends DHBaseActorSheet {
                 content: '.items-section',
                 callback: this._onMenuFilterInventory.bind(this),
                 target: '.filter-button',
-                filters: FilterMenu.invetoryFilters
-            }
+                filters: FilterMenu.invetoryFilters,
+            },
         ];
 
         menus.forEach(m => {
             const container = this.element.querySelector(m.container);
             this.#menu[m.key] = new FilterMenu(container, m.target, m.filters, m.callback, {
-                contentSelector: m.content
+                contentSelector: m.content,
             });
         });
     }

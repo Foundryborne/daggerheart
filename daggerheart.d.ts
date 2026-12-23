@@ -48,7 +48,7 @@ declare global {
     type DhScene = InstanceType<typeof documents.DhScene>;
     type DhTokenDocument = InstanceType<typeof documents.DhTokenDocument>;
     type MoveContext = actionData.MoveContext;
-    
+
     /**
      * A simple event framework used throughout Foundry Virtual Tabletop.
      * When key actions or events occur, a "hook" is defined where user-defined callback functions can execute.

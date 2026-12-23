@@ -11,7 +11,7 @@ export default class ActiveEffectPathViewer extends HandlebarsApplicationMixin(A
             if (!acc[curr.group]) acc[curr.group] = { name: curr.group, paths: [] };
             acc[curr.group].paths.push({
                 ...curr,
-                value: curr.isFullPath ? curr.value : `@system.${curr.value}`
+                value: curr.isFullPath ? curr.value : `@system.${curr.value}`,
             });
 
             return acc;
@@ -22,25 +22,25 @@ export default class ActiveEffectPathViewer extends HandlebarsApplicationMixin(A
         classes: ['daggerheart', 'dialog', 'dh-style', 'active-effect-change-paths-dialog'],
         position: {
             width: 612,
-            height: 640
+            height: 640,
         },
         window: {
             resizable: true,
             icon: 'fa-solid fa-scroll',
-            title: 'DAGGERHEART.APPLICATIONS.ActiveEffectPathViewer.title'
+            title: 'DAGGERHEART.APPLICATIONS.ActiveEffectPathViewer.title',
         },
         actions: {
             copyPath: ActiveEffectPathViewer.#onCopyPath,
-            copyOpenMacro: ActiveEffectPathViewer.#onCopyOpenMacro
-        }
+            copyOpenMacro: ActiveEffectPathViewer.#onCopyOpenMacro,
+        },
     };
 
     /** @override */
     static PARTS = {
         main: {
             template: 'systems/daggerheart/templates/dialogs/activeEffectPathViewer.hbs',
-            scrollable: ['.paths-container']
-        }
+            scrollable: ['.paths-container'],
+        },
     };
 
     /** @inheritDoc */
@@ -49,14 +49,14 @@ export default class ActiveEffectPathViewer extends HandlebarsApplicationMixin(A
         buttons.push({
             icon: 'fa-solid fa-scroll',
             label: 'DAGGERHEART.APPLICATIONS.ActiveEffectPathViewer.macroButtonLabel',
-            action: 'copyOpenMacro'
+            action: 'copyOpenMacro',
         });
         return buttons;
     }
 
     _attachPartListeners(partId, htmlElement, options) {
         super._attachPartListeners(partId, htmlElement, options);
-    
+
         htmlElement.querySelector('.path-search-input')
             .addEventListener('keydown', this.debouncedUpdateSearchValue.bind(this));
     }
@@ -97,14 +97,14 @@ export default class ActiveEffectPathViewer extends HandlebarsApplicationMixin(A
         const { value, name } = button.closest('.path-container').dataset;
         game.clipboard.copyPlainText(value);
         ui.notifications.info(
-            _loc('DAGGERHEART.APPLICATIONS.ActiveEffectPathViewer.copyPathNotification', { name: name })
+            _loc('DAGGERHEART.APPLICATIONS.ActiveEffectPathViewer.copyPathNotification', { name: name }),
         );
     }
 
     static #onCopyOpenMacro() {
         game.clipboard.copyPlainText('game.system.api.macros.showActiveEffectPathViewer();');
         ui.notifications.info(
-            _loc('DAGGERHEART.APPLICATIONS.ActiveEffectPathViewer.macroCopyNotification')
+            _loc('DAGGERHEART.APPLICATIONS.ActiveEffectPathViewer.macroCopyNotification'),
         );
     }
 }

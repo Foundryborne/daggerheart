@@ -23,7 +23,7 @@ export {
     DHSubclass,
     DHWeapon,
     DHBeastform,
-    DHTransformation
+    DHTransformation,
 };
 
 export const config = {
@@ -38,5 +38,5 @@ export const config = {
     subclass: DHSubclass,
     weapon: DHWeapon,
     beastform: DHBeastform,
-    transformation: DHTransformation
+    transformation: DHTransformation,
 };

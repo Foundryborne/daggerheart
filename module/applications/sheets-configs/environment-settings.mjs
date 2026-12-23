@@ -10,36 +10,36 @@ export default class DHEnvironmentSettings extends DHBaseActorSettings {
         actions: {
             addCategory: DHEnvironmentSettings.#addCategory,
             removeCategory: DHEnvironmentSettings.#removeCategory,
-            deleteAdversary: DHEnvironmentSettings.#deleteAdversary
+            deleteAdversary: DHEnvironmentSettings.#deleteAdversary,
         },
         dragDrop: [
             { dragSelector: null, dropSelector: '.category-container' },
             { dragSelector: null, dropSelector: '.tab.features' },
-            { dragSelector: '.feature-item, .inventory-item[data-type="adversary"]', dropSelector: null }
-        ]
+            { dragSelector: '.feature-item, .inventory-item[data-type="adversary"]', dropSelector: null },
+        ],
     };
 
     /**@override */
     static PARTS = {
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/sheets-settings/environment-settings/header.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/environment-settings/header.hbs',
         },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         details: {
             id: 'details',
-            template: 'systems/daggerheart/templates/sheets-settings/environment-settings/details.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/environment-settings/details.hbs',
         },
         features: {
             id: 'features',
             template: 'systems/daggerheart/templates/sheets-settings/environment-settings/features.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         adversaries: {
             id: 'adversaries',
             template: 'systems/daggerheart/templates/sheets-settings/environment-settings/adversaries.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     /** @inheritdoc */
@@ -47,8 +47,8 @@ export default class DHEnvironmentSettings extends DHBaseActorSettings {
         primary: {
             tabs: [{ id: 'details' }, { id: 'features' }, { id: 'adversaries' }],
             initial: 'details',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     async _prepareContext(options) {
@@ -60,7 +60,7 @@ export default class DHEnvironmentSettings extends DHBaseActorSettings {
         const featureGroups = featureFormsTypes.map(t => ({
             featureForm: t,
             label: _loc(CONFIG.DH.ITEM.featureForm[t]),
-            features: features.filter(f => f.system.featureForm === t)
+            features: features.filter(f => f.system.featureForm === t),
         }));
         featureGroups[1].features.push(...features.filter(f => !featureFormsTypes.includes(f.system.featureForm)));
         context.featureGroups = featureGroups;
@@ -75,8 +75,8 @@ export default class DHEnvironmentSettings extends DHBaseActorSettings {
     static async #addCategory() {
         await this.actor.update({
             [`system.potentialAdversaries.${foundry.utils.randomID()}`]: {
-                label: game.i18n.localize('DAGGERHEART.ACTORS.Environment.newAdversary')
-            }
+                label: game.i18n.localize('DAGGERHEART.ACTORS.Environment.newAdversary'),
+            },
         });
     }
 
@@ -102,10 +102,10 @@ export default class DHEnvironmentSettings extends DHBaseActorSettings {
             window: {
                 title: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.title', {
                     type: game.i18n.localize('TYPES.Actor.adversary'),
-                    name: doc.name
-                })
+                    name: doc.name,
+                }),
             },
-            content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: doc.name })
+            content: game.i18n.format('DAGGERHEART.APPLICATIONS.DeleteConfirmation.text', { name: doc.name }),
         });
 
         if (!confirmed) return;
@@ -130,7 +130,7 @@ export default class DHEnvironmentSettings extends DHBaseActorSettings {
         event.stopPropagation();
         const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
         const doc = await fromUuid(data.uuid);
-       
+
         if (data.type === 'Item') {
             return super._onDropItem(event, doc);
         }
@@ -143,6 +143,6 @@ export default class DHEnvironmentSettings extends DHBaseActorSettings {
                 await this.actor.update({ [path]: [...current, doc.uuid] });
             }
             return;
-        } 
+        }
     }
 }

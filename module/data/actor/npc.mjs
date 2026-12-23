@@ -10,7 +10,7 @@ export default class DhpNPC extends BaseDataActor {
             type: 'npc',
             settingSheet: DHNPCSettings,
             hasResistances: false,
-            hasAttribution: true
+            hasAttribution: true,
         });
     }
 
@@ -22,11 +22,11 @@ export default class DhpNPC extends BaseDataActor {
                 nullable: true,
                 initial: null,
                 integer: true,
-                label: 'DAGGERHEART.GENERAL.difficulty'
+                label: 'DAGGERHEART.GENERAL.difficulty',
             }),
             description: new fields.HTMLField({ label: 'DAGGERHEART.GENERAL.description' }),
             motives: new fields.StringField(),
-            notes: new fields.HTMLField()
+            notes: new fields.HTMLField(),
         };
     }
 

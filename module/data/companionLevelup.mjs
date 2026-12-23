@@ -24,7 +24,7 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                         ? [...Array(initialAchievements.experience.nr).keys()].reduce((acc, _) => {
                             acc[foundry.utils.randomID()] = {
                                 name: '',
-                                modifier: initialAchievements.experience.modifier
+                                modifier: initialAchievements.experience.modifier,
                             };
                             return acc;
                         }, {})
@@ -40,7 +40,7 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                     levels[i] = DhLevelupLevel.initializeData(pcLevelData.levelups[i], maxSelections, {
                         ...initialAchievements,
                         experiences,
-                        domainCards: {}
+                        domainCards: {},
                     });
                 }
 
@@ -55,7 +55,7 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                     if (levelExtras.experience) {
                         levels[level].achievements.experiences[foundry.utils.randomID()] = {
                             name: '',
-                            modifier: levelExtras.experience.modifier
+                            modifier: levelExtras.experience.modifier,
                         };
                     }
                 }
@@ -67,7 +67,7 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                 options: Object.keys(tier.options).reduce((acc, key) => {
                     acc[key] = tier.options[key].toObject?.() ?? tier.options[key];
                     return acc;
-                }, {})
+                }, {}),
             };
         });
 
@@ -76,7 +76,7 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
             levels,
             startLevel,
             currentLevel: startLevel,
-            endLevel
+            endLevel,
         };
     }
 
@@ -95,15 +95,15 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                             minCost: new fields.NumberField({ required: true, integer: true }),
                             type: new fields.StringField({ required: true, choices: LevelOptionType }),
                             value: new fields.NumberField({ integer: true }),
-                            amount: new fields.NumberField({ integer: true })
-                        })
-                    )
-                })
+                            amount: new fields.NumberField({ integer: true }),
+                        }),
+                    ),
+                }),
             ),
             levels: new fields.TypedObjectField(new fields.EmbeddedDataField(DhLevelupLevel)),
             startLevel: new fields.NumberField({ required: true, integer: true }),
             currentLevel: new fields.NumberField({ required: true, integer: true }),
-            endLevel: new fields.NumberField({ required: true, integer: true })
+            endLevel: new fields.NumberField({ required: true, integer: true }),
         };
     }
 
@@ -170,12 +170,12 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                             ) {
                                 checkbox.data.forEach(data => delete acc[data]);
                             }
-                        })
+                        }),
                     );
 
                     return acc;
                 },
-                { ...abilities }
+                { ...abilities },
             );
     }
 
@@ -192,13 +192,13 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                             domain: checkbox.secondaryData.domain ?? null,
                             subclass: checkbox.secondaryData.subclass ?? null,
                             tier: checkbox.tier,
-                            level: levelKey
+                            level: levelKey,
                         };
                     }
                     if (checkbox.type === 'subclass') {
                         subclasses.push({
                             tier: checkbox.tier,
-                            level: levelKey
+                            level: levelKey,
                         });
                     }
                 });
@@ -228,7 +228,7 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
             tierKeys.reduce((acc, key) => {
                 acc[key] = {};
                 return acc;
-            }, {})
+            }, {}),
         );
 
         const { multiclass, subclasses } = this.classUpgradeChoices;
@@ -283,12 +283,12 @@ export class DhCompanionLevelup extends foundry.abstract.DataModel {
                                 checkboxes: chunkedBoxes.map(x => ({
                                     ...x,
                                     selected: anySelected,
-                                    disabled: anyDisabled
-                                }))
+                                    disabled: anyDisabled,
+                                })),
                             };
-                        })
+                        }),
                     };
-                })
+                }),
             };
         });
     }
@@ -306,14 +306,14 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
                         return acc;
                     }, {})
                     : (achievements.domainCards ?? {}),
-                proficiency: levelData.achievements?.proficiency ?? achievements.proficiency ?? null
+                proficiency: levelData.achievements?.proficiency ?? achievements.proficiency ?? null,
             },
             choices: levelData.selections.reduce((acc, data) => {
                 if (!acc[data.optionKey]) acc[data.optionKey] = {};
                 acc[data.optionKey][data.checkboxNr] = { ...data };
 
                 return acc;
-            }, {})
+            }, {}),
         };
     }
 
@@ -326,17 +326,17 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
                 experiences: new fields.TypedObjectField(
                     new fields.SchemaField({
                         name: new fields.StringField({ required: true }),
-                        modifier: new fields.NumberField({ required: true, integer: true })
-                    })
+                        modifier: new fields.NumberField({ required: true, integer: true }),
+                    }),
                 ),
                 domainCards: new fields.TypedObjectField(
                     new fields.SchemaField({
                         uuid: new fields.StringField({ required: true, nullable: true, initial: null }),
                         itemUuid: new fields.StringField({ required: true }),
-                        level: new fields.NumberField({ required: true, integer: true })
-                    })
+                        level: new fields.NumberField({ required: true, integer: true }),
+                    }),
                 ),
-                proficiency: new fields.NumberField({ integer: true })
+                proficiency: new fields.NumberField({ integer: true }),
             }),
             choices: new fields.TypedObjectField(
                 new fields.TypedObjectField(
@@ -347,10 +347,10 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
                         value: new fields.StringField(),
                         data: new fields.ArrayField(new fields.StringField()),
                         secondaryData: new fields.TypedObjectField(new fields.StringField()),
-                        type: new fields.StringField({ required: true })
-                    })
-                )
-            )
+                        type: new fields.StringField({ required: true }),
+                    }),
+                ),
+            ),
         };
     }
 
@@ -364,7 +364,7 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
 
         return {
             selections: selections,
-            available: this.maxSelections - selections
+            available: this.maxSelections - selections,
         };
     }
 }

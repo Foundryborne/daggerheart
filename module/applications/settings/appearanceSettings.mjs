@@ -15,21 +15,21 @@ export default class DHAppearanceSettings extends HandlebarsApplicationMixin(App
         position: { width: '600', height: 'auto' },
         window: {
             title: 'DAGGERHEART.SETTINGS.Menu.title',
-            icon: 'fa-solid fa-gears'
+            icon: 'fa-solid fa-gears',
         },
         actions: {
-            reset: DHAppearanceSettings.#onReset
+            reset: DHAppearanceSettings.#onReset,
         },
         form: {
             closeOnSubmit: true,
-            handler: DHAppearanceSettings.#onSubmit
-        }
+            handler: DHAppearanceSettings.#onSubmit,
+        },
     };
 
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/settings/appearance-settings/header.hbs' },
         main: { template: 'systems/daggerheart/templates/settings/appearance-settings/main.hbs' },
-        footer: { template: 'templates/generic/form-footer.hbs' }
+        footer: { template: 'templates/generic/form-footer.hbs' },
     };
 
     /**@type {DhAppearance}*/
@@ -79,9 +79,9 @@ export default class DHAppearanceSettings extends HandlebarsApplicationMixin(App
                         type: 'button',
                         action: 'reset',
                         icon: 'fa-solid fa-arrow-rotate-left',
-                        label: game.i18n.localize('SETTINGS.UI.ACTIONS.Reset')
+                        label: game.i18n.localize('SETTINGS.UI.ACTIONS.Reset'),
                     },
-                    { type: 'submit', icon: 'fa-solid fa-floppy-disk', label: game.i18n.localize('EDITOR.Save') }
+                    { type: 'submit', icon: 'fa-solid fa-floppy-disk', label: game.i18n.localize('EDITOR.Save') },
                 ];
                 break;
         }

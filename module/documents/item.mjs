@@ -39,7 +39,7 @@ export default class DhItem extends foundry.documents.Item {
             const uuid = `${actor.refreshSourceUuid}.Item.${this.id}`;
             return uuid.startsWith('Compendium.') ? uuid : null;
         }
-        
+
         return this._stats.compendiumSource?.startsWith('Compendium.') ? this._stats.compendiumSource : null;
     }
 
@@ -65,7 +65,7 @@ export default class DhItem extends foundry.documents.Item {
 
     /** Returns true if the item has a description, usually if there is a description field, or if there are item features */
     get hasDescription() {
-        return Boolean(this.system.description) 
+        return Boolean(this.system.description)
             || !foundry.utils.isEmpty(this.system.itemFeatures)
             || (Boolean(this.system.gmNotes) && game.user.isGM)
             || this.system.hasDescription;
@@ -93,7 +93,7 @@ export default class DhItem extends foundry.documents.Item {
         }
         return doc;
     }
-    
+
     static async createDocuments(sources, operation) {
         // Ensure that items being created are valid to the actor its being added to
         const actor = operation.parent;
@@ -104,7 +104,7 @@ export default class DhItem extends foundry.documents.Item {
             const actorType = _loc(`TYPES.Actor.${actor.type}`);
             ui.notifications.error('DAGGERHEART.ACTORS.Base.CannotAddType', { format: { itemType, actorType } });
         }
-        
+
         // Beastform already manages its features creation
         if (addedType !== 'beastform') await this.prepareGrantedItems(actor, sources, operation);
 
@@ -125,12 +125,12 @@ export default class DhItem extends foundry.documents.Item {
         const getUuid = f => {
             const item = f.item === null ? null : (f.item ?? f);
             return typeof item === 'object' ? item.uuid : item;
-        } 
+        };
 
         const grantedFeatures = await fromUuids(
-            grantingItems.flatMap(i => i.system.features.map(getUuid))
+            grantingItems.flatMap(i => i.system.features.map(getUuid)),
         );
-        const grantedFeaturesByUuid = keyBy(grantedFeatures, f => f.uuid)
+        const grantedFeaturesByUuid = keyBy(grantedFeatures, f => f.uuid);
         for (const granter of grantingItems) {
             for (const f of granter.system.features) {
                 const itemUuid = getUuid(f);
@@ -142,17 +142,17 @@ export default class DhItem extends foundry.documents.Item {
                         _id: foundry.utils.randomID(),
                         _stats: {
                             compendiumSource: itemUuid.startsWith('Compendium.') ? itemUuid : null,
-                            duplicateSource: !itemUuid.startsWith('Compendium.') ? itemUuid : null
+                            duplicateSource: !itemUuid.startsWith('Compendium.') ? itemUuid : null,
                         },
                         system: {
                             granter: {
                                 id: granter._id,
                                 type: granter.type,
                                 multiclass: Boolean(granter.system.isMulticlass),
-                                identifier: f.type ?? null
-                            }
-                        }
-                    })
+                                identifier: f.type ?? null,
+                            },
+                        },
+                    }),
                 );
             }
         }
@@ -206,7 +206,7 @@ export default class DhItem extends foundry.documents.Item {
                             : 'Other'; //TODO localize
 
                 return { value: type, label, group };
-            }
+            },
         );
 
         if (!documentTypes.length) {
@@ -224,7 +224,7 @@ export default class DhItem extends foundry.documents.Item {
             types,
             template,
             context: { types: sortedTypes, ...context },
-            ...dialogOptions
+            ...dialogOptions,
         }, renderOptions);
     }
 
@@ -268,8 +268,8 @@ export default class DhItem extends foundry.documents.Item {
             return ui.notifications.warn(
                 game.i18n.format('DAGGERHEART.UI.Notifications.domainTouchRequirement', {
                     nr: this.domainTouched,
-                    domain: game.i18n.localize(CONFIG.DH.DOMAIN.allDomains()[this.domain].label)
-                })
+                    domain: game.i18n.localize(CONFIG.DH.DOMAIN.allDomains()[this.domain].label),
+                }),
             );
         }
 
@@ -299,16 +299,16 @@ export default class DhItem extends foundry.documents.Item {
             item: {
                 name: this.name,
                 img: this.img,
-                tags: this._getTags()
+                tags: this._getTags(),
             },
             actions: item.system.actionsList,
-            description: await this.system.getEnrichedDescription()
+            description: await this.system.getEnrichedDescription(),
         };
 
         const embed = item instanceof Item ? await item.system.toEmbed() : null;
         const content = embed?.[0]?.outerHTML ?? await foundry.applications.handlebars.renderTemplate(
             'systems/daggerheart/templates/ui/chat/ability-use.hbs',
-            systemData
+            systemData,
         );
 
         const msg = {
@@ -320,9 +320,9 @@ export default class DhItem extends foundry.documents.Item {
             content,
             flags: {
                 daggerheart: {
-                    cssClass: 'dh-chat-message dh-style'
-                }
-            }
+                    cssClass: 'dh-chat-message dh-style',
+                },
+            },
         };
 
         cls.create(msg);
@@ -406,7 +406,7 @@ export default class DhItem extends foundry.documents.Item {
             'granter',
             // subclass (and class)
             'featureState',
-            'isMulticlass'
+            'isMulticlass',
         ]), { recursive: false });
 
         // Handle Effects
@@ -418,7 +418,7 @@ export default class DhItem extends foundry.documents.Item {
             if (!existingEffect) {
                 effectCreates.push(effectSource);
             } else {
-                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])))
+                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])));
             }
         }
 
@@ -435,9 +435,9 @@ export default class DhItem extends foundry.documents.Item {
                 _id: this._id,
                 name: latestSource.name,
                 img: latestSource.img,
-                system: _replace(system)
+                system: _replace(system),
             }],
-            isRefresh: true
+            isRefresh: true,
         }];
         if (effectCreates.length) {
             batch.push({
@@ -445,7 +445,7 @@ export default class DhItem extends foundry.documents.Item {
                 documentName: 'ActiveEffect',
                 action: 'create',
                 data: effectCreates,
-                keepId: true
+                keepId: true,
             });
         }
         if (effectUpdates.length) {
@@ -455,7 +455,7 @@ export default class DhItem extends foundry.documents.Item {
                 action: 'update',
                 updates: effectUpdates,
                 recursive: false,
-                diff: false
+                diff: false,
             });
         }
         if (effectsToDelete.length) {
@@ -463,7 +463,7 @@ export default class DhItem extends foundry.documents.Item {
                 parent: this,
                 documentName: 'ActiveEffect',
                 action: 'delete',
-                ids: effectsToDelete
+                ids: effectsToDelete,
             });
         }
         if (save) {
@@ -488,7 +488,7 @@ export default class DhItem extends foundry.documents.Item {
             const artist = CONFIG.DH.artistMap[changes.img] ?? '';
             if (artist || this.img in CONFIG.DH.artistMap) {
                 changes.system = foundry.utils.mergeObject(changes.system, {
-                    attribution: { artist }
+                    attribution: { artist },
                 });
             }
         }

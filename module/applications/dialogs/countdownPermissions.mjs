@@ -19,19 +19,19 @@ export class CountdownPermissionsDialog extends HandlebarsApplicationMixin(Appli
         tag: 'form',
         classes: ['daggerheart', 'views', 'dialog', 'dh-style', 'countdown-permissions'],
         window: {
-            icon: 'fa-solid fa-users'
+            icon: 'fa-solid fa-users',
         },
         position: {
             width: 450,
-            height: 'auto'
+            height: 'auto',
         },
-        form: { handler: this.updateData }
+        form: { handler: this.updateData },
     };
 
     static PARTS = {
         selection: {
-            template: 'systems/daggerheart/templates/dialogs/countdownPermissions.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/countdownPermissions.hbs',
+        },
     };
 
     get title() {
@@ -45,25 +45,25 @@ export class CountdownPermissionsDialog extends HandlebarsApplicationMixin(Appli
     async _prepareContext(_options) {
         const context = await super._prepareContext(_options);
         context.countdown = this.countdown;
-        
+
         // Get ownership options. becuase of the use of numbers, the base collection is not correctly ordered.
         // So we have to redefine it ourselves in the correct order.
         const levels = CONST.DOCUMENT_OWNERSHIP_LEVELS;
         context.ownershipLevels = [levels.INHERIT, levels.OBSERVER, levels.OWNER].map(value => ({
-            value, 
-            label: CONFIG.DH.GENERAL.countdownOwnershipLevels[value].label
+            value,
+            label: CONFIG.DH.GENERAL.countdownOwnershipLevels[value].label,
         }));
         context.ownershipLevels[0].label = this.#getBaseLabel();
         context.defaultOwnershipLevels = [
-            { value: true, label: 'DAGGERHEART.APPLICATIONS.CountdownPermissions.HiddenOptions.true' },    
-            { value: false, label: 'DAGGERHEART.APPLICATIONS.CountdownPermissions.HiddenOptions.false' }
+            { value: true, label: 'DAGGERHEART.APPLICATIONS.CountdownPermissions.HiddenOptions.true' },
+            { value: false, label: 'DAGGERHEART.APPLICATIONS.CountdownPermissions.HiddenOptions.false' },
         ];
         context.ownership = game.users.reduce((acc, user) => {
             if (!user.isGM) {
                 acc[user.id] = {
                     ...user,
                     img: user.character?.img ?? 'icons/svg/cowled.svg',
-                    ownership: this.getOwnershipData(user.id)
+                    ownership: this.getOwnershipData(user.id),
                 };
             }
 
@@ -81,7 +81,7 @@ export class CountdownPermissionsDialog extends HandlebarsApplicationMixin(Appli
             for (const option of htmlElement.querySelectorAll('option[value="-1"]')) {
                 option.textContent = this.#getBaseLabel(hiddenEl.value !== 'false');
             }
-        })
+        });
     }
 
     static async updateData(event, _, formData) {

@@ -4,42 +4,42 @@ export default class DamageTypeConditional extends foundry.abstract.DataModel {
     static get metadata() {
         return {
             phase: conditionalPhases.roll.id,
-            failureMode: conditionalFailureModes.hide.id
-        }
+            failureMode: conditionalFailureModes.hide.id,
+        };
     }
 
     static defineSchema() {
         const fields = foundry.data.fields;
 
         return {
-            type: new fields.StringField({ 
+            type: new fields.StringField({
                 label: 'DAGGERHEART.GENERAL.type',
-                required: true, 
-                nullable: false, 
-                blank: false, 
-                initial: conditionalTypes.damageType.id 
+                required: true,
+                nullable: false,
+                blank: false,
+                initial: conditionalTypes.damageType.id,
             }),
             damageType: new fields.StringField({
                 label: 'DAGGERHEART.EFFECTS.Conditionals.damageType.damageType',
                 required: true,
                 choices: CONFIG.DH.GENERAL.damageTypes,
-                initial: CONFIG.DH.GENERAL.damageTypes.physical.id
+                initial: CONFIG.DH.GENERAL.damageTypes.physical.id,
             }),
             role: new fields.StringField({
                 label: 'DAGGERHEART.EFFECTS.Conditionals.role.title',
                 choices: {
                     origin: 'DAGGERHEART.EFFECTS.Conditionals.role.origin',
-                    target: 'DAGGERHEART.EFFECTS.Conditionals.role.target'
+                    target: 'DAGGERHEART.EFFECTS.Conditionals.role.target',
                 },
                 initial: 'origin',
-                nullable: false
-            })
-        }
+                nullable: false,
+            }),
+        };
     }
 
-    test(rollData) { 
+    test(rollData) {
         if (!rollData.action?.damage?.main) return false;
-        
-        return rollData.action.damage.main.type.has(this.damageType)
+
+        return rollData.action.damage.main.type.has(this.damageType);
     }
 }

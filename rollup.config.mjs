@@ -7,20 +7,20 @@ export default {
     output: {
         file: 'build/daggerheart.js',
         format: 'cjs',
-        sourcemap: true
+        sourcemap: true,
     },
     plugins: [
         postcss({
             config: {
-                path: './postcss.config.js'
+                path: './postcss.config.js',
             },
             extensions: ['.css'],
-            extract: 'tagify.css'
+            extract: 'tagify.css',
         }),
         commonjs({
             include: /node_modules/,
-            requireReturnsDefault: 'auto'
+            requireReturnsDefault: 'auto',
         }),
-        resolve()
-    ]
+        resolve(),
+    ],
 };

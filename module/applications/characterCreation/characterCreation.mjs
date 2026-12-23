@@ -37,7 +37,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             subclass: this.character.system.class?.subclass ?? {},
             experiences: {
                 [foundry.utils.randomID()]: { name: '', value: 2, core: true },
-                [foundry.utils.randomID()]: { name: '', value: 2, core: true }
+                [foundry.utils.randomID()]: { name: '', value: 2, core: true },
             },
             domainCards: [],
             equipment: {
@@ -46,10 +46,10 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                 secondaryWeapon: {},
                 inventory: {
                     choiceA: {},
-                    choiceB: {}
-                }
+                    choiceB: {},
+                },
             },
-            visibility: 1
+            visibility: 1,
         });
 
         this._dragDrop = this._createDragDropHandlers();
@@ -65,12 +65,12 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             useSuggestedTraits: this.#onUseSuggestedTraits,
             equipmentChoice: this.#onEquipmentChoice,
             setupGoNext: this.#onSetupGoNext,
-            finish: this.#onFinish
+            finish: this.#onFinish,
         },
         form: {
             handler: this.updateForm,
             submitOnChange: true,
-            closeOnSubmit: false
+            closeOnSubmit: false,
         },
         dragDrop: [
             { dragSelector: null, dropSelector: '.ancestry-card' },
@@ -81,8 +81,8 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             { dragSelector: null, dropSelector: '.armor-card' },
             { dragSelector: null, dropSelector: '.primary-weapon-card' },
             { dragSelector: null, dropSelector: '.secondary-weapon-card' },
-            { dragSelector: '.suggestion-inner-container', dropSelector: '.selections-container' }
-        ]
+            { dragSelector: '.suggestion-inner-container', dropSelector: '.selections-container' },
+        ],
     };
 
     static PARTS = {
@@ -95,7 +95,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         domainCards: { template: 'systems/daggerheart/templates/characterCreation/tabs/domainCards.hbs' },
         equipment: { template: 'systems/daggerheart/templates/characterCreation/equipment.hbs' },
         // story: { template: 'systems/daggerheart/templates/characterCreation/story.hbs' },
-        footer: { template: 'systems/daggerheart/templates/characterCreation/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/characterCreation/footer.hbs' },
     };
 
     static TABS = {
@@ -104,50 +104,50 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             cssClass: '',
             group: 'setup',
             id: 'class',
-            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.class'
+            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.class',
         },
         ancestry: {
             active: true,
             cssClass: '',
             group: 'setup',
             id: 'ancestry',
-            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.ancestry'
+            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.ancestry',
         },
         community: {
             active: false,
             cssClass: '',
             group: 'setup',
             id: 'community',
-            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.community'
+            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.community',
         },
         traits: {
             active: false,
             cssClass: '',
             group: 'setup',
             id: 'traits',
-            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.traits'
+            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.traits',
         },
         experience: {
             active: false,
             cssClass: '',
             group: 'setup',
             id: 'experience',
-            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.experience'
+            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.experience',
         },
         domainCards: {
             active: false,
             cssClass: '',
             group: 'setup',
             id: 'domainCards',
-            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.domainCards'
+            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.domainCards',
         },
         equipment: {
             active: false,
             cssClass: '',
             group: 'setup',
             id: 'equipment',
-            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.equipment'
-        }
+            label: 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.equipment',
+        },
     };
 
     TAB_INDICES = {
@@ -157,7 +157,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         traits: 4,
         experience: 5,
         domainCards: 6,
-        equipment: 7
+        equipment: 7,
     };
 
     get title() {
@@ -226,9 +226,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                     ...trait,
                     key: traitKey,
                     name: game.i18n.localize(abilities[traitKey].label),
-                    options: options
+                    options: options,
                 };
-            })
+            }),
         };
         context.traits.nrTotal = Object.keys(context.traits.values).length;
         context.traits.nrSelected = this.getNrSelectedTrait();
@@ -236,7 +236,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         context.experience = {
             values: this.setup.experiences,
             nrTotal: Object.keys(this.setup.experiences).length,
-            nrSelected: Object.values(this.setup.experiences).reduce((acc, exp) => acc + (exp.name ? 1 : 0), 0)
+            nrSelected: Object.values(this.setup.experiences).reduce((acc, exp) => acc + (exp.name ? 1 : 0), 0),
         };
 
         context.community = this.setup.community;
@@ -271,9 +271,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                         uuid: ancestry?.uuid,
                         compendium: 'ancestries',
                         primaryFeature: await fromUuid(ancestry?.system?.primaryFeature),
-                        secondaryFeature: await fromUuid(ancestry?.system?.secondaryFeature)
-                    }
-                }
+                        secondaryFeature: await fromUuid(ancestry?.system?.secondaryFeature),
+                    };
+                };
                 context.primaryAncestry = await prepareAncestryData(this.setup.ancestry);
                 context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
                 context.ancestryName = this.setup.ancestryName || this.setup.defaultAncestryName;
@@ -281,40 +281,40 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             case 'equipment':
                 const suggestions = await this.getEquipmentSuggestions(
                     this.equipment.inventory.choiceA,
-                    this.equipment.inventory.choiceB
+                    this.equipment.inventory.choiceB,
                 );
                 context.armor = {
                     ...this.equipment.armor,
                     suggestion: {
                         ...suggestions.armor,
                         uuid: suggestions.armor?.uuid,
-                        taken: suggestions.armor?.uuid === this.equipment.armor?.uuid
+                        taken: suggestions.armor?.uuid === this.equipment.armor?.uuid,
                     },
-                    compendium: 'armor'
+                    compendium: 'armor',
                 };
                 context.primaryWeapon = {
                     ...this.equipment.primaryWeapon,
                     suggestion: {
                         ...suggestions.primaryWeapon,
                         uuid: suggestions.primaryWeapon?.uuid,
-                        taken: suggestions.primaryWeapon?.uuid === this.equipment.primaryWeapon?.uuid
+                        taken: suggestions.primaryWeapon?.uuid === this.equipment.primaryWeapon?.uuid,
                     },
-                    compendium: 'weapon'
+                    compendium: 'weapon',
                 };
                 context.secondaryWeapon = {
                     ...this.equipment.secondaryWeapon,
                     suggestion: {
                         ...suggestions.secondaryWeapon,
                         uuid: suggestions.secondaryWeapon?.uuid,
-                        taken: suggestions.secondaryWeapon?.uuid === this.equipment.secondaryWeapon?.uuid
+                        taken: suggestions.secondaryWeapon?.uuid === this.equipment.secondaryWeapon?.uuid,
                     },
                     disabled: this.equipment.primaryWeapon?.system?.burden === burden.twoHanded.value,
-                    compendium: 'weapon'
+                    compendium: 'weapon',
                 };
                 context.inventory = {
                     take: suggestions.inventory.take,
                     choiceA: { suggestions: suggestions.inventory.choiceA, compendium: 'consumables' },
-                    choiceB: { suggestions: suggestions.inventory.choiceB, compendium: 'general-items' }
+                    choiceB: { suggestions: suggestions.inventory.choiceB, compendium: 'general-items' },
                 };
                 context.noInventoryChoices =
                     suggestions.inventory.take.length === 0 &&
@@ -348,7 +348,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
     getNrSelectedTrait() {
         const traitCompareArray = [
-            ...game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew).traitArray
+            ...game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew).traitArray,
         ];
         return Object.values(this.setup.traits).reduce((acc, x) => {
             const index = traitCompareArray.indexOf(x.value);
@@ -377,8 +377,8 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                 choiceB:
                     inventory.choiceB
                         ?.filter(x => x)
-                        .map(x => ({ ...x, uuid: x.uuid, selected: x.uuid === choiceB?.uuid })) ?? []
-            }
+                        .map(x => ({ ...x, uuid: x.uuid, selected: x.uuid === choiceB?.uuid })) ?? [],
+            },
         };
     }
 
@@ -415,7 +415,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         return this.options.dragDrop.map(d => {
             d.callbacks = {
                 dragstart: this._onDragStart.bind(this),
-                drop: this._onDrop.bind(this)
+                drop: this._onDrop.bind(this),
             };
             return new foundry.applications.ux.DragDrop.implementation(d);
         });
@@ -428,27 +428,27 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const presets = {
             folder: equipment.includes(type) ? `equipments.folders.${type}s` : type,
             render: {
-                noFolder: true
-            }
+                noFolder: true,
+            },
         };
 
         if (type === 'domains')
             presets.filter = {
                 'level.max': { key: 'level.max', value: 1 },
-                'system.domain': { key: 'system.domain', value: this.setup.class?.system.domains ?? null }
+                'system.domain': { key: 'system.domain', value: this.setup.class?.system.domains ?? null },
             };
 
         if (type === 'subclasses') {
             const classItem = this.setup.class;
             presets.filter = {
-                'system.linkedClass': { key: 'system.linkedClass', value: classItem?.sourceUuid }
+                'system.linkedClass': { key: 'system.linkedClass', value: classItem?.sourceUuid },
             };
         }
 
         if (equipment.includes(type))
             presets.filter = {
                 'system.tier': { key: 'system.tier', value: 1 },
-                type: { key: 'type', value: type }
+                type: { key: 'type', value: type },
             };
 
         ui.compendiumBrowser.open(presets);
@@ -466,7 +466,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         this.setup.traits = Object.keys(this.setup.traits).reduce((acc, traitKey) => {
             acc[traitKey] = {
                 ...this.setup.traits[traitKey],
-                value: this.setup.class.system.characterGuide.suggestedTraits[traitKey]
+                value: this.setup.class.system.characterGuide.suggestedTraits[traitKey],
             };
             return acc;
         }, {});
@@ -508,7 +508,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             if (!baseData || !(typeof baseData === 'object')) throw new Error('Unexpected missing baseData');
             const uuid = baseData.uuid ?? baseData._stats?.compendiumSource ?? baseData.stats?.duplicateSource;
             if (!uuid) throw new Error('Unexpected non-existing uuid', baseData);
-            
+
             const compendiumSource = baseData._stats?.compendiumSource ?? (uuid.startsWith('Compendium.') ? uuid : null);
             return {
                 ...baseData,
@@ -518,11 +518,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                     ...baseData._stats,
                     compendiumSource,
                     // mutually exclusive with compendiumSource
-                    duplicateSource: !compendiumSource && uuid && !uuid.startsWith('Compendium.') ? uuid : null
-                }
+                    duplicateSource: !compendiumSource && uuid && !uuid.startsWith('Compendium.') ? uuid : null,
+                },
             };
         }
-        
+
         // Add the remaining items
         const setup = await this.setup.initialize();
 
@@ -533,7 +533,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             createEmbeddedItemData(await setup.createAncestryItem()),
             createEmbeddedItemData(setup.community),
             createEmbeddedItemData(setup.subclass),
-            ...setup.domainCards.map(d => createEmbeddedItemData(d))
+            ...setup.domainCards.map(d => createEmbeddedItemData(d)),
         ];
         if (setup.equipment.armor)
             newItems.push(createEmbeddedItemData(setup.equipment.armor));
@@ -559,16 +559,16 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                         ...Object.keys(this.character.system.experiences).reduce((acc, key) => {
                             acc[`${key}`] = _del;
                             return acc;
-                        }, {})
-                    }
+                        }, {}),
+                    },
                 },
                 flags: {
                     daggerheart: {
-                        characterSetup: _del
-                    }
-                }
+                        characterSetup: _del,
+                    },
+                },
             },
-            { overwrite: true }
+            { overwrite: true },
         );
 
         if (ui.compendiumBrowser) ui.compendiumBrowser.close();

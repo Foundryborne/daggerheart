@@ -9,17 +9,17 @@ export default class TagTeamData extends foundry.abstract.DataModel {
                 {
                     memberId: new fields.StringField({
                         required: true,
-                        label: 'DAGGERHEART.APPLICATIONS.TagTeamSelect.FIELDS.initiator.memberId.label'
+                        label: 'DAGGERHEART.APPLICATIONS.TagTeamSelect.FIELDS.initiator.memberId.label',
                     }),
                     cost: new fields.NumberField({
                         integer: true,
                         initial: 3,
-                        label: 'DAGGERHEART.APPLICATIONS.TagTeamSelect.FIELDS.initiator.cost.label'
-                    })
+                        label: 'DAGGERHEART.APPLICATIONS.TagTeamSelect.FIELDS.initiator.cost.label',
+                    }),
                 },
-                { nullable: true, initial: null }
+                { nullable: true, initial: null },
             ),
-            members: new fields.TypedObjectField(new fields.EmbeddedDataField(MemberData))
+            members: new fields.TypedObjectField(new fields.EmbeddedDataField(MemberData)),
         };
     }
 }
@@ -35,7 +35,7 @@ export class MemberData extends foundry.abstract.DataModel {
                 required: true,
                 choices: CONFIG.DH.GENERAL.tagTeamRollTypes,
                 initial: CONFIG.DH.GENERAL.tagTeamRollTypes.trait.id,
-                label: game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.rollType')
+                label: game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.rollType'),
             }),
             rollChoice: new fields.StringField({ nullable: true, initial: null }),
             rollData: new fields.JSONField({ nullable: true, initial: null }),
@@ -51,8 +51,8 @@ export class MemberData extends foundry.abstract.DataModel {
                     value: new fields.NumberField(),
                     total: new fields.NumberField(),
                     scale: new fields.NumberField(),
-                    max: new fields.NumberField()
-                })
+                    max: new fields.NumberField(),
+                }),
             ),
             uses: new fields.SchemaField({
                 consumeOnSuccess: new fields.BooleanField(),
@@ -60,8 +60,8 @@ export class MemberData extends foundry.abstract.DataModel {
                 max: new fields.StringField(),
                 recovery: new fields.StringField(),
                 remaining: new fields.NumberField(),
-                value: new fields.NumberField()
-            }, { nullable: true, initial: null })
+                value: new fields.NumberField(),
+            }, { nullable: true, initial: null }),
         };
     }
 

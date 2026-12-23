@@ -12,9 +12,9 @@ export class Migration_2_6_0 extends MigrationHandlerBase {
                 system: {
                     tagTeam: {
                         initiator: null,
-                        members: _replace({})
-                    }
-                }
+                        members: _replace({}),
+                    },
+                },
             };
         }
     }

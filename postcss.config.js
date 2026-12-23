@@ -1,6 +1,6 @@
 /** @type {import('postcss-load-config').Config} */
 const config = {
-    plugins: []
+    plugins: [],
 };
 
 module.exports = config;

@@ -19,7 +19,7 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
         position: { width: 600 },
         window: {
             title: 'DAGGERHEART.APPLICATIONS.CountdownEdit.title',
-            icon: 'fa-solid fa-clock-rotate-left'
+            icon: 'fa-solid fa-clock-rotate-left',
         },
         actions: {
             addCountdown: CountdownEdit.#onAddCountdown,
@@ -27,16 +27,16 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
             editCountdownImage: CountdownEdit.#onEditCountdownImage,
             editCountdownOwnership: CountdownEdit.#onEditCountdownOwnership,
             randomiseCountdownStart: CountdownEdit.#onRandomiseCountdownStart,
-            removeCountdown: CountdownEdit.#onRemoveCountdown
+            removeCountdown: CountdownEdit.#onRemoveCountdown,
         },
-        form: { handler: this.updateData, submitOnChange: true }
+        form: { handler: this.updateData, submitOnChange: true },
     };
 
     static PARTS = {
         countdowns: {
             template: 'systems/daggerheart/templates/ui/countdowns/countdown-edit.hbs',
-            scrollable: ['.expanded-view', '.edit-content']
-        }
+            scrollable: ['.expanded-view', '.edit-content'],
+        },
     };
 
     async _prepareContext(_options) {
@@ -66,12 +66,12 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
                 progress: {
                     ...countdown.progress,
                     typeName: _loc(
-                        CONFIG.DH.GENERAL.countdownProgressionTypes[countdown.progress.type].label
-                    )
+                        CONFIG.DH.GENERAL.countdownProgressionTypes[countdown.progress.type].label,
+                    ),
                 },
                 editing: this.editingCountdowns.has(key),
                 randomizeValid,
-                loopTooltip
+                loopTooltip,
             };
 
             return acc;
@@ -88,7 +88,7 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
         if (this.currentEditCountdown) {
             setTimeout(() => {
                 const input = this.element.querySelector(
-                    `.countdown-edit-container[data-id="${this.currentEditCountdown}"] input`
+                    `.countdown-edit-container[data-id="${this.currentEditCountdown}"] input`,
                 );
                 if (input) {
                     input.select();
@@ -118,7 +118,7 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
 
         await this.data.updateSource(update);
         await emitGMUpdate(GMUpdateEvent.UpdateCountdowns, this.gmSetSetting.bind(this.data), this.data, null, {
-            refreshType: RefreshType.Countdown
+            refreshType: RefreshType.Countdown,
         });
 
         this.render();
@@ -133,7 +133,7 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
             countdown.progress.current = this.getMatchingCurrentValue(
                 existing,
                 countdown.progress.start,
-                countdown.progress.current
+                countdown.progress.current,
             );
         }
 
@@ -153,7 +153,7 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
         await game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Countdowns, data);
         game.socket.emit(`system.${CONFIG.DH.id}`, {
             action: socketEvent.Refresh,
-            data: { refreshType: RefreshType.Countdown }
+            data: { refreshType: RefreshType.Countdown },
         });
     }
 
@@ -166,7 +166,7 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
         this.editingCountdowns.add(id);
         this.currentEditCountdown = id;
         this.updateSetting({
-            [`countdowns.${id}`]: DhCountdown.defaultCountdown(button.dataset.type, this.data.hideNewCountdowns)
+            [`countdowns.${id}`]: DhCountdown.defaultCountdown(button.dataset.type, this.data.hideNewCountdowns),
         });
     }
 
@@ -181,7 +181,7 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
             type: 'image',
             callback: async path => this.updateSetting({ [`countdowns.${target.id}.img`]: path }),
             top: this.position.top + 40,
-            left: this.position.left + 10
+            left: this.position.left + 10,
         });
         return fp.browse();
     }
@@ -226,8 +226,8 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
         await this.updateSetting({
             [`countdowns.${button.dataset.countdownId}.progress`]: {
                 start: roll.total,
-                current: this.getMatchingCurrentValue(countdown, roll.total, countdown.progress.current)
-            }
+                current: this.getMatchingCurrentValue(countdown, roll.total, countdown.progress.current),
+            },
         });
         this.render();
     }
@@ -242,11 +242,11 @@ export default class CountdownEdit extends HandlebarsApplicationMixin(Applicatio
         if (!event.shiftKey) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.CountdownEdit.removeCountdownTitle')
+                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.CountdownEdit.removeCountdownTitle'),
                 },
                 content: game.i18n.format('DAGGERHEART.APPLICATIONS.CountdownEdit.removeCountdownText', {
-                    name: this.data.countdowns[countdownId].name
-                })
+                    name: this.data.countdowns[countdownId].name,
+                }),
             });
             if (!confirmed) return;
         }

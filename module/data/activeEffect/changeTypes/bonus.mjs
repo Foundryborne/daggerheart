@@ -12,16 +12,16 @@ export default class BonusChange extends foundry.abstract.DataModel {
         return {
             type: new fields.StringField({ required: true, choices: ['bonus'], initial: 'bonus' }),
             phase: new fields.StringField({ required: true, blank: false, initial: 'initial' }),
-            identifier: new fields.StringField({ 
+            identifier: new fields.StringField({
                 nullable: true,
                 blank: false,
-                initial: null
+                initial: null,
             }),
             priority: new fields.NumberField({
                 label: 'EFFECT.FIELDS.changes.element.priority.label',
-                required: true, 
+                required: true,
                 integer: true,
-                initial: 20
+                initial: 20,
             }),
             affects: new fields.StringField({
                 required: true,
@@ -29,49 +29,49 @@ export default class BonusChange extends foundry.abstract.DataModel {
                 choices: {
                     roll: 'DAGGERHEART.EFFECTS.ChangeTypes.bonus.FIELDS.affects.choices.roll',
                     damage: 'DAGGERHEART.EFFECTS.ChangeTypes.bonus.FIELDS.affects.choices.damage',
-                    healing: 'DAGGERHEART.EFFECTS.ChangeTypes.bonus.FIELDS.affects.choices.healing'
+                    healing: 'DAGGERHEART.EFFECTS.ChangeTypes.bonus.FIELDS.affects.choices.healing',
                 },
-                initial: 'roll'
+                initial: 'roll',
             }),
             damageType: new fields.StringField({
                 choices: CONFIG.DH.GENERAL.damageTypes,
                 nullable: true,
-                initial: null
+                initial: null,
             }),
             value: new fields.SchemaField({
                 multiplier: new fields.StringField({
                     choices: {
                         ...omit(CONFIG.DH.GENERAL.multiplierTypes, ['scale']),
-                        custom: 'DAGGERHEART.GENERAL.custom'
+                        custom: 'DAGGERHEART.GENERAL.custom',
                     },
                     initial: 'flat',
                     label: 'DAGGERHEART.ACTIONS.Config.damage.multiplier',
                     nullable: false,
-                    required: true
+                    required: true,
                 }),
                 custom: new FormulaField({ label: 'DAGGERHEART.ACTIONS.RollField.diceRolling.custom' }),
                 flatMultiplier: new fields.StringField({
                     nullable: false,
                     blank: false,
                     initial: '0',
-                    label: 'DAGGERHEART.ACTIONS.Config.damage.flatMultiplier'
+                    label: 'DAGGERHEART.ACTIONS.Config.damage.flatMultiplier',
                 }),
                 dice: new fields.StringField({
                     choices: CONFIG.DH.GENERAL.diceTypes,
                     initial: CONFIG.DH.GENERAL.diceTypes.d6,
                     label: 'DAGGERHEART.GENERAL.Dice.single',
                     nullable: false,
-                    required: true
+                    required: true,
                 }),
-                bonus: new fields.StringField({ nullable: false, blank: false, initial: '0', label: 'DAGGERHEART.GENERAL.bonus' })
-            })
-        }
+                bonus: new fields.StringField({ nullable: false, blank: false, initial: '0', label: 'DAGGERHEART.GENERAL.bonus' }),
+            }),
+        };
     }
 
     static changeEffect = {
         label: 'Bonus',
         defaultPriority: 20,
-        render: null
+        render: null,
     };
 
     static getInitialValue() {
@@ -124,7 +124,7 @@ export default class BonusChange extends foundry.abstract.DataModel {
 
     #applyDiceAdjustment(value, adjustment, rollData) {
         const newValue = nestedReplaceFormulaData(adjustment.value, rollData);
-        
+
         if (adjustment.mode === 'override') {
             return nestedReplaceFormulaData(newValue, rollData);
         } else if (['upgrade', 'downgrade'].includes(adjustment.mode)) {

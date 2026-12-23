@@ -1,29 +1,29 @@
 export const keybindings = {
     spotlight: 'DHSpotlight',
-    partySheet: 'DHPartySheet'
+    partySheet: 'DHPartySheet',
 };
 
 export const menu = {
     Automation: {
         Name: 'GameSettingsAutomation',
-        Icon: 'fa-solid fa-robot'
+        Icon: 'fa-solid fa-robot',
     },
     Metagaming: {
         Name: 'GameSettingsMetagaming',
-        Icon: 'fa-solid fa-eye-low-vision'
+        Icon: 'fa-solid fa-eye-low-vision',
     },
     Homebrew: {
         Name: 'GameSettingsHomebrew',
-        Icon: 'fa-solid fa-flask-vial'
+        Icon: 'fa-solid fa-flask-vial',
     },
     Range: {
         Name: 'GameSettingsRange',
-        Icon: 'fa-solid fa-ruler'
+        Icon: 'fa-solid fa-ruler',
     },
     VariantRules: {
         Name: 'GameSettingsVariantrules',
-        Icon: 'fa-solid fa-scale-balanced'
-    }
+        Icon: 'fa-solid fa-scale-balanced',
+    },
 };
 
 export const gameSettings = {
@@ -36,7 +36,7 @@ export const gameSettings = {
     appearance: 'Appearance',
     variantRules: 'VariantRules',
     Resources: {
-        Fear: 'ResourcesFear'
+        Fear: 'ResourcesFear',
     },
     LevelTiers: 'LevelTiers',
     /** @type {'Countdowns'} */
@@ -47,35 +47,35 @@ export const gameSettings = {
     CompendiumBrowserSettings: 'CompendiumBrowserSettings',
     SpotlightTracker: 'SpotlightTracker',
     ActiveParty: 'ActiveParty',
-    TagData: 'TagData'
+    TagData: 'TagData',
 };
 
 export const actionAutomationChoices = {
     never: {
         id: 'never',
-        label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.never'
+        label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.never',
     },
     showDialog: {
         id: 'showDialog',
-        label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.showDialog'
+        label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.showDialog',
     },
     always: {
         id: 'always',
-        label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.always'
-    }
+        label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.always',
+    },
 };
 
 export const reloadChoices = {
     off: {
         id: 'off',
-        label: 'DAGGERHEART.CONFIG.ReloadChoices.off.label'
+        label: 'DAGGERHEART.CONFIG.ReloadChoices.off.label',
     },
     manual: {
         id: 'manual',
-        label: 'DAGGERHEART.CONFIG.ReloadChoices.manual.label'
+        label: 'DAGGERHEART.CONFIG.ReloadChoices.manual.label',
     },
     auto: {
         id: 'auto',
-        label: 'DAGGERHEART.CONFIG.ReloadChoices.auto.label'
-    }
+        label: 'DAGGERHEART.CONFIG.ReloadChoices.auto.label',
+    },
 };

@@ -30,9 +30,9 @@ export class Migration_2_11_0_ProtectiveAttribution extends MigrationHandlerBase
                 ...(protectiveUpdates ?? {}),
                 system: {
                     ...(attributionUpdates?.system ?? {}),
-                    ...(protectiveUpdates?.system ?? {})
-                }
-            }
+                    ...(protectiveUpdates?.system ?? {}),
+                },
+            };
         }
 
         return null;
@@ -44,15 +44,15 @@ export class Migration_2_11_0_ProtectiveAttribution extends MigrationHandlerBase
         const protectiveData = source.system.itemFeatures?.protective;
         const effects = foundry.utils.deepClone(source.effects) ?? [];
         const protectiveEffect = protectiveData && effects.length === 1
-            ? effects[0] : 
+            ? effects[0] :
             effects.find(e => e.name === 'Protective' || e.name === this.protectiveName);
         const armorChange = protectiveEffect?.system?.changes?.find(c => c.type === 'armor');
-        
+
         // If there was no protective effect with an armor change, there's nothing we can do
         if (!armorChange?.value?.max || armorChange.value.max.includes('@item.itemFeatures.protective')) {
             return null;
         }
-        
+
         protectiveEffect.description = _loc('DAGGERHEART.CONFIG.WeaponFeature.protective.effects.protective.description');
         const protectiveValue = armorChange.value.max.replace(/^ITEM\.@system\./, '@item.');
         armorChange.value.max = `@item.itemFeatures.protective.config.value`;
@@ -70,13 +70,13 @@ export class Migration_2_11_0_ProtectiveAttribution extends MigrationHandlerBase
                         effectIds: [protectiveEffect._id],
                         ...(protectiveData ?? {}),
                         config: {
-                            value: protectiveValue
-                        }
-                    }
-                }
+                            value: protectiveValue,
+                        },
+                    },
+                },
             },
-            effects
-        }
+            effects,
+        };
     }
 
     async #updateAttribution(source, document) {
@@ -90,10 +90,10 @@ export class Migration_2_11_0_ProtectiveAttribution extends MigrationHandlerBase
                 _id: source._id,
                 system: {
                     attribution: {
-                        source: newAttribution
-                    }
-                }
-            }
+                        source: newAttribution,
+                    },
+                },
+            };
         }
 
         return null;

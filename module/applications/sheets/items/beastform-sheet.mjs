@@ -7,7 +7,7 @@ import Tagify from '@yaireo/tagify';
 export default class BeastformSheet extends DHBaseItemSheet {
     /**@inheritdoc */
     static DEFAULT_OPTIONS = {
-        classes: ['beastform']
+        classes: ['beastform'],
     };
 
     /**@override */
@@ -17,21 +17,21 @@ export default class BeastformSheet extends DHBaseItemSheet {
         settings: { template: 'systems/daggerheart/templates/sheets/items/beastform/settings.hbs' },
         features: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-features.hbs',
-            scrollable: ['.features']
+            scrollable: ['.features'],
         },
         advanced: { template: 'systems/daggerheart/templates/sheets/items/beastform/advanced.hbs' },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['.effects']
-        }
+            scrollable: ['.effects'],
+        },
     };
 
     static TABS = {
         primary: {
             tabs: [{ id: 'settings' }, { id: 'features' }, { id: 'advanced' }, { id: 'effects' }],
             initial: 'settings',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /**@inheritdoc */
@@ -60,8 +60,8 @@ export default class BeastformSheet extends DHBaseItemSheet {
                                 ${tagData.src ? `<img src="${tagData.src}"></i>` : ''}
                             </div>
                         </tag>`;
-                    }
-                }
+                    },
+                },
             });
             tagifyElement.on('add', this.advantageOnAdd.bind(this));
             tagifyElement.on('remove', this.advantageOnRemove.bind(this));
@@ -77,8 +77,8 @@ export default class BeastformSheet extends DHBaseItemSheet {
                 context.advantageOn = JSON.stringify(
                     Object.keys(context.document.system.advantageOn).map(key => ({
                         value: key,
-                        name: context.document.system.advantageOn[key].value
-                    }))
+                        name: context.document.system.advantageOn[key].value,
+                    })),
                 );
                 context.dimensionsDisabled = context.document.system.tokenSize.size !== 'custom';
                 break;
@@ -89,13 +89,13 @@ export default class BeastformSheet extends DHBaseItemSheet {
 
     async advantageOnAdd(event) {
         await this.document.update({
-            [`system.advantageOn.${foundry.utils.randomID()}`]: { value: event.detail.data.value }
+            [`system.advantageOn.${foundry.utils.randomID()}`]: { value: event.detail.data.value },
         });
     }
 
     async advantageOnRemove(event) {
         await this.document.update({
-            [`system.advantageOn.${event.detail.data.value}`]: _del
+            [`system.advantageOn.${event.detail.data.value}`]: _del,
         });
     }
 }

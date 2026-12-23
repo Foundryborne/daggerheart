@@ -9,8 +9,8 @@ export class Migration_2_5_2 extends MigrationHandlerBase {
         let shouldUpdate = false;
         const newChanges = [];
 
-        const srdItem = item?._stats?.compendiumSource ? 
-            await foundry.utils.fromUuid(item?._stats.compendiumSource) : 
+        const srdItem = item?._stats?.compendiumSource ?
+            await foundry.utils.fromUuid(item?._stats.compendiumSource) :
             null;
         for (let i = 0; i < effectSource.system.changes.length; i++) {
             const change = effectSource.system.changes[i];
@@ -18,8 +18,8 @@ export class Migration_2_5_2 extends MigrationHandlerBase {
             if (change.type === 'custom') {
                 const srdChange = srdEffect ? srdEffect.system.changes[i] : null;
                 if (srdChange &&
-                    change.key === srdChange.key && 
-                    change.value === srdChange.value && 
+                    change.key === srdChange.key &&
+                    change.value === srdChange.value &&
                     change.type !== srdChange.type
                 ) {
                     shouldUpdate = true;
@@ -33,8 +33,8 @@ export class Migration_2_5_2 extends MigrationHandlerBase {
         if (shouldUpdate) {
             return {
                 _id: effectSource._id,
-                system: { changes: newChanges }
-            }
+                system: { changes: newChanges },
+            };
         }
     }
 }

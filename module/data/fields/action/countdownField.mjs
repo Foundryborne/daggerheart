@@ -12,20 +12,20 @@ export default class CountdownField extends fields.ArrayField {
                 required: true,
                 choices: CONFIG.DH.GENERAL.countdownTypes,
                 initial: CONFIG.DH.GENERAL.countdownTypes.encounter.id,
-                label: 'DAGGERHEART.GENERAL.type'
+                label: 'DAGGERHEART.GENERAL.type',
             }),
             name: new fields.StringField({
                 required: true,
                 initial: game.i18n.localize('DAGGERHEART.APPLICATIONS.Countdown.newCountdown'),
-                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.name.label'
+                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.name.label',
             }),
             // Hidden is nullable to allow defaulting to the global setting
             hidden: new NullableBooleanField({
                 required: true,
                 nullable: true,
                 initial: false,
-                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.hidden.label'
-            }, { nullLabel: 'DAGGERHEART.APPLICATIONS.Countdown.hiddenNullLabel' })
+                label: 'DAGGERHEART.APPLICATIONS.Countdown.FIELDS.countdowns.element.hidden.label',
+            }, { nullLabel: 'DAGGERHEART.APPLICATIONS.Countdown.hiddenNullLabel' }),
         });
         super(element, options, context);
     }
@@ -64,8 +64,8 @@ export default class CountdownField extends fields.ArrayField {
                     ...countdown.progress,
                     current: countdownStart,
                     start: countdownStart,
-                    startFormula
-                }
+                    startFormula,
+                },
             });
         }
 
@@ -73,7 +73,7 @@ export default class CountdownField extends fields.ArrayField {
             await Promise.all(
                 countdownMessages.map(message => {
                     return game.dice3d.waitFor3DAnimationByMessageID(message.id);
-                })
+                }),
             );
         }
 
@@ -84,8 +84,8 @@ export default class CountdownField extends fields.ArrayField {
             await emitAsGM(
                 socketEvent.AddCountdown,
                 {
-                    data: { countdowns }
-                }
+                    data: { countdowns },
+                },
             );
         }
     }

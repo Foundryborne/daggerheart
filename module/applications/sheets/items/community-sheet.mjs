@@ -7,7 +7,7 @@ import DHHeritageSheet from '../api/heritage-sheet.mjs';
 export default class CommunitySheet extends DHHeritageSheet {
     /**@inheritdoc */
     static DEFAULT_OPTIONS = {
-        classes: ['community']
+        classes: ['community'],
     };
 
     /**@inheritdoc */
@@ -16,8 +16,8 @@ export default class CommunitySheet extends DHHeritageSheet {
         ...super.PARTS,
         features: {
             template: 'systems/daggerheart/templates/sheets/items/community/features.hbs',
-            scrollable: ['.feature']
-        }
+            scrollable: ['.feature'],
+        },
     };
 
     /** @inheritdoc */

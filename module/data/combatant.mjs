@@ -4,9 +4,9 @@ export default class DhCombatant extends foundry.abstract.TypeDataModel {
         return {
             spotlight: new fields.SchemaField({
                 requesting: new fields.BooleanField({ required: true, initial: false }),
-                requestOrderIndex: new fields.NumberField({ required: true, integer: true, initial: 0 })
+                requestOrderIndex: new fields.NumberField({ required: true, integer: true, initial: 0 }),
             }),
-            actionTokens: new fields.NumberField({ required: true, integer: true, initial: 3 })
+            actionTokens: new fields.NumberField({ required: true, integer: true, initial: 3 }),
         };
     }
 

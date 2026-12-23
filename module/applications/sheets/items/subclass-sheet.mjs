@@ -9,7 +9,7 @@ export default class SubclassSheet extends DHBaseItemSheet {
     static DEFAULT_OPTIONS = {
         classes: ['subclass'],
         position: { width: 600 },
-        window: { resizable: true }
+        window: { resizable: true },
     };
 
     /**@override */
@@ -19,16 +19,16 @@ export default class SubclassSheet extends DHBaseItemSheet {
         description: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-description.hbs' },
         features: {
             template: 'systems/daggerheart/templates/sheets/items/subclass/features.hbs',
-            scrollable: ['.features']
+            scrollable: ['.features'],
         },
         settings: {
             template: 'systems/daggerheart/templates/sheets/items/subclass/settings.hbs',
-            scrollable: ['.settings']
+            scrollable: ['.settings'],
         },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['.effects']
-        }
+            scrollable: ['.effects'],
+        },
     };
 
     /** @inheritdoc */
@@ -36,8 +36,8 @@ export default class SubclassSheet extends DHBaseItemSheet {
         primary: {
             tabs: [{ id: 'description' }, { id: 'features' }, { id: 'settings' }, { id: 'effects' }],
             initial: 'description',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /**@inheritdoc */
@@ -50,13 +50,13 @@ export default class SubclassSheet extends DHBaseItemSheet {
         context.features = {
             foundation: await fromUuids(this.document.system.foundationFeatures),
             specialization: await fromUuids(await this.document.system.specializationFeatures),
-            mastery: await fromUuids(await this.document.system.masteryFeatures)
+            mastery: await fromUuids(await this.document.system.masteryFeatures),
         };
         if (this.document.system.linkedClass) {
             const classData = await fromUuid(this.document.system.linkedClass);
             context.class = classData ?? {
                 name: _loc('DAGGERHEART.GENERAL.missingX', { x: _loc('TYPES.Item.class') }),
-                missing: true
+                missing: true,
             };
         }
         return context;

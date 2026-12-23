@@ -14,11 +14,11 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
         this.damageType = damageType;
         this.rulesDefault = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.Automation
+            CONFIG.DH.SETTINGS.gameSettings.Automation,
         ).damageReductionRulesDefault;
 
         this.rulesOn = [CONFIG.DH.GENERAL.ruleChoice.on.id, CONFIG.DH.GENERAL.ruleChoice.onWithToggle.id].includes(
-            this.rulesDefault
+            this.rulesDefault,
         );
 
         const orderedArmorSources = getArmorSources(actor).filter(s => !s.disabled);
@@ -31,7 +31,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
                     const spent = index < current;
                     acc[foundry.utils.randomID()] = { selected: false, disabled: spent, spent };
                     return acc;
-                }, {})
+                }, {}),
             });
 
             return acc;
@@ -56,7 +56,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
         classes: ['daggerheart', 'views', 'damage-reduction'],
         position: {
             width: 320,
-            height: 'auto'
+            height: 'auto',
         },
         actions: {
             toggleRules: this.toggleRules,
@@ -64,21 +64,21 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             useStressReduction: this.useStressReduction,
             takeDamage: this.takeDamage,
             toggleReduction: this.onToggleReduction,
-            rollReductionDice: this.onRollReductionDice
+            rollReductionDice: this.onRollReductionDice,
         },
         form: {
             handler: this.updateData,
             submitOnChange: true,
-            closeOnSubmit: false
-        }
+            closeOnSubmit: false,
+        },
     };
 
     /** @override */
     static PARTS = {
         damageSelection: {
             id: 'damageReduction',
-            template: 'systems/daggerheart/templates/dialogs/damageReduction.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/damageReduction.hbs',
+        },
     };
 
     /* -------------------------------------------- */
@@ -102,10 +102,10 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
                 acc[foundry.utils.randomID()] = { selected: false };
                 return acc;
             },
-            {}
+            {},
         );
 
-        const availableStressReductions = 
+        const availableStressReductions =
             Object.keys(this.targetActor.system.rules.damageReduction.stressDamageReduction).reduce(
                 (acc, key) => {
                     const dr = this.targetActor.system.rules.damageReduction.stressDamageReduction[key];
@@ -118,25 +118,25 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
                             selected: false,
                             any: key === 'any',
                             from: getDamageLabel(damage),
-                            to: getDamageLabel(damage - 1)
+                            to: getDamageLabel(damage - 1),
                         };
                     }
 
                     return acc;
                 },
-                null
+                null,
             );
 
-        const thresholdImmunities = 
+        const thresholdImmunities =
             Object.keys(this.targetActor.system.rules.damageReduction.thresholdImmunities).reduce(
                 (acc, key) => {
                     if (this.targetActor.system.rules.damageReduction.thresholdImmunities[key])
                         acc[damageKeyToNumber(key)] = game.i18n.format(`DAGGERHEART.GENERAL.DamageThresholds.with`, {
-                            threshold: game.i18n.localize(`DAGGERHEART.GENERAL.DamageThresholds.${key}`)
+                            threshold: game.i18n.localize(`DAGGERHEART.GENERAL.DamageThresholds.${key}`),
                         });
                     return acc;
                 },
-                {}
+                {},
             );
 
         const reductions = this.originActor.system.rules.damageReduction.reductions.map(x => ({
@@ -145,12 +145,12 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             value: itemAbleRollParse(x.value, this.originActor),
             enabled: !x.costs || !Object.keys(x.costs).length,
             isDeterministic: (new Roll(x.value)).isDeterministic,
-            costs: x.costs ? x.costs.reduce((acc, cost) => { 
+            costs: x.costs ? x.costs.reduce((acc, cost) => {
                 const configData = CONFIG.DH.GENERAL.healingTypes[cost.type];
                 const label = configData ? _loc(configData.label) : cost.type;
                 acc[cost.type] = { label, value: cost.value };
                 return acc;
-            }, {}) : {}
+            }, {}) : {},
         }));
 
         return {
@@ -160,8 +160,8 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             availableStressReductions,
             reduceSeverity,
             thresholdImmunities,
-            reductions
-        }
+            reductions,
+        };
     }
 
     async _prepareContext(_options) {
@@ -169,7 +169,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
         context.rulesOn = this.rulesOn;
         context.rulesToggleable = [
             CONFIG.DH.GENERAL.ruleChoice.onWithToggle.id,
-            CONFIG.DH.GENERAL.ruleChoice.offWithToggle.id
+            CONFIG.DH.GENERAL.ruleChoice.offWithToggle.id,
         ].includes(this.rulesDefault);
         context.reduceSeverity = this.reduceSeverity;
         context.thresholdImmunities =
@@ -189,7 +189,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             selectedStressMarks.length > 0 || this.availableStressReductions
                 ? {
                     value: stress.value + selectedStressMarks.length + stressReductionStress,
-                    max: stress.max
+                    max: stress.max,
                 }
                 : null;
 
@@ -202,12 +202,12 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             armorSources.push({
                 label: source.name,
                 uuid: source.effect.uuid,
-                marks: source.marks
+                marks: source.marks,
             });
         }
         context.marks = {
             armor: armorSources,
-            stress: this.marks.stress
+            stress: this.marks.stress,
         };
 
         context.usesStressArmor = Object.keys(context.marks.stress).length;
@@ -215,7 +215,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
 
         context.damage = this.damage;
         context.reducedDamage = this.getReducedDamage();
-        const damageMarks = 
+        const damageMarks =
             convertDamageToThreshold(context.damage, this.actor.system.damageThresholds, this.originActor);
         context.damageMarks = getDamageLabel(damageMarks);
 
@@ -224,9 +224,9 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
         context.currentDamageMarksNr = currentDamage;
 
         context.reductions = this.reductions;
-        context.hasAdditionalRules = 
-            context.availableStressReductions || 
-            context.reduceSeverity || 
+        context.hasAdditionalRules =
+            context.availableStressReductions ||
+            context.reduceSeverity ||
             context.thresholdImmunities;
 
         return context;
@@ -254,9 +254,9 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
 
         const reducedDamage = this.getReducedDamage();
         const damageMarks = convertDamageToThreshold(
-            reducedDamage ?? this.damage, 
-            this.actor.system.damageThresholds, 
-            this.originActor
+            reducedDamage ?? this.damage,
+            this.actor.system.damageThresholds,
+            this.originActor,
         );
         const armorMarkReduction =
             selectedArmorMarks.length * this.increasePerArmorMark;
@@ -271,17 +271,17 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
     };
 
     getReducedDamage = () => {
-        const activeReductions = this.reductions.filter(x => 
-            x.enabled && 
-            (x.isDeterministic || x.roll)
+        const activeReductions = this.reductions.filter(x =>
+            x.enabled &&
+            (x.isDeterministic || x.roll),
         );
         if (!activeReductions.length) return null;
 
         return activeReductions.reduce((acc, reduction) => {
             if (reduction.enabled) {
-                if (reduction.isDeterministic) 
+                if (reduction.isDeterministic)
                     acc -= Number.parseInt(reduction.value);
-                else 
+                else
                     acc -= reduction.roll.total;
             }
 
@@ -298,7 +298,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
                 const keepSelectValue = !this.rulesOn || index + 1 <= maxArmor;
                 return { ...mark, selected: keepSelectValue ? mark.selected : false };
             }),
-            stress: this.marks.stress
+            stress: this.marks.stress,
         };
 
         this.render();
@@ -355,11 +355,11 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
         let stressMarkKey;
         if (select) {
             stressMarkKey = Object.keys(this.marks.stress).find(
-                key => this.marks.stress[key].selected && !this.marks.stress[key].armorMarkId
+                key => this.marks.stress[key].selected && !this.marks.stress[key].armorMarkId,
             );
         } else {
             stressMarkKey = Object.keys(this.marks.stress).find(
-                key => this.marks.stress[key].armorMarkId === armorMarkId
+                key => this.marks.stress[key].armorMarkId === armorMarkId,
             );
             if (!stressMarkKey)
                 stressMarkKey = Object.keys(this.marks.stress).find(key => this.marks.stress[key].selected);
@@ -397,7 +397,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
                 return;
             }
 
-            const damageMarks = 
+            const damageMarks =
                 convertDamageToThreshold(this.damage, this.actor.system.damageThresholds, this.originActor);
             const reducedDamage = currentDamage !== damageMarks ? getDamageLabel(currentDamage) : null;
             const currentDamageLabel = reducedDamage ?? getDamageLabel(damageMarks);
@@ -414,9 +414,9 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
         if (unresolvedReductions) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: _loc('DAGGERHEART.APPLICATIONS.DamageReduction.unfinishedReductionsDialog.title')
+                    title: _loc('DAGGERHEART.APPLICATIONS.DamageReduction.unfinishedReductionsDialog.title'),
                 },
-                content: _loc('DAGGERHEART.APPLICATIONS.DamageReduction.unfinishedReductionsDialog.content')
+                content: _loc('DAGGERHEART.APPLICATIONS.DamageReduction.unfinishedReductionsDialog.content'),
             });
 
             if (!confirmed) return;
@@ -437,14 +437,14 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             for (const [key, cost] of Object.entries(reduction.costs)) {
                 const existing = acc.find(x => x.key === key);
                 if (!existing) {
-                    acc.push({ key, value: cost.value });    
+                    acc.push({ key, value: cost.value });
                 } else {
                     existing.value += cost.value;
                 }
             }
 
             return acc;
-        }, stressSpent ? [{ key: 'stress', value: stressSpent }] : []); 
+        }, stressSpent ? [{ key: 'stress', value: stressSpent }] : []);
 
         this.resolve({ modifiedDamage: currentDamage, armorChanges, resourceCosts });
         await this.close(true);
@@ -474,7 +474,7 @@ export default class DamageReductionDialog extends HandlebarsApplicationMixin(Ap
             user: game.user.id,
             title: reduction.label,
             rolls: [reduction.roll],
-            flags: { daggerheart: { noButtons: true } }
+            flags: { daggerheart: { noButtons: true } },
         });
 
         if (game.dice3d) {

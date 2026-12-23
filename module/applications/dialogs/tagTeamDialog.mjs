@@ -20,11 +20,11 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                 uuid: member.uuid,
                 id: member.id,
                 selected: false,
-                owned: member.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)
+                owned: member.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER),
             }));
 
-        this.initiator = { cost: 
-            this.party.system.schema.fields.tagTeam.fields.initiator.fields.cost.initial 
+        this.initiator = { cost:
+            this.party.system.schema.fields.tagTeam.fields.initiator.fields.cost.initial,
         };
         this.openForAllPlayers = true;
 
@@ -44,7 +44,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
         classes: ['daggerheart', 'views', 'dh-style', 'dialog', 'tag-team-dialog'],
         position: { width: 550, height: 'auto' },
         window: {
-            icon: 'fa-solid fa-user-group'
+            icon: 'fa-solid fa-user-group',
         },
         actions: {
             toggleSelectMember: TagTeamDialog.#toggleSelectMember,
@@ -57,35 +57,35 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             rerollDamageDice: TagTeamDialog.#rerollDamageDice,
             selectRoll: TagTeamDialog.#selectRoll,
             cancelRoll: TagTeamDialog.#onCancelRoll,
-            finishRoll: TagTeamDialog.#finishRoll
+            finishRoll: TagTeamDialog.#finishRoll,
         },
-        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false }
+        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false },
     };
 
     static PARTS = {
         initialization: {
             id: 'initialization',
-            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/initialization.hbs'
+            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/initialization.hbs',
         },
         tagTeamRoll: {
             id: 'tagTeamRoll',
-            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/tagTeamRoll.hbs'
+            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/tagTeamRoll.hbs',
         },
         rollSelection: {
             id: 'rollSelection',
-            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/rollSelection.hbs'
+            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/rollSelection.hbs',
         },
         result: {
             id: 'result',
-            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/result.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/result.hbs',
+        },
     };
 
     /** @inheritdoc */
     static TABS = {
         application: {
-            tabs: [{ id: 'initialization' }, { id: 'tagTeamRoll' }]
-        }
+            tabs: [{ id: 'initialization' }, { id: 'tagTeamRoll' }],
+        },
     };
 
     _attachPartListeners(partId, htmlElement, options) {
@@ -116,7 +116,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
         for (const memberKey of Object.keys(this.party.system.tagTeam.members)) {
             parts[memberKey] = {
                 id: memberKey,
-                template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/tagTeamMember.hbs'
+                template: 'systems/daggerheart/templates/dialogs/tagTeamDialog/tagTeamMember.hbs',
             };
         }
 
@@ -187,7 +187,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                 partContext.hintText = this.getInfoTexts(this.party.system.tagTeam.members);
                 partContext.joinedRoll = this.getJoinedRoll({
                     overrideIsCritical: critSelected,
-                    displayVersion: true
+                    displayVersion: true,
                 });
 
                 break;
@@ -215,7 +215,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                 value: actor.system.attack.uuid,
                 label: actor.system.attack.name,
                 group: actor.name,
-                baseAction: actor.system.attack
+                baseAction: actor.system.attack,
             });
         }
 
@@ -229,7 +229,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                         value: action.uuid,
                         label: action.name,
                         group: item.name,
-                        baseAction: action.baseAction
+                        baseAction: action.baseAction,
                     });
                 }
             }
@@ -252,7 +252,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             rollOptions,
             damageRollOptions,
             damage: data.damageRollData,
-            isCritical
+            isCritical,
         };
     }
 
@@ -265,7 +265,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             ...(isInitialization ? [initialization.id] : []),
             ...(updatingMember ? [updatingMember] : []),
             ...(!isInitialization ? [rollSelection.id] : []),
-            ...(!isInitialization ? [result.id] : [])
+            ...(!isInitialization ? [result.id] : []),
         ];
     }
 
@@ -284,7 +284,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             this.render({ parts: updatingParts });
             game.socket.emit(`system.${CONFIG.DH.id}`, {
                 action: socketEvent.Refresh,
-                data: { refreshType: RefreshType.TagTeamRoll, action: 'refresh', parts: updatingParts }
+                data: { refreshType: RefreshType.TagTeamRoll, action: 'refresh', parts: updatingParts },
             });
         };
 
@@ -295,7 +295,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             this.party.uuid,
             options.render
                 ? { refreshType: RefreshType.TagTeamRoll, action: 'refresh', parts: updatingParts }
-                : undefined
+                : undefined,
         );
     }
 
@@ -328,7 +328,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             const actor = game.actors.get(initiator.memberId);
             if (actor.system.resources.hope.value < initiator.cost) {
                 return ui.notifications.warn(
-                    game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.insufficientHope')
+                    game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.insufficientHope'),
                 );
             }
         }
@@ -357,19 +357,19 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                             acc[member.id] = {
                                 name: member.name,
                                 img: member.img,
-                                rollType: CONFIG.DH.GENERAL.tagTeamRollTypes.trait.id
+                                rollType: CONFIG.DH.GENERAL.tagTeamRollTypes.trait.id,
                             };
                         return acc;
-                    }, {})
-                })
-            )
+                    }, {}),
+                }),
+            ),
         });
 
         const hookData = { openForAllPlayers: this.openForAllPlayers, partyId: this.party.id };
         Hooks.callAll(CONFIG.DH.HOOKS.hooksConfig.tagTeamStart, hookData);
         game.socket.emit(`system.${CONFIG.DH.id}`, {
             action: socketEvent.TagTeamStart,
-            data: hookData
+            data: hookData,
         });
 
         this.render();
@@ -400,10 +400,10 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             {
                 [`system.tagTeam.members.${event.target.dataset.member}`]: {
                     rollType: event.target.value,
-                    rollChoice: null
-                }
+                    rollChoice: null,
+                },
             },
-            this.getUpdatingParts(event.target)
+            this.getUpdatingParts(event.target),
         );
     }
 
@@ -421,7 +421,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
 
     toggleInitiatorCostEnabled(_event) {
         this.usesTagTeamHopeCost = !this.usesTagTeamHopeCost;
-        this.initiator.cost = this.usesTagTeamHopeCost ? 
+        this.initiator.cost = this.usesTagTeamHopeCost ?
             this.party.system.schema.fields.tagTeam.fields.initiator.fields.cost.initial : 0;
         this.render();
     }
@@ -437,10 +437,10 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                 [`system.tagTeam.members.${button.dataset.member}`]: {
                     rollData: null,
                     rollChoice: null,
-                    selected: false
-                }
+                    selected: false,
+                },
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -470,10 +470,10 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                     itemUuid: result.item?.uuid,
                     actionUuid: result.action?.uuid,
                     costs: result.costs,
-                    uses: result.uses
-                }
+                    uses: result.uses,
+                },
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -487,8 +487,8 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             skips: {
                 createMessage: true,
                 resources: true,
-                triggers: true
-            }
+                triggers: true,
+            },
         });
     }
 
@@ -504,8 +504,8 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             skips: {
                 createMessage: true,
                 resources: true,
-                triggers: true
-            }
+                triggers: true,
+            },
         });
     }
 
@@ -519,15 +519,15 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
         await dice.reroll(`/r1=${dice.total}`, {
             liveRoll: {
                 roll: newRoll,
-                isReaction: true
-            }
+                isReaction: true,
+            },
         });
         const rollData = newRoll.toJSON();
         this.updatePartyData(
             {
-                [`system.tagTeam.members.${member}.rollData`]: rollData
+                [`system.tagTeam.members.${member}.rollData`]: rollData,
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -542,23 +542,23 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             ...memberData.rollData.options,
             action,
             dialog: {
-                configure: !event.shiftKey
+                configure: !event.shiftKey,
             },
             skips: {
                 createMessage: true,
                 resources: true,
-                triggers: true
-            }
+                triggers: true,
+            },
         });
 
         await action.workflow.get('damage').execute(config, null, true);
         if (!config.damage) return;
-        
+
         await this.updatePartyData(
             {
-                [`system.tagTeam.members.${memberKey}.damageRollData`]: config.damage
+                [`system.tagTeam.members.${memberKey}.damageRollData`]: config.damage,
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -568,10 +568,10 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             {
                 [`system.tagTeam.members.${memberKey}.damageRollData`]: {
                     main: null,
-                    resources: _replace({})
-                }
+                    resources: _replace({}),
+                },
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
@@ -582,19 +582,19 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
 
         const basePath = `system.tagTeam.members.${memberKey}.damageRollData`;
         const updatePath = isResource ? `${basePath}.resources.${damageKey}` : `${basePath}.main`;
-        const updateValue = isResource ? 
+        const updateValue = isResource ?
             memberData.damageRollData.resources[damageKey] : memberData.damageRollData.main;
         this.updatePartyData(
             {
-                [updatePath]: updateValue.toJSON()
+                [updatePath]: updateValue.toJSON(),
             },
-            this.getUpdatingParts(button)
+            this.getUpdatingParts(button),
         );
     }
 
     static async #selectRoll(_, button) {
         const { memberKey } = button.dataset;
-        
+
         this.updatePartyData(
             {
                 [`system.tagTeam.members`]: Object.entries(this.party.system.tagTeam.members).reduce(
@@ -602,15 +602,15 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                         acc[key] = { selected: key === memberKey ? !member.selected : false };
                         return acc;
                     },
-                    {}
-                )
+                    {},
+                ),
             },
             /* Selecting a roll must update all member sections hbs to display the correct damage information incase of a critical */
-            [ 
+            [
                 ...Object.keys(this.party.system.tagTeam.members),
                 this.constructor.PARTS.rollSelection.id,
-                this.constructor.PARTS.result.id
-            ]
+                this.constructor.PARTS.result.id,
+            ],
         );
     }
 
@@ -628,10 +628,10 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             if (!baseMainRoll?.rollData || !baseSecondaryRoll) return null;
 
             const mainRoll = new MemberData(baseMainRoll.toObject());
-            mainRoll.damageRollData = baseMainRoll.damageRollData ? 
+            mainRoll.damageRollData = baseMainRoll.damageRollData ?
                 ChatDamageData.fromJSON(JSON.stringify(baseMainRoll.damageRollData)) : null;
             const secondaryRoll = new MemberData(baseSecondaryRoll.toObject());
-            secondaryRoll.damageRollData = baseSecondaryRoll.damageRollData ? 
+            secondaryRoll.damageRollData = baseSecondaryRoll.damageRollData ?
                 ChatDamageData.fromJSON(JSON.stringify(baseSecondaryRoll.damageRollData)) : null;
 
             if (secondaryRoll.damageRollData) {
@@ -643,17 +643,17 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                             mainRoll.damageRollData.main = DamageRoll.fromTerms([
                                 ...baseMainRoll.damageRollData.main.terms,
                                 new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                                ...baseSecondaryRoll.damageRollData.main.terms
+                                ...baseSecondaryRoll.damageRollData.main.terms,
                             ]);
 
                             /* Joining the roll.options of both rolls */
                             const joinedDamageTypes = new Set([
                                 ...baseMainRoll.damageRollData.main.options.damageTypes,
-                                ...baseSecondaryRoll.damageRollData.main.options.damageTypes
+                                ...baseSecondaryRoll.damageRollData.main.options.damageTypes,
                             ]);
                             mainRoll.damageRollData.main.options = {
                                 ...baseMainRoll.damageRollData.main.options,
-                                damageTypes: [...joinedDamageTypes]
+                                damageTypes: [...joinedDamageTypes],
                             };
                         } else {
                             mainRoll.damageRollData.main = secondaryDamage.main;
@@ -665,17 +665,17 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                             mainRoll.damageRollData.resources[key] = DamageRoll.fromTerms([
                                 ...baseMainRoll.damageRollData.resources[key].terms,
                                 new foundry.dice.terms.OperatorTerm({ operator: '+' }),
-                                ...baseSecondaryRoll.damageRollData.resources[key].terms
+                                ...baseSecondaryRoll.damageRollData.resources[key].terms,
                             ]);
 
                             /* Joining the roll.options of both rolls */
                             const joinedDamageTypes = new Set([
                                 ...baseMainRoll.damageRollData.resources[key].options.damageTypes,
-                                ...baseSecondaryRoll.damageRollData.resources[key].options.damageTypes
+                                ...baseSecondaryRoll.damageRollData.resources[key].options.damageTypes,
                             ]);
                             mainRoll.damageRollData.resources[key].options = {
                                 ...baseMainRoll.damageRollData.resources[key].options,
-                                damageTypes: [...joinedDamageTypes]
+                                damageTypes: [...joinedDamageTypes],
                             };
                         } else {
                             mainRoll.damageRollData.resources[key] = damage;
@@ -706,9 +706,9 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
         if (options.confirm) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.cancelConfirmTitle')
+                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.cancelConfirmTitle'),
                 },
-                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.cancelConfirmText')
+                content: game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.cancelConfirmText'),
             });
 
             if (!confirmed) return;
@@ -718,17 +718,17 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
             {
                 'system.tagTeam': {
                     initiator: null,
-                    members: _replace({})
-                }
+                    members: _replace({}),
+                },
             },
             [],
-            { render: false }
+            { render: false },
         );
 
         this.close();
         game.socket.emit(`system.${CONFIG.DH.id}`, {
             action: socketEvent.Refresh,
-            data: { refreshType: RefreshType.TagTeamRoll, action: 'close' }
+            data: { refreshType: RefreshType.TagTeamRoll, action: 'close' },
         });
     }
 
@@ -742,12 +742,12 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
 
         const mainActor = this.party.system.partyMembers.find(x => x.uuid === mainRoll.options.source.actor);
         mainRoll.options.title = game.i18n.localize('DAGGERHEART.APPLICATIONS.TagTeamSelect.chatMessageRollTitle');
-        
+
         /* This could assumably be done better. For some reason rolls don't get correctly done through rollData.toJSON */
         const systemData = {
             ...mainRoll.options,
             damage: joinedRoll.damageRollData?.toObject(false),
-            hasDamage: !!joinedRoll.damageRollData.main || !foundry.utils.isEmpty(joinedRoll.damageRollData.resources)
+            hasDamage: !!joinedRoll.damageRollData.main || !foundry.utils.isEmpty(joinedRoll.damageRollData.resources),
         };
 
         if (joinedRoll.damageRollData.main) {
@@ -770,7 +770,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                 system: systemData,
                 rolls: [JSON.stringify(joinedRoll.roll)],
                 sound: null,
-                flags: { core: { RollTable: true } }
+                flags: { core: { RollTable: true } },
             };
 
         await cls.create(msgData);
@@ -789,7 +789,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                 item: await fromUuid(data.itemUuid),
                 action: await fromUuid(data.actionUuid),
                 costs: data.costs,
-                uses: data.uses
+                uses: data.uses,
             });
             actorContexts[key] = fakeContext;
         }
@@ -797,11 +797,11 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
         if (shouldUseHopeFearAutomation({ gmAsPlayer: true })) {
             const fearResourceMap = actorContexts[tagTeamData.initiator.memberId].resourceUpdates;
             for (const memberId in tagTeamData.members) {
-                const resourceMap = actorContexts[memberId].resourceUpdates; 
+                const resourceMap = actorContexts[memberId].resourceUpdates;
                 if (finalRoll.isCritical) {
                     resourceMap.addResources([
                         { key: 'stress', value: -1, enabled: true },
-                        { key: 'hope', value: 1, enabled: true }
+                        { key: 'hope', value: 1, enabled: true },
                     ]);
                 } else if (finalRoll.withHope) {
                     resourceMap.addResources([{ key: 'hope', value: 1, enabled: true }]);
@@ -809,7 +809,7 @@ export default class TagTeamDialog extends HandlebarsApplicationMixin(Applicatio
                     fearResourceMap.addResources([{ key: 'fear', value: 1, enabled: true }]);
                 }
             }
-        } 
+        }
 
         /* Even with Hope/Fear automation off, the hope cost of performing the TagTeamRoll can still optionally be subtracted */
         if (tagTeamData.initiator.cost) {

@@ -3,7 +3,7 @@ const fields = foundry.data.fields;
 const attributeField = label =>
     new fields.SchemaField({
         value: new fields.NumberField({ initial: 0, integer: true, label }),
-        tierMarked: new fields.BooleanField({ initial: false })
+        tierMarked: new fields.BooleanField({ initial: false }),
     });
 
 const stressDamageReductionRule = localizationPath =>
@@ -11,15 +11,15 @@ const stressDamageReductionRule = localizationPath =>
         cost: new fields.NumberField({
             integer: true,
             label: `${localizationPath}.label`,
-            hint: `${localizationPath}.hint`
-        })
+            hint: `${localizationPath}.hint`,
+        }),
     });
 
 const bonusField = label =>
     // @todo: use proper localization keys for this. Do it after we figure out what to do with dice
     new fields.SchemaField({
         bonus: new fields.NumberField({ integer: true, initial: 0, label: _loc('DAGGERHEART.ACTORS.Base.bonusFieldBonusLabel', { type: _loc(label) })}),
-        dice: new fields.ArrayField(new fields.StringField(), { label: _loc('DAGGERHEART.ACTORS.Base.bonusFieldDiceLabel', { type: _loc(label) }) })
+        dice: new fields.ArrayField(new fields.StringField(), { label: _loc('DAGGERHEART.ACTORS.Base.bonusFieldDiceLabel', { type: _loc(label) }) }),
     });
 
 /**
@@ -32,8 +32,8 @@ class ResourcesField extends fields.TypedObjectField {
             new fields.SchemaField({
                 value: new fields.NumberField({ min: 0, initial: 0, integer: true }),
                 // Some resources allow changing max. A null max means its the default
-                max: new fields.NumberField({ initial: null, integer: true, nullable: true })
-            })
+                max: new fields.NumberField({ initial: null, integer: true, nullable: true }),
+            }),
         );
         this.actorType = actorType;
     }
@@ -43,7 +43,7 @@ class ResourcesField extends fields.TypedObjectField {
         return Object.values(resources).reduce((result, resource) => {
             result[resource.id] = {
                 value: resource.initial,
-                max: null
+                max: null,
             };
             return result;
         }, {});
@@ -91,9 +91,9 @@ class GoldField extends fields.SchemaField {
                 coins: new fields.NumberField({ initial: 0, integer: true }),
                 handfuls: new fields.NumberField({ initial: 1, integer: true }),
                 bags: new fields.NumberField({ initial: 0, integer: true }),
-                chests: new fields.NumberField({ initial: 0, integer: true })
+                chests: new fields.NumberField({ initial: 0, integer: true }),
             },
-            options
+            options,
         );
     }
 }

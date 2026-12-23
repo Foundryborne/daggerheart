@@ -100,7 +100,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
             types,
             template,
             context: { types: sortedTypes, ...context },
-            ...dialogOptions
+            ...dialogOptions,
         });
     }
 
@@ -118,7 +118,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
                 if (!stacks) return false;
                 const incrementedValue = existingEffect.system.stacking.value + 1;
                 await existingEffect.update({
-                    'system.stacking.value': Math.min(incrementedValue, existingEffect.system.stacking.max ?? Infinity)
+                    'system.stacking.value': Math.min(incrementedValue, existingEffect.system.stacking.max ?? Infinity),
                 });
                 return false;
             }
@@ -130,15 +130,15 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
                 statuses.filter(
                     status =>
                         this.parent.system.rules?.conditionImmunities &&
-                        this.parent.system.rules.conditionImmunities[status]
+                        this.parent.system.rules.conditionImmunities[status],
                 ) ?? [];
             if (immuneStatuses.length > 0) {
                 update.statuses = statuses.filter(x => !immuneStatuses.includes(x));
                 const conditions = CONFIG.DH.GENERAL.conditions();
                 const scrollingTexts = immuneStatuses.map(status => ({
                     text: game.i18n.format('DAGGERHEART.ACTIVEEFFECT.immuneStatusText', {
-                        status: game.i18n.localize(conditions[status].name)
-                    })
+                        status: game.i18n.localize(conditions[status].name),
+                    }),
                 }));
                 if (update.statuses.length > 0) {
                     setTimeout(() => scrollingTexts, 500);
@@ -251,7 +251,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
             speaker,
             origin,
             description: this.description,
-            actions: []
+            actions: [],
         };
         const msg = {
             title: game.i18n.localize('DAGGERHEART.GENERAL.Effect.single'),
@@ -259,8 +259,8 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
             system: systemData,
             content: await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/ui/chat/action.hbs',
-                systemData
-            )
+                systemData,
+            ),
         };
 
         cls.create(msg);
@@ -289,7 +289,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
                 fontSize: 28,
                 stroke: 0x000000,
                 strokeThickness: 4,
-                jitter: 0.25
+                jitter: 0.25,
             });
         }
     }

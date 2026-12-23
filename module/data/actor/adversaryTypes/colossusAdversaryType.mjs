@@ -32,10 +32,10 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 label: 'DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.role.label',
                 choices: {
                     framework: 'DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.role.choices.framework',
-                    part: 'DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.role.choices.part'
+                    part: 'DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.role.choices.part',
                 },
                 nullable: false,
-                initial: 'framework'
+                initial: 'framework',
             }),
             // todo: determine if this should be a type data field with ids
             // Currently its a bit hard to update
@@ -44,16 +44,16 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                     uuid: new fields.DocumentUUIDField({ type: 'Actor' }),
                     // Backup uuid after re-linking, used to restore the actor
                     originalUuid: new fields.DocumentUUIDField({ type: 'Actor' }),
-                    quantity: new fields.NumberField({ integer: true, nullable: false, min: 0, max: 10, initial: 0 })
-                })
+                    quantity: new fields.NumberField({ integer: true, nullable: false, min: 0, max: 10, initial: 0 }),
+                }),
             ),
             /**
              * Inverted link data for the colossus. This one is prioritized as the main framework for data propagation.
              * A colossus may still pick parts that are not the main one, if they don't exist.
              */
             frameworkUuid: new fields.DocumentUUIDField({ type: 'Actor', relativize: true, nullable: true, initial: null }),
-            adjacentParts: new fields.StringField({ label: 'DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.adjacentParts', nullable: true, initial: null })
-        }
+            adjacentParts: new fields.StringField({ label: 'DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.adjacentParts', nullable: true, initial: null }),
+        };
     }
 
     /** 
@@ -95,7 +95,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
 
         const getPrioritized = candidates => {
             return candidates.find(c => c.system?.typeData?.parts?.some(p => p.uuid === actor.uuid)) ?? candidates[0];
-        }
+        };
 
         // If this is a token, find a token actor that would be suitable as a framework main one
         if (actor.token) {
@@ -103,11 +103,11 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 t.actor?.type === 'adversary'
                 && t.actor.system?.type === 'colossus'
                 && t.actor.system.typeData?.role === 'framework'
-                && t.actor.system.typeData.parts?.some(p => this.#testUuid(actor, p.uuid))
+                && t.actor.system.typeData.parts?.some(p => this.#testUuid(actor, p.uuid)),
             );
             if (mainCandidate) return mainCandidate;
         }
-        
+
         // For non-compendium actors, prioritize world actors over the compendiums
         // World actors are never frameworks for compendium parts 
         if (!actor.pack) {
@@ -115,7 +115,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 a.type === 'adversary'
                 && a.system.type === 'colossus'
                 && a.system.typeData?.role === 'framework'
-                && a.system.typeData.parts?.some(p => this.#testUuid(actor, p.uuid))
+                && a.system.typeData.parts?.some(p => this.#testUuid(actor, p.uuid)),
             );
             const result = getPrioritized(candidateFrameworks);
             if (result) return result;
@@ -130,12 +130,12 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 system: {
                     type__in: ['colossus'],
                     typeData: {
-                        role__in: ['framework']
-                    }
-                }
+                        role__in: ['framework'],
+                    },
+                },
             });
             const result = getPrioritized(
-                frameworks.filter(f => f.system.typeData?.parts.some(p => this.#testUuid(actor, p.uuid)))
+                frameworks.filter(f => f.system.typeData?.parts.some(p => this.#testUuid(actor, p.uuid))),
             );
             if (result) return result;
         }
@@ -154,7 +154,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
         if (!actor) return false;
         return [actor.uuid, actor.sourceUuid, actor._stats?.duplicateSource, actor.token?.actorId ? `Actor.${actor.token.actorId}` : null]
             .filter(Boolean)
-            .includes(uuid)
+            .includes(uuid);
     }
 
     /** Fetches a part actor based on pack finding rules. Does not resolve active parts */
@@ -162,7 +162,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
         const thisActor = resolveNearestDocument(this, Actor);
         const actor = await fromUuid(uuid);
         if (!actor) return null;
-        return actor.pack && !thisActor.pack 
+        return actor.pack && !thisActor.pack
             ? game.actors.find(a => a._stats.compendiumSource === actor.uuid) ?? actor
             : actor;
     }
@@ -185,8 +185,8 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 uuid: frameworkActor.uuid,
                 actor: frameworkActor,
                 role: 'framework',
-                active: Boolean(isFrameworkActive) || actor === frameworkActor
-            }
+                active: Boolean(isFrameworkActive) || actor === frameworkActor,
+            },
         ];
 
         // Finds a matching actor of the active ones, and removes from the collection (to support quantity comparisons, as we don't do slot assigns)
@@ -194,12 +194,12 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
         if (actor.token && !activeParts.length && !isFrameworkActive) {
             // Without a framework actor, instead get all abandoned parts that *could* be partActors
             const validUuids = frameworkActor.system.typeData?.parts?.map(p => p.uuid);
-            const actors = actor.token.scene?.tokens.filter(t => 
+            const actors = actor.token.scene?.tokens.filter(t =>
                 t.actor?.type === 'adversary'
                 && t.actor.system?.type === 'colossus'
                 && t.actor.system.typeData?.role === 'part'
                 && !t.actor.system.typeData?.frameworkActor
-                && validUuids.some(u => this.#testUuid(t.actor, u))
+                && validUuids.some(u => this.#testUuid(t.actor, u)),
             ).map(t => t.actor) ?? [];
             activeParts.push(...actors);
         }
@@ -211,7 +211,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                 activeParts.splice(idx, 1);
                 return result;
             }
-        }
+        };
 
         for (const part of frameworkActor.system.typeData?.parts ?? []) {
             const baseActor = await this.#fetchPartBaseActor(part.uuid);
@@ -227,7 +227,7 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                     activeActor,
                     active: Boolean(actor.token ? activeActor : resolvedActor),
                     /** If true, the framework actor will propagate data to the token */
-                    linked: await frameworkActor.system.typeData.isLinkedFramework(resolvedActor)
+                    linked: await frameworkActor.system.typeData.isLinkedFramework(resolvedActor),
                 });
             }
         }
@@ -243,9 +243,9 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
             return {
                 actor,
                 quantity: p.quantity,
-                linked: await frameworkActor.system.typeData.isLinkedFramework(actor)
-            }
-        }))
+                linked: await frameworkActor.system.typeData.isLinkedFramework(actor),
+            };
+        }));
     }
 
     /**
@@ -254,11 +254,11 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
      * @param {Token} token The Framework actor's token
      */
     async handleAbandonedParts(actor, token) {
-        const abandonedParts = token.scene?.tokens.filter(t => 
+        const abandonedParts = token.scene?.tokens.filter(t =>
             t.actor?.type === 'adversary'
             && t.actor.system?.type === 'colossus'
             && t.actor.system.typeData?.role === 'part'
-            && !t.actor.system.typeData?.frameworkActor
+            && !t.actor.system.typeData?.frameworkActor,
         )?.map(t => t.actor);
         if (abandonedParts?.length) {
             const updates = [];
@@ -304,19 +304,19 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
 
         // Grabs missing parts and creates them.
         missingParts ??= await this.getMissingParts();
-        
+
         const toCreate = [];
         for (const basePartActor of missingParts) {
             if (basePartActor.system.type !== 'colossus') {
-                ui.notifications.warn('Not a colossus part')
+                ui.notifications.warn('Not a colossus part');
                 return;
             }
 
             const partActor = await getWorldActor(basePartActor);
             toCreate.push({
                 actorPreviewName: partActor.name,
-                previewSubtext: partActor.system.typeData.adjacentParts ? 
-                    `${_loc('DAGGERHEART.ACTORS.Adversary.colossus.adjacentSegments')}: ${partActor.system.typeData.adjacentParts }` : 
+                previewSubtext: partActor.system.typeData.adjacentParts ?
+                    `${_loc('DAGGERHEART.ACTORS.Adversary.colossus.adjacentSegments')}: ${partActor.system.typeData.adjacentParts }` :
                     undefined,
                 actor: partActor,
                 tokenData: {
@@ -324,16 +324,16 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                     delta: {
                         system: {
                             typeData: {
-                                frameworkUuid: actor.uuid
-                            }
-                        }
+                                frameworkUuid: actor.uuid,
+                            },
+                        },
                     },
-                    sort: token.sort + 1
-                }
+                    sort: token.sort + 1,
+                },
             });
         }
 
-        const placementResult = 
+        const placementResult =
             await CONFIG.ux.TokenManager.createTokensWithPreview(toCreate, { elevation: token?.elevation });
 
         // Re-acquire the part list
@@ -364,23 +364,23 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
 
             const token = actor.getActiveTokens().at(0)?.document;
             actor.system.resources.hitPoints = { value: 0, max: 0 };
-            this.partActors = token?.scene?.tokens.filter(t => 
+            this.partActors = token?.scene?.tokens.filter(t =>
                 t.actor?.type === 'adversary'
                 && t.actor.system?.type === 'colossus'
                 && t.actor.system.typeData?.role === 'part'
-                && t.actor.system.typeData.frameworkUuid === actor.uuid
+                && t.actor.system.typeData.frameworkUuid === actor.uuid,
             ).map(t => t.actor) ?? [];
 
             this.partActors = sortBy(this.partActors, p => [this.parts.findIndex(x => x.uuid === p.uuid), p.sort]);
         } else if (this.frameworkActor) {
             actor.system.resources.stress = foundry.utils.deepClone(
-                this.frameworkActor?.system?.resources.stress ?? { value: 0, max: 0 }
+                this.frameworkActor?.system?.resources.stress ?? { value: 0, max: 0 },
             );
             actor.system.damageThresholds = foundry.utils.deepClone(
-                this.frameworkActor?.system?.damageThresholds ?? { major: 0, severe: 0 }
+                this.frameworkActor?.system?.damageThresholds ?? { major: 0, severe: 0 },
             );
             actor.system.experiences = foundry.utils.deepClone(
-                this.frameworkActor?.system?.experiences ?? {}
+                this.frameworkActor?.system?.experiences ?? {},
             );
             actor.system.description ||= this.frameworkActor?.system?.description;
         } else if (role === 'part') {
@@ -411,16 +411,16 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
             const candidate = game.actors.find(a => a._stats.compendiumSource === part.uuid && !claimed.has(a.uuid));
             if (candidate) partRemaps[part.uuid] = candidate.uuid;
         }
-        
+
         if (!foundry.utils.isEmpty(partRemaps)) {
             data.system ??= {};
-            data.system.typeData = foundry.utils.mergeObject(data.system.typeData ?? {}, { 
-                parts: checkedParts.map(p => ({ 
-                    ...p, 
-                    uuid: partRemaps[p.uuid] ?? p.uuid, 
-                    originalUuid: p.uuid?.startsWith('Compendium') ? p.uuid : p.originalUuid
-                }))
-            })
+            data.system.typeData = foundry.utils.mergeObject(data.system.typeData ?? {}, {
+                parts: checkedParts.map(p => ({
+                    ...p,
+                    uuid: partRemaps[p.uuid] ?? p.uuid,
+                    originalUuid: p.uuid?.startsWith('Compendium') ? p.uuid : p.originalUuid,
+                })),
+            });
         }
     }
 
@@ -503,11 +503,11 @@ export default class ColossusAdversaryType extends foundry.abstract.DataModel {
                         resources: {
                             stress: {
                                 value: source.resources.stress?.value,
-                                max: source.resources.stress?.max
-                            }
-                        }
+                                max: source.resources.stress?.max,
+                            },
+                        },
 
-                    }
+                    },
                 }, { fromColossusFramework: true });
             }
         }

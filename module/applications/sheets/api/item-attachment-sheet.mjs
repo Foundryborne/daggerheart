@@ -3,20 +3,20 @@ export default function ItemAttachmentSheet(Base) {
         static DEFAULT_OPTIONS = {
             dragDrop: [
                 ...(super.DEFAULT_OPTIONS.dragDrop || []),
-                { dragSelector: null, dropSelector: '.attachments-section' }
+                { dragSelector: null, dropSelector: '.attachments-section' },
             ],
             actions: {
                 ...super.DEFAULT_OPTIONS.actions,
-                removeAttachment: this.#removeAttachment
-            }
+                removeAttachment: this.#removeAttachment,
+            },
         };
 
         static PARTS = {
             ...super.PARTS,
             attachments: {
                 template: 'systems/daggerheart/templates/sheets/global/tabs/tab-attachments.hbs',
-                scrollable: ['.attachments']
-            }
+                scrollable: ['.attachments'],
+            },
         };
 
         static TABS = {
@@ -25,8 +25,8 @@ export default function ItemAttachmentSheet(Base) {
                 ...super.TABS?.primary,
                 tabs: [...(super.TABS?.primary?.tabs || []) /*{ id: 'attachments' }*/], // Disabled until fixed
                 initial: super.TABS?.primary?.initial || 'description',
-                labelPrefix: super.TABS?.primary?.labelPrefix || 'DAGGERHEART.GENERAL.Tabs'
-            }
+                labelPrefix: super.TABS?.primary?.labelPrefix || 'DAGGERHEART.GENERAL.Tabs',
+            },
         };
 
         async _onDrop(event) {
@@ -62,9 +62,9 @@ export default function ItemAttachmentSheet(Base) {
                         return {
                             uuid: uuid,
                             name: item?.name || 'Unknown Item',
-                            img: item?.img || 'icons/svg/item-bag.svg'
+                            img: item?.img || 'icons/svg/item-bag.svg',
                         };
-                    })
+                    }),
                 );
             }
 

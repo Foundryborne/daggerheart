@@ -14,7 +14,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             'stress',
             'hope',
             'hope',
-            'armor'
+            'armor',
         ].includes(k)));
     }
 
@@ -27,25 +27,25 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             addCustomChange: DhActiveEffectConfig.#onAddCustomChange,
             removeCustomChange: DhActiveEffectConfig.#onRemoveCustomChange,
             addDamageReductionCost: DhActiveEffectConfig.#onAddDamageReductionCost,
-            deleteDamageReductionCost: DhActiveEffectConfig.#onDeleteDamageReductionCost
-        }
+            deleteDamageReductionCost: DhActiveEffectConfig.#onDeleteDamageReductionCost,
+        },
     };
 
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/sheets/activeEffect/header.hbs' },
         tabs: { template: 'templates/generic/tab-navigation.hbs' },
         details: { template: 'systems/daggerheart/templates/sheets/activeEffect/details.hbs', scrollable: [''] },
-        conditionals: { 
+        conditionals: {
             template: 'systems/daggerheart/templates/sheets/activeEffect/conditionals.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         settings: { template: 'systems/daggerheart/templates/sheets/activeEffect/settings.hbs' },
         changes: {
             template: 'systems/daggerheart/templates/sheets/activeEffect/changes.hbs',
             templates: ['systems/daggerheart/templates/sheets/activeEffect/change.hbs'],
-            scrollable: ['']
+            scrollable: [''],
         },
-        footer: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-form-footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-form-footer.hbs' },
     };
 
     static TABS = {
@@ -54,11 +54,11 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 { id: 'details', icon: 'fa-solid fa-book' },
                 { id: 'settings', icon: 'fa-solid fa-bars', label: 'DAGGERHEART.GENERAL.Tabs.settings' },
                 { id: 'conditionals', icon: 'fa-solid fa-sliders', label: 'DAGGERHEART.GENERAL.Tabs.conditionals' },
-                { id: 'changes', icon: 'fa-solid fa-gears' }
+                { id: 'changes', icon: 'fa-solid fa-gears' },
             ],
             initial: 'details',
-            labelPrefix: 'EFFECT.TABS'
-        }
+            labelPrefix: 'EFFECT.TABS',
+        },
     };
 
     /**
@@ -82,7 +82,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                         value: `${rootKey}.${field.name}`,
                         label: game.i18n.localize(field.label),
                         hint: game.i18n.localize(field.hint),
-                        group
+                        group,
                     });
             }
 
@@ -95,7 +95,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 label: _loc(x.label),
                 hint: x.hint ? _loc(x.hint) : null,
                 group: _loc(x.group),
-                isFullPath: true
+                isFullPath: true,
             }));
 
             return acc;
@@ -116,13 +116,13 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 if (path === 'resources.hope.max')
                     return {
                         label: game.i18n.localize('DAGGERHEART.SETTINGS.Homebrew.FIELDS.maxHope.label'),
-                        hint: ''
+                        hint: '',
                     };
 
                 const field = model.schema.getField(path);
                 return {
                     label: field ? game.i18n.localize(field.label) : path,
-                    hint: field ? game.i18n.localize(field.hint) : ''
+                    hint: field ? game.i18n.localize(field.hint) : '',
                 };
             };
 
@@ -173,7 +173,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                     element.innerHTML =
                         `${beforeText}${matchText ? `<strong>${matchText}</strong>` : ''}${after}`.replaceAll(
                             ' ',
-                            '&nbsp;'
+                            '&nbsp;',
                         );
                     if (item.hint) {
                         element.dataset.tooltip = game.i18n.localize(item.hint);
@@ -193,7 +193,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 customize: function (_input, _inputRect, container) {
                     container.style.zIndex = foundry.applications.api.ApplicationV2._maxZ;
                 },
-                minLength: 0
+                minLength: 0,
             });
             // Block submit from enter key in case it was autocomplete handling
             // While autocompleter has a preventSubmit param, it doesn't seem to work here
@@ -201,7 +201,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 if (event.key === 'Enter') {
                     event.preventDefault();
                 }
-            })
+            });
         }
 
         // Generally hide flat multiplier if multiplier isn't set to flat
@@ -241,7 +241,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                     if (affects.value === 'roll') {
                         damageType.value = '';
                     }
-                })
+                });
             }
             multiplier.addEventListener('change', () => {
                 const multiplierValue = multiplier.value;
@@ -272,27 +272,27 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 partContext.isItemEffect = partContext.isItemEffect || this.options.isSetting;
                 const useGeneric = game.settings.get(
                     CONFIG.DH.id,
-                    CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects
+                    CONFIG.DH.SETTINGS.gameSettings.ShowGenericStatusEffects,
                 );
                 if (!useGeneric) {
                     partContext.statuses = Object.values(CONFIG.DH.GENERAL.conditions()).map(status => ({
                         value: status.id,
-                        label: game.i18n.localize(status.name)
+                        label: game.i18n.localize(status.name),
                     }));
                 }
                 break;
             case 'settings':
                 const groups = {
                     time: _loc('EFFECT.DURATION.UNITS.GROUPS.time'),
-                    combat: _loc('EFFECT.DURATION.UNITS.GROUPS.combat')
+                    combat: _loc('EFFECT.DURATION.UNITS.GROUPS.combat'),
                 };
                 partContext.durationUnits = CONST.ACTIVE_EFFECT_DURATION_UNITS.map(value => ({
                     value,
                     label: _loc(`EFFECT.DURATION.UNITS.${value}`),
-                    group: CONST.ACTIVE_EFFECT_TIME_DURATION_UNITS.includes(value) ? groups.time : groups.combat
+                    group: CONST.ACTIVE_EFFECT_TIME_DURATION_UNITS.includes(value) ? groups.time : groups.combat,
                 }));
                 break;
-            case 'conditionals': 
+            case 'conditionals':
                 partContext.conditionalOptions = CONFIG.DH.EFFECTS.conditionalTypes;
                 break;
             case 'changes':
@@ -307,7 +307,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                     .filter(t => !typedChanges[t] || !typedChanges[t][0].single)
                     .map(t => ({ value: t, label: _loc(CONFIG.DH.EFFECTS.customChangeTypes[t]?.label) }))
                     .sort((a, b) => a.label.localeCompare(b.label));
-                
+
                 partContext.damageReductions = this.document.changes.reduce((acc, x, index) => {
                     if (x.type === 'damageReduction') {
                         const baseCostOptions = this.damageReductionCostOptionKeys.reduce((acc, costKey) => {
@@ -324,12 +324,12 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                                 ...x.value,
                                 costs: x.value.costs.map(x => ({
                                     ...x,
-                                    costOptions: { 
-                                        ...(x.type ? { [x.type]: CONFIG.DH.GENERAL.healingTypes[x.type]} : {}), 
-                                        ...baseCostOptions 
-                                    }
-                                })) 
-                            }
+                                    costOptions: {
+                                        ...(x.type ? { [x.type]: CONFIG.DH.GENERAL.healingTypes[x.type]} : {}),
+                                        ...baseCostOptions,
+                                    },
+                                })),
+                            },
                         });
                     }
 
@@ -346,7 +346,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
         const systemData = {
             stacking: event.target.checked
                 ? { value: stackingFields.value.initial, max: stackingFields.max.initial }
-                : null
+                : null,
         };
         return this.submit({ updateData: { system: systemData } });
     }
@@ -358,9 +358,9 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                 ? _replace({
                     type: rangeFields.type.initial,
                     target: rangeFields.target.initial,
-                    range: rangeFields.range.initial
+                    range: rangeFields.range.initial,
                 })
-                : null
+                : null,
         };
         return this.submit({ updateData: { system: systemData } });
     }
@@ -390,7 +390,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
     }
 
     static #onAddDamageReductionCost(event) {
-        const element = event.target.closest('[data-reduction-index]')
+        const element = event.target.closest('[data-reduction-index]');
         const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
         const changes = Object.values(submitData.system?.changes ?? {});
         const index = Number(element.dataset.reductionIndex);
@@ -406,15 +406,15 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
     }
 
     static #onDeleteDamageReductionCost(event) {
-        const { reductionIndex, costIndex } = 
+        const { reductionIndex, costIndex } =
             event.target.closest('[data-reduction-index]').dataset;
-        
+
         const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
         const changes = Object.values(submitData.system?.changes ?? {});
         const rIndex = Number(reductionIndex);
         const cIndex = Number(costIndex);
         changes[rIndex].value.costs = Object.values(changes[rIndex].value.costs);
-        changes[rIndex].value.costs.splice(cIndex, 1); 
+        changes[rIndex].value.costs.splice(cIndex, 1);
 
         return this.submit({ updateData: { system: { changes } } });
     }
@@ -432,13 +432,13 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             ['key', 'type', 'value', 'priority'].reduce((paths, fieldName) => {
                 paths[`${fieldName}Path`] = `system.changes.${index}.${fieldName}`;
                 return paths;
-            }, {})
+            }, {}),
         );
         return (
             game.system.api.documents.DhActiveEffect.CHANGE_TYPES[change.type].render?.(
                 change,
                 index,
-                defaultPriority
+                defaultPriority,
             ) ??
             foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/sheets/activeEffect/change.hbs',
@@ -450,8 +450,8 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                     types: Object.keys(CONST.ACTIVE_EFFECT_CHANGE_TYPES).reduce((r, key) => {
                         r[key] = foundry.documents.ActiveEffect.CHANGE_TYPES[key].label;
                         return r;
-                    }, {})
-                }
+                    }, {}),
+                },
             )
         );
     }
@@ -518,7 +518,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                     delete newEffect._id;
                     resolve(newEffect);
                 },
-                { once: true }
+                { once: true },
             );
             app.render({ force: true });
         });
@@ -527,7 +527,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
     /* -------------------------------------------- */
     /*  Event handlers                              */
     /* -------------------------------------------- */
-    
+
     /**
      * Handles viewing an item linked from the effect header
      * @this {DhActiveEffectConfig}
@@ -558,7 +558,7 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
      * @type {ApplicationClickAction}
      */
     static #onRemoveConditional(_event, button) {
-        const conditionals = this.document.system.conditionals
+        const conditionals = this.document.system.conditionals;
         const index = Number(button.dataset.index);
         conditionals.splice(index, 1);
         return this.submit({ updateData: { system: { conditionals } } });

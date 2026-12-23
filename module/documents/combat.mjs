@@ -37,10 +37,10 @@ export default class DhpCombat extends Combat {
                         flags: {
                             [`${CONFIG.DH.id}.${CONFIG.DH.FLAGS.combatToggle}`]: {
                                 category: toggle.category,
-                                grouping: toggle.grouping
-                            }
-                        }
-                    }))
+                                grouping: toggle.grouping,
+                            },
+                        },
+                    })),
                 );
 
                 return acc;
@@ -53,7 +53,7 @@ export default class DhpCombat extends Combat {
                     'ActiveEffect',
                     effects
                         .filter(x => x.effectTargetTypes.includes(actor.type))
-                        .map(x => foundry.utils.deepClone(x))
+                        .map(x => foundry.utils.deepClone(x)),
                 );
             }
         } else {
@@ -65,10 +65,10 @@ export default class DhpCombat extends Combat {
                             const flag = x.getFlag(CONFIG.DH.id, CONFIG.DH.FLAGS.combatToggle);
                             if (!flag) return false;
                             return effectData.some(
-                                data => flag.category == data.category && flag.grouping === data.grouping
+                                data => flag.category == data.category && flag.grouping === data.grouping,
                             );
                         })
-                        .map(x => x.id)
+                        .map(x => x.id),
                 );
             }
         }

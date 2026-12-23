@@ -7,7 +7,7 @@ export default class DomainCardSheet extends DHBaseItemSheet {
     /**@inheritdoc */
     static DEFAULT_OPTIONS = {
         classes: ['domain-card'],
-        position: { width: 450, height: 700 }
+        position: { width: 450, height: 700 },
     };
 
     /** @override */
@@ -15,30 +15,30 @@ export default class DomainCardSheet extends DHBaseItemSheet {
         primary: {
             tabs: [{ id: 'description' }, { id: 'actions' }, { id: 'settings' }, { id: 'effects' }],
             initial: 'description',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /** @inheritdoc */
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/sheets/items/domainCard/header.hbs' },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
-        description: { 
+        description: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-description.hbs',
-            scrollable: ['.description-section']
+            scrollable: ['.description-section'],
         },
         actions: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-actions.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         settings: {
             template: 'systems/daggerheart/templates/sheets/items/domainCard/settings.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     /** @inheritdoc */

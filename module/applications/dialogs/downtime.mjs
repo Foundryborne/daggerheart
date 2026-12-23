@@ -15,14 +15,14 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
                 taken: 0,
                 max:
                     (shortRest ? this.moveData.shortRest.nrChoices : 0) +
-                    actor.system.bonuses.rest[`${shortRest ? 'short' : 'long'}Rest`].shortMoves
+                    actor.system.bonuses.rest[`${shortRest ? 'short' : 'long'}Rest`].shortMoves,
             },
             longRest: {
                 taken: 0,
                 max:
                     (!shortRest ? this.moveData.longRest.nrChoices : 0) +
-                    actor.system.bonuses.rest[`${shortRest ? 'short' : 'long'}Rest`].longMoves
-            }
+                    actor.system.bonuses.rest[`${shortRest ? 'short' : 'long'}Rest`].longMoves,
+            },
         };
 
         this.refreshables = this.getRefreshables();
@@ -38,16 +38,16 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
         position: { width: 'auto', height: 'auto' },
         actions: {
             selectMove: this.selectMove,
-            takeDowntime: this.takeDowntime
+            takeDowntime: this.takeDowntime,
         },
-        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false }
+        form: { handler: this.updateData, submitOnChange: true, closeOnSubmit: false },
     };
 
     static PARTS = {
         application: {
             id: 'downtime',
-            template: 'systems/daggerheart/templates/dialogs/downtime/downtime.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/downtime/downtime.hbs',
+        },
     };
 
     _attachPartListeners(partId, htmlElement, options) {
@@ -61,7 +61,7 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
     async _prepareContext(_options) {
         const context = await super._prepareContext(_options);
         context.title = game.i18n.localize(
-            `DAGGERHEART.APPLICATIONS.Downtime.${this.shortRest ? 'shortRest' : 'longRest'}.title`
+            `DAGGERHEART.APPLICATIONS.Downtime.${this.shortRest ? 'shortRest' : 'longRest'}.title`,
         );
         context.selectedActivity = this.selectedActivity;
         context.moveData = this.moveData;
@@ -72,12 +72,12 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
             ...this.nrChoices,
             shortRest: {
                 ...this.nrChoices.shortRest,
-                current: this.nrChoices.shortRest.taken + shortRestMovesSelected
+                current: this.nrChoices.shortRest.taken + shortRestMovesSelected,
             },
             longRest: {
                 ...this.nrChoices.longRest,
-                current: this.nrChoices.longRest.taken + longRestMovesSelected
-            }
+                current: this.nrChoices.longRest.taken + longRestMovesSelected,
+            },
         };
 
         context.shortRestMoves = this.nrChoices.shortRest.max > 0 ? this.moveData.shortRest : null;
@@ -100,7 +100,7 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
                             acc.push({
                                 title: x.name,
                                 name: action.name,
-                                uuid: action.uuid
+                                uuid: action.uuid,
                             });
                         }
 
@@ -123,7 +123,7 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
                 acc.push({
                     title: game.i18n.localize(`TYPES.Item.${x.type}`),
                     name: x.name,
-                    uuid: x.uuid
+                    uuid: x.uuid,
                 });
             }
 
@@ -131,7 +131,7 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
         }, []);
         return {
             actionItems,
-            resourceItems
+            resourceItems,
         };
     }
 
@@ -185,7 +185,7 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
                     return [...Array(move.selected).keys()].map(_ => ({
                         ...move,
                         movePath: `${categoryKey}.moves.${key}`,
-                        needsTarget: needsTarget
+                        needsTarget: needsTarget,
                     }));
                 });
         });
@@ -199,29 +199,29 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
             user: game.user.id,
             system: {
                 moves: moves.map(move => ({ ...move, actions: Array.from(move.actions) })),
-                actor: this.actor.uuid
+                actor: this.actor.uuid,
             },
             speaker: cls.getSpeaker(),
             title: game.i18n.localize(
-                `DAGGERHEART.APPLICATIONS.Downtime.${this.shortRest ? 'shortRest' : 'longRest'}.title`
+                `DAGGERHEART.APPLICATIONS.Downtime.${this.shortRest ? 'shortRest' : 'longRest'}.title`,
             ),
             content: await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/ui/chat/downtime.hbs',
                 {
                     title: game.i18n.localize(
-                        `DAGGERHEART.APPLICATIONS.Downtime.${this.shortRest ? 'shortRest' : 'longRest'}.title`
+                        `DAGGERHEART.APPLICATIONS.Downtime.${this.shortRest ? 'shortRest' : 'longRest'}.title`,
                     ),
                     actor: { name: this.actor.name, img: this.actor.img },
                     moves: moves,
                     characters: characters,
-                    selfId: this.actor.uuid
-                }
+                    selfId: this.actor.uuid,
+                },
             ),
             flags: {
                 daggerheart: {
-                    cssClass: 'dh-chat-message dh-style'
-                }
-            }
+                    cssClass: 'dh-chat-message dh-style',
+                },
+            },
         };
 
         cls.create(msg);
@@ -254,7 +254,7 @@ export default class DhpDowntime extends HandlebarsApplicationMixin(ApplicationV
                     ? 0
                     : feature.system.resource.max
                         ? new Roll(
-                            Roll.replaceFormulaData(feature.system.resource.max, this.actor.getRollData())
+                            Roll.replaceFormulaData(feature.system.resource.max, this.actor.getRollData()),
                         ).evaluateSync().total
                         : 0;
 

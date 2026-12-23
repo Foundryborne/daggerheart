@@ -13,8 +13,8 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
         this.modifications = {
             traitBonuses: configData.modifications.traitBonuses.map(x => ({
                 trait: null,
-                bonus: x.bonus
-            }))
+                bonus: x.bonus,
+            })),
         };
 
         this._dragDrop = this._createDragDropHandlers();
@@ -25,24 +25,24 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
         classes: ['daggerheart', 'views', 'dialog', 'dh-style', 'beastform-selection'],
         position: {
             width: 600,
-            height: 'auto'
+            height: 'auto',
         },
         window: {
-            icon: 'fa-solid fa-paw'
+            icon: 'fa-solid fa-paw',
         },
         actions: {
             selectBeastform: this.selectBeastform,
             toggleHybridFeature: this.toggleHybridFeature,
             toggleHybridAdvantage: this.toggleHybridAdvantage,
             toggleTraitBonus: this.toggleTraitBonus,
-            submitBeastform: this.submitBeastform
+            submitBeastform: this.submitBeastform,
         },
         form: {
             handler: this.updateBeastform,
             submitOnChange: true,
-            submitOnClose: false
+            submitOnClose: false,
         },
-        dragDrop: [{ dragSelector: '.beastform-container', dropSelector: '.advanced-form-container' }]
+        dragDrop: [{ dragSelector: '.beastform-container', dropSelector: '.advanced-form-container' }],
     };
 
     get title() {
@@ -56,7 +56,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
         beastformTier: { template: 'systems/daggerheart/templates/dialogs/beastform/beastformTier.hbs' },
         advanced: { template: 'systems/daggerheart/templates/dialogs/beastform/advanced.hbs' },
         modifications: { template: 'systems/daggerheart/templates/dialogs/beastform/modifications.hbs' },
-        footer: { template: 'systems/daggerheart/templates/dialogs/beastform/footer.hbs' }
+        footer: { template: 'systems/daggerheart/templates/dialogs/beastform/footer.hbs' },
     };
 
     /** @inheritdoc */
@@ -64,8 +64,8 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
         primary: {
             tabs: [{ id: '1' }, { id: '2' }, { id: '3' }, { id: '4' }],
             initial: '1',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tiers'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tiers',
+        },
     };
 
     changeTab(tab, group, options) {
@@ -78,7 +78,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
         return this.options.dragDrop.map(d => {
             d.callbacks = {
                 dragstart: this._onDragStart.bind(this),
-                drop: this._onDrop.bind(this)
+                drop: this._onDrop.bind(this),
             };
             return new foundry.applications.ux.DragDrop.implementation(d);
         });
@@ -110,16 +110,16 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                         features: this.hybrid.forms[formKey].system.features.map(feature => ({
                             ...feature.toObject(),
                             uuid: feature.uuid,
-                            selected: Boolean(this.hybrid.features?.[formKey]?.[feature.uuid])
+                            selected: Boolean(this.hybrid.features?.[formKey]?.[feature.uuid]),
                         })),
                         advantageOn: Object.keys(data.system.advantageOn).reduce((acc, key) => {
                             acc[key] = {
                                 ...data.system.advantageOn[key],
-                                selected: Boolean(this.hybrid.advantages?.[formKey]?.[key])
+                                selected: Boolean(this.hybrid.advantages?.[formKey]?.[key]),
                             };
                             return acc;
-                        }, {})
-                    }
+                        }, {}),
+                    },
                 };
             }
             return acc;
@@ -127,7 +127,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
 
         const maximumDragTier = Math.max(
             this.selected?.system?.evolved?.maximumTier ?? 0,
-            this.selected?.system?.hybrid?.maximumTier ?? 0
+            this.selected?.system?.hybrid?.maximumTier ?? 0,
         );
 
         const compendiumBeastforms = await game.packs.get(`daggerheart.beastforms`)?.getDocuments();
@@ -146,12 +146,12 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                     draggable:
                         !['evolved', 'hybrid'].includes(x.system.beastformType) && maximumDragTier
                             ? x.system.tier <= maximumDragTier
-                            : false
+                            : false,
                 };
 
                 return acc;
             },
-            {}
+            {},
         );
 
         context.modifications = this.modifications;
@@ -178,11 +178,11 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                 case 'hybrid':
                     const selectedAdvantages = Object.values(this.hybrid.advantages).reduce(
                         (acc, form) => acc + Object.values(form).length,
-                        0
+                        0,
                     );
                     const selectedFeatures = Object.values(this.hybrid.features).reduce(
                         (acc, form) => acc + Object.values(form).length,
-                        0
+                        0,
                     );
 
                     const advantagesSelected = selectedAdvantages === this.selected.system.hybrid.advantages;
@@ -238,7 +238,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
         else {
             const currentFeatures = Object.values(this.hybrid.features).reduce(
                 (acc, form) => acc + Object.values(form).length,
-                0
+                0,
             );
             if (currentFeatures === this.selected.system.hybrid.features) {
                 ui.notifications.warn(game.i18n.localize('DAGGERHEART.UI.Notifications.beastformToManyFeatures'));
@@ -261,7 +261,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
         else {
             const currentAdvantages = Object.values(this.hybrid.advantages).reduce(
                 (acc, form) => acc + Object.values(form).length,
-                0
+                0,
             );
             if (currentAdvantages === this.selected.system.hybrid.advantages) {
                 ui.notifications.warn(game.i18n.localize('DAGGERHEART.UI.Notifications.beastformToManyAdvantages'));
@@ -299,13 +299,13 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                 'close',
                 async () => {
                     if (!app.selected) {
-                        return resolve({ selected: null })
+                        return resolve({ selected: null });
                     }
                     let selected = app.selected.toObject();
                     const evolved = app.evolved.form ? app.evolved.form.toObject() : null;
                     const data = await CONFIG.Item.dataModels.beastform.getWildcardImage(
                         app.configData.actor,
-                        evolved ?? app.selected
+                        evolved ?? app.selected,
                     );
                     if (data) {
                         if (!data.selectedImage) selected = null;
@@ -319,7 +319,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                     const beastformEffect = selected.effects.find(x => x.type === 'beastform');
                     for (const traitBonus of app.modifications.traitBonuses) {
                         const existingChange = beastformEffect.system.changes.find(
-                            x => x.key === `system.traits.${traitBonus.trait}.value`
+                            x => x.key === `system.traits.${traitBonus.trait}.value`,
                         );
                         if (existingChange) {
                             existingChange.value = Number.parseInt(existingChange.value) + traitBonus.bonus;
@@ -328,7 +328,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                                 key: `system.traits.${traitBonus.trait}.value`,
                                 type: 'add',
                                 priority: null,
-                                value: traitBonus.bonus
+                                value: traitBonus.bonus,
                             });
                         }
                     }
@@ -337,10 +337,10 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
                         selected: selected,
                         evolved: { ...app.evolved, form: evolved },
                         hybrid: app.hybrid,
-                        item: featureItem
+                        item: featureItem,
                     });
                 },
-                { once: true }
+                { once: true },
             );
             app.render({ force: true });
         });
@@ -376,7 +376,7 @@ export default class BeastformDialog extends HandlebarsApplicationMixin(Applicat
             const hybridContainer = event.target.closest('.advanced-form-container.hybridized');
             if (hybridContainer) {
                 const existingId = Object.keys(this.hybrid.forms).find(
-                    key => this.hybrid.forms[key]?.uuid === item.uuid
+                    key => this.hybrid.forms[key]?.uuid === item.uuid,
                 );
                 if (existingId) this.hybrid.forms[existingId] = null;
 

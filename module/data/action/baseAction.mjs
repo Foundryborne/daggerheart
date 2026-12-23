@@ -34,10 +34,10 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
                 choices: CONFIG.DH.ITEM.actionTypes,
                 initial: 'action',
                 nullable: false,
-                required: true
+                required: true,
             }),
             targetUuid: new fields.StringField({ initial: undefined }),
-            triggers: new fields.ArrayField(new TriggerField())
+            triggers: new fields.ArrayField(new TriggerField()),
         };
 
         this.extraSchemas.forEach(s => {
@@ -117,7 +117,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
         // determine if we should move it to _initialize()
         this.name = this.name || game.i18n.localize(CONFIG.DH.ACTIONS.actionTypes[this.type].name);
         this.img = this.img ?? this.parent?.parent?.img;
-        
+
         /* Fallback to feature description */
         this.description = this.description || this.parent?.description;
 
@@ -194,19 +194,19 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
         if (this === attack || this === damage) {
             updateSource['damage'] = { includeBase: true };
         }
-        
+
         if (this === attack) {
             if (parent?.parent?.type === 'weapon') {
                 updateSource['range'] = parent?.attack?.range;
                 updateSource['roll'] = {
-                    useDefault: true
+                    useDefault: true,
                 };
             }
         } else {
             if (parent?.trait) {
                 updateSource['roll'] = {
                     type: this.getRollType(parent),
-                    trait: parent.trait
+                    trait: parent.trait,
                 };
             }
             if (parent?.range) {
@@ -231,7 +231,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
         actorData.action = {
             actionType: this.actionType,
             damage: this.damage,
-            roll: this.roll
+            roll: this.roll,
         };
 
         return actorData;
@@ -311,7 +311,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
             event,
             action: this,
             title: `${itemTitle}${actionTitle}`,
-            ...configOptions
+            ...configOptions,
         });
     }
 
@@ -337,7 +337,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
     requireConfigurationDialog(config) {
         if (config.event.shiftKey) return false;
         return !config.hasRoll && (
-            (config.costs?.length && !config.groupAction?.forceSelect) || 
+            (config.costs?.length && !config.groupAction?.forceSelect) ||
             config.uses
         );
     }
@@ -402,7 +402,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
                         ...part,
                         includeBase: source.damage.includeBase,
                         direct: source.damage.direct,
-                        groupAttack: source.damage.groupAttack
+                        groupAttack: source.damage.groupAttack,
                     };
                 } else {
                     source.damage.resources[partKey] = part;

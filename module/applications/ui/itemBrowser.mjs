@@ -43,7 +43,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
             title: 'DAGGERHEART.UI.ItemBrowser.windowTitle',
             icon: 'fa-solid fa-book-atlas',
             positioned: true,
-            resizable: true
+            resizable: true,
         },
         actions: {
             selectFolder: this.selectFolder,
@@ -51,23 +51,23 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
             resetFilters: this.resetFilters,
             sortList: this.sortList,
             openSettings: this.#onOpenSettings,
-            viewSheet: this.#onViewSheet
+            viewSheet: this.#onViewSheet,
         },
         position: {
             left: 100,
             width: 850,
-            height: 600
-        }
+            height: 600,
+        },
     };
 
     /** @override */
     static PARTS = {
         sidebar: {
-            template: 'systems/daggerheart/templates/ui/itemBrowser/sidebar.hbs'
+            template: 'systems/daggerheart/templates/ui/itemBrowser/sidebar.hbs',
         },
         list: {
-            template: 'systems/daggerheart/templates/ui/itemBrowser/itemBrowser.hbs'
-        }
+            template: 'systems/daggerheart/templates/ui/itemBrowser/itemBrowser.hbs',
+        },
     };
 
     /* -------------------------------------------- */
@@ -94,8 +94,8 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
     #filteredItems = {
         browser: {
             search: new Set(),
-            input: new Set()
-        }
+            input: new Set(),
+        },
     };
 
     /** @inheritDoc */
@@ -111,7 +111,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
         }
         const userPresetPosition = game.user.getFlag(
             CONFIG.DH.id,
-            CONFIG.DH.FLAGS[`${this.compendiumBrowserTypeKey}`].position
+            CONFIG.DH.FLAGS[`${this.compendiumBrowserTypeKey}`].position,
         );
         options.position = userPresetPosition ?? ItemBrowser.DEFAULT_OPTIONS.position;
         delete options.position.zIndex;
@@ -132,7 +132,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
         this.element
             .querySelectorAll('[data-action="selectFolder"]')
             .forEach(element =>
-                element.classList.toggle('is-selected', element.dataset.folderId === this.selectedMenu.path.join('.'))
+                element.classList.toggle('is-selected', element.dataset.folderId === this.selectedMenu.path.join('.')),
             );
 
         this._createSearchFilter();
@@ -156,7 +156,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
         htmlElement.querySelectorAll('[data-action="selectFolder"]').forEach(element =>
             element.addEventListener('contextmenu', event => {
                 event.target.classList.toggle('expanded');
-            })
+            }),
         );
     }
 
@@ -189,7 +189,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
             const folder = {
                 id: c.id,
                 label: game.i18n.localize(c.label),
-                selected: (!parent || parent.selected) && this.selectedMenu.path[depth] === c.id
+                selected: (!parent || parent.selected) && this.selectedMenu.path[depth] === c.id,
             };
             folder.folders = c.folders
                 ? ItemBrowser.sortBy(this.getCompendiumFolders(c.folders, folder, depth + 2), 'label')
@@ -207,7 +207,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
 
         const columns = ItemBrowser.getFolderConfig(folderData).map(col => ({
             ...col,
-            label: game.i18n.localize(col.label)
+            label: game.i18n.localize(col.label),
         }));
 
         const splitPath = folderId?.split('.') ?? [];
@@ -221,7 +221,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
 
                 return acc;
             },
-            { pathLabels: [], currentPath: '' }
+            { pathLabels: [], currentPath: '' },
         );
 
         this.selectedMenu = {
@@ -229,8 +229,8 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
             pathLabels: pathLabels,
             data: {
                 ...folderData,
-                columns: columns
-            }
+                columns: columns,
+            },
         };
 
         await this.render({ force: true, presets: this.presets });
@@ -248,14 +248,14 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
 
         const browserSettings = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.CompendiumBrowserSettings
+            CONFIG.DH.SETTINGS.gameSettings.CompendiumBrowserSettings,
         );
         const promises = game.packs.map(pack => pack.getDocuments({ type__in: this.selectedMenu?.data?.type }));
 
         Promise.all(promises).then(async result => {
             this.items = ItemBrowser.sortBy(
                 result.flatMap(r => r).filter(r => !browserSettings.isEntryExcluded.bind(browserSettings)(r)),
-                'name'
+                'name',
             );
 
             // Build Item Sources. We skip for features, as feature attribution isn't generally useful and may be sometimes missed
@@ -272,7 +272,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                 if (['weapon', 'armor'].includes(item.type)) {
                     item.system.enrichedTags = await foundry.applications.handlebars.renderTemplate(
                         'systems/daggerheart/templates/ui/itemBrowser/item-tags.hbs',
-                        { item: item.system }
+                        { item: item.system },
                     );
                 }
                 item.system.enrichedDescription =
@@ -295,8 +295,8 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                 {
                     fieldFilter: this.fieldFilter,
                     presets: this.presets,
-                    formatChoices: this.formatChoices
-                }
+                    formatChoices: this.formatChoices,
+                },
             );
 
             this.element.querySelector('.filter-content .wrapper').innerHTML = filterList;
@@ -311,8 +311,8 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                     tooltipType: this.items[0] instanceof Item ? 'item' : ['environment', 'adversary'].includes(this.items[0]?.type) ? 'actor' : null,
                     menu: this.selectedMenu,
                     formatLabel: this.formatLabel,
-                    viewSheet: this.items[0] instanceof Actor
-                }
+                    viewSheet: this.items[0] instanceof Actor,
+                },
             );
 
             this.element.querySelector('.item-list').innerHTML = itemList;
@@ -352,11 +352,11 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
     formatChoices(data) {
         if (!data.field.choices) return null;
         const config = {
-            choices: data.field.choices
+            choices: data.field.choices,
         };
         foundry.data.fields.StringField._prepareChoiceConfig(config);
         return config.options.filter(
-            c => data.filtered.includes(c.value) || data.filtered.includes(c.label.toLowerCase())
+            c => data.filtered.includes(c.value) || data.filtered.includes(c.label.toLowerCase()),
         );
     }
 
@@ -386,17 +386,17 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                     r[value.label] ??= g.label;
                 }
                 return r;
-            }, {})
+            }, {});
 
-            filters.push({ 
+            filters.push({
                 key: 'system.attribution.source',
-                name: 'source', 
-                label: 'DAGGERHEART.ITEMS.FIELDS.attribution.source.label', 
+                name: 'source',
+                label: 'DAGGERHEART.ITEMS.FIELDS.attribution.source.label',
                 choices: sortBy(
                     [...this.sources].sort().map(s => ({ group: groupByValue[s] ?? other, value: s, label: s })),
-                    v => v.group === 'Daggerheart' ? 0 : v.group
-                )
-            })
+                    v => v.group === 'Daggerheart' ? 0 : v.group,
+                ),
+            });
         }
 
         // Assign index value to choices, so that the filter can match the exact value rather than trying to guess types
@@ -425,15 +425,15 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                 key: 'browser',
                 input: 'input[type="search"].search-input',
                 content: '[data-application-part="list"] .item-list',
-                callback: this._onSearchFilterBrowser.bind(this)
-            }
+                callback: this._onSearchFilterBrowser.bind(this),
+            },
         ];
 
         for (const { key, input, content, callback } of filters) {
             const filter = new foundry.applications.ux.SearchFilter({
                 inputSelector: input,
                 contentSelector: content,
-                callback
+                callback,
             });
             filter.bind(this.element);
             this.#search[key] = filter;
@@ -450,8 +450,8 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                 key: 'browser',
                 container: '[data-application-part="list"] .filter-content .wrapper',
                 content: '[data-application-part="list"] .item-list',
-                callback: this._onInputFilterBrowser.bind(this)
-            }
+                callback: this._onInputFilterBrowser.bind(this),
+            },
         ];
 
         inputs.forEach(m => {
@@ -515,7 +515,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
             const matchesMenu =
                 this.fieldFilter.length === 0 ||
                 this.fieldFilter.every(
-                    f => f.value === undefined || ItemBrowser.evaluateFilter(item, this.createFilterData(f))
+                    f => f.value === undefined || ItemBrowser.evaluateFilter(item, this.createFilterData(f)),
                 );
             if (matchesMenu) this.#filteredItems.browser.input.add(item.id);
 
@@ -553,7 +553,7 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
                     : filter.value
                 : Number(filter.value),
             operator: filter.operator,
-            negate: filter.negate
+            negate: filter.negate,
         };
     }
 
@@ -608,8 +608,8 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
             await game.socket.emit(`system.${CONFIG.DH.id}`, {
                 action: socketEvent.Refresh,
                 data: {
-                    refreshType: RefreshType.CompendiumBrowser
-                }
+                    refreshType: RefreshType.CompendiumBrowser,
+                },
             });
         }
     }
@@ -623,11 +623,11 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
         new foundry.applications.ux.DragDrop.implementation({
             dragSelector: '.item-container',
             permissions: {
-                dragstart: this._canDragStart.bind(this)
+                dragstart: this._canDragStart.bind(this),
             },
             callbacks: {
-                dragstart: this._onDragStart.bind(this)
-            }
+                dragstart: this._onDragStart.bind(this),
+            },
         }).bind(this.element);
     }
 
@@ -657,20 +657,20 @@ export class ItemBrowser extends HandlebarsApplicationMixin(ApplicationV2) {
             actors: game.user.isGM ? {
                 folder: 'adversaries',
                 render: {
-                    folders: actorFolders
-                }
+                    folders: actorFolders,
+                },
             } : null,
             items: {
                 folder: 'equipments',
                 render: {
-                    folders: itemFolders.filter(i => i !== 'features')
-                }
+                    folders: itemFolders.filter(i => i !== 'features'),
+                },
             },
             compendium: {
                 render: {
-                    folders: game.user.isGM ? null : itemFolders
-                }
-            }
+                    folders: game.user.isGM ? null : itemFolders,
+                },
+            },
         };
 
         if (menus[sectionId]) {

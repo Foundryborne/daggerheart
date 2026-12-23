@@ -34,7 +34,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         classes: ['daggerheart', 'dh-style', 'action-config', 'dialog', 'max-800'],
         window: {
             icon: 'fa-solid fa-wrench',
-            resizable: false
+            resizable: false,
         },
         position: { width: 600, height: 'auto' },
         actions: {
@@ -55,39 +55,39 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             removeTrigger: this.removeTrigger,
             expandTrigger: this.expandTrigger,
             addBeastformTraitBonus: this.addBeastformTraitBonus,
-            removeBeastformTraitBonus: this.removeBeastformTraitBonus
+            removeBeastformTraitBonus: this.removeBeastformTraitBonus,
         },
         form: {
             handler: this.updateForm,
             submitOnChange: true,
-            closeOnSubmit: false
+            closeOnSubmit: false,
         },
-        dragDrop: [{ dragSelector: null, dropSelector: '[data-is-drop-zone]', handlers: ['_onDrop'] }]
+        dragDrop: [{ dragSelector: null, dropSelector: '[data-is-drop-zone]', handlers: ['_onDrop'] }],
     };
 
     static PARTS = {
         header: {
             id: 'header',
-            template: 'systems/daggerheart/templates/sheets-settings/action-settings/header.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/action-settings/header.hbs',
         },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
         base: {
             id: 'base',
-            template: 'systems/daggerheart/templates/sheets-settings/action-settings/base.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/action-settings/base.hbs',
         },
         configuration: {
             id: 'configuration',
-            template: 'systems/daggerheart/templates/sheets-settings/action-settings/configuration.hbs'
+            template: 'systems/daggerheart/templates/sheets-settings/action-settings/configuration.hbs',
         },
         effect: {
             id: 'effect',
             template: 'systems/daggerheart/templates/sheets-settings/action-settings/effect.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         trigger: {
             id: 'trigger',
-            template: 'systems/daggerheart/templates/sheets-settings/action-settings/trigger.hbs'
-        }
+            template: 'systems/daggerheart/templates/sheets-settings/action-settings/trigger.hbs',
+        },
     };
 
     static TABS = {
@@ -97,7 +97,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             group: 'primary',
             id: 'base',
             icon: null,
-            label: 'DAGGERHEART.GENERAL.Tabs.base'
+            label: 'DAGGERHEART.GENERAL.Tabs.base',
         },
         config: {
             active: false,
@@ -105,7 +105,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             group: 'primary',
             id: 'config',
             icon: null,
-            label: 'DAGGERHEART.GENERAL.Tabs.configuration'
+            label: 'DAGGERHEART.GENERAL.Tabs.configuration',
         },
         effect: {
             active: false,
@@ -113,7 +113,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             group: 'primary',
             id: 'effect',
             icon: null,
-            label: 'DAGGERHEART.GENERAL.Tabs.effects'
+            label: 'DAGGERHEART.GENERAL.Tabs.effects',
         },
         trigger: {
             active: false,
@@ -121,8 +121,8 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             group: 'primary',
             id: 'trigger',
             icon: null,
-            label: 'DAGGERHEART.GENERAL.Tabs.triggers'
-        }
+            label: 'DAGGERHEART.GENERAL.Tabs.triggers',
+        },
     };
 
     _getTabs(tabs) {
@@ -152,8 +152,8 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         for (const element of htmlElement.querySelectorAll('.grouped-actions-input')) {
             const groupedActionOptions = this.action.parent.actions.filter(x => x.id !== this.action.id).map(x => ({
                 id: x.id,
-                label: x.name
-            }));     
+                label: x.name,
+            }));
 
             tagifyElement(element, groupedActionOptions, this.#onUpdateGroupedActions.bind(this));
         }
@@ -197,7 +197,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
                     actor ??
                     (context.source.transform.actorUUID && !actor
                         ? { error: game.i18n.localize('DAGGERHEART.ACTIONS.Settings.transform.actorIsMissing') }
-                        : null)
+                        : null),
             };
         }
 
@@ -206,17 +206,17 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             context.evolutionFeatures = actorFeatures.map(item => ({
                 id: item.id,
                 name: item.name,
-                state: context.source.evolution.evolutionFeatures[item.id] ?? ''
+                state: context.source.evolution.evolutionFeatures[item.id] ?? '',
             }));
             context.evolutionStates = {
                 ['']: { id: '', label: _loc('None') },
-                ...CONFIG.DH.ACTIONS.evolutionStates
+                ...CONFIG.DH.ACTIONS.evolutionStates,
             };
         }
 
         if (context.source.roll) {
-            context.rollTraits = pickBy(CONFIG.DH.ACTIONS.rollTypeTraits, value => 
-                !context.source.roll.type || !value.rollTypes || value.rollTypes.includes(context.source.roll.type)
+            context.rollTraits = pickBy(CONFIG.DH.ACTIONS.rollTypeTraits, value =>
+                !context.source.roll.type || !value.rollTypes || value.rollTypes.includes(context.source.roll.type),
             );
         }
 
@@ -244,14 +244,14 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
                 hint,
                 returns,
                 usesActor,
-                revealed: this.openTrigger === index
+                revealed: this.openTrigger === index,
             };
         });
 
         const settingsTiers = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.LevelTiers).tiers;
         context.tierOptions = [
             { key: 1, label: game.i18n.localize('DAGGERHEART.GENERAL.Tiers.1') },
-            ...Object.values(settingsTiers).map(x => ({ key: x.tier, label: x.name }))
+            ...Object.values(settingsTiers).map(x => ({ key: x.tier, label: x.name })),
         ];
         return context;
     }
@@ -262,7 +262,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         buttons.push({
             icon: 'fa-solid fa-passport',
             label: 'APPLICATION.ACTIONS.CopyUuid',
-            action: 'copyUuid'
+            action: 'copyUuid',
         });
         return buttons;
     }
@@ -287,7 +287,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         const options = Object.entries(getAllResources()).reduce((acc, [key, data]) => {
             acc[key] = {
                 label: data.label,
-                group: data.group ?? 'Global'
+                group: data.group ?? 'Global',
             };
 
             return acc;
@@ -296,14 +296,14 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         if (this.action.parent.metadata?.isInventoryItem) {
             options.quantity = {
                 label: 'DAGGERHEART.GENERAL.itemQuantity',
-                group: 'Global'
+                group: 'Global',
             };
         }
 
         for (const [identifier, tag] of Object.entries(this.action.actor?.system.tags ?? {})) {
             options[identifier] = {
                 label: tag.label,
-                group: 'Pools'
+                group: 'Pools',
             };
         }
 
@@ -349,12 +349,12 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
                     resource.itemId = itemAbilityCostKeys.includes(key) ? this.action.parent.parent.id : null;
                     foundry.utils.setProperty(submitData, `${keyPath}.${key}`, resource);
                 }
-            }  
+            }
         }
 
         // Fixes certain types coming in wrong, like areas coming in as an object instead of as an array
         this.action.validate({ changes: submitData, clean: {addTypes: true, copy: false}, fallback: false });
-        
+
         return submitData;
     }
 
@@ -416,7 +416,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         data.damage.main = {
             ...DHDamageData.schema.getInitialValue(),
             applyTo: 'hitPoints',
-            type: 'physical'
+            type: 'physical',
         };
         this.constructor.updateForm.bind(this)(null, null, { object: foundry.utils.flattenObject(data) });
     }
@@ -439,12 +439,12 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         const content = new foundry.data.fields.StringField({
             label: _loc('DAGGERHEART.GENERAL.Resource.single'),
             choices,
-            required: true
+            required: true,
         }).toFormGroup({}, {
             name: 'type',
             localize: true,
             nameAttr: 'value',
-            labelAttr: 'label'
+            labelAttr: 'label',
         }).outerHTML;
 
         const callback = (_, button) => {
@@ -452,7 +452,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
             const type = choices[button.form.elements.type.value].value;
             data.damage.resources[type] = {
                 ...this.action.schema.fields.damage.fields.resources.element.getInitialValue(),
-                applyTo: type
+                applyTo: type,
             };
             this.constructor.updateForm.bind(this)(null, null, { object: foundry.utils.flattenObject(data) });
         };
@@ -464,16 +464,16 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
                     label: 'Confirm',
                     icon: 'fas fa-check',
                     default: true,
-                    callback
-                }
+                    callback,
+                },
             ],
             content: content,
             rejectClose: false,
             modal: false,
             window: {
-                title: _loc('DAGGERHEART.ACTIONS.Config.damage.addResource')
+                title: _loc('DAGGERHEART.ACTIONS.Config.damage.addResource'),
             },
-            position: { width: 300 }
+            position: { width: 300 },
         });
 
         typeDialog.render(true);
@@ -492,7 +492,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         const data = this.action.toObject();
         data.triggers.push({
             trigger: CONFIG.DH.TRIGGER.triggers.dualityRoll.id,
-            triggeringActor: CONFIG.DH.TRIGGER.triggerActorTargetType.any.id
+            triggeringActor: CONFIG.DH.TRIGGER.triggerActorTargetType.any.id,
         });
         this.constructor.updateForm.bind(this)(null, null, { object: foundry.utils.flattenObject(data) });
     }
@@ -501,11 +501,11 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         const trigger = CONFIG.DH.TRIGGER.triggers[this.action.triggers[button.dataset.index].trigger];
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: game.i18n.localize('DAGGERHEART.ACTIONS.Config.deleteTriggerTitle')
+                title: game.i18n.localize('DAGGERHEART.ACTIONS.Config.deleteTriggerTitle'),
             },
             content: game.i18n.format('DAGGERHEART.ACTIONS.Config.deleteTriggerContent', {
-                trigger: game.i18n.localize(trigger.label)
-            })
+                trigger: game.i18n.localize(trigger.label),
+            }),
         });
 
         if (!confirmed) return;
@@ -546,7 +546,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         const data = this.action.toObject();
         data.beastform.modifications.traitBonuses = [
             ...data.beastform.modifications.traitBonuses,
-            this.action.schema.fields.beastform.fields.modifications.fields.traitBonuses.element.getInitialValue()
+            this.action.schema.fields.beastform.fields.modifications.fields.traitBonuses.element.getInitialValue(),
         ];
         this.constructor.updateForm.bind(this)(null, null, { object: foundry.utils.flattenObject(data) });
     }
@@ -655,7 +655,7 @@ export default class DHActionBaseConfig extends DaggerheartSheet(ApplicationV2) 
         if (existingSummon) {
             existingSummon.count++;
             return await this.constructor.updateForm.bind(this)(null, null, {
-                object: foundry.utils.flattenObject(actionData)
+                object: foundry.utils.flattenObject(actionData),
             });
         }
 

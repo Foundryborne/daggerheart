@@ -12,7 +12,7 @@ export default class DHAncestry extends BaseDataItem {
         return foundry.utils.mergeObject(super.metadata, {
             label: 'TYPES.Item.ancestry',
             type: 'ancestry',
-            hasDescription: true
+            hasDescription: true,
         });
     }
 
@@ -22,7 +22,7 @@ export default class DHAncestry extends BaseDataItem {
             ...super.defineSchema(),
             features: new ItemLinkFields(),
             /** An id or path to the journal page that has the full description for this ancestry */
-            loreReference: new fields.StringField({ required: true, blank: false, nullable: true })
+            loreReference: new fields.StringField({ required: true, blank: false, nullable: true }),
         };
     }
 
@@ -40,7 +40,7 @@ export default class DHAncestry extends BaseDataItem {
         const featureSubtypes = CONFIG.DH.ITEM.featureSubTypes;
         this.features = sortBy(
             this.features,
-            f => [featureSubtypes.primary, featureSubtypes.secondary].indexOf(f.type)
+            f => [featureSubtypes.primary, featureSubtypes.secondary].indexOf(f.type),
         );
     }
 
@@ -71,10 +71,10 @@ export default class DHAncestry extends BaseDataItem {
         const baseDescription = `${this.description}${referenceLink}`;
         const features = await getFeaturesHTMLData(this.features);
         if (!features.length) return { prefix: null, value: baseDescription, suffix: null };
-        
+
         const suffix = await foundry.applications.handlebars.renderTemplate(
             'systems/daggerheart/templates/sheets/items/description.hbs',
-            { features }
+            { features },
         );
 
         return { prefix: null, value: baseDescription, suffix };
@@ -85,7 +85,7 @@ export default class DHAncestry extends BaseDataItem {
         const description = await this.getEnrichedDescription({ gmNotes: false, type: 'embed' }, options);
         return {
             item: this.parent,
-            description
-        }
+            description,
+        };
     }
 }

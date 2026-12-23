@@ -7,7 +7,7 @@ import { Migration_2_9_1 } from './migration-handlers/2_9_1.mjs';
 import { Migration_2_9_3 } from './migration-handlers/2_9_3.mjs';
 import { Migration_2_10_0_DSN } from './migration-handlers/2_10_0-dsn.mjs';
 import { Migration_2_10_0_Refresh } from './migration-handlers/2_10_0-refresh.mjs';
-import { Migration_2_10_10_FixMoves } from './migration-handlers/2_10_10-fixmoves.mjs'
+import { Migration_2_10_10_FixMoves } from './migration-handlers/2_10_10-fixmoves.mjs';
 import { Migration_2_11_0_ItemFeatures } from './migration-handlers/2_11_0-itemfeatures.mjs';
 import { Migration_2_11_0_ProtectiveAttribution } from './migration-handlers/2_11_0-protective.mjs';
 import { Migration_2_12_9_Fungril } from './migration-handlers/2_12_9-fungril.mjs';
@@ -19,7 +19,7 @@ export async function runMigrations() {
     // All migrations here are meant for the active gm to run. 
     // If we ever need to migrate client settings, split into a new function
     if (!game.user.isActiveGM) return;
-    
+
     let lastMigrationVersion = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.LastMigrationVersion);
     if (!lastMigrationVersion) lastMigrationVersion = game.system.version;
 
@@ -42,7 +42,7 @@ export async function runMigrations() {
                     const { originItemType, isMulticlass, identifier } = item.system;
                     const base = originItemType
                         ? actor.items.find(
-                            x => x.type === originItemType && Boolean(isMulticlass) === Boolean(x.system.isMulticlass)
+                            x => x.type === originItemType && Boolean(isMulticlass) === Boolean(x.system.isMulticlass),
                         )
                         : null;
                     if (base) {
@@ -94,8 +94,8 @@ export async function runMigrations() {
                             item.update({
                                 system: {
                                     multiclassOrigin: true,
-                                    identifier: baseFeature.type
-                                }
+                                    identifier: baseFeature.type,
+                                },
                             });
                         }
                     }
@@ -133,13 +133,13 @@ export async function runMigrations() {
             compendiumItems.push(
                 ...documents
                     .filter(x => x.items)
-                    .flatMap(actor => actor.items.filter(x => x.system?.metadata?.hasActions))
+                    .flatMap(actor => actor.items.filter(x => x.system?.metadata?.hasActions)),
             );
         }
 
         const worldItems = game.items.filter(x => x.system?.metadata?.hasActions);
         const worldActorItems = Array.from(game.actors).flatMap(actor =>
-            actor.items.filter(x => x.system?.metadata?.hasActions)
+            actor.items.filter(x => x.system?.metadata?.hasActions),
         );
 
         const validCostKeys = Object.keys(getAllResources());
@@ -147,7 +147,7 @@ export async function runMigrations() {
             for (let action of item.system.actions) {
                 const resourceCostIndexes = Object.keys(action.cost).reduce(
                     (acc, index) => (!validCostKeys.includes(action.cost[index].key) ? [...acc, Number(index)] : acc),
-                    []
+                    [],
                 );
                 if (resourceCostIndexes.length === 0) continue;
 
@@ -159,9 +159,9 @@ export async function runMigrations() {
                         return {
                             ...rest,
                             key: 'resource',
-                            itemId: cost.key
+                            itemId: cost.key,
                         };
-                    })
+                    }),
                 });
             }
         }
@@ -187,7 +187,7 @@ export async function runMigrations() {
 
             await tagTeam.updateSource({
                 initiator: initatorMissing ? null : tagTeam.initiator,
-                members: missingMembers
+                members: missingMembers,
             });
             await game.settings.set(CONFIG.DH.id, 'TagTeamRoll', tagTeam);
         } catch { }
@@ -295,8 +295,8 @@ export async function runMigrations() {
                     'system.changes': effect.system.changes.map(change => ({
                         ...change,
                         type: change.key === 'system.armorScore' ? 'armor' : change.type,
-                        value: change.key === 'system.armorScore' ? { current: 0, max: change.value } : change.value
-                    }))
+                        value: change.key === 'system.armorScore' ? { current: 0, max: change.value } : change.value,
+                    })),
                 });
             }
         };
@@ -332,7 +332,7 @@ export async function runMigrations() {
         const downtimeMoves = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew);
         if (downtimeMoves.restMoves.longRest.moves.repairArmor) {
             await downtimeMoves.updateSource({
-                'restMoves.longRest.moves.repairArmor': defaultRestOptions.longRest().repairArmor
+                'restMoves.longRest.moves.repairArmor': defaultRestOptions.longRest().repairArmor,
             });
             game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew, downtimeMoves.toObject());
         }
@@ -360,7 +360,7 @@ export async function runMigrations() {
         new Migration_2_12_9_Fungril(),
         new Migration_2_13_0_Attribution(),
         new Migration_2_14_0_ClassDescriptionShort(),
-        new Migration_2_14_0_FoundryStatus()
+        new Migration_2_14_0_FoundryStatus(),
     ].filter(m => m.version && foundry.utils.isNewerVersion(m.version, lastMigrationVersion));
 
     for (const handler of migrations) {

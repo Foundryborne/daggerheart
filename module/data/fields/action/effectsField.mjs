@@ -10,7 +10,7 @@ export default class EffectsField extends fields.ArrayField {
     constructor(options = {}, context = {}) {
         const element = new fields.SchemaField({
             _id: new fields.DocumentIdField(),
-            onSave: new fields.BooleanField({ initial: false })
+            onSave: new fields.BooleanField({ initial: false }),
         });
         super(element, options, context);
     }
@@ -34,7 +34,7 @@ export default class EffectsField extends fields.ArrayField {
             config.flags.actionChatMessageHandled = true;
         }
         if (EffectsField.getAutomation() || force) {
-            targets ??= 
+            targets ??=
                 (config.targets ?? message.system?.targets ?? []).filter(t => !config.hasRoll || t.hitResult?.success);
             EffectsField.applyEffects.call(this, targets);
         }
@@ -52,9 +52,9 @@ export default class EffectsField extends fields.ArrayField {
         let effects = this.effects;
         const messageTargets = [];
         for (const baseToken of targets) {
-            if (this.hasSave && baseToken.saveResult?.success === true) 
+            if (this.hasSave && baseToken.saveResult?.success === true)
                 effects = this.effects.filter(e => e.onSave === true);
-            
+
             if (!effects.length) continue;
 
             const token =
@@ -70,9 +70,9 @@ export default class EffectsField extends fields.ArrayField {
                         immunities: Object.keys(conditionImmunities)
                             .filter(x => conditionImmunities[x])
                             .map(x => game.i18n.localize(conditions[x].name))
-                            .join(', ')
+                            .join(', '),
                     })
-                    : null
+                    : null,
             });
 
             for (const e of effects) {
@@ -87,7 +87,7 @@ export default class EffectsField extends fields.ArrayField {
 
         const summaryMessageSettings = game.settings.get(
             CONFIG.DH.id,
-            CONFIG.DH.SETTINGS.gameSettings.Automation
+            CONFIG.DH.SETTINGS.gameSettings.Automation,
         ).summaryMessages;
         if (!summaryMessageSettings.effects) return;
 
@@ -101,9 +101,9 @@ export default class EffectsField extends fields.ArrayField {
                 'systems/daggerheart/templates/ui/chat/effectSummary.hbs',
                 {
                     effects: this.effects.map(e => (this.item.applyEffects ?? this.item.effects).get(e._id)),
-                    targets: messageTargets
-                }
-            )
+                    targets: messageTargets,
+                },
+            ),
         };
 
         cls.create(msg);
@@ -119,7 +119,7 @@ export default class EffectsField extends fields.ArrayField {
             ...(effect.toObject?.() ?? effect),
             disabled: false,
             transfer: false,
-            origin: effect.uuid
+            origin: effect.uuid,
         });
         await ActiveEffect.implementation.create(effectData, { parent: actor });
     }

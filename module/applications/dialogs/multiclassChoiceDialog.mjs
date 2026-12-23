@@ -19,15 +19,15 @@ export default class MulticlassChoiceDialog extends HandlebarsApplicationMixin(A
         window: { icon: 'fa-solid fa-person-rays' },
         actions: {
             save: MulticlassChoiceDialog.#save,
-            selectDomain: MulticlassChoiceDialog.#selectDomain
-        }
+            selectDomain: MulticlassChoiceDialog.#selectDomain,
+        },
     };
 
     static PARTS = {
         application: {
             id: 'multiclass-choice',
-            template: 'systems/daggerheart/templates/dialogs/multiclassChoice.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/multiclassChoice.hbs',
+        },
     };
 
     async _prepareContext(_options) {
@@ -41,7 +41,7 @@ export default class MulticlassChoiceDialog extends HandlebarsApplicationMixin(A
                 description: game.i18n.localize(domain.description),
                 src: domain.src,
                 selected: value === this.selectedDomain,
-                disabled: this.actor.system.domains.includes(value)
+                disabled: this.actor.system.domains.includes(value),
             };
         });
         context.multiclassDisabled = !this.selectedDomain;

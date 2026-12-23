@@ -20,7 +20,7 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
             eventName: 'click',
             fixed: true,
             ...options,
-            jQuery: false
+            jQuery: false,
         };
 
         super(container, selector, menuItems, mergedOptions);
@@ -28,7 +28,7 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
         // Initialize filter states
         this.menuItems = menuItems.map(item => ({
             ...item,
-            enabled: false
+            enabled: false,
         }));
 
         this.callback = callback;
@@ -40,7 +40,7 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
             cancelable: true,
             pointerType: 'mouse',
             isPrimary: true,
-            button: 0
+            button: 0,
         };
 
         this.callback(syntheticEvent, this.contentElement, this.getActiveFilterData());
@@ -173,8 +173,8 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
                 filter: {
                     field: 'type',
                     operator: OPERATORS.EQUALS,
-                    value: type
-                }
+                    value: type,
+                },
             }));
 
         const burdenFilter = Object.values(CONFIG.DH.GENERAL.burden).map(({ value, label }) => ({
@@ -183,8 +183,8 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
             filter: {
                 field: 'system.burden',
                 operator: OPERATORS.EQUALS,
-                value: value
-            }
+                value: value,
+            },
         }));
 
         const damageTypeFilter = Object.values(CONFIG.DH.GENERAL.damageTypes).map(({ id, abbreviation }) => ({
@@ -193,8 +193,8 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
             filter: {
                 field: 'system.damage.type',
                 operator: OPERATORS.EQUALS,
-                value: id
-            }
+                value: id,
+            },
         }));
 
         const sort = arr => game.i18n.sortObjects(arr, 'name');
@@ -215,8 +215,8 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
             filter: {
                 field: 'system.type',
                 operator: OPERATORS.EQUALS,
-                value: id
-            }
+                value: id,
+            },
         }));
 
         const domainFilter = Object.values(CONFIG.DH.DOMAIN.allDomains()).map(({ id, label }) => ({
@@ -225,8 +225,8 @@ export default class FilterMenu extends foundry.applications.ux.ContextMenu {
             filter: {
                 field: 'system.domain',
                 operator: OPERATORS.EQUALS,
-                value: id
-            }
+                value: id,
+            },
         }));
 
         const sort = arr => game.i18n.sortObjects(arr, 'name');

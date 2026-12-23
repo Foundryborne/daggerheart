@@ -17,7 +17,7 @@ export default class RegisterHandlebarsHelpers {
             positive: this.positive,
             rollParsed: this.rollParsed,
             setVar: this.setVar,
-            times: this.times
+            times: this.times,
         });
     }
     static add(a, b) {

@@ -21,7 +21,7 @@ export default function conditionalsMigration(source) {
             damageTypeIndexes.push(i);
             const bonusType = match[2];
             const newChange = { ...change, key: `system.bonuses.damage.${bonusType}` };
-            if (!newDamageData.some(x => x.key === newChange.key)) 
+            if (!newDamageData.some(x => x.key === newChange.key))
                 newDamageData.push(newChange);
         }
 
@@ -56,10 +56,10 @@ export default function conditionalsMigration(source) {
             rollChangeIndexes.push(i);
             const bonusType = match[2];
             const newChange = { ...change, key: `system.bonuses.roll.${bonusType}` };
-            if (!newRollData.some(x => x.key === newChange.key)) 
+            if (!newRollData.some(x => x.key === newChange.key))
                 newRollData.push(newChange);
         }
-        
+
         for (const index of rollChangeIndexes) {
             const change = source.changes[index];
             if (!change.key) continue;
@@ -86,25 +86,25 @@ export default function conditionalsMigration(source) {
         if (damageTypes.size === 1) {
             source.conditionals.push({
                 type: CONFIG.DH.EFFECTS.conditionalTypes.damageType.id,
-                damageType: damageTypes.first()
+                damageType: damageTypes.first(),
             });
         }
 
         if (weaponTypes.size) {
-            const { primary, secondary, anyWeapon } = CONFIG.DH.EFFECTS.weaponRestrictionType
-            const weaponType = 
-                weaponTypes.size > 1 ? anyWeapon.id : 
-                    (weaponTypes.first() === 'primaryWeapon' ? primary.id : secondary.id); 
+            const { primary, secondary, anyWeapon } = CONFIG.DH.EFFECTS.weaponRestrictionType;
+            const weaponType =
+                weaponTypes.size > 1 ? anyWeapon.id :
+                    (weaponTypes.first() === 'primaryWeapon' ? primary.id : secondary.id);
             source.conditionals.push({
                 type: CONFIG.DH.EFFECTS.conditionalTypes.weaponRestriction.id,
-                weaponType: weaponType
+                weaponType: weaponType,
             });
         }
 
         if (actionTypes.size) {
             source.conditionals.push({
                 type: CONFIG.DH.EFFECTS.conditionalTypes.actionType.id,
-                actionTypes: [...actionTypes]
+                actionTypes: [...actionTypes],
             });
         }
     }

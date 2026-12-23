@@ -4,28 +4,28 @@ export default class WeaponRestrictionConditional extends foundry.abstract.DataM
     static get metadata() {
         return {
             phase: conditionalPhases.roll.id,
-            failureMode: conditionalFailureModes.hide.id
-        }
+            failureMode: conditionalFailureModes.hide.id,
+        };
     }
 
     static defineSchema() {
         const fields = foundry.data.fields;
 
         return {
-            type: new fields.StringField({ 
+            type: new fields.StringField({
                 label: 'DAGGERHEART.GENERAL.type',
-                required: true, 
-                nullable: false, 
-                blank: false, 
-                initial: conditionalTypes.weaponRestriction.id 
+                required: true,
+                nullable: false,
+                blank: false,
+                initial: conditionalTypes.weaponRestriction.id,
             }),
             weaponType: new fields.StringField({
                 label: 'DAGGERHEART.EFFECTS.Conditionals.weaponRestriction.weaponType',
                 nullable: true,
                 choices: CONFIG.DH.EFFECTS.weaponRestrictionType,
-                initial: null
-            })
-        }
+                initial: null,
+            }),
+        };
     }
 
     /** Weapon restriction conditionals only make sense for origin roles */
@@ -37,7 +37,7 @@ export default class WeaponRestrictionConditional extends foundry.abstract.DataM
         const { secondary, primary, sameWeapon, anyWeapon } = CONFIG.DH.EFFECTS.weaponRestrictionType;
 
         /* TODO: Replace this.parent.parent with getNearestDocument in Stable 10 */
-        const weaponTypeValid = 
+        const weaponTypeValid =
             (this.weaponType === anyWeapon.id) ||
             (this.weaponType === sameWeapon.id && rollData.item?.parent.id === this.parent.parent?.parent.id) ||
             (this.weaponType === secondary.id && rollData.item.secondary) ||

@@ -13,8 +13,8 @@ export default class DhSceneConfigSettings extends foundry.applications.sheets.S
         ...super.DEFAULT_OPTIONS,
         actions: {
             ...super.DEFAULT_OPTIONS.actions,
-            removeSceneEnvironment: DhSceneConfigSettings.#removeSceneEnvironment
-        }
+            removeSceneEnvironment: DhSceneConfigSettings.#removeSceneEnvironment,
+        },
     };
 
     static buildParts() {
@@ -23,7 +23,7 @@ export default class DhSceneConfigSettings extends foundry.applications.sheets.S
             tabs: { template: 'systems/daggerheart/templates/scene/tabs.hbs' },
             ...parts,
             dh: { template: 'systems/daggerheart/templates/scene/dh-config.hbs' },
-            footer
+            footer,
         };
         return tmpParts;
     }
@@ -81,7 +81,7 @@ export default class DhSceneConfigSettings extends foundry.applications.sheets.S
             }
 
             await this.daggerheartFlag.updateSource({
-                sceneEnvironments: [...this.daggerheartFlag.sceneEnvironments, sceneUuid]
+                sceneEnvironments: [...this.daggerheartFlag.sceneEnvironments, sceneUuid],
             });
             this.render({ internalRefresh: true });
         }
@@ -103,8 +103,8 @@ export default class DhSceneConfigSettings extends foundry.applications.sheets.S
     static async #removeSceneEnvironment(_event, button) {
         await this.daggerheartFlag.updateSource({
             sceneEnvironments: this.daggerheartFlag.sceneEnvironments.filter(
-                (_, index) => index !== Number.parseInt(button.dataset.index)
-            )
+                (_, index) => index !== Number.parseInt(button.dataset.index),
+            ),
         });
         this.render({ internalRefresh: true });
     }
@@ -114,10 +114,10 @@ export default class DhSceneConfigSettings extends foundry.applications.sheets.S
         if (!submitData.flags) submitData.flags = {};
         submitData.flags.daggerheart = foundry.utils.mergeObject(
             this.daggerheartFlag.toObject(),
-            submitData.flags.daggerheart
+            submitData.flags.daggerheart,
         );
         submitData.flags.daggerheart.sceneEnvironments = submitData.flags.daggerheart.sceneEnvironments.filter(x =>
-            foundry.utils.fromUuidSync(x)
+            foundry.utils.fromUuidSync(x),
         );
 
         super._processSubmitData(event, form, submitData, options);

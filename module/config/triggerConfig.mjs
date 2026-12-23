@@ -6,7 +6,7 @@ export const triggers = {
         args: ['roll', 'actor'],
         label: 'DAGGERHEART.CONFIG.Triggers.dualityRoll.label',
         hint: 'this: Action, roll: DhRoll, actor: DhActor',
-        returns: '{ updates: [{ key, value, total }] }'
+        returns: '{ updates: [{ key, value, total }] }',
     },
     fearRoll: {
         id: 'fearRoll',
@@ -14,7 +14,7 @@ export const triggers = {
         args: ['roll', 'actor'],
         label: 'DAGGERHEART.CONFIG.Triggers.fearRoll.label',
         hint: 'this: Action, roll: DhRoll, actor: DhActor',
-        returns: '{ updates: [{ key, value, total }] }'
+        returns: '{ updates: [{ key, value, total }] }',
     },
     postDamageReduction: {
         id: 'postDamageReduction',
@@ -22,21 +22,21 @@ export const triggers = {
         args: ['damageUpdates', 'actor'],
         label: 'DAGGERHEART.CONFIG.Triggers.postDamageReduction.label',
         hint: 'damageUpdates: ResourceUpdates, actor: DhActor',
-        returns: '{ updates: [{ originActor: this.actor, updates: [{ key, value, total }] }] }'
-    }
+        returns: '{ updates: [{ originActor: this.actor, updates: [{ key, value, total }] }] }',
+    },
 };
 
 export const triggerActorTargetType = {
     any: {
         id: 'any',
-        label: 'DAGGERHEART.CONFIG.TargetTypes.any'
+        label: 'DAGGERHEART.CONFIG.TargetTypes.any',
     },
     self: {
         id: 'self',
-        label: 'DAGGERHEART.CONFIG.TargetTypes.self'
+        label: 'DAGGERHEART.CONFIG.TargetTypes.self',
     },
     other: {
         id: 'other',
-        label: 'DAGGERHEART.CONFIG.TargetTypes.other'
-    }
+        label: 'DAGGERHEART.CONFIG.TargetTypes.other',
+    },
 };

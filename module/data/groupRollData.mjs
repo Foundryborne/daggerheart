@@ -4,14 +4,14 @@ export default class GroupRollData extends foundry.abstract.DataModel {
 
         return {
             leader: new fields.EmbeddedDataField(CharacterData, { nullable: true, initial: null }),
-            aidingCharacters: new fields.TypedObjectField(new fields.EmbeddedDataField(CharacterData))
+            aidingCharacters: new fields.TypedObjectField(new fields.EmbeddedDataField(CharacterData)),
         };
     }
 
     get participants() {
         return {
             ...(this.leader ? { [this.leader.id]: this.leader } : {}),
-            ...this.aidingCharacters
+            ...this.aidingCharacters,
         };
     }
 }
@@ -26,7 +26,7 @@ export class CharacterData extends foundry.abstract.DataModel {
             img: new fields.StringField({ required: true }),
             rollChoice: new fields.StringField({
                 choices: CONFIG.DH.ACTOR.abilities,
-                initial: CONFIG.DH.ACTOR.abilities.agility.id
+                initial: CONFIG.DH.ACTOR.abilities.agility.id,
             }),
             rollData: new fields.JSONField({ nullable: true, initial: null }),
             selected: new fields.BooleanField({ initial: false }),
@@ -39,8 +39,8 @@ export class CharacterData extends foundry.abstract.DataModel {
                     value: new fields.NumberField(),
                     total: new fields.NumberField(),
                     scale: new fields.NumberField(),
-                    max: new fields.NumberField()
-                })
+                    max: new fields.NumberField(),
+                }),
             ),
             uses: new fields.SchemaField({
                 consumeOnSuccess: new fields.BooleanField(),
@@ -48,8 +48,8 @@ export class CharacterData extends foundry.abstract.DataModel {
                 max: new fields.StringField(),
                 recovery: new fields.StringField(),
                 remaining: new fields.NumberField(),
-                value: new fields.NumberField()
-            }, { nullable: true, initial: null })
+                value: new fields.NumberField(),
+            }, { nullable: true, initial: null }),
         };
     }
 

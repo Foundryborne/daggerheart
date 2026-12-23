@@ -13,9 +13,9 @@ export default class TargetField extends fields.SchemaField {
                 choices: CONFIG.DH.GENERAL.targetTypes,
                 initial: CONFIG.DH.GENERAL.targetTypes.any.id,
                 nullable: true,
-                blank: true
+                blank: true,
             }),
-            amount: new fields.NumberField({ nullable: true, initial: null, integer: true, min: 0 })
+            amount: new fields.NumberField({ nullable: true, initial: null, integer: true, min: 0 }),
         };
         super(targetFields, options, context);
     }
@@ -54,9 +54,9 @@ export default class TargetField extends fields.SchemaField {
     static async execute(config) {
         for (const target of config.targets) {
             const toHitNumber = target.difficulty || target.evasion;
-            const hitSuccessfull = (!config.roll || !toHitNumber) ? false : 
+            const hitSuccessfull = (!config.roll || !toHitNumber) ? false :
                 (config.evaluated?.isCritical || config.evaluated?.total >= toHitNumber);
-            
+
             target.hitResult = { success: hitSuccessfull };
         }
     }

@@ -11,7 +11,7 @@ export default class ClassSheet extends DHBaseItemSheet {
         position: { width: 700 },
         actions: {
             removeItemFromCollection: ClassSheet.#removeItemFromCollection,
-            removeSuggestedItem: ClassSheet.#removeSuggestedItem
+            removeSuggestedItem: ClassSheet.#removeSuggestedItem,
         },
         tagifyConfigs: [
             {
@@ -19,9 +19,9 @@ export default class ClassSheet extends DHBaseItemSheet {
                 options: () => CONFIG.DH.DOMAIN.orderedDomains(),
                 callback: ClassSheet.#onDomainSelect,
                 tagifyOptions: {
-                    maxTags: () => game.system.settings.homebrew.maxDomains
-                }
-            }
+                    maxTags: () => game.system.settings.homebrew.maxDomains,
+                },
+            },
         ],
         dragDrop: [
             { dragSelector: '.suggested-item', dropSelector: null },
@@ -31,8 +31,8 @@ export default class ClassSheet extends DHBaseItemSheet {
             { dragSelector: null, dropSelector: '.primary-weapon-section' },
             { dragSelector: null, dropSelector: '.secondary-weapon-section' },
             { dragSelector: null, dropSelector: '.armor-section' },
-            { dragSelector: null, dropSelector: null }
-        ]
+            { dragSelector: null, dropSelector: null },
+        ],
     };
 
     /**@override */
@@ -42,20 +42,20 @@ export default class ClassSheet extends DHBaseItemSheet {
         description: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-description.hbs' },
         features: {
             template: 'systems/daggerheart/templates/sheets/items/class/features.hbs',
-            scrollable: ['.features']
+            scrollable: ['.features'],
         },
         settings: {
             template: 'systems/daggerheart/templates/sheets/items/class/settings.hbs',
-            scrollable: ['.settings']
+            scrollable: ['.settings'],
         },
         questions: {
             template: 'systems/daggerheart/templates/sheets/items/class/questions.hbs',
-            scrollable: ['.questions']
+            scrollable: ['.questions'],
         },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['.effects']
-        }
+            scrollable: ['.effects'],
+        },
     };
 
     /** @inheritdoc */
@@ -66,11 +66,11 @@ export default class ClassSheet extends DHBaseItemSheet {
                 { id: 'features' },
                 { id: 'settings' },
                 { id: 'questions' },
-                { id: 'effects' }
+                { id: 'effects' },
             ],
             initial: 'description',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /**@inheritdoc */
@@ -89,7 +89,7 @@ export default class ClassSheet extends DHBaseItemSheet {
             'characterGuide.suggestedArmor',
             'inventory.take',
             'inventory.choiceA',
-            'inventory.choiceB'
+            'inventory.choiceB',
         ];
 
         for (const path of paths) {
@@ -130,18 +130,18 @@ export default class ClassSheet extends DHBaseItemSheet {
                 if (target.classList.contains('primary-weapon-section')) {
                     if (!item.system.secondary)
                         return await this.document.update({
-                            'system.characterGuide.suggestedPrimaryWeapon': item.uuid
+                            'system.characterGuide.suggestedPrimaryWeapon': item.uuid,
                         });
                 } else if (target.classList.contains('secondary-weapon-section')) {
                     if (item.system.secondary)
                         return await this.document.update({
-                            'system.characterGuide.suggestedSecondaryWeapon': item.uuid
+                            'system.characterGuide.suggestedSecondaryWeapon': item.uuid,
                         });
                 }
             } else if (item.type === 'armor') {
                 if (target.classList.contains('armor-section')) {
                     return await this.document.update({
-                        'system.characterGuide.suggestedArmor': item.uuid
+                        'system.characterGuide.suggestedArmor': item.uuid,
                     });
                 }
             } else if (target.classList.contains('choice-a-section')) {
@@ -149,7 +149,7 @@ export default class ClassSheet extends DHBaseItemSheet {
                     const filteredChoiceA = this.document.system.inventory.choiceA;
                     if (filteredChoiceA.length < 2)
                         return await this.document.update({
-                            'system.inventory.choiceA': [...filteredChoiceA, item.uuid]
+                            'system.inventory.choiceA': [...filteredChoiceA, item.uuid],
                         });
                 }
             } else if (item.type === 'loot') {
@@ -157,13 +157,13 @@ export default class ClassSheet extends DHBaseItemSheet {
                     const filteredTake = this.document.system.inventory.take.filter(x => x);
                     if (filteredTake.length < 3)
                         return await this.document.update({
-                            'system.inventory.take': [...filteredTake, item.uuid]
+                            'system.inventory.take': [...filteredTake, item.uuid],
                         });
                 } else if (target.classList.contains('choice-b-section')) {
                     const filteredChoiceB = this.document.system.inventory.choiceB.filter(x => x);
                     if (filteredChoiceB.length < 2)
                         return await this.document.update({
-                            'system.inventory.choiceB': [...filteredChoiceB, item.uuid]
+                            'system.inventory.choiceB': [...filteredChoiceB, item.uuid],
                         });
                 }
             }

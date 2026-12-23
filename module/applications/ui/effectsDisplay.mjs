@@ -26,17 +26,17 @@ export default class DhEffectsDisplay extends HandlebarsApplicationMixin(Applica
             frame: false,
             positioned: false,
             resizable: false,
-            minimizable: false
+            minimizable: false,
         },
-        actions: {}
+        actions: {},
     };
 
     /** @override */
     static PARTS = {
         resources: {
             root: true,
-            template: 'systems/daggerheart/templates/ui/effects-display.hbs'
-        }
+            template: 'systems/daggerheart/templates/ui/effects-display.hbs',
+        },
     };
 
     /**

@@ -1,12 +1,12 @@
 import DHTokenConfigMixin, { getActorSizeFromForm } from './token-config-mixin.mjs';
 
 export default class DhPrototypeTokenConfig extends DHTokenConfigMixin(
-    foundry.applications.sheets.PrototypeTokenConfig
+    foundry.applications.sheets.PrototypeTokenConfig,
 ) {
     /** @inheritDoc */
     static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
-        form: { handler: DhPrototypeTokenConfig.#onSubmit }
+        form: { handler: DhPrototypeTokenConfig.#onSubmit },
     };
 
     /**

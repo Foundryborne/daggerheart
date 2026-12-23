@@ -16,7 +16,7 @@ const typeSettingsMap = {
     consumable: 'extendItemDescriptions',
     weapon: 'extendItemDescriptions',
     armor: 'extendItemDescriptions',
-    beastform: 'extendItemDescriptions'
+    beastform: 'extendItemDescriptions',
 };
 
 /**
@@ -103,7 +103,7 @@ export default function DHApplicationMixin(Base) {
                 addNewItem: DHSheetV2.#onAddNewItem,
                 browseItem: DHSheetV2.#onBrowseItem,
                 editAttribution: DHSheetV2.#editAttribution,
-                configureLevelUpOptions: DHSheetV2.#configureLevelUpOptions
+                configureLevelUpOptions: DHSheetV2.#configureLevelUpOptions,
             },
             contextMenus: [
                 {
@@ -111,17 +111,17 @@ export default function DHApplicationMixin(Base) {
                     selector: '[data-item-uuid][data-type="effect"]',
                     options: {
                         parentClassHooks: false,
-                        fixed: true
-                    }
+                        fixed: true,
+                    },
                 },
                 {
                     handler: DHSheetV2.#getActionContextOptions,
                     selector: '[data-item-uuid][data-type="action"]',
                     options: {
                         parentClassHooks: false,
-                        fixed: true
-                    }
-                }
+                        fixed: true,
+                    },
+                },
             ],
             window: {
                 controls: [
@@ -129,12 +129,12 @@ export default function DHApplicationMixin(Base) {
                         icon: 'fa-solid fa-angles-up fa-fw',
                         label: 'DAGGERHEART.UI.Tooltip.configureLevelupOptions',
                         action: 'configureLevelUpOptions',
-                        visible: DHSheetV2.#hasLevelUpOptions
-                    }
-                ]
+                        visible: DHSheetV2.#hasLevelUpOptions,
+                    },
+                ],
             },
             dragDrop: [{ dragSelector: '.inventory-item[data-type="effect"]', dropSelector: null }],
-            tagifyConfigs: []
+            tagifyConfigs: [],
         };
 
         /**@inheritdoc */
@@ -224,7 +224,7 @@ export default function DHApplicationMixin(Base) {
                             deltaInput.dispatchEvent(new Event('change', { bubbles: true }));
                         }
                     },
-                    { passive: false }
+                    { passive: false },
                 );
 
                 deltaInput.addEventListener('change', () => {
@@ -295,8 +295,8 @@ export default function DHApplicationMixin(Base) {
                     ...d,
                     callbacks: {
                         dragstart: this._onDragStart.bind(this),
-                        drop: this._onDrop.bind(this)
-                    }
+                        drop: this._onDrop.bind(this),
+                    },
                 }).bind(this.element);
             }
         }
@@ -367,13 +367,13 @@ export default function DHApplicationMixin(Base) {
         async _onDragStart(event) {
             const inventoryItem = event.currentTarget.closest('.inventory-item');
             if (!inventoryItem) return;
-            
+
             const { type, itemUuid } = inventoryItem.dataset;
             const effect = type === 'effect' ? await foundry.utils.fromUuid(itemUuid) : null;
             if (effect) {
                 const effectData = {
                     ...effect.toDragData(),
-                    fromInternal: this.document.uuid
+                    fromInternal: this.document.uuid,
                 };
                 event.dataTransfer.setData('text/plain', JSON.stringify(effectData));
                 event.dataTransfer.setDragImage(inventoryItem.querySelector('img'), 60, 0);
@@ -447,7 +447,7 @@ export default function DHApplicationMixin(Base) {
                         const target = element.closest('[data-item-uuid]');
                         return !target.dataset.disabled && target.dataset.itemType !== 'beastform';
                     },
-                    onClick: async (_, target) => (await getDocFromElement(target)).update({ disabled: true })
+                    onClick: async (_, target) => (await getDocFromElement(target)).update({ disabled: true }),
                 },
                 {
                     label: 'enableEffect',
@@ -456,12 +456,12 @@ export default function DHApplicationMixin(Base) {
                         const target = element.closest('[data-item-uuid]');
                         return target.dataset.disabled && target.dataset.itemType !== 'beastform';
                     },
-                    onClick: async (_, target) => (await getDocFromElement(target)).update({ disabled: false })
-                }
+                    onClick: async (_, target) => (await getDocFromElement(target)).update({ disabled: false }),
+                },
             ].map(option => ({
                 ...option,
                 label: `DAGGERHEART.APPLICATIONS.ContextMenu.${option.label}`,
-                icon: `<i class="${option.icon}"></i>`
+                icon: `<i class="${option.icon}"></i>`,
             }));
 
             return [...options, ...this._getContextMenuCommonOptions.call(this, { toChat: true })];
@@ -503,8 +503,8 @@ export default function DHApplicationMixin(Base) {
                     },
                     onClick: async (_, target) => {
                         return (await getDocFromElement(target)).sheet.render({ force: true });
-                    }
-                }
+                    },
+                },
             ];
 
             if (usable) {
@@ -514,7 +514,7 @@ export default function DHApplicationMixin(Base) {
                     visible: target => {
                         const doc = getDocFromElementSync(target);
                         const hasDamage = doc?.system?.attack?.damage && (
-                            doc.system.attack.damage.main || 
+                            doc.system.attack.damage.main ||
                             Object.keys(doc.system.attack.damage.resources ?? {}).length
                         );
                         return doc?.isOwner && hasDamage;
@@ -526,7 +526,7 @@ export default function DHApplicationMixin(Base) {
                         config.roll = null;
                         config.hasRoll = false;
                         return action && action.workflow.get('damage').execute(config, null, true);
-                    }
+                    },
                 });
 
                 options.unshift({
@@ -536,7 +536,7 @@ export default function DHApplicationMixin(Base) {
                         const doc = getDocFromElementSync(target);
                         return doc?.isOwner && !(doc.type === 'domainCard' && doc.system.inVault);
                     },
-                    onClick: async (event, target) => (await getDocFromElement(target)).use(event)
+                    onClick: async (event, target) => (await getDocFromElement(target)).use(event),
                 });
             }
 
@@ -544,7 +544,7 @@ export default function DHApplicationMixin(Base) {
                 options.push({
                     label: 'DAGGERHEART.APPLICATIONS.ContextMenu.sendToChat',
                     icon: 'fa-solid fa-message',
-                    onClick: async (_, target) => (await getDocFromElement(target)).toChat(this.document.uuid)
+                    onClick: async (_, target) => (await getDocFromElement(target)).toChat(this.document.uuid),
                 });
 
             if (deletable)
@@ -560,12 +560,12 @@ export default function DHApplicationMixin(Base) {
                         const doc = await getDocFromElement(target);
                         if (event.shiftKey) return doc.delete();
                         else return doc.deleteDialog();
-                    }
+                    },
                 });
 
             return options.map(option => ({
                 ...option,
-                icon: `<i class="${option.icon}"></i>`
+                icon: `<i class="${option.icon}"></i>`,
             }));
         }
 
@@ -595,7 +595,7 @@ export default function DHApplicationMixin(Base) {
         async _prepareEffectsContext(context, _options) {
             context.effects = {
                 actives: [],
-                inactives: []
+                inactives: [],
             };
 
             const effects = this.document.allApplicableEffects?.({ noTransferArmor: true }) ?? this.document.effects;
@@ -611,7 +611,7 @@ export default function DHApplicationMixin(Base) {
                     invalid,
                     suppressedMessage: isSuppressed
                         ? _loc(`DAGGERHEART.UI.Tooltip.suppressedEffect.${invalid ? 'invalid' : unequipped ? 'unequipped' : 'general'}`)
-                        : null
+                        : null,
                 });
             }
         }
@@ -652,8 +652,8 @@ export default function DHApplicationMixin(Base) {
                     {
                         relativeTo: isAction ? doc.parent : doc,
                         rollData: doc.getRollData?.(),
-                        secrets: isAction ? doc.parent.parent.isOwner : doc.isOwner
-                    }
+                        secrets: isAction ? doc.parent.parent.isOwner : doc.isOwner,
+                    },
                 );
             }
         }
@@ -702,14 +702,14 @@ export default function DHApplicationMixin(Base) {
                     {
                         action: 'create',
                         label: game.i18n.localize('DAGGERHEART.APPLICATIONS.CreateItemDialog.createItem'),
-                        icon: 'fa-solid fa-plus'
+                        icon: 'fa-solid fa-plus',
                     },
                     {
                         action: 'browse',
                         label: game.i18n.localize('DAGGERHEART.APPLICATIONS.CreateItemDialog.browseCompendium'),
-                        icon: 'fa-solid fa-book'
-                    }
-                ]
+                        icon: 'fa-solid fa-book',
+                    },
+                ],
             });
 
             if (!createChoice) return;
@@ -723,8 +723,8 @@ export default function DHApplicationMixin(Base) {
 
             const presets = {
                 render: {
-                    noFolder: true
-                }
+                    noFolder: true,
+                },
             };
 
             switch (type) {
@@ -747,7 +747,7 @@ export default function DHApplicationMixin(Base) {
                     presets.folder = 'domains';
                     presets.filter = {
                         'level.max': { key: 'level.max', value: this.document.system.levelData.level.current },
-                        'system.domain': { key: 'system.domain', value: this.document.system.domains }
+                        'system.domain': { key: 'system.domain', value: this.document.system.domains },
                     };
                     break;
                 default:
@@ -791,8 +791,8 @@ export default function DHApplicationMixin(Base) {
                     granter: {
                         id: this.document.id,
                         type: this.document.type,
-                        identifier: this.document.system.isMulticlass ? 'multiclass' : null
-                    }
+                        identifier: this.document.system.isMulticlass ? 'multiclass' : null,
+                    },
                 };
             }
             if (featureForm) systemData.featureForm = featureForm;
@@ -803,7 +803,7 @@ export default function DHApplicationMixin(Base) {
             const data = {
                 name: cls.defaultName({ type, parent }),
                 type,
-                system: systemData
+                system: systemData,
             };
             if (disabled) data.disabled = true;
 
@@ -819,7 +819,7 @@ export default function DHApplicationMixin(Base) {
             const doc = await cls.create(data, { parent, renderSheet: !event.shiftKey });
             if (parentIsItem && type === 'feature') {
                 await this.document.update({
-                    'system.features': this.document.system.toObject().features.concat(doc.uuid)
+                    'system.features': this.document.system.toObject().features.concat(doc.uuid),
                 });
             }
             return doc;
@@ -858,8 +858,8 @@ export default function DHApplicationMixin(Base) {
             if (collection === 'actions') {
                 this.document.update({
                     'system.actions': {
-                        [invalidId]: _del
-                    }
+                        [invalidId]: _del,
+                    },
                 });
             } else {
                 if (!this.document[collection]) throw new Error(`Invalid collection ${collection}`);

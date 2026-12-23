@@ -13,19 +13,19 @@ export default class ActionSelectionDialog extends HandlebarsApplicationMixin(Ap
     static DEFAULT_OPTIONS = {
         classes: ['daggerheart', 'dh-style', 'dialog'],
         actions: {
-            choose: ActionSelectionDialog.#onChooseAction
+            choose: ActionSelectionDialog.#onChooseAction,
         },
         position: {
-            width: 400
-        }
+            width: 400,
+        },
     };
 
     /* -------------------------------------------- */
 
     static PARTS = {
         actions: {
-            template: 'systems/daggerheart/templates/dialogs/actionSelect.hbs'
-        }
+            template: 'systems/daggerheart/templates/dialogs/actionSelect.hbs',
+        },
     };
 
     #item;
@@ -63,9 +63,9 @@ export default class ActionSelectionDialog extends HandlebarsApplicationMixin(Ap
                 id: action.id,
                 name: action.name,
                 img: action.baseAction ? action.parent.parent.img : action.img,
-                uuid: action.uuid
+                uuid: action.uuid,
             })),
-            item: this.#item
+            item: this.#item,
         };
     }
 
@@ -79,7 +79,7 @@ export default class ActionSelectionDialog extends HandlebarsApplicationMixin(Ap
         Object.defineProperty(this.#event, 'shiftKey', {
             get() {
                 return event.shiftKey;
-            }
+            },
         });
         this.close();
     }

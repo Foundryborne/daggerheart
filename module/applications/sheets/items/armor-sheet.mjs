@@ -20,31 +20,31 @@ export default class ArmorSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
                     }
                     return options;
                 },
-                callback: ArmorSheet.#onFeatureSelect
-            }
-        ]
+                callback: ArmorSheet.#onFeatureSelect,
+            },
+        ],
     };
 
     /** @inheritdoc */
     static PARTS = {
         header: { template: 'systems/daggerheart/templates/sheets/items/armor/header.hbs' },
         tabs: { template: 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs' },
-        description: { 
+        description: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-description.hbs',
-            scrollable: ['.description-section']
+            scrollable: ['.description-section'],
         },
         actions: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-actions.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         settings: {
             template: 'systems/daggerheart/templates/sheets/items/armor/settings.hbs',
-            scrollable: ['']
+            scrollable: [''],
         },
         effects: {
             template: 'systems/daggerheart/templates/sheets/global/tabs/tab-effects.hbs',
-            scrollable: ['']
-        }
+            scrollable: [''],
+        },
     };
 
     /**@inheritdoc */
@@ -77,12 +77,12 @@ export default class ArmorSheet extends ItemAttachmentSheet(DHBaseItemSheet) {
         const document = this.document;
         const selectedFeatures = selectedOptions.map(x => x.value);
         const toRemove = Object.keys(document.system.itemFeatures).filter(f => !selectedFeatures.includes(f));
-        const toAdd = selectedFeatures.filter(f => !(f in document.system.itemFeatures)); 
-        await document.update({ 
+        const toAdd = selectedFeatures.filter(f => !(f in document.system.itemFeatures));
+        await document.update({
             'system.itemFeatures': {
                 ...Object.fromEntries(toAdd.map(f => [f, { value: f }])),
-                ...Object.fromEntries(toRemove.map(f => [f, _del]))
-            }
+                ...Object.fromEntries(toRemove.map(f => [f, _del])),
+            },
         });
     }
 }

@@ -14,17 +14,17 @@ export default class NPCSheet extends DHBaseActorSheet {
                 {
                     icon: 'fa-solid fa-signature',
                     label: 'DAGGERHEART.UI.Tooltip.configureAttribution',
-                    action: 'editAttribution'
-                }
-            ]
+                    action: 'editAttribution',
+                },
+            ],
         },
         actions: {},
         dragDrop: [
             {
                 dragSelector: '[data-item-id][draggable="true"], [data-item-id] [draggable="true"]',
-                dropSelector: null
-            }
-        ]
+                dropSelector: null,
+            },
+        ],
     };
 
     static PARTS = {
@@ -32,11 +32,11 @@ export default class NPCSheet extends DHBaseActorSheet {
         tabs: { template: 'systems/daggerheart/templates/sheets/actors/npc/navigation.hbs' },
         features: {
             template: 'systems/daggerheart/templates/sheets/actors/npc/features.hbs',
-            scrollable: ['.feature-section']
+            scrollable: ['.feature-section'],
         },
         notes: {
-            template: 'systems/daggerheart/templates/sheets/actors/npc/notes.hbs'
-        }
+            template: 'systems/daggerheart/templates/sheets/actors/npc/notes.hbs',
+        },
     };
 
     /** @inheritdoc */
@@ -44,8 +44,8 @@ export default class NPCSheet extends DHBaseActorSheet {
         primary: {
             tabs: [{ id: 'notes' }, { id: 'features' }],
             initial: 'notes',
-            labelPrefix: 'DAGGERHEART.GENERAL.Tabs'
-        }
+            labelPrefix: 'DAGGERHEART.GENERAL.Tabs',
+        },
     };
 
     /** @inheritdoc */
@@ -88,7 +88,7 @@ export default class NPCSheet extends DHBaseActorSheet {
 
         context.description = await TextEditor.implementation.enrichHTML(system.description, {
             secrets: this.document.isOwner,
-            relativeTo: this.document
+            relativeTo: this.document,
         });
     }
 
@@ -104,7 +104,7 @@ export default class NPCSheet extends DHBaseActorSheet {
         context.features = this.document.system.features.sort((a, b) =>
             a.system.featureForm !== b.system.featureForm
                 ? featureForms.indexOf(a.system.featureForm) - featureForms.indexOf(b.system.featureForm)
-                : a.sort - b.sort
+                : a.sort - b.sort,
         );
     }
 
@@ -120,7 +120,7 @@ export default class NPCSheet extends DHBaseActorSheet {
         const { TextEditor } = foundry.applications.ux;
 
         const paths = {
-            notes: 'notes'
+            notes: 'notes',
         };
 
         for (const [key, path] of Object.entries(paths)) {
@@ -130,8 +130,8 @@ export default class NPCSheet extends DHBaseActorSheet {
                 value,
                 enriched: await TextEditor.implementation.enrichHTML(value, {
                     secrets: this.document.isOwner,
-                    relativeTo: this.document
-                })
+                    relativeTo: this.document,
+                }),
             };
         }
     }

@@ -11,7 +11,7 @@ export default class DHEvolutionAction extends DHBaseAction {
             return this.#unevolve();
         }
     }
-    
+
     /** @returns {DhTokenDocument | null} */
     #getMatchingToken() {
         const activeTokens = this.actor.getActiveTokens(false, true);
@@ -38,10 +38,10 @@ export default class DHEvolutionAction extends DHBaseAction {
 
         const resourceUpdate = { resources: {} };
         if (this.evolution.resourceRefresh.hitPoints) {
-            resourceUpdate.resources.hitPoints = { key: 'hitPoints', options: { fullRestore: true }}
+            resourceUpdate.resources.hitPoints = { key: 'hitPoints', options: { fullRestore: true }};
         }
         if (this.evolution.resourceRefresh.stress) {
-            resourceUpdate.resources.stress = { key: 'stress', options: { fullRestore: true }}
+            resourceUpdate.resources.stress = { key: 'stress', options: { fullRestore: true }};
         }
         if (Object.keys(resourceUpdate.resources).length) {
             this.actor.takeHealing(resourceUpdate);
@@ -56,28 +56,28 @@ export default class DHEvolutionAction extends DHBaseAction {
                 if (override.dynamicToken.image || usesColor)
                     update.ring = {};
 
-                if (usesColor) 
+                if (usesColor)
                     update.ring.colors = {};
 
-                if (override.dynamicToken.image) 
+                if (override.dynamicToken.image)
                     update.ring.subject = { texture: override.dynamicToken.image, scale: override.dynamicToken.scale };
 
                 if (override.dynamicToken.ring)
                     update.ring.colors.ring = override.dynamicToken.ring;
-                
+
                 if (override.dynamicToken.background)
                     update.ring.colors.background = override.dynamicToken.background;
 
                 const dynamicEffects = override.dynamicToken.effects.reduce((acc, key) => {
                     return acc + (CONFIG.DH.ACTIONS.dynamicEffects[key]?.value ?? 0);
                 }, 1);
-                if (dynamicEffects > 1) 
+                if (dynamicEffects > 1)
                     update.ring.effects = dynamicEffects;
             } else if (override.tokenImage){
-                update.texture = { 
-                    src: override.tokenImage, 
+                update.texture = {
+                    src: override.tokenImage,
                     scaleX: override.tokenScale,
-                    scaleY: override.tokenScale
+                    scaleY: override.tokenScale,
                 };
             }
 
@@ -93,10 +93,10 @@ export default class DHEvolutionAction extends DHBaseAction {
                     ...effect.toObject(),
                     flags: {
                         [CONFIG.DH.id]: {
-                            [CONFIG.DH.FLAGS.activeEffectFlags.evolutionMarker]: this.id
-                        }
-                    }
-                }
+                            [CONFIG.DH.FLAGS.activeEffectFlags.evolutionMarker]: this.id,
+                        },
+                    },
+                };
             });
             this.actor.createEmbeddedDocuments('ActiveEffect', effectsToApply);
         }
@@ -113,31 +113,31 @@ export default class DHEvolutionAction extends DHBaseAction {
 
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: {
-                title: game.i18n.localize('DAGGERHEART.ACTIONS.TYPES.evolution.deevolveConfirmationTitle')
+                title: game.i18n.localize('DAGGERHEART.ACTIONS.TYPES.evolution.deevolveConfirmationTitle'),
             },
-            content: game.i18n.format('DAGGERHEART.ACTIONS.TYPES.evolution.deevolveConfirmationText')
+            content: game.i18n.format('DAGGERHEART.ACTIONS.TYPES.evolution.deevolveConfirmationText'),
         });
 
-        if (!confirmed) return false; 
+        if (!confirmed) return false;
 
         const protoData = token.actor.prototypeToken;
         const update = {
-            texture: { 
-                src: protoData.texture.src, 
+            texture: {
+                src: protoData.texture.src,
                 scaleX: protoData.texture.scaleX,
-                scaleY: protoData.texture.scaleY 
+                scaleY: protoData.texture.scaleY,
             },
-            ring: {  
-                subject: { 
-                    texture: protoData.ring.subject.texture, 
-                    scale: protoData.ring.subject.scale 
+            ring: {
+                subject: {
+                    texture: protoData.ring.subject.texture,
+                    scale: protoData.ring.subject.scale,
                 },
-                colors: { 
-                    ring: protoData.ring.colors.ring, 
-                    background: protoData.ring.colors.background
+                colors: {
+                    ring: protoData.ring.colors.ring,
+                    background: protoData.ring.colors.background,
                 },
-                effects: protoData.ring.effects
-            }
+                effects: protoData.ring.effects,
+            },
         };
 
         this.update({ 'evolution.active': false });
@@ -146,7 +146,7 @@ export default class DHEvolutionAction extends DHBaseAction {
         if (this.effects?.length) {
             const effectsToRemove = this.actor.effects.filter(x => {
                 const dhFlags = x.flags[CONFIG.DH.id];
-                return dhFlags?.[CONFIG.DH.FLAGS.activeEffectFlags.evolutionMarker]
+                return dhFlags?.[CONFIG.DH.FLAGS.activeEffectFlags.evolutionMarker];
             });
 
             if (effectsToRemove.length)

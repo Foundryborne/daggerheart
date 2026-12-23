@@ -16,17 +16,17 @@ export default class DHBaseActorSettings extends DHApplicationMixin(ActorSheetV2
         window: {
             icon: 'fa-solid fa-wrench',
             resizable: false,
-            title: 'DAGGERHEART.GENERAL.Tabs.settings'
+            title: 'DAGGERHEART.GENERAL.Tabs.settings',
         },
         position: { width: 455, height: 'auto' },
         actions: {},
         form: {
-            submitOnChange: true
+            submitOnChange: true,
         },
         dragDrop: [
             { dragSelector: null, dropSelector: '.tab.features' },
-            { dragSelector: '.feature-item, .inventory-item[data-type="feature"]', dropSelector: null }
-        ]
+            { dragSelector: '.feature-item, .inventory-item[data-type="feature"]', dropSelector: null },
+        ],
     };
 
     /** @inheritDoc */
@@ -67,9 +67,9 @@ export default class DHBaseActorSettings extends DHApplicationMixin(ActorSheetV2
                         initial: config.max,
                         integer: true,
                         label: game.i18n.format('DAGGERHEART.GENERAL.maxWithThing', {
-                            thing: game.i18n.localize(config.label)
-                        })
-                    })
+                            thing: game.i18n.localize(config.label),
+                        }),
+                    }),
                 };
             });
         }

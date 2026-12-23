@@ -11,10 +11,10 @@ export const originItemField = () =>
     new fields.SchemaField({
         type: new fields.StringField({
             choices: CONFIG.DH.ITEM.originItemType,
-            initial: CONFIG.DH.ITEM.originItemType.itemCollection
+            initial: CONFIG.DH.ITEM.originItemType.itemCollection,
         }),
         itemPath: new fields.StringField(),
-        actionIndex: new fields.StringField()
+        actionIndex: new fields.StringField(),
     });
 
 export default class DhActorRoll extends DhBaseChatData {
@@ -47,24 +47,24 @@ export default class DhActorRoll extends DhBaseChatData {
                     evasion: new fields.NumberField({ integer: true }),
                     resistant: new fields.BooleanField(),
                     immune: new fields.BooleanField(),
-                    damageTakenMultiplier: new fields.NumberField()
-                })
+                    damageTakenMultiplier: new fields.NumberField(),
+                }),
             ),
             targetSaves: new fields.TypedObjectField(new fields.SchemaField({
                 value: new fields.NumberField({ required: true, nullable: false, integer: true }),
-                isCritical: new fields.BooleanField({ required: true, nullable: false })
+                isCritical: new fields.BooleanField({ required: true, nullable: false }),
             })),
             source: new fields.SchemaField({
                 actor: new fields.StringField(),
                 item: new fields.StringField(),
                 originItem: originItemField(),
-                action: new fields.StringField()
+                action: new fields.StringField(),
             }),
             damage: new fields.EmbeddedDataField(ChatDamageData),
             damageOptions: new fields.ObjectField(),
             costs: new fields.ArrayField(new fields.ObjectField()),
             uses: new fields.ObjectField(),
-            successConsumed: new fields.BooleanField({ initial: false })
+            successConsumed: new fields.BooleanField({ initial: false }),
         };
     }
 
@@ -90,7 +90,7 @@ export default class DhActorRoll extends DhBaseChatData {
     get item() {
         const actionActor = this.actionActor;
         if (!actionActor || !this.source.item) return null;
-        
+
         return actionActor.items.get(this.source.item);
     }
 
@@ -124,7 +124,7 @@ export default class DhActorRoll extends DhBaseChatData {
 
     get currentHitTargets() {
         const targets = this._getCurrentTargets();
-        return !this.hasRoll || this.targeting.usingSelect ? targets : targets.filter(x => x.hitResult.success)
+        return !this.hasRoll || this.targeting.usingSelect ? targets : targets.filter(x => x.hitResult.success);
     }
 
     get hasUnfinishedSaves() {
@@ -149,12 +149,12 @@ export default class DhActorRoll extends DhBaseChatData {
             item: this.item,
             action,
             roll: this.roll?.options.roll ?? {
-                type: action?.actionType ?? 'action'
+                type: action?.actionType ?? 'action',
             },
             costs: this.costs,
             evaluated: this.roll,
             damage: this.damage,
-            message: this.parent
+            message: this.parent,
         });
 
         return config;
@@ -165,7 +165,7 @@ export default class DhActorRoll extends DhBaseChatData {
         super.addChatListeners(html);
 
         for (const element of html.querySelectorAll('.duality-action-damage')) {
-            element.addEventListener('click', this.onRollDamage.bind(this))
+            element.addEventListener('click', this.onRollDamage.bind(this));
         }
 
         for (const element of html.querySelectorAll('.damage-button')) {
@@ -185,11 +185,11 @@ export default class DhActorRoll extends DhBaseChatData {
 
     addTargetSectionListeners(html) {
         for (const element of html.querySelectorAll('.roll-all-save-button')) {
-            element.addEventListener('click', this.onRollAllSave.bind(this))
+            element.addEventListener('click', this.onRollAllSave.bind(this));
         }
 
         for (const element of html.querySelectorAll('.target-save')) {
-            element.addEventListener('click', this.onRollSave.bind(this))
+            element.addEventListener('click', this.onRollSave.bind(this));
         }
 
         // todo: consider making these handlers generic for all token hover/click and put in base
@@ -225,19 +225,19 @@ export default class DhActorRoll extends DhBaseChatData {
         if (!this.targeting.usingSelect) {
             return this.targets.map(data => {
                 const toHitNumber = data.difficulty || data.evasion;
-                const hitSuccessful = ((toHitNumber === null || !this.roll) 
+                const hitSuccessful = ((toHitNumber === null || !this.roll)
                     ? false
                     : (this.roll.isCritical || this.roll.total >= toHitNumber));
 
                 const saveData = this.targetSaves[data.id];
                 const targetSave = this.action?.save?.difficulty ?? this.action?.actor?.baseSaveDifficulty;
                 const saveSuccessful = saveData?.isCritical || (saveData && saveData.value >= targetSave);
-                
+
                 return {
                     ...data,
                     hitResult: this.hasRoll ? { success: hitSuccessful } : null,
-                    saveResult: saveData ? { success: saveSuccessful } : null
-                }
+                    saveResult: saveData ? { success: saveSuccessful } : null,
+                };
             });
         } else {
             // Return what's selected. We do not pass the chat message here to avoid making actor clones during rendering
@@ -252,8 +252,8 @@ export default class DhActorRoll extends DhBaseChatData {
                         img: actor?.img,
                         id: token.id,
                         name: token.name,
-                        hitResult: { success: true }
-                    }
+                        hitResult: { success: true },
+                    };
                 });
         }
     }
@@ -275,13 +275,13 @@ export default class DhActorRoll extends DhBaseChatData {
         return {
             totalTokens: currentTargets.length,
             uniqueTokens: uniqueTokens.length,
-            tokens: uniqueTokens.slice(0, 3)
-        }
+            tokens: uniqueTokens.slice(0, 3),
+        };
     }
 
     syncSelectedTokens = foundry.utils.debounce(async () => {
         if (!game.user.isGM) return;
-        
+
         if (this.targeting.usingSelect && this.parent.id) this.updateTargetHTML();
     }, 50);
 
@@ -308,8 +308,8 @@ export default class DhActorRoll extends DhBaseChatData {
                 hasRoll: this.hasRoll,
                 hasDamage: this.hasDamage,
                 damage: this.damage,
-                isGM: game.user.isGM
-            }
+                isGM: game.user.isGM,
+            },
         );
 
         element.outerHTML = targetTokensHTML;
@@ -373,8 +373,8 @@ export default class DhActorRoll extends DhBaseChatData {
                     evaluated: true,
                     options: {
                         ...oldRoll.options,
-                        damageTypes: damageData.parts[0].damageTypes ?? []
-                    }
+                        damageTypes: damageData.parts[0].damageTypes ?? [],
+                    },
                 }) : null;
             };
 
@@ -397,7 +397,7 @@ export default class DhActorRoll extends DhBaseChatData {
         for (const key of Object.keys(flatDamageKeys)) {
             delete source.damage[key];
         }
-        
+
         return source;
     }
 
@@ -429,7 +429,7 @@ export default class DhActorRoll extends DhBaseChatData {
                     <p>${_loc('DAGGERHEART.APPLICATIONS.PendingReactionsDialog.unfinishedRolls')}</p>
                     <p><i>${_loc('DAGGERHEART.APPLICATIONS.PendingReactionsDialog.warning')}</i></p>
                     <p>${_loc('DAGGERHEART.APPLICATIONS.PendingReactionsDialog.confirmation')}</p>
-                `
+                `,
             });
             if (!confirm) return;
         }
@@ -451,7 +451,7 @@ export default class DhActorRoll extends DhBaseChatData {
         event.stopPropagation();
         if (this._getCurrentTargets().length === 0)
             return ui.notifications.info(_loc('DAGGERHEART.UI.Notifications.noTargetsSelected'));
-        
+
         const targets = this.currentHitTargets;
         if (targets.length === 0)
             return ui.notifications.info(_loc('DAGGERHEART.UI.Notifications.noTargetsHit'));
@@ -465,19 +465,19 @@ export default class DhActorRoll extends DhBaseChatData {
                     <p>${_loc('DAGGERHEART.APPLICATIONS.PendingReactionsDialog.unfinishedRolls')}</p>
                     <p><i>${_loc('DAGGERHEART.APPLICATIONS.PendingReactionsDialog.warning')}</i></p>
                     <p>${_loc('DAGGERHEART.APPLICATIONS.PendingReactionsDialog.confirmation')}</p>
-                `
+                `,
             });
             if (!confirm) return;
         }
-        
+
         this.consumeOnSuccess();
         this.action?.workflow.get('effects')?.execute(config, targets, true);
     }
-    
+
     async onRollAllSave(event) {
         event.stopPropagation();
         if (!game.user.isGM) return;
-        
+
         const targets = this.currentHitTargets;
         const config = await this.getContext({ event });
         this.action?.workflow.get('save')?.execute(config, targets, true);
@@ -488,14 +488,14 @@ export default class DhActorRoll extends DhBaseChatData {
         event.stopPropagation();
         const tokenId = event.target.closest('[data-token]')?.dataset.token;
         const token = game.canvas.tokens.get(tokenId);
-        
+
         if (!token?.actor || !token.isOwner) return true;
         if (this.source.item && this.source.action) {
             const action = this.action;
             if (!action || !action?.hasSave) return;
             game.system.api.fields.ActionFields.SaveField.rollSave.call(action, token.actor, event).then(result => {
                 if (!result) return;
-                
+
                 return emitGMUpdate(
                     GMUpdateEvent.UpdateSaveMessage,
                     game.system.api.fields.ActionFields.SaveField.updateSaveMessage.bind(
@@ -503,16 +503,16 @@ export default class DhActorRoll extends DhBaseChatData {
                         result.evaluated.total,
                         result.evaluated.isCritical,
                         this.parent,
-                        token.id
+                        token.id,
                     ),
                     {
                         action: action.uuid,
                         message: this.parent._id,
                         token: token.id,
                         saveTotal: result.evaluated.total,
-                        isCritical: result.evaluated.isCritical
-                    }
-                )
+                        isCritical: result.evaluated.isCritical,
+                    },
+                );
             });
         }
     }

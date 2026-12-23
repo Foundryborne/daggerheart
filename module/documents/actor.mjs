@@ -103,9 +103,9 @@ export default class DhActor extends Actor {
                 if (!action || !actionData.token) continue;
 
                 if (!action.evolution.tokenOverride) action.evolution.tokenOverride = { dynamicToken: {} };
-                
+
                 const { texture, ring } = actionData.token;
-                if (texture?.src) 
+                if (texture?.src)
                     action.evolution.tokenOverride.tokenImage = texture.src;
                 if (texture?.scale)
                     action.evolution.tokenOverride.tokenScale = texture.scale;
@@ -114,22 +114,22 @@ export default class DhActor extends Actor {
                     action.evolution.tokenOverride.dynamicToken.image = ring.subject.texture;
                 if (ring?.subject?.scale)
                     action.evolution.tokenOverride.dynamicToken.scale = ring.subject.scale;
-                if (ring?.colors?.ring) 
+                if (ring?.colors?.ring)
                     action.evolution.tokenOverride.dynamicToken.ring = ring.colors.ring;
-                if (ring?.colors?.background) 
+                if (ring?.colors?.background)
                     action.evolution.tokenOverride.dynamicToken.background = ring.colors.background;
                 if (ring?.effects?.length) {
                     const validEffects = ring.effects.filter(x => Boolean(CONFIG.DH.ACTIONS.dynamicEffects[x]));
                     const invalidEffects = ring.effects.filter(x => !CONFIG.DH.ACTIONS.dynamicEffects[x]);
-                    if (invalidEffects.length) 
+                    if (invalidEffects.length)
                         ui.notifications.warn(`Invalid DynamicToken effects were supplied to evolution feature ${actionData.name} (${invalidEffects.join(', ')})`);
 
                     if (validEffects.length)
                         action.evolution.tokenOverride.dynamicToken.effects = validEffects;
                 }
-                       
+
             }
-        }  
+        }
 
         return source;
     }
@@ -163,15 +163,15 @@ export default class DhActor extends Actor {
 
                 const isMulticlass = feature.system.multiclassOrigin;
                 let originFeature = source.items.find(
-                    x => x.type === feature.system.originItemType && (!isMulticlass || x.system.isMulticlass)
+                    x => x.type === feature.system.originItemType && (!isMulticlass || x.system.isMulticlass),
                 )?._id;
                 if (!originFeature) continue;
-                
+
                 feature.system.granter = {
                     id: originFeature,
                     type: feature.system.originItemType,
                     multiclass: feature.system.multiclassOrigin,
-                    identifier: feature.system.identifier
+                    identifier: feature.system.identifier,
                 };
             }
         }
@@ -196,17 +196,17 @@ export default class DhActor extends Actor {
                             attackRange: null,
                             trait: null,
                             img: null,
-                            damageFormula: hordeDamage
+                            damageFormula: hordeDamage,
                         },
                         phase: 'initial',
-                        priority: 0
+                        priority: 0,
                     });
                     effect.system.conditionals = [{
                         type: 'dataCompare',
                         key: 'system.resources.hitPoints.value',
                         comparator: 'greaterEquals',
-                        value: '@system.resources.hitPoints.max / 2'
-                    }]
+                        value: '@system.resources.hitPoints.max / 2',
+                    }];
                 }
             }
         }
@@ -228,8 +228,8 @@ export default class DhActor extends Actor {
             return {
                 img,
                 texture: {
-                    src: img
-                }
+                    src: img,
+                },
             };
         }
     }
@@ -274,24 +274,24 @@ export default class DhActor extends Actor {
         const rollData = (moveOrAction ?? this).getRollData();
         /** @param {DhActiveEffect} effect */
         const effectFilter = effect => {
-            const conditionalRollPassed = effect.system.testConditionals(rollData, { 
+            const conditionalRollPassed = effect.system.testConditionals(rollData, {
                 phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id,
-                role
+                role,
             });
-            const conditionalPreparePassed = effect.system.testConditionals(rollData, { 
+            const conditionalPreparePassed = effect.system.testConditionals(rollData, {
                 phase: CONFIG.DH.EFFECTS.conditionalPhases.preparation.id,
-                role
-            }); 
+                role,
+            });
 
             return !effect.disabled && !effect.isSuppressed && conditionalRollPassed && conditionalPreparePassed;
-        }   
+        };
 
         const actor = this.clone({
             effects: this.effects.filter(effectFilter).map(e => e.toObject(true)),
             items: this.items.map(x => ({
                 ...x.toObject(),
-                effects: x.effects.filter(effectFilter).map(e => e.toObject(true))
-            }))
+                effects: x.effects.filter(effectFilter).map(e => e.toObject(true)),
+            })),
         }, { keepId: true });
 
         return actor;
@@ -319,19 +319,19 @@ export default class DhActor extends Actor {
         const homebrewResources = game.system.settings.homebrew.toObject();
         const applicableHomebrewResources = homebrewResources.resources[this.type]?.resources ?? {};
 
-        const resourceKeys = Object.keys(this.system._source.resources); 
-        const keysToDelete = resourceKeys.filter(key => 
-            !((key in CONFIG.DH.RESOURCE[this.type].base) 
+        const resourceKeys = Object.keys(this.system._source.resources);
+        const keysToDelete = resourceKeys.filter(key =>
+            !((key in CONFIG.DH.RESOURCE[this.type].base)
                 || featureProvidedResources.includes(key)
-                || (key in applicableHomebrewResources))
+                || (key in applicableHomebrewResources)),
         );
 
         if (keysToDelete.length) {
-            return this.update({ 
+            return this.update({
                 'system.resources': keysToDelete.reduce((r, k) => {
                     r[k] = _del;
                     return r;
-                }, {})
+                }, {}),
             });
         }
     }
@@ -346,7 +346,7 @@ export default class DhActor extends Actor {
     getDamageTotalModifications(damageTypes = [], { action } = {}) {
         let resistant = null;
         let immune = null;
-        
+
         for (const type of damageTypes) {
             if (resistant !== false && this.system.resistance?.[type]) {
                 resistant = this.system.resistance[type].resistance;
@@ -359,12 +359,12 @@ export default class DhActor extends Actor {
         const actionClone = this.getActionClone(action);
         const hpDamageTakenMultiplier = actionClone?.system.rules?.attack?.damage?.hpDamageTakenMultiplier;
 
-        return { 
-            resistant: Boolean(resistant), 
+        return {
+            resistant: Boolean(resistant),
             immune: Boolean(immune),
-            damageTakenMultiplier: hpDamageTakenMultiplier && hpDamageTakenMultiplier !== 1 
-                ? hpDamageTakenMultiplier : null
-        }
+            damageTakenMultiplier: hpDamageTakenMultiplier && hpDamageTakenMultiplier !== 1
+                ? hpDamageTakenMultiplier : null,
+        };
     }
 
     async updateLevel(newLevel) {
@@ -374,7 +374,7 @@ export default class DhActor extends Actor {
         const maxLevel = tiers.reduce((acc, tier) => Math.max(acc, tier.levels.end), 0);
         const multiclassMinLevel = Math.min(
             maxLevel,
-            ...tiers.filter(t => t.options.multiclass).map(t => t.levels.start)
+            ...tiers.filter(t => t.options.multiclass).map(t => t.levels.start),
         );
         if (newLevel > this.system.levelData.level.current) {
             if (newLevel > maxLevel) {
@@ -438,7 +438,7 @@ export default class DhActor extends Actor {
                         'system.experiences': experiences.reduce((acc, key) => {
                             acc[key] = _del;
                             return acc;
-                        }, {})
+                        }, {}),
                     });
                     this.update(getUpdate());
                 }
@@ -458,19 +458,19 @@ export default class DhActor extends Actor {
                         x =>
                             x.uuid === multiclass?.itemUuid ||
                             x.system.isMulticlass ||
-                            (['class', 'subclass'].includes(x.system.granter?.type) && x.system.granter?.multiclass)
+                            (['class', 'subclass'].includes(x.system.granter?.type) && x.system.granter?.multiclass),
                     );
 
                     this.deleteEmbeddedDocuments(
                         'Item',
-                        multiclassItems.map(x => x.id)
+                        multiclassItems.map(x => x.id),
                     );
 
                     this.update({
                         'system.multiclass': {
                             value: null,
-                            subclass: null
-                        }
+                            subclass: null,
+                        },
                     });
                 }
 
@@ -485,11 +485,11 @@ export default class DhActor extends Actor {
                     levelData: {
                         level: {
                             current: usedLevel,
-                            changed: usedLevel
+                            changed: usedLevel,
                         },
-                        levelups: updatedLevelups
-                    }
-                }
+                        levelups: updatedLevelups,
+                    },
+                },
             });
 
             if (this.system.companion) {
@@ -515,8 +515,8 @@ export default class DhActor extends Actor {
                         [`system.experiences.${experienceKey}`]: {
                             name: experience.name,
                             value: experience.modifier,
-                            core: true
-                        }
+                            core: true,
+                        },
                     });
                 }
             }
@@ -538,30 +538,30 @@ export default class DhActor extends Actor {
                                 ...checkbox,
                                 level: Number(levelKey),
                                 optionKey: optionKey,
-                                checkboxNr: Number(checkboxNr)
+                                checkboxNr: Number(checkboxNr),
                             },
-                            features: tierOption.features
+                            features: tierOption.features,
                         });
                     } else if (checkbox.type === 'multiclass') {
                         multiclass = {
                             ...checkbox,
                             level: Number(levelKey),
                             optionKey: optionKey,
-                            checkboxNr: Number(checkboxNr)
+                            checkboxNr: Number(checkboxNr),
                         };
                     } else if (checkbox.type === 'domainCard') {
                         domainCards.push({
                             ...checkbox,
                             level: Number(levelKey),
                             optionKey: optionKey,
-                            checkboxNr: Number(checkboxNr)
+                            checkboxNr: Number(checkboxNr),
                         });
                     } else {
                         if (checkbox.type === 'subclass') {
                             const path = checkbox.secondaryData.isMulticlass === 'true' ? 'multiclass' : 'class';
                             subclassFeatureState[path] = Math.max(
                                 Number(checkbox.secondaryData.featureState),
-                                subclassFeatureState[path]
+                                subclassFeatureState[path],
                             );
                         }
 
@@ -569,7 +569,7 @@ export default class DhActor extends Actor {
                             ...checkbox,
                             level: Number(levelKey),
                             optionKey: optionKey,
-                            checkboxNr: Number(checkboxNr)
+                            checkboxNr: Number(checkboxNr),
                         });
                     }
                 }
@@ -580,7 +580,7 @@ export default class DhActor extends Actor {
                     for (var featureData of addition.features) {
                         const feature = new DHFeature({
                             ...featureData,
-                            description: game.i18n.localize(featureData.description)
+                            description: game.i18n.localize(featureData.description),
                         });
 
                         const document = featureData.toPartner && this.system.partner ? this.system.partner : this;
@@ -589,12 +589,12 @@ export default class DhActor extends Actor {
                                 ...featureData,
                                 name: game.i18n.localize(featureData.name),
                                 type: 'feature',
-                                system: feature
-                            }
+                                system: feature,
+                            },
                         ]);
                         const newFeature = {
                             onPartner: Boolean(featureData.toPartner && this.system.partner),
-                            id: embeddedItem[0].id
+                            id: embeddedItem[0].id,
                         };
                         addition.checkbox.features = !addition.checkbox.features
                             ? [newFeature]
@@ -621,9 +621,9 @@ export default class DhActor extends Actor {
                                 ...multiclassData.system,
                                 features: multiclassData.system.features.filter(x => x.type !== 'hope'),
                                 domains: [multiclass.secondaryData.domain],
-                                isMulticlass: true
-                            }
-                        }
+                                isMulticlass: true,
+                            },
+                        },
                     ]);
 
                     await this.createEmbeddedDocuments('Item', [
@@ -633,9 +633,9 @@ export default class DhActor extends Actor {
                             _stats: getStatsWithSource(subclassItem),
                             system: {
                                 ...subclassData.system,
-                                isMulticlass: true
-                            }
-                        }
+                                isMulticlass: true,
+                            },
+                        },
                     ]);
                     selections.push({ ...multiclass, itemUuid: embeddedItem[0].uuid });
                 } else {
@@ -654,9 +654,9 @@ export default class DhActor extends Actor {
                             _stats: getStatsWithSource(cardItem),
                             system: {
                                 ...cardData.system,
-                                inVault: true
-                            }
-                        }
+                                inVault: true,
+                            },
+                        },
                     ]);
                     selections.push({ ...domainCard, itemUuid: embeddedItem[0].uuid });
                 } else {
@@ -675,9 +675,9 @@ export default class DhActor extends Actor {
                             _stats: getStatsWithSource(cardItem),
                             system: {
                                 ...cardData.system,
-                                inVault: true
-                            }
-                        }
+                                inVault: true,
+                            },
+                        },
                     ]);
                     card.itemUuid = embeddedItem[0].uuid;
                     achievementDomainCards.push(card);
@@ -690,16 +690,16 @@ export default class DhActor extends Actor {
 
             if (subclassFeatureState.multiclass) {
                 await this.system.multiclass.subclass.update({
-                    'system.featureState': subclassFeatureState.multiclass
+                    'system.featureState': subclassFeatureState.multiclass,
                 });
             }
 
             levelups[levelKey] = {
                 achievements: {
                     ...level.achievements,
-                    domainCards: achievementDomainCards
+                    domainCards: achievementDomainCards,
                 },
-                selections: selections
+                selections: selections,
             };
         }
 
@@ -708,23 +708,23 @@ export default class DhActor extends Actor {
             system: {
                 levelData: {
                     level: {
-                        current: this.system.levelData.level.changed
+                        current: this.system.levelData.level.changed,
                     },
-                    levelups: levelups
-                }
-            }
+                    levelups: levelups,
+                },
+            },
         });
         this.sheet.render();
 
         if (this.system.companion && !this.system.companion.system.levelData.canLevelUp) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.ACTORS.Character.companionLevelup.confirmTitle')
+                    title: game.i18n.localize('DAGGERHEART.ACTORS.Character.companionLevelup.confirmTitle'),
                 },
                 content: game.i18n.format('DAGGERHEART.ACTORS.Character.companionLevelup.confirmText', {
                     name: this.system.companion.name,
-                    levelChange: levelChange
-                })
+                    levelChange: levelChange,
+                }),
             });
 
             if (!confirmed) return;
@@ -754,11 +754,11 @@ export default class DhActor extends Actor {
             headerTitle: `${game.i18n.localize('DAGGERHEART.GENERAL.dualityRoll')}: ${this.name}`,
             roll: {
                 type: 'trait',
-                trait
+                trait,
             },
             actionType: 'action',
             ...options,
-            actor: this
+            actor: this,
         });
         return await this.diceRoll(config);
     }
@@ -828,7 +828,7 @@ export default class DhActor extends Actor {
             } else {
                 await game.socket.emit(`system.${CONFIG.DH.id}`, {
                     action: socketEvent.TransferItem,
-                    data: { item: item.uuid, targetActor: this.uuid, quantity }
+                    data: { item: item.uuid, targetActor: this.uuid, quantity },
                 });
             }
 
@@ -845,7 +845,7 @@ export default class DhActor extends Actor {
                 action: 'update',
                 documentName: 'Item',
                 parent: targetActor,
-                updates: [{ _id: existing.id, 'system.quantity': existing.system.quantity + quantity }]
+                updates: [{ _id: existing.id, 'system.quantity': existing.system.quantity + quantity }],
             });
         } else {
             const itemsToCreate = [];
@@ -861,7 +861,7 @@ export default class DhActor extends Actor {
                 action: 'create',
                 documentName: 'Item',
                 parent: targetActor,
-                data: itemsToCreate
+                data: itemsToCreate,
             });
         }
 
@@ -871,14 +871,14 @@ export default class DhActor extends Actor {
                 action: 'delete',
                 documentName: 'Item',
                 parent: originActor,
-                ids: [item.id]
+                ids: [item.id],
             });
         } else {
             batch.push({
                 action: 'update',
                 documentName: 'Item',
                 parent: originActor,
-                updates: [{ _id: item.id, 'system.quantity': item.system.quantity - quantity }]
+                updates: [{ _id: item.id, 'system.quantity': item.system.quantity - quantity }],
             });
         }
 
@@ -891,7 +891,7 @@ export default class DhActor extends Actor {
      * @param {Set<string>} types a list of damage types
      */
     #canReduceDamage(hpDamage, types) {
-        const { stressDamageReduction, disabledArmor, reduceSeverity, thresholdImmunities } = 
+        const { stressDamageReduction, disabledArmor, reduceSeverity, thresholdImmunities } =
             this.system.rules.damageReduction;
         if (disabledArmor) return false;
 
@@ -908,7 +908,7 @@ export default class DhActor extends Actor {
         }, false);
 
         const hasReduceSeverity = types.some(t => reduceSeverity[t]);
-        
+
         const hasThresholdImmunity = Object.entries(thresholdImmunities)
             .filter(([key, value]) => Boolean(value) && damageKeyToNumber(key) === hpDamage)
             .length;
@@ -936,20 +936,20 @@ export default class DhActor extends Actor {
         if (Hooks.call(`${CONFIG.DH.id}.postCalculateDamage`, this, args, action) === false) return null;
 
         // Convert deducted resources to a record of updates. Return if nothing to do.
-        if (!updates.some(u => u.value) && !args.main) return null; 
+        if (!updates.some(u => u.value) && !args.main) return null;
 
         if (args.main && this.type === 'companion') {
             updates.push({ value: 1, key: 'stress' });
         } else if (args.main) {
             const action = await fromUuid(actionUuid);
             const actionActorClone = action.actor.getActionClone(action, { role: 'origin' });
-            const hpDamage = { 
+            const hpDamage = {
                 value: convertDamageToThreshold(args.main.value, this.system.damageThresholds, actionActorClone),
-                damageTypes: new Set(args.main.damageTypes), 
-                key: CONFIG.DH.GENERAL.healingTypes.hitPoints.id
+                damageTypes: new Set(args.main.damageTypes),
+                key: CONFIG.DH.GENERAL.healingTypes.hitPoints.id,
             };
             if (this.type === 'character' && !isDirect && hpDamage.value > 0 && this.#canReduceDamage(hpDamage.value, hpDamage.damageTypes)) {
-                if (this.owner.id !== game.user.id) {  
+                if (this.owner.id !== game.user.id) {
                     ui.notifications.info(_loc('DAGGERHEART.UI.Notifications.damageReductionDialogOpened', { user: this.owner.name }));
                 }
 
@@ -959,11 +959,11 @@ export default class DhActor extends Actor {
                         actorId: this.uuid,
                         actionUuid: actionUuid,
                         damage: args.main.value,
-                        type: [...hpDamage.damageTypes]
+                        type: [...hpDamage.damageTypes],
                     },
                     {
-                        timeout: 30000
-                    }
+                        timeout: 30000,
+                    },
                 );
                 if (!armorSlotResult) return [];
 
@@ -1001,7 +1001,7 @@ export default class DhActor extends Actor {
             CONFIG.DH.TRIGGER.triggers.postDamageReduction.id,
             this,
             updates,
-            this
+            this,
         );
 
         if (results?.length) {
@@ -1009,10 +1009,10 @@ export default class DhActor extends Actor {
             for (var result of results) resourceMap.addResources(result.updates);
             resourceMap.updateResources();
         }
-        
+
         for (const u of updates) {
             const shouldFlip = (
-                u.key === 'fear' || 
+                u.key === 'fear' ||
                 (this.system?.resources?.[u.key] && !this.system.resources[u.key].isReversed)
             );
             u.value = shouldFlip ? u.value * -1 : u.value;
@@ -1033,8 +1033,8 @@ export default class DhActor extends Actor {
         const updates = args.resourceUpdates;
         for (const u of updates) {
             const shouldFlip = !(
-                u.key === 'fear' || 
-                u.key === 'resource' || 
+                u.key === 'fear' ||
+                u.key === 'resource' ||
                 (this.system?.resources?.[u.key] && !this.system.resources[u.key].isReversed)
             );
             u.value = shouldFlip ? u.value * -1 : u.value;
@@ -1059,7 +1059,7 @@ export default class DhActor extends Actor {
             value: typeof damage === 'number' ? damage : damage?.total ?? 0,
             clear: typeof damage === 'number' ? false : !!damage?.options?.fullRestore,
             itemId: typeof damage === 'number' ? null : damage?.options?.itemId,
-            target: typeof damage === 'number' ? null : damage?.options?.target
+            target: typeof damage === 'number' ? null : damage?.options?.target,
         }));
 
         return { main, resourceUpdates };
@@ -1080,7 +1080,7 @@ export default class DhActor extends Actor {
         if (!type?.length) return 0;
         const reduction = Object.entries(this.system.resistance).reduce(
             (a, [index, value]) => (type.includes(index) ? Math.min(value.reduction, a) : a),
-            Infinity
+            Infinity,
         );
         return reduction === Infinity ? 0 : reduction;
     }
@@ -1096,15 +1096,15 @@ export default class DhActor extends Actor {
         let updates = {
             actor: { target: this, resources: {} },
             armor: { target: this.system.armor, resources: {} },
-            items: {}
+            items: {},
         };
-        
+
         for (const r of resources) {
             if (r.itemId) {
                 const { path, value } = game.system.api.fields.ActionFields.CostField.getItemIdCostUpdate(r);
                 updates.items[`${r.itemId}-${r.key}`] = {
                     target: r.target,
-                    resources: { [path]: value }
+                    resources: { [path]: value },
                 };
             } else if (r.isTag) {
                 updates.actor.resources[`system.tags.${r.key}.pool`] = Math.max(this.system.tags[r.key].pool + r.value, 0);
@@ -1120,8 +1120,8 @@ export default class DhActor extends Actor {
                             valueFunc(
                                 game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
                                 r,
-                                game.system.settings.homebrew.maxFear
-                            )
+                                game.system.settings.homebrew.maxFear,
+                            ),
                         );
                         break;
                     case 'armor':
@@ -1133,9 +1133,9 @@ export default class DhActor extends Actor {
                             updates.actor.resources[`system.resources.${r.key}.value`] = Math.max(
                                 Math.min(
                                     valueFunc(this.system.resources[r.key], r, this.system.resources[r.key].max),
-                                    this.system.resources[r.key].max
+                                    this.system.resources[r.key].max,
                                 ),
-                                0
+                                0,
                             );
                         }
                         break;
@@ -1151,7 +1151,7 @@ export default class DhActor extends Actor {
                         GMUpdateEvent.UpdateDocument,
                         item.target.update.bind(item.target),
                         item.resources,
-                        item.target.uuid
+                        item.target.uuid,
                     );
                 });
             } else {
@@ -1160,7 +1160,7 @@ export default class DhActor extends Actor {
                         GMUpdateEvent.UpdateDocument,
                         u.target.update.bind(u.target),
                         u.resources,
-                        u.target.uuid
+                        u.target.uuid,
                     );
                 }
             }
@@ -1178,7 +1178,7 @@ export default class DhActor extends Actor {
         else
             resources.push({
                 key: 'hitPoints',
-                value: 1
+                value: 1,
             });
     }
 
@@ -1242,9 +1242,9 @@ export default class DhActor extends Actor {
         if (foundry.utils.isNewerVersion('1.1.0', parsedJSON._stats.systemVersion)) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.ACTORS.Character.InvalidOldCharacterImportTitle')
+                    title: game.i18n.localize('DAGGERHEART.ACTORS.Character.InvalidOldCharacterImportTitle'),
                 },
-                content: game.i18n.localize('DAGGERHEART.ACTORS.Character.InvalidOldCharacterImportText')
+                content: game.i18n.localize('DAGGERHEART.ACTORS.Character.InvalidOldCharacterImportText'),
             });
             if (!confirmed) return;
         }
@@ -1284,7 +1284,7 @@ export default class DhActor extends Actor {
                 acc.push(effect);
 
                 const currentStatusActiveEffects = acc.filter(
-                    x => x.statuses.size === 1 && x.name === game.i18n.localize(statusMap.get(x.statuses.first())?.name)
+                    x => x.statuses.size === 1 && x.name === _loc(statusMap.get(x.statuses.first())?.name),
                 );
 
                 for (var status of effect.statuses) {
@@ -1298,7 +1298,7 @@ export default class DhActor extends Actor {
                                 statuses: new Set([status]),
                                 img: statusData.icon ?? statusData.img,
                                 description: game.i18n.localize(statusData.description),
-                                tint: effect.tint
+                                tint: effect.tint,
                             });
                         }
                     }
@@ -1344,7 +1344,7 @@ export default class DhActor extends Actor {
             const { hide } = CONFIG.DH.EFFECTS.conditionalFailureModes;
             const rollData = this.getRollData();
             return !effect.system.testConditionals(rollData, { phase: preparation.id, failureMode: hide.id });
-        }
+        };
 
         for (const effect of this.effects) {
             if ((!noSelfArmor || effect.type !== 'armor') && !isRemovedByConditional(effect)) yield effect;
@@ -1377,7 +1377,7 @@ export default class DhActor extends Actor {
         const currentSource = this.toObject(true);
         const latestSource = latest.toObject(true);
         const system = foundry.utils.mergeObject(latestSource.system, {
-            notes: currentSource.system.notes || latestSource.system.notes
+            notes: currentSource.system.notes || latestSource.system.notes,
         });
 
         // Handle Effects
@@ -1389,7 +1389,7 @@ export default class DhActor extends Actor {
             if (!existingEffect) {
                 effectCreates.push(effectSource);
             } else {
-                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])))
+                effectUpdates.push(foundry.utils.mergeObject(effectSource, pick(existingEffect, ['disabled'])));
             }
         }
 
@@ -1399,7 +1399,7 @@ export default class DhActor extends Actor {
         const batchFromItems = (await Promise.all(
             this.items
                 .filter(i => latest.items.has(i.id))
-                .map(i => i.refreshFromCompendium({ save: false, latest: latest.items.get(i.id) }))
+                .map(i => i.refreshFromCompendium({ save: false, latest: latest.items.get(i.id) })),
         )).flat();
 
         /** @type {foundry.abstract.types.DatabaseWriteOperation[]} */
@@ -1412,9 +1412,9 @@ export default class DhActor extends Actor {
                 _id: this._id,
                 name: latestSource.name,
                 img: latestSource.img,
-                system: _replace(system)
+                system: _replace(system),
             }],
-            isRefresh: true
+            isRefresh: true,
         }];
         if (effectCreates.length) {
             batch.push({
@@ -1422,7 +1422,7 @@ export default class DhActor extends Actor {
                 documentName: 'ActiveEffect',
                 action: 'create',
                 data: effectCreates,
-                keepId: true
+                keepId: true,
             });
         }
         if (effectUpdates.length) {
@@ -1432,7 +1432,7 @@ export default class DhActor extends Actor {
                 action: 'update',
                 updates: effectUpdates,
                 recursive: false,
-                diff: false
+                diff: false,
             });
         }
         if (effectsToDelete.length) {
@@ -1440,7 +1440,7 @@ export default class DhActor extends Actor {
                 parent: this,
                 documentName: 'ActiveEffect',
                 action: 'delete',
-                ids: effectsToDelete
+                ids: effectsToDelete,
             });
         }
         if (itemCreates.length) {
@@ -1449,7 +1449,7 @@ export default class DhActor extends Actor {
                 documentName: 'Item',
                 action: 'create',
                 data: itemCreates,
-                keepId: true
+                keepId: true,
             });
         }
         if (itemsToDelete.length) {
@@ -1457,7 +1457,7 @@ export default class DhActor extends Actor {
                 parent: this,
                 documentName: 'Item',
                 action: 'delete',
-                ids: itemsToDelete
+                ids: itemsToDelete,
             });
         }
         batch.push(...batchFromItems);
@@ -1471,7 +1471,7 @@ export default class DhActor extends Actor {
     /* -------------------------------------------- */
     /*  Event Handlers                              */
     /* -------------------------------------------- */
-    
+
     /**@inheritdoc */
     async _preCreate(data, options, user) {
         if ((await super._preCreate(data, options, user)) === false) return false;
@@ -1481,9 +1481,9 @@ export default class DhActor extends Actor {
         if (this.system.metadata.usesSize && !data.system?.size) {
             foundry.utils.mergeObject(update, {
                 system: {
-                    size: CONFIG.DH.ACTOR.tokenSize.medium.id
-                }
-            })
+                    size: CONFIG.DH.ACTOR.tokenSize.medium.id,
+                },
+            });
         }
 
         // Set the ones actor linked by default
@@ -1496,24 +1496,24 @@ export default class DhActor extends Actor {
             foundry.utils.mergeObject(update, {
                 prototypeToken: {
                     sight: { enabled: true },
-                    disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY
-                }
+                    disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
+                },
             });
         }
 
         if (this.type === 'loot') {
             foundry.utils.mergeObject(update, {
                 ownership: {
-                    default: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED
-                }
-            })
+                    default: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED,
+                },
+            });
         }
 
         if (this.type === 'npc') {
             foundry.utils.mergeObject(update, {
                 prototypeToken: {
-                    disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY
-                }
+                    disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
+                },
             });
         }
 
@@ -1548,7 +1548,7 @@ export default class DhActor extends Actor {
 
     _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
         super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
-        
+
         for (const party of this.parties) {
             party.renderDebounced({ parts: ['partyMembers'] });
         }

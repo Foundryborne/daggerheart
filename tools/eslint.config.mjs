@@ -8,13 +8,13 @@ export default defineConfig([
     {
         files: ['**/*.{js,mjs,cjs}'],
         plugins: {
-            '@stylistic': stylistic
+            '@stylistic': stylistic,
         },
         languageOptions: { globals: globals.node },
         rules: {
             'no-undef': 'error',
             'no-unused-vars': 0,
-            ...stylisticRules
-        }
-    }
+            ...stylisticRules,
+        },
+    },
 ]);

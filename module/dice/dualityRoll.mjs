@@ -130,15 +130,15 @@ export default class DualityRoll extends D20Roll {
         const rules = this.data.rules;
         this.terms = [
             new game.system.api.dice.diceTypes.HopeDie({
-                ...(this.terms[0] ?? {}), 
-                faces: this.terms[0]?.faces ?? this.options.roll?.hopeDice ?? rules?.dualityRoll?.defaultHopeDice ?? 12
+                ...(this.terms[0] ?? {}),
+                faces: this.terms[0]?.faces ?? this.options.roll?.hopeDice ?? rules?.dualityRoll?.defaultHopeDice ?? 12,
             }),
-            new foundry.dice.terms.OperatorTerm({ operator: '+' }), 
+            new foundry.dice.terms.OperatorTerm({ operator: '+' }),
             new game.system.api.dice.diceTypes.FearDie({
                 ...(this.terms[2] ?? {}),
-                faces: this.terms[2]?.faces ?? this.options.roll?.fearDice ?? rules?.dualityRoll?.defaultFearDice ?? 12 
+                faces: this.terms[2]?.faces ?? this.options.roll?.fearDice ?? rules?.dualityRoll?.defaultFearDice ?? 12,
             }),
-            ...(this.terms[3] instanceof foundry.dice.terms.OperatorTerm ? this.terms.slice(3) : [])
+            ...(this.terms[3] instanceof foundry.dice.terms.OperatorTerm ? this.terms.slice(3) : []),
         ];
     }
 
@@ -150,14 +150,14 @@ export default class DualityRoll extends D20Roll {
                 : null;
         if (advDieClass) {
             const modifier = this.hasAdvantage ? 'a' : 'd';
-            const advDie = new advDieClass({ 
-                faces: this.advantageFaces, number: this.advantageNumber, modifiers: [modifier] 
+            const advDie = new advDieClass({
+                faces: this.advantageFaces, number: this.advantageNumber, modifiers: [modifier],
             });
             if (this.terms.length < 4) {
                 if (this.advantageNumber > 1) advDie.modifiers = ['kh'];
                 this.terms.push(
                     new foundry.dice.terms.OperatorTerm({ operator: this.hasDisadvantage ? '-' : '+' }),
-                    advDie
+                    advDie,
                 );
             } else {
                 this.terms[4] = advDie;
@@ -166,10 +166,10 @@ export default class DualityRoll extends D20Roll {
         if (this.rallyFaces)
             this.terms.push(
                 new foundry.dice.terms.OperatorTerm({ operator: this.hasDisadvantage ? '-' : '+' }),
-                new foundry.dice.terms.Die({ faces: this.rallyFaces })
+                new foundry.dice.terms.Die({ faces: this.rallyFaces }),
             );
     }
-    
+
     /** @inheritdoc */
     static async build(config, message) {
         // super.build() returns this config on success, but null/undefined on cancellation or failure
@@ -191,7 +191,7 @@ export default class DualityRoll extends D20Roll {
             CONFIG.DH.TRIGGER.triggers.dualityRoll.id,
             roll.data?.parent,
             roll,
-            roll.data?.parent
+            roll.data?.parent,
         );
         if (dualityUpdates?.length) updates.push(...dualityUpdates);
 
@@ -200,7 +200,7 @@ export default class DualityRoll extends D20Roll {
                 CONFIG.DH.TRIGGER.triggers.fearRoll.id,
                 roll.data?.parent,
                 roll,
-                roll.data?.parent
+                roll.data?.parent,
             );
             if (fearUpdates?.length) updates.push(...fearUpdates);
         }
@@ -241,7 +241,7 @@ export default class DualityRoll extends D20Roll {
             if (config.evaluated?.withFear) {
                 await updateCountdowns(
                     CONFIG.DH.GENERAL.countdownProgressionTypes.actionRoll.id,
-                    CONFIG.DH.GENERAL.countdownProgressionTypes.fear.id
+                    CONFIG.DH.GENERAL.countdownProgressionTypes.fear.id,
                 );
             } else {
                 await updateCountdowns(CONFIG.DH.GENERAL.countdownProgressionTypes.actionRoll.id);

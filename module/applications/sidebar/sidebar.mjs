@@ -6,9 +6,9 @@ export default class DhSidebar extends foundry.applications.sidebar.Sidebar {
             daggerheartMenu: {
                 tooltip: 'DAGGERHEART.UI.Sidebar.daggerheartMenu.title',
                 img: 'systems/daggerheart/assets/logos/FoundryBorneLogoWhite.svg',
-                gmOnly: true
+                gmOnly: true,
             },
-            settings
+            settings,
         };
     }
 
@@ -19,8 +19,8 @@ export default class DhSidebar extends foundry.applications.sidebar.Sidebar {
     static PARTS = {
         tabs: {
             id: 'tabs',
-            template: 'systems/daggerheart/templates/sidebar/tabs.hbs'
-        }
+            template: 'systems/daggerheart/templates/sidebar/tabs.hbs',
+        },
     };
 
     /** @override */

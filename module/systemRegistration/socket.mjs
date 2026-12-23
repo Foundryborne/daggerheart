@@ -47,7 +47,7 @@ export const socketEvent = {
     DowntimeTrigger: 'DowntimeTrigger',
     TagTeamStart: 'DhTagTeamStart',
     GroupRollStart: 'DhGroupRollStart',
-    TransferItem: 'DhTransferItem'
+    TransferItem: 'DhTransferItem',
 };
 
 export const GMUpdateEvent = {
@@ -56,7 +56,7 @@ export const GMUpdateEvent = {
     UpdateSetting: 'DhGMUpdateSetting',
     UpdateFear: 'DhGMUpdateFear',
     UpdateCountdowns: 'DhGMUpdateCountdowns',
-    UpdateSaveMessage: 'DhGMUpdateSaveMessage'
+    UpdateSaveMessage: 'DhGMUpdateSaveMessage',
 };
 
 export const RefreshType = {
@@ -65,7 +65,7 @@ export const RefreshType = {
     GroupRoll: 'DhGroupRollRefresh',
     EffectsDisplay: 'DhEffectsDisplayRefresh',
     Scene: 'DhSceneRefresh',
-    CompendiumBrowser: 'DhCompendiumBrowserRefresh'
+    CompendiumBrowser: 'DhCompendiumBrowserRefresh',
 };
 
 /** Registered socket events that are invoked when an event is received. May also be invoked directly without a socket if the user is a GM  */
@@ -89,8 +89,8 @@ const EVENT_HANDLERS = {
                     CONFIG.DH.SETTINGS.gameSettings.Resources.Fear,
                     Math.max(
                         0,
-                        Math.min(game.system.settings.homebrew.maxFear, data.data)
-                    )
+                        Math.min(game.system.settings.homebrew.maxFear, data.data),
+                    ),
                 );
                 break;
             case GMUpdateEvent.UpdateCountdowns:
@@ -100,12 +100,12 @@ const EVENT_HANDLERS = {
             case GMUpdateEvent.UpdateSaveMessage:
                 const message = game.messages.get(data.data.message);
                 if (!message || !data.data) return;
-                
+
                 game.system.api.fields.ActionFields.SaveField.updateSaveMessage(
                     data.data.saveTotal,
                     data.data.isCritical,
                     message,
-                    data.data.token
+                    data.data.token,
                 );
                 break;
         }
@@ -113,7 +113,7 @@ const EVENT_HANDLERS = {
         if (data.refresh) {
             await game.socket.emit(`system.${CONFIG.DH.id}`, {
                 action: socketEvent.Refresh,
-                data: data.refresh
+                data: data.refresh,
             });
             Hooks.call(socketEvent.Refresh, data.refresh);
         }
@@ -134,8 +134,8 @@ const EVENT_HANDLERS = {
             countdown.hidden = false;
         }
         await setting.add(...countdowns);
-    }
-}
+    },
+};
 
 export const registerSocketHooks = () => {
     Hooks.on(socketEvent.GMUpdate, async data => {
@@ -166,7 +166,7 @@ export const emitAsGM = async (event, data = { callback: () => {}, data: {} }) =
     if (!game.user.isGM) {
         return await game.socket.emit(`system.${CONFIG.DH.id}`, {
             action: event,
-            data: data
+            data: data,
         });
     } else return data.callback(data.data);
 };
@@ -178,8 +178,8 @@ export const emitAsOwner = (eventName, userId, args) => {
         action: eventName,
         data: {
             userId,
-            ...args
-        }
+            ...args,
+        },
     });
     return false;
 };
