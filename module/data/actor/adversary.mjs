@@ -372,7 +372,7 @@ export default class DhpAdversary extends DhCreature {
     _onUpdate(changes, options, userId) {
         super._onUpdate(changes, options, userId);
 
-        if (changes.system?.tags) {
+        if (game.user.id === userId && changes.system?.tags) {
             const deletedTags = Object.entries(changes.system.tags)
                 .filter(([_, t]) => t instanceof foundry.data.operators.ForcedDeletion)
                 .map(([k, _]) => k);
