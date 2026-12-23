@@ -171,10 +171,10 @@ export const getDeleteKeys = (property, innerProperty, innerPropertyDefaultValue
     }, {});
 };
 
-export const convertDamageToThreshold = (damage, damageThresholds, actor) => {
+export const convertDamageToThreshold = (damage, damageThresholds, originActor) => {
     if (damage <= 0) return 0;
 
-    const modifyThresholds = actor.system.rules?.attack?.damage?.modifyDamageThresholds;
+    const modifyThresholds = originActor?.system.rules?.attack?.damage?.modifyDamageThresholds;
 
     const { major: baseMajor, severe: baseSevere } = damageThresholds;
     const major = baseMajor + (modifyThresholds?.major ?? 0);
