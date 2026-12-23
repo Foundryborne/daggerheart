@@ -176,6 +176,10 @@ export default class DhActorRoll extends DhBaseChatData {
             element.addEventListener('click', this.onApplyEffect.bind(this));
         }
 
+        for (const element of html.querySelectorAll('.roll-part[data-action="expandRoll"] .description-content')) {
+            element.addEventListener('click', e => e.stopPropagation());
+        }
+
         this.addTargetSectionListeners(html);
     }
 
