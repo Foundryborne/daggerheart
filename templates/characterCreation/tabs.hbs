@@ -5,10 +5,10 @@
     </h2>
     <ol class='sheet-tabs tabs' data-group='primary'>
         {{#> step tab=tabs.class}}
-            {{#if class.img}}
+            {{#if class}}
                 <div class="selection"><img src="{{class.img}}" /> {{class.name}}</div>
             {{/if}}
-            {{#if subclass.img}}
+            {{#if subclass}}
                 <div class="selection"><img src="{{subclass.img}}" /> {{subclass.name}}</div>
             {{/if}}
         {{/step}}
