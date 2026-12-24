@@ -19,10 +19,6 @@
             }
 
             .traits-container {
-                .suggested-traits-container .suggested-trait-container {
-                    background-image: url('../assets/parchments/dh-parchment-dark.png');
-                }
-
                 .traits-inner-container .trait-container {
                     background: url('../assets/svg/trait-shield-light.svg') no-repeat;
                     
@@ -271,6 +267,10 @@
                             .suggested-trait-inner-container {
                                 display: flex;
                                 justify-content: space-between;
+                                span:last-child {
+                                    min-width: 2ch;
+                                    text-align: center;
+                                }
                             }
                         }
                     }
@@ -429,6 +429,7 @@
             flex-direction: row;
             gap: 40px;
             flex: 1;
+            overflow: hidden;
         }
 
         .community-info {
@@ -450,11 +451,12 @@
 
         .traits-info {
             padding-right: 16px;
+            overflow-y: auto;
 
             .trait-list {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 30px;
+                gap: 20px 30px;
 
                 .trait-container {
                     .trait-header {
@@ -779,23 +781,6 @@
             text-align: center;
             display: flex;
             gap: 16px;
-
-            .suggested-traits-container {
-                display: flex;
-                flex-wrap: wrap;
-                width: 176px;
-                gap: 4px;
-                margin-bottom: 8px;
-
-                .suggested-trait-container {
-                    width: 56px;
-                    white-space: nowrap;
-                    border: 1px solid @color-border;
-                    border-radius: 6px;
-                    color: light-dark(@beige, @dark);
-                    background-image: url('../assets/parchments/dh-parchment-light.png');
-                }
-            }
 
             .traits-inner-container {
                 width: 100%;
