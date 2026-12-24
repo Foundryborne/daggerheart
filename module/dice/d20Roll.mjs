@@ -52,6 +52,20 @@ export default class D20Roll extends DHRoll {
         return adv === this.constructor.ADV_MODE.DISADVANTAGE;
     }
 
+    /**
+     * Returns true if this roll is a succesful hit against this actor based on the given information
+     * @param {DhTokenDocument | DhToken | DhActor | import('../data/chat-message/_types').TargetData} tokenOrActorOrTarget 
+     */
+    isHit(tokenOrActorOrTarget) {
+        const actor = tokenOrActorOrTarget instanceof Actor ? tokenOrActorOrTarget : tokenOrActorOrTarget.actor;
+        const toHitNumber = 
+            tokenOrActorOrTarget.difficulty 
+            ?? tokenOrActorOrTarget.evasion 
+            ?? actor?.system.difficulty 
+            ?? actor?.system.evasion;
+        return toHitNumber !== null && (this.isCritical || this.total >= toHitNumber);
+    }
+
     constructFormula(config) {
         this.terms = [];
         this.ensureValidBaseTerms();
