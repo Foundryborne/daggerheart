@@ -70,6 +70,10 @@
 
         &.flex-col { flex-direction: column; gap: 12px; }
 
+        &:has(.card-list) {
+            overflow: visible; // allows the hover to be visible despite going out of bounds
+        }
+
         line-div {
             height: auto;
             width: 1px;
@@ -252,34 +256,6 @@
                 padding-bottom: 32px;
                 height: -webkit-fill-available;
 
-                &.traits {
-                    ul {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 5px;
-                        padding-left: 1rem;
-                        list-style: disc;
-
-                        li {
-                            display: list-item;
-                            font-size: 1rem;
-
-                            .suggested-trait-inner-container {
-                                display: flex;
-                                justify-content: space-between;
-                                span:last-child {
-                                    min-width: 2ch;
-                                    text-align: center;
-                                }
-                            }
-                        }
-                    }
-
-                    button {
-                        max-width: unset;
-                    }
-                }
-
                 &.domains {
                     .domain-card {
                         display: flex;
@@ -429,7 +405,6 @@
             flex-direction: row;
             gap: 40px;
             flex: 1;
-            overflow: hidden;
         }
 
         .community-info {
@@ -446,86 +421,6 @@
             .container {
                 display: flex;
                 gap: 10px;
-            }
-        }
-
-        .traits-info {
-            padding-right: 16px;
-            overflow-y: auto;
-
-            .trait-list {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 20px 30px;
-
-                .trait-container {
-                    .trait-header {
-                        display: flex;
-                        gap: 10px;
-                        align-items: center;
-    
-                        .trait-label {
-                            .title-section {margin: 0;}
-            
-                            .suggestion-list {
-                                display: flex;
-                                gap: 3px;
-                            }
-                        }
-    
-                        .trait-select-container {
-                            width: 48px;
-                            height: 48px;
-                            transform: rotate(45deg);
-                            overflow: hidden;
-                            border: 1px solid light-dark(@dark-40, @beige-50);
-    
-                            select {
-                                transform: rotate(-45deg);
-                                font-size: 28px;
-                                font-weight: bold;
-                                font-family: @font-subtitle;
-                                color: light-dark(@dark, @beige);
-                                margin-bottom: 10px;
-                                width: 100%;
-                                height: 100%;
-                                background: transparent;
-                                border: none;
-                                margin: 0;
-                                padding: 0;
-                                -webkit-appearance: none;
-                                -moz-appearance: none;
-                                appearance: none;
-                                text-align: center;
-    
-                                &:focus,
-                                &:hover {
-                                    outline: none;
-                                    box-shadow: none;
-                                }
-
-                                option,
-                                & optgroup {
-                                    color: @beige;
-                                    background-color: @dark-blue;
-                                    border-radius: 6px;
-                                    font-weight: bold;
-                                    text-align: inherit;
-                                    height: 28px;
-                                }
-    
-                                &::-ms-expand {
-                                    display: none;
-                                }
-                            }
-                        }
-    
-                    }
-                    .trait-description {
-                        margin: 0;
-                        width: calc(100% - 50px);
-                    }
-                }
             }
         }
 
@@ -560,11 +455,13 @@
         .domain-card-list,
         .community-list {
             &.card-list {
+                --card-width: 14.75rem;
                 overflow-y: auto;
-                padding: 10px;
+                padding: 10px 0 10px 10px;
                 height: -webkit-fill-available;
                 gap: 16px;
                 align-items: start;
+                margin-left: -10px;
 
                 .card-container {
                     display: flex;
@@ -584,7 +481,6 @@
                     border-radius: 12px;
                     transition: all 0.3s ease;
                     position: relative;
-                    --card-width: 14.5rem;
 
                     // Certain things included in order to 
                     .dh-card {
