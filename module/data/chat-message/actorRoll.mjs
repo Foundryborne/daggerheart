@@ -114,6 +114,7 @@ export default class DhActorRoll extends DhBaseChatData {
         return this.reloadCheckValue === 1;
     }
 
+    /** @returns {DHBaseAction | null} */
     get action() {
         const { actionActor, actionItem: itemAction } = this;
         if (!this.source.action) return null;
@@ -435,8 +436,10 @@ export default class DhActorRoll extends DhBaseChatData {
         }
 
         this.consumeOnSuccess();
-        if (this.action) this.action.workflow.get('applyDamage')?.execute(config, targets, true);
-        else {
+        if (this.action) {        
+            const DamageField = game.system.api.fields.ActionFields.DamageField;
+            DamageField.applyDamage.call(this.action, config, targets, true);
+        } else {
             for (const target of targets) {
                 const actor = foundry.utils.fromUuidSync(target.actorId);
                 if (!actor) continue;

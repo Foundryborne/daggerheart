@@ -52,8 +52,6 @@ export default class DamageField extends fields.SchemaField {
         });
         damageConfig.isCritical = Boolean(config.evaluated?.isCritical);
 
-        if (DamageField.getAutomation() === CONFIG.DH.SETTINGS.actionAutomationChoices.always.id)
-            damageConfig.dialog.configure = false;
         if (!damageFormula && resourceFormulas.length && resourceFormulas.every(f => f.fullRestore))
             damageConfig.dialog.configure = false;
         if (config.hasSave) config.onSave = damageConfig.onSave = this.save.damageMod;
@@ -77,7 +75,7 @@ export default class DamageField extends fields.SchemaField {
      */
     static async applyDamage(config, targets = null, force = false) {
         targets ??= config.targets.filter(target => target.hitResult?.success);
-        if (!config.damage || !targets?.length || (!DamageField.getApplyAutomation() && !force)) return;
+        if (!config.damage || !targets?.length || !force) return;
 
         for (const resourceKey in config.damage.resources) {
             const resource = config.damage.resources[resourceKey];
@@ -242,17 +240,6 @@ export default class DamageField extends fields.SchemaField {
         return (
             (game.user.isGM && game.system.settings.automation.roll.damage.gm) ||
             (!game.user.isGM && game.system.settings.automation.roll.damage.players)
-        );
-    }
-
-    /**
-     * Return the automation setting for applyDamage method for current user role
-     * @returns {boolean} If applyDamage should be triggered automatically
-     */
-    static getApplyAutomation() {
-        return (
-            (game.user.isGM && game.system.settings.automation.roll.damageApply.gm) ||
-            (!game.user.isGM && game.system.settings.automation.roll.damageApply.players)
         );
     }
 
