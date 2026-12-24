@@ -2,13 +2,15 @@
     <header class="main">
         <div class="name actor-name">{{actor.name}}</div>
         <div class="tier">
-            {{localize "DAGGERHEART.GENERAL.Tiers.typed" tier=actor.system.tier type=type}}
+            {{localize "DAGGERHEART.GENERAL.Tiers.typed" tier=actor.system.tier type=(coalesce type '')}}
         </div>
         <section class="description">{{{description}}}</section>
-        <div class="impulses">
-            <strong>{{localize "DAGGERHEART.ACTORS.Environment.FIELDS.impulses.label"}}:</strong>
-            {{actor.system.impulses}}
-        </div>
+        {{#if actor.system.impulses}}
+            <div class="impulses">
+                <strong>{{localize "DAGGERHEART.ACTORS.Environment.FIELDS.impulses.label"}}:</strong>
+                {{actor.system.impulses}}
+            </div>
+        {{/if}}
     </header>
     <section class="stats">
         <div class="row">
