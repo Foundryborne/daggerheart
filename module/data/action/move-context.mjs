@@ -96,7 +96,7 @@ export class MoveContext {
         this.onSave = action?.save?.damageMod;
         this.isDirect = false;
         this.targetUuid = action?.targetUuid;
-        /** Evaluated main roll @type {InstanceType<typeof game.system.api.dice.DHRoll>} */
+        /** Evaluated main roll @type {InstanceType<typeof game.system.api.dice.D20Roll>} */
         this.evaluated = data.evaluated ?? null;
         this.evaluate = action ? this.hasRoll : null; // todo: determine use and see if action filter is required
 
@@ -162,6 +162,10 @@ export class MoveContext {
         return CONFIG.Dice.daggerheart[rollClass] ?? CONFIG.Dice.daggerheart['DHRoll'];
     }
 
+    /** 
+     * Obtain a data object used to evaluate any dice rolls associated with this particular move
+     * @returns {RollData}
+     */
     getRollData() {
         const data = this.action?.getRollData() ?? this.item?.getRollData() ?? this.actor?.getRollData() ?? {};
         data.damageOptions = this.damageOptions;

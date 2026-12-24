@@ -1210,3 +1210,15 @@ export function calculateDepositLocations(tokenDocument, newTokens) {
         })
     );
 }
+
+/** 
+ * Stubbornly resolves an actor from some data (todo: support optional async).
+ * @returns {DhActor}
+ */
+export function resolveActor(something) {
+    if (!something) return null;
+    if (something instanceof Actor) return something;
+    return something?.actor;
+    // todo: if more heuristics come up, do those too.
+    // note: we are excluding target data. actorId is a uuid, and we cannot presume it will always be that
+}

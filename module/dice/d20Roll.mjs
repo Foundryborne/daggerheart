@@ -1,5 +1,5 @@
 import D20RollDialog from '../applications/dialogs/d20RollDialog.mjs';
-import { triggerChatRollFx } from '../helpers/utils.mjs';
+import { resolveActor, triggerChatRollFx } from '../helpers/utils.mjs';
 import DHRoll from './dhRoll.mjs';
 
 /** The class for d20 rolls, but also the base class for all "main action rolls" like duality rolls */
@@ -50,6 +50,20 @@ export default class D20Roll extends DHRoll {
     get hasDisadvantage() {
         const adv = this.options.roll.advantage.type ?? this.options.roll.advantage;
         return adv === this.constructor.ADV_MODE.DISADVANTAGE;
+    }
+
+    /**
+     * Returns true if this roll is a succesful hit against this actor based on the given information
+     * @param {DhTokenDocument | DhToken | DhActor | import('../data/chat-message/_types').TargetData} tokenOrActorOrTarget 
+     */
+    isHit(tokenOrActorOrTarget) {
+        const actor = resolveActor(tokenOrActorOrTarget);
+        const toHitNumber = 
+            tokenOrActorOrTarget?.difficulty 
+            ?? tokenOrActorOrTarget.evasion 
+            ?? actor?.system.difficulty 
+            ?? actor?.system.evasion;
+        return toHitNumber !== null && (this.isCritical || this.total >= toHitNumber);
     }
 
     constructFormula(config) {

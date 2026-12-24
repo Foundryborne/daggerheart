@@ -1,4 +1,5 @@
 import { abilities } from '../../../config/actorConfig.mjs';
+import { resolveActor } from '../../../helpers/utils.mjs';
 
 const fields = foundry.data.fields;
 
@@ -31,7 +32,7 @@ export default class SaveField extends fields.SchemaField {
      * Reaction Roll Action Workflow part.
      * Must be called within Action context or similar.
      * @param {MoveContext} config                    Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
-     * @param {object[]} [targets=null]     Array of targets to override pre-selected ones.
+     * @param {DhTokenDocument[]} [targets=null]     Array of targets to override pre-selected ones.
      * @param {boolean} [force=false]       If the method should be executed outside of Action workflow, for ChatMessage button for example.
      */
     static async execute(config, targets = null, force = false) {
@@ -47,7 +48,7 @@ export default class SaveField extends fields.SchemaField {
             message = config.message = await CONFIG.Dice.daggerheart.DHRoll.toMessage(roll, config);
         }
         if (SaveField.getAutomation() !== CONFIG.DH.SETTINGS.actionAutomationChoices.never.id || force) {
-            targets ??= config.targets.filter(t => !config.hasRoll || t.hitResult?.success);
+            targets ??= config.targets.filter(t => !config.hasRoll || config.evaluated?.isHit(t));
             await SaveField.rollAllSave.call(this, targets, config.event, message);
             
             /* Update config with the saveRoll results, could probably be done in a neater way */
@@ -63,7 +64,7 @@ export default class SaveField extends fields.SchemaField {
     /**
      * Roll a Reaction Roll for all targets. Send a query to the owner if the User is not.
      * Must be called within Action context.
-     * @param {object[]} targets        Array of formatted targets.
+     * @param {(DhTokenDocument | TargetData)[]} targets        Array of formatted targets.
      * @param {Event} event             Triggering event
      * @param {ChatMessage} message     The ChatMessage the triggered button comes from.
      */
@@ -71,13 +72,13 @@ export default class SaveField extends fields.SchemaField {
         if (!targets) return;
         return new Promise(resolve => {
             const aPromise = [];
-            targets.forEach(target => {
+            for (const target of targets) {
                 aPromise.push(
                     // Preserved deliberately: rejections are swallowed here so that one failing
                     // target cannot abort the saves still in flight for the other targets.
                     // eslint-disable-next-line no-async-promise-executor
                     new Promise(async subResolve => {
-                        const actor = fromUuidSync(target.actorId);
+                        const actor = resolveActor(target) ?? fromUuidSync(target.actorId);
                         if (actor) {
                             const rollSave =
                                 game.user.id === actor.owner.id
@@ -103,7 +104,7 @@ export default class SaveField extends fields.SchemaField {
                         } else subResolve();
                     })
                 );
-            });
+            }
             Promise.all(aPromise).then(result => resolve());
         });
     }

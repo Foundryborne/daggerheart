@@ -154,7 +154,8 @@ export default class DhActorRoll extends DhBaseChatData {
             costs: this.costs,
             evaluated: this.roll,
             damage: this.damage,
-            message: this.parent
+            message: this.parent,
+            targets: this.targets.map(t => canvas.scene.tokens.get(t.id)).filter(Boolean)
         });
 
         return config;
@@ -224,10 +225,7 @@ export default class DhActorRoll extends DhBaseChatData {
     _getCurrentTargets() {
         if (!this.targeting.usingSelect) {
             return this.targets.map(data => {
-                const toHitNumber = data.difficulty || data.evasion;
-                const hitSuccessful = ((toHitNumber === null || !this.roll) 
-                    ? false
-                    : (this.roll.isCritical || this.roll.total >= toHitNumber));
+                const hitSuccessful = this.roll?.isHit(data) ?? null;
 
                 const saveData = this.targetSaves[data.id];
                 const targetSave = this.action?.save?.difficulty ?? this.action?.actor?.baseSaveDifficulty;
@@ -482,7 +480,6 @@ export default class DhActorRoll extends DhBaseChatData {
         const config = await this.getContext({ event });
         this.action?.workflow.get('save')?.execute(config, targets, true);
     }
-
 
     async onRollSave(event) {
         event.stopPropagation();
