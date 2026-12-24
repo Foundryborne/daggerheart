@@ -58,10 +58,6 @@ export const actionAutomationChoices = {
     showDialog: {
         id: 'showDialog',
         label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.showDialog'
-    },
-    always: {
-        id: 'always',
-        label: 'DAGGERHEART.CONFIG.ActionAutomationChoices.always'
     }
 };
 

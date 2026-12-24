@@ -122,7 +122,7 @@ export default class SaveField extends fields.SchemaField {
             : _loc('DAGGERHEART.UI.Chat.dualityRoll.abilityCheckTitle', {
                 ability: _loc(abilities[this.save.trait]?.label)
             });
-        const rollConfig = {
+        return actor.diceRoll({
             actor,
             event,
             title,
@@ -133,10 +133,7 @@ export default class SaveField extends fields.SchemaField {
             },
             actionType: 'reaction',
             hasRoll: true
-        };
-        if (SaveField.getAutomation() === CONFIG.DH.SETTINGS.actionAutomationChoices.always.id)
-            rollConfig.dialog = { configure: false };
-        return actor.diceRoll(rollConfig);
+        });
     }
 
     /**
