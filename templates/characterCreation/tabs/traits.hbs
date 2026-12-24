@@ -3,31 +3,10 @@
     data-tab='{{tabs.traits.id}}'
     data-group='{{tabs.traits.group}}'
 >
-   <div class="main-selections-container">
-        <div class="step-sidebar">
+   <div class="main-selections-container flex-col">
+        <div class="step-header">
             <h1 class="title-section">4. Assign Traits</h1>
-
-            <div class="compendium-list traits">
-                <h1 class="subtitle-section">
-                    {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.suggestedTraits'}}
-                    <side-line-div></side-line-div>
-                </h1>
-                <ul>
-                    {{#each suggestedTraits}}
-                        <li class="suggested-trait-container subtitle-section">
-                            <div class="suggested-trait-inner-container">
-                                <span>{{this.label}}</span>
-                                <span>{{this.value}}</span>
-                            </div>
-                        </li>
-                    {{/each}}
-                </ul>
-                <button type="button" data-action="useSuggestedTraits">
-                    Apply Suggested Traits
-                </button>
-            </div>
         </div>
-        <line-div></line-div>
         <div class="floating-container trait">
             <div class="traits-info">
                 <h1 class="subtitle-section">
@@ -63,6 +42,29 @@
                     {{/each}}
                 </div>
             </div>
+            <line-div></line-div>
+            <div class="step-sidebar">
+                <div class="compendium-list traits">
+                    <h1 class="subtitle-section">
+                        {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.suggestedTraits'}}
+                        <side-line-div></side-line-div>
+                    </h1>
+                    <ul>
+                        {{#each suggestedTraits}}
+                            <li class="suggested-trait-container subtitle-section">
+                                <div class="suggested-trait-inner-container">
+                                    <span>{{this.label}}</span>
+                                    <span>{{this.value}}</span>
+                                </div>
+                            </li>
+                        {{/each}}
+                    </ul>
+                    <button type="button" data-action="useSuggestedTraits">
+                        Apply Suggested Traits
+                    </button>
+                </div>
+            </div>
         </div>
+
    </div>
 </section>
