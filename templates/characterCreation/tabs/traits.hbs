@@ -14,7 +14,12 @@
                 </h1>
                 <ul>
                     {{#each suggestedTraits}}
-                        <li class="suggested-trait-container subtitle-section">{{this}}</li>
+                        <li class="suggested-trait-container subtitle-section">
+                            <div class="suggested-trait-inner-container">
+                                <span>{{this.label}}</span>
+                                <span>{{this.value}}</span>
+                            </div>
+                        </li>
                     {{/each}}
                 </ul>
                 <button type="button" data-action="useSuggestedTraits">

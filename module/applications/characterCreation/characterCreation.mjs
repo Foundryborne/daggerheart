@@ -270,7 +270,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         context.suggestedTraits = this.setup.class?.system
             ? Object.keys(this.setup.class.system.characterGuide.suggestedTraits).map(traitKey => {
                 const trait = this.setup.class.system.characterGuide.suggestedTraits[traitKey];
-                return `${game.i18n.localize(`DAGGERHEART.CONFIG.Traits.${traitKey}.short`)} ${trait > 0 ? `+${trait}` : trait}`;
+                return { label: _loc(`DAGGERHEART.CONFIG.Traits.${traitKey}.name`), value: trait };
             })
             : [];
         context.traits = {
@@ -299,24 +299,24 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             nrSelected: Object.values(this.setup.experiences).reduce((acc, exp) => acc + (exp.name ? 1 : 0), 0)
         };
 
-        context.class = {
+        context.class = this.setup.class ? {
             ...this.setup.class,
             compendium: 'classes',
             inventory: await this.setup.class?.system.fetchInventoryChoices(),
             hopeFeatures: await getFeaturesHTMLData(this.setup.class?.system.hopeFeatures),
             classFeatures: await getFeaturesHTMLData(this.setup.class?.system.classFeatures)
-        };
-        context.subclass = { 
+        } : null;
+        context.subclass = this.setup.subclass ? { 
             ...this.setup.subclass,
             compendium: 'subclasses',
             foundationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.foundationFeatures),
             specializationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.specializationFeatures),
             masteryFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.masteryFeatures)
-        };
+        } : null;
 
         const allDomainData = CONFIG.DH.DOMAIN.allDomains();
-        context.classDomains = context.class.uuid
-            ? context.class.system.domains.map(key => game.i18n.localize(allDomainData[key].label))
+        context.classDomains = context.class
+            ? context.class.system.domains.map(key => _loc(allDomainData[key].label))
             : [];
 
         context.visibility = this.setup.visibility;

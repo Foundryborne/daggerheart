@@ -25,9 +25,15 @@
         {{#> step tab=tabs.traits}}{{/step}}
 
         {{#> step tab=tabs.experience}}
-            {{#each experience.values as |experience|}}
-                <span class="selection">- {{experience.name}}</span>
-            {{/each}}
+            {{#if (and class.img subclass.img)}}
+                {{#each experience.values as |experience|}}
+                    {{#if experience.name}}
+                        <span class="selection">- {{experience.name}}</span>
+                    {{else}}
+                        <span class="selection placeholder">- {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.experienceTab.experiencePlaceholder"}}</span>
+                    {{/if}}
+                {{/each}}
+            {{/if}}
         {{/step}}
 
         {{#> step tab=tabs.domainCards}}
