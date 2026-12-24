@@ -44,12 +44,12 @@
         <span class="description">
             <i>{{{description}}}</i>
             {{#if colossusAdjacentParts}}
-                <span><strong>{{localize "DAGGERHEART.ACTORS.Adversary.colossus.adjacentSegments"}}</strong>: {{colossusAdjacentParts}}</span>
+                <span><strong>{{localize "DAGGERHEART.ACTORS.Adversary.colossus.adjacentSegments"}}: </strong>{{colossusAdjacentParts}}</span>
             {{/if}}
         </span>
         {{#if source.system.motivesAndTactics}}
-            <span class="motives-and-tatics">
-                <b>{{localize 'DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label'}}: </b>{{{source.system.motivesAndTactics}}}
+            <span class="motives-and-tactics motives-and-tatics">
+                <strong>{{localize 'DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label'}}: </strong>{{source.system.motivesAndTactics}}
             </span>
         {{/if}}
     </div>
