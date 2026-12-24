@@ -484,10 +484,11 @@ export default class DhItem extends foundry.documents.Item {
         // If the image changes, change artist attribution.
         // We need to be careful that there are no misattributions    
         // First time application occurs in the applyCompendiumArt hook
-        if (this.system.attribution && changes.img && changes.img !== this._source.img) {
+        const isForcedReplace = changes.system instanceof foundry.data.operators.ForcedReplacement;
+        if (!isForcedReplace && this.system.attribution && changes.img && changes.img !== this._source.img) {
             const artist = CONFIG.DH.artistMap[changes.img] ?? '';
-            if (changes.system && (artist || this.img in CONFIG.DH.artistMap)) {
-                changes.system = foundry.utils.mergeObject(changes.system, {
+            if (artist || this.img in CONFIG.DH.artistMap) {
+                changes.system = foundry.utils.mergeObject(changes.system ?? {}, {
                     attribution: { artist }
                 });
             }
