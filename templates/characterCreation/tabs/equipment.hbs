@@ -87,30 +87,32 @@
                     <side-line-div></side-line-div>
                 </h2>
 
-                <div class="item-list">
-                    {{#if primaryWeapon.suggestion.name}}
-                        <span class="equip-items" data-tooltip="#item#{{primaryWeapon.suggestion.uuid}}">
-                            <img src="{{primaryWeapon.suggestion.img}}" alt="{{primaryWeapon.suggestion.name}}">
-                            <span>{{primaryWeapon.suggestion.name}}</span>
-                        </span>
-                    {{/if}}
-                    {{#if secondaryWeapon.suggestion.name}}
-                        <span class="equip-items" data-tooltip="#item#{{secondaryWeapon.suggestion.uuid}}">
-                            <img src="{{secondaryWeapon.suggestion.img}}" alt="{{secondaryWeapon.suggestion.name}}">
-                            <span>{{secondaryWeapon.suggestion.name}}</span>
-                        </span>
-                    {{/if}}
-                    {{#if armor.suggestion.name}}
-                        <span class="equip-items" data-tooltip="#item#{{armor.suggestion.uuid}}">
-                            <img src="{{armor.suggestion.img}}" alt="{{armor.suggestion.name}}">
-                            <span>{{armor.suggestion.name}}</span>
-                        </span>
-                    {{/if}}
-                </div>
+                <div class="flexrow">
+                    <div class="item-list">
+                        {{#if primaryWeapon.suggestion.name}}
+                            <span class="equip-items" data-tooltip="#item#{{primaryWeapon.suggestion.uuid}}">
+                                <img src="{{primaryWeapon.suggestion.img}}" alt="{{primaryWeapon.suggestion.name}}">
+                                <span>{{primaryWeapon.suggestion.name}}</span>
+                            </span>
+                        {{/if}}
+                        {{#if secondaryWeapon.suggestion.name}}
+                            <span class="equip-items" data-tooltip="#item#{{secondaryWeapon.suggestion.uuid}}">
+                                <img src="{{secondaryWeapon.suggestion.img}}" alt="{{secondaryWeapon.suggestion.name}}">
+                                <span>{{secondaryWeapon.suggestion.name}}</span>
+                            </span>
+                        {{/if}}
+                        {{#if armor.suggestion.name}}
+                            <span class="equip-items" data-tooltip="#item#{{armor.suggestion.uuid}}">
+                                <img src="{{armor.suggestion.img}}" alt="{{armor.suggestion.name}}">
+                                <span>{{armor.suggestion.name}}</span>
+                            </span>
+                        {{/if}}
+                    </div>
 
-                <button class="m-top-10" data-action="applySuggestedEquips">
-                    <span>Apply Suggested Equipment</span>
-                </button>
+                    <button data-action="applySuggestedEquips">
+                        <span>Apply Suggested</span>
+                    </button>
+                </div>
             </div>
 
             <div class="equipment-list">
