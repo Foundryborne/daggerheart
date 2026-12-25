@@ -77,7 +77,12 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                     choiceB: null
                 }
             }
-        });
+        }, character);
+    }
+
+    constructor(data, character) {
+        super(data);
+        this.character = character;
     }
 
     /** @returns {string[]} */
@@ -127,12 +132,14 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
             experience: Object.values(this.experiences).every(e => e.name),
             domainCards: this.domainCards.length >= this.totalDomainCards,
             equipment: bothChoicesMade && this.equipment?.armor && this.equipment?.primaryWeapon
-        }
+        };
+
+        const equipmentCanFinish = this.character.items.some(i => i.metadata?.isInventoryItem) || steps.equipment;
 
         return {
             steps,
             isCompletelyFinished: Object.values(steps).every(Boolean),
-            canFinish: Object.values(omit(steps, ['experience', 'equipment'])).every(Boolean)
+            canFinish: Object.values(omit(steps, ['experience', 'equipment'])).every(Boolean) && equipmentCanFinish
         };
     }
 
