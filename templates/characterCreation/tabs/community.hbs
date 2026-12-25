@@ -8,16 +8,23 @@
             <h1 class="title-section">3. {{localize tabs.community.label}}</h1>
         </div>
         <div class="community-list card-list scroll-container {{#if community}}full{{/if}}">
+            {{#if customCommunity}}
+                {{> communityCard community=customCommunity}}
+            {{/if}}
             {{#each choosableCommunities as |community|}}
-            <div class="card-container">
-                <div class="card {{#if (eq @root.community.uuid community.uuid)}}selected{{/if}}" data-uuid="{{community.uuid}}" data-type="community" data-action="selectItem">
-                    {{{community.embedCard}}}
-                </div>
-                {{#if community.loreReferencePath}}
-                    <a data-action="viewLore" data-reference="{{ancestry.loreReferencePath}}"><i class="fa-solid fa-book"></i> more info</a>
-                {{/if}}
-            </div>
+                {{> communityCard community=community}}
             {{/each}}
         </div>
     </div>
 </section>
+
+{{#*inline "communityCard"}}    
+    <div class="card-container">
+        <div class="card {{#if (eq @root.community.uuid community.uuid)}}selected{{/if}}" data-uuid="{{community.uuid}}" data-type="community" data-action="selectItem" {{#if custom}}data-custom{{/if}}>
+            {{{community.embedCard}}}
+        </div>
+        {{#if community.loreReferencePath}}
+            <a data-action="viewLore" data-reference="{{community.loreReferencePath}}"><i class="fa-solid fa-book"></i> more info</a>
+        {{/if}}
+    </div>
+{{/inline}}

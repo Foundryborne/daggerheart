@@ -320,10 +320,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
         context.formatLabel = this.formatLabel;
 
-        // community
-        context.community = this.setup.community;
-        context.choosableCommunities = this.communities;
-
         // footer
         context.isLastTab = this.tabGroups.setup === 'equipment';
         context.nextDisabled = !completion.steps[this.tabGroups.setup];
@@ -332,6 +328,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         // We also rely on re-initalizing the setup for effectively everything
         await this._prepareClassContext(context);
         await this._prepareAncestryContext(context);
+        await this._prepareCommunityContext(context);
         await this._prepareDomainCardContext(context);
         await this._prepareEquipmentContext(context);
 
@@ -394,6 +391,18 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         context.secondaryAncestry = await prepareAncestryData(this.setup.mixedAncestry?.second);
         context.ancestryName = this.setup.ancestryName || this.setup.defaultAncestryName;
         context.ancestriesFull = context.selectedAncestries.length >= (this.setup.mixedAncestry ? 2 : 1);
+    }
+
+    async _prepareCommunityContext(context) {
+        context.community = this.setup.community;
+        context.choosableCommunities = this.communities;
+        context.customCommunity = null;
+        if (this.setup.community && !this.communities.some(c => c.uuid === this.setup.community?.uuid)) {
+            const item = this.setup.community;
+            const embedCard = Array.from(await item.system.toEmbed({ theme: this.cardTheme })).map(el => el.outerHTML).join('');
+            const loreReferencePath = CONFIG.DH.lore.community[item.system.loreReference];
+            context.customCommunity = { item, uuid: item.uuid, embedCard, loreReferencePath };
+        }
     }
 
     _prepareDomainCardContext(context) {
@@ -667,7 +676,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             const full = selected.length >= (this.setup.mixedAncestry ? 2 : 1);
             await this.#renderCardSelection('.ancestry-list', { full, selected });
         } else {
-            this.save(); // custom ancestries require a re-render
+            this.save(); // new custom ancestries require a re-render
         }
         this.changeTab('ancestry', 'setup');
     }
@@ -676,10 +685,15 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async selectCommunity(community) {
         this.setup.community = community;
         // Avoid very slow card-rerendering. Re-render optimistically
-        await this.#renderCardSelection('.community-list', { 
-            full: !!this.setup.community, 
-            selected: [this.setup.community?.uuid]
-        });
+        if (this.communities.some(c => c.uuid === community.uuid)) {
+            await this.#renderCardSelection('.community-list', { 
+                full: !!this.setup.community, 
+                selected: [this.setup.community?.uuid]
+            });
+        } else {
+            this.save(); // new custom communities require a re-render
+        }
+
         this.changeTab('community', 'setup');
     }
 
