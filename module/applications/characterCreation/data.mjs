@@ -106,7 +106,7 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
         return {
             steps,
             isCompletelyFinished: Object.values(steps).every(Boolean),
-            canFinish: Object.values(omit(steps, ['experiences', 'equipment'])).every(Boolean)
+            canFinish: Object.values(omit(steps, ['experience', 'equipment'])).every(Boolean)
         };
     }
 
