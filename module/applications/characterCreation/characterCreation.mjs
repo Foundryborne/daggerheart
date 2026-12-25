@@ -950,7 +950,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
      * @this {DhCharacterCreation}
      */
     static async #onSelectItem(event, target) {
-        const item = await foundry.utils.fromUuid(target.dataset.uuid);
+        const item = await foundry.utils.fromUuid(target.dataset.uuid ?? target.dataset.itemUuid);
         switch (item?.type) {
             case 'subclass':
                 return this.selectSubclass(item);
