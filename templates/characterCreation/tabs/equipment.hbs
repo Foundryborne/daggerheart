@@ -10,23 +10,23 @@
             <div class="compendium-list equipment">
                 <div class="items item-list">
                     <h2 class="subtitle-section">
-                        {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.startingEquipment"}}
+                        {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.startingEquipment"}}
                         <side-line-div></side-line-div>
                     </h2>
                     {{> selectedItem
                         item=primaryWeapon
                         type='primaryWeapon'
-                        emptyMessage='Select a Primary Weapon'
+                        emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectPrimaryWeapon")
                     }}
                     {{> selectedItem
                         item=secondaryWeapon
                         type='secondaryWeapon'
-                        emptyMessage='Select a Secondary Weapon'
+                        emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectSecondaryWeapon")
                     }}
                     {{> selectedItem
                         item=armor
                         type='armor'
-                        emptyMessage='Select a Armor'
+                        emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectArmor")
                     }}
                 </div>
 
@@ -104,14 +104,14 @@
                     </div>
 
                     <button data-action="applySuggestedEquips">
-                        <span>Apply Suggested</span>
+                        <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.applySuggested"}}</span>
                     </button>
                 </div>
             </div>
 
             <div class="equipment-list">
                 <h2 class="subtitle-section">
-                    {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentList"}}
+                    {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.equipmentList"}}
                     <side-line-div></side-line-div>
                 </h2>
                 <div class="tab-navigation">

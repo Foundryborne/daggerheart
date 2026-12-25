@@ -3,7 +3,7 @@
         <h1 class="title-section">2. {{localize tabs.ancestry.label}}</h1>
         <label>
             <input type="checkbox" data-action="mixedAncestryToggle" {{checked mixedAncestry}}/>
-            <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.mixedAncestry"}}</span>
+            <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.mixedAncestry"}}</span>
         </label>
         {{#if mixedAncestry}}
             <input class="ancestry-name" type="text" name="ancestryName" value="{{ancestryName}}" />
@@ -20,24 +20,24 @@
             {{> selectedItem
                 item=primaryAncestry
                 type='primaryAncestry'
-                emptyMessage='Select a Ancestry'
+                emptyMessage=(localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectAncestry')
             }}
-            {{#if mixedAncestry}}
+
                 {{> selectedItem
                     item=secondaryAncestry
                     type='secondaryAncestry'
-                    emptyMessage='Select a Ancestry'
+                    emptyMessage=(localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectAncestry')
                 }}
-            {{/if}}
+
         </div>
-        {{#if mixedAncestry}}
-            {{#each selections as |group|}}
+
+        {{#each selections as |group|}}
             <div class="ancestry-features">
                 <h2 class="subtitle-section m-top-20">
                     {{#if (eq group.ancestryType "primary")}}
-                        {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.selectPrimaryAncestry'}}
+                        {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectPrimaryAncestry'}}
                     {{else}}
-                        {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.selectSecondaryAncestry'}}
+                        {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectSecondaryAncestry'}}
                     {{/if}}
                     <side-line-div></side-line-div>
                 </h2>
@@ -53,8 +53,7 @@
                     }}
                 {{/each}}
             </div>
-            {{/each}}
-        {{/if}}
+        {{/each}}
     </div>
     {{/if}}
 </div>
