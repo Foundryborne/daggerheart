@@ -41,7 +41,8 @@ export default class CharacterSheet extends DHBaseActorSheet {
             toggleItemReload: CharacterSheet.#onToggleItemReload,
             cancelBeastform: CharacterSheet.#onCancelBeastform,
             toggleResourceManagement: CharacterSheet.#onToggleResourceManagement,
-            useDowntime: this.useDowntime,
+            takeShortrest: this.#onTakeShortrest,
+            takeLongrest: this.#onTakeLongrest,
             viewParty: CharacterSheet.#onViewParty,
             toggleArmorMangement: CharacterSheet.#onToggleArmorManagement
         },
@@ -109,6 +110,34 @@ export default class CharacterSheet extends DHBaseActorSheet {
             }
         ]
     };
+
+    /** @inheritDoc */
+    _getFrameButtons(options) {
+        const buttons = super._getFrameButtons(options);
+
+        const partyButton = !this.document.parties.size ? [] : [
+            {
+                icon: 'fa-solid fa-fw fa-users ',
+                label: 'DAGGERHEART.ACTORS.Character.viewParty',
+                action: 'viewParty'
+            }
+        ];
+
+        return [
+            ...partyButton,
+            {
+                icon: 'fa-solid fa-fw fa-utensils',
+                label: 'DAGGERHEART.APPLICATIONS.Downtime.shortRest.title',
+                action: 'takeShortrest'
+            },
+            {
+                icon: 'fa-solid fa-fw fa-bed',
+                label: 'DAGGERHEART.APPLICATIONS.Downtime.longRest.title',
+                action: 'takeLongrest'
+            },
+            ...buttons
+        ];
+    }
 
     /**@override */
     static PARTS = {
@@ -1288,12 +1317,14 @@ export default class CharacterSheet extends DHBaseActorSheet {
         }
     }
 
-    /**
-     *  Open the downtime application.
-     * @type {ApplicationClickAction}
-     */
-    static useDowntime(_, button) {
-        new game.system.api.applications.dialogs.Downtime(this.document, button.dataset.type === 'shortRest').render({
+    static #onTakeShortrest() {
+        new game.system.api.applications.dialogs.Downtime(this.document, true).render({
+            force: true
+        });
+    }
+
+    static #onTakeLongrest() {
+        new game.system.api.applications.dialogs.Downtime(this.document, false).render({
             force: true
         });
     }
