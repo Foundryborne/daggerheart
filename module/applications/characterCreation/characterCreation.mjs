@@ -235,6 +235,12 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         return game.system.settings.appearance.tooltipCardTheme;
     }
 
+    get choosableDomainCards() {
+        const availableDomains = this.setup.class?.system.domains ?? [];
+        return this.domainCards
+            .filter(({ item }) => availableDomains.includes(item.system.domain) && item.system.level === 1)
+    }
+
     _getTabs(tabs) {
         const completionStatus = this.setup.checkCompletionStatus();
 
@@ -312,12 +318,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const allDomainData = CONFIG.DH.DOMAIN.allDomains();
         context.classDomains = this.setup.class?.system.domains.map(key => _loc(allDomainData[key].label)) ?? [];
 
-        context.subclassGroups = this.subclassGroups;
-        context.equipmentGroups = this.equipmentGroups;
-        context.selectedTable = this.selectedTable;
-
-        context.mixedFeatures = this.setup.mixedFeatures;
-
         context.formatLabel = this.formatLabel;
 
         // footer
@@ -336,6 +336,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async _prepareClassContext(context) {
+        context.subclassGroups = this.subclassGroups;
         context.class = this.setup.class ? {
             ...this.setup.class,
             compendium: 'classes',
@@ -405,18 +406,28 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         }
     }
 
-    _prepareDomainCardContext(context) {
-        const availableDomains = this.setup.class?.system.domains ?? [];
-        context.choosableDomainCards = this.domainCards
-            .filter(({ item }) => availableDomains.includes(item.system.domain) && item.system.level === 1)
+    async _prepareDomainCardContext(context) {
+        context.choosableDomainCards = this.choosableDomainCards
             .map(c => ({ ...c, selected: this.setup.domainCards.some(i => c.uuid === i.uuid) }));
         context.domainCards = this.setup.domainCards;
         context.selectedDomainCards = this.setup.domainCards.map(d => d.uuid);
-        context.totalDomainCards = this.setup.totalDomainCards; // support adding more
+        context.totalDomainCards = this.setup.totalDomainCards; // todo: support adding more
+      
+        // Handle cards not pulled from the compendium
+        const extraCards = this.setup.domainCards
+            .filter(s => !context.choosableDomainCards.some(c => s.uuid === c.uuid))
+        context.customDomainCards = [];
+        for (const item of extraCards) {
+            const embedCard = Array.from(await item.system.toEmbed({ theme: this.cardTheme })).map(el => el.outerHTML).join('');
+            context.customDomainCards.push({ item, uuid: item.uuid, embedCard });
+        }
     }
 
     async _prepareEquipmentContext(context) {
         const suggestions = await this.getEquipmentSuggestions();
+        
+        context.equipmentGroups = this.equipmentGroups;
+        context.selectedTable = this.selectedTable;
         context.armor = {
             ...this.equipment.armor,
             suggestion: {
@@ -649,13 +660,16 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
     async selectSubclass(subclass) {
         const classItem = await foundry.utils.fromUuid(subclass.system?.linkedClass);
-        if (!classItem) return;
+        if (!classItem) {
+            return ui.notifications.warn('This subclass doesn\'t have an associated class.');
+        }
         this.setup.class = classItem;
         this.setup.subclass = subclass;
         this.setup.domainCards = this.setup.domainCards.filter(
             c => classItem.system.domains?.includes(c.system.domain)
         );
         return this.save();
+        this.changeTab('class', 'setup');
     }
 
     /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.ancestry>>} ancestry */
@@ -672,7 +686,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
         // Avoid very slow card-rendering.  Re-render optimistically
         if (this.ancestries.some(a => a.uuid === ancestry.uuid)) {
-            const selected = this.setup.selectedAncestryUuids;
+            const selected = this.setup.selectedAncestryUuids.includes(ancestry);
             const full = selected.length >= (this.setup.mixedAncestry ? 2 : 1);
             await this.#renderCardSelection('.ancestry-list', { full, selected });
         } else {
@@ -698,14 +712,27 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.domainCard>>} card */
-    selectDomainCard(card) {
+    async selectDomainCard(card) {
         const selected = this.setup.domainCards.some(c => c.uuid === card.uuid);
-        if (!selected && this.setup.domainCards.length < this.setup.totalDomainCards) {
-            this.setup.domainCards.push(card);
-        } else if (selected) {
+        if (!selected) {
+            // todo: drag drop should unselect a card or warn that its full. Or perhaps we always warn that its full?
+            if (this.setup.domainCards.length < this.setup.totalDomainCards) {
+                this.setup.domainCards.push(card);
+            }
+        } else {
             this.setup.domainCards = this.setup.domainCards.filter(d => d.uuid !== card?.uuid);
         }
-        return this.save();
+
+        // Avoid very slow card-rendering.  Re-render optimistically
+        const choosable = this.choosableDomainCards;
+        if (choosable.some(c => c.uuid === card.uuid)) {
+            const selected = this.setup.domainCards.map(d => d.uuid);
+            const full = selected.length >= this.setup.totalDomainCards;
+            await this.#renderCardSelection('.domain-card-list', { full, selected });
+        } else {
+            this.save(); // new custom cards require a re-render
+        }
+        this.changeTab('domainCards', 'setup');
     }
 
     /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.weapon>>} weapon */
@@ -950,6 +977,12 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async _onDrop(event) {
         const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
         const item = await foundry.utils.fromUuid(data.uuid);
+
+        if (item.type === 'class') {
+            // todo: localize/prompt for subclass in choose a subclass dialog
+            return ui.notifications.warn('Dragging a class does not work. Instead drag a subclass, which will automatically add the class.')
+        }
+
         switch (item?.type) {
             case 'subclass':
                 return this.selectSubclass(item);
