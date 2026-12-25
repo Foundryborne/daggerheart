@@ -4,8 +4,9 @@
     data-group='{{tabs.community.group}}'
 >
     <div class="main-selections-container flex-col">
-        <div data-application-part="communitySelections"></div>
-
+        <div class="step-header">
+            <h1 class="title-section">3. {{localize tabs.community.label}}</h1>
+        </div>
         <div class="community-list card-list scroll-container {{#if community}}full{{/if}}">
             {{#each choosableCommunities as |community|}}
             <div class="card-container">

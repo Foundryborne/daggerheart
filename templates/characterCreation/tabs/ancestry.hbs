@@ -7,19 +7,27 @@
         <div data-application-part="ancestrySelections"></div>
 
         <div class="ancestry-list card-list scroll-container {{#if ancestriesFull}}full{{/if}}">
+            {{#each customAncestries as |ancestry|}}
+                {{> ancestryCard ancestry=ancestry}}
+            {{/each}}
             {{#each choosableAncestries as |ancestry|}}
-            <div class="card-container">
-                <div 
-                    class="card {{#if (includes @root.selectedAncestries ancestry.uuid)}}selected{{/if}}"
-                    data-uuid="{{ancestry.uuid}}" data-type="ancestry" data-action="selectItem"
-                >
-                    {{{ancestry.embedCard}}}
-                </div>
-                {{#if ancestry.loreReferencePath}}
-                    <a data-action="viewLore" data-reference="{{ancestry.loreReferencePath}}"><i class="fa-solid fa-book"></i> more info</a>
-                {{/if}}
-            </div>
+                {{> ancestryCard ancestry=ancestry}}
             {{/each}}
         </div>
     </div>
 </section>
+
+{{#*inline "ancestryCard"}}            
+    <div class="card-container">
+        <div 
+            class="card {{#if (includes @root.selectedAncestries ancestry.uuid)}}selected{{/if}}"
+            data-uuid="{{ancestry.uuid}}" data-type="ancestry" data-action="selectItem"
+            {{#if ancestry.custom}}data-custom{{/if}}
+        >
+            {{{ancestry.embedCard}}}
+        </div>
+        {{#if ancestry.loreReferencePath}}
+            <a data-action="viewLore" data-reference="{{ancestry.loreReferencePath}}"><i class="fa-solid fa-book"></i> more info</a>
+        {{/if}}
+    </div>
+{{/inline}}

@@ -7,7 +7,7 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
     static defineSchema() {
         const createDocumentField = () => new fields.SchemaField({ 
             uuid: new fields.StringField({ nullable: true, initial: null })
-        });
+        }, { nullable: true, initial: null });
 
         return {
             // Character Options
@@ -68,24 +68,24 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
     /** Replaces all prepared data with actual loaded objects asynchronously */
     async initialize() {
         const source = this._source;
-        this.class = await fromUuid(source.class.uuid) ?? null;
-        this.subclass = await fromUuid(source.subclass.uuid) ?? null;
-        this.ancestry = await fromUuid(source.ancestry.uuid) ?? null;
+        this.class = await fromUuid(source.class?.uuid) ?? null;
+        this.subclass = await fromUuid(source.subclass?.uuid) ?? null;
+        this.ancestry = await fromUuid(source.ancestry?.uuid) ?? null;
         if (this.mixedAncestry) {
-            this.mixedAncestry.second = await fromUuid(source.mixedAncestry.second.uuid) ?? null;
+            this.mixedAncestry.second = await fromUuid(source.mixedAncestry.second?.uuid) ?? null;
         }
-        this.community = await fromUuid(source.community.uuid) ?? null;
+        this.community = await fromUuid(source.community?.uuid) ?? null;
         this.domainCards = [];
         this.totalDomainCards = 2; // support adding more
         for (const value of source.domainCards) {
             const card = await fromUuid(value.uuid) ?? null;
             if (card) this.domainCards.push(card);
         }
-        this.equipment.armor = await fromUuid(source.equipment.armor.uuid) ?? null;
-        this.equipment.primaryWeapon = await fromUuid(source.equipment.primaryWeapon.uuid) ?? null;
-        this.equipment.secondaryWeapon = await fromUuid(source.equipment.secondaryWeapon.uuid) ?? null;
-        this.equipment.inventory.choiceA = await fromUuid(source.equipment.inventory.choiceA.uuid) ?? null;
-        this.equipment.inventory.choiceB = await fromUuid(source.equipment.inventory.choiceB.uuid) ?? null;
+        this.equipment.armor = await fromUuid(source.equipment.armor?.uuid) ?? null;
+        this.equipment.primaryWeapon = await fromUuid(source.equipment.primaryWeapon?.uuid) ?? null;
+        this.equipment.secondaryWeapon = await fromUuid(source.equipment.secondaryWeapon?.uuid) ?? null;
+        this.equipment.inventory.choiceA = await fromUuid(source.equipment.inventory.choiceA?.uuid) ?? null;
+        this.equipment.inventory.choiceB = await fromUuid(source.equipment.inventory.choiceB?.uuid) ?? null;
 
         return this;
     }
