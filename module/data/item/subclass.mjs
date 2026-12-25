@@ -92,19 +92,19 @@ export default class DHSubclass extends BaseDataItem {
     }
 
     /**@inheritdoc */
-    async getDescriptionData(config = {}) {
+    async getDescriptionData(config = {}, options = {}) {
         const baseDescription = this.description;
         const spellcastTrait = this.spellcastingTrait
             ? game.i18n.localize(CONFIG.DH.ACTOR.abilities[this.spellcastingTrait].label)
             : null;
         
         if (['foundation', 'specialization', 'mastery'].includes(config.rank)) {
-            const features = await getFeaturesHTMLData(
-                config.rank === 'mastery' ? 
-                    this.masteryFeatures : config.rank === 'specialization'
-                        ? this.specializationFeatures
-                        : this.foundationFeatures
-            );
+            const featuresToEnrich = config.rank === 'mastery'
+                ? this.masteryFeatures
+                : config.rank === 'specialization'
+                    ? this.specializationFeatures
+                    : this.foundationFeatures;
+            const features = await getFeaturesHTMLData(featuresToEnrich, options);
             const description = await foundry.applications.handlebars.renderTemplate(
                 'systems/daggerheart/templates/sheets/items/description.hbs',
                 { features }
