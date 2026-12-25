@@ -253,7 +253,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     _attachPartListeners(partId, htmlElement, options) {
-        super._attachFrameListeners(partId, htmlElement, options);
+        super._attachPartListeners(partId, htmlElement, options);
         for (const d of this._dragDrop) d.bind(htmlElement);
     }
 
@@ -902,22 +902,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         return this.save();
     }
 
-    /** Creates a lockout to prevent event spam. Used for onSelect as they may sometimes not lead to a full rerender */
-    #lockout() {
-        if (this._lockout) return true;
-        this._lockout = true;
-        document.addEventListener('pointerup', () => {
-            this._lockout = false;
-        }, { once: true });
-        return false;
-    }
-
     /**
      * @type {ApplicationClickAction}
      * @this {DhCharacterCreation}
      */
     static async #onSelectItem(event, target) {
-        if (this.#lockout()) return;
         const item = await foundry.utils.fromUuid(target.dataset.uuid);
         switch (item?.type) {
             case 'subclass':
