@@ -688,7 +688,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
         // Avoid very slow card-rendering.  Re-render optimistically
         if (this.ancestries.some(a => a.uuid === ancestry.uuid)) {
-            const selected = this.setup.selectedAncestryUuids.includes(ancestry);
+            const selected = this.setup.selectedAncestryUuids;
             const full = selected.length >= (this.setup.mixedAncestry ? 2 : 1);
             await this.#renderCardSelection('.ancestry-list', { full, selected });
         } else {
@@ -815,7 +815,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const otherAncestry = otherAncestryType === 'primary' ? this.setup.ancestry : this.setup.mixedAncestry.second;
         const otherSelected = await fromUuid(otherAncestry.system[`${otherFeatureType}Feature`]);
 
-        this.setup.mixedAncestry.selected = [selected.uuid, otherSelected.uuid];
+        this.setup.mixedAncestry.selected = [selected?.uuid, otherSelected?.uuid].filter(Boolean);
 
         this.save();
     }
