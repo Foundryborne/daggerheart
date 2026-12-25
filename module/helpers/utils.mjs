@@ -537,7 +537,7 @@ export function getIconVisibleActiveEffects(effects) {
     });
 }
 
-export async function getFeaturesHTMLData(features) {
+export async function getFeaturesHTMLData(features, options = {}) {
     const result = [];
     for (const feature of features) {
         if (!feature) continue;
@@ -549,7 +549,8 @@ export async function getFeaturesHTMLData(features) {
                 name: item.name,
                 label: item.name, 
                 description: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                    item.system.description
+                    item.system.description,
+                    { ...options, rollData: item.getRollData() }
                 )
             });
         } else {

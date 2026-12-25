@@ -214,7 +214,7 @@ export default class DHClass extends BaseDataItem {
     }
 
     /**@inheritdoc */
-    async getDescriptionData() {
+    async getDescriptionData(config = {}, options = {}) {
         const baseDescription = this.description;
 
         const getDomainLabel = domain => {
@@ -244,8 +244,8 @@ export default class DHClass extends BaseDataItem {
             classItems.push(contentLink.outerHTML);
         }
 
-        const hopeFeatures = await getFeaturesHTMLData(this.hopeFeatures);
-        const classFeatures = await getFeaturesHTMLData(this.classFeatures);
+        const hopeFeatures = await getFeaturesHTMLData(this.hopeFeatures, options);
+        const classFeatures = await getFeaturesHTMLData(this.classFeatures, options);
 
         const suffix = await foundry.applications.handlebars.renderTemplate(
             'systems/daggerheart/templates/sheets/items/class/description.hbs',
