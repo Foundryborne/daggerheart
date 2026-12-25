@@ -25,14 +25,13 @@ export default class DamageField extends fields.SchemaField {
      * @param {object} config               Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
      * @param {string} [messageId=null]     ChatMessage Id where the clicked button belong.
      * @param {boolean} [force=false]       If the method should be executed outside of Action workflow, for ChatMessage button for example.
+     * @this {DHBaseAction}
      */
     static async execute(config, messageId = null, force = false) {
         if (!this.hasDamage && !this.hasHealing) return;
-        if (
-            this.hasRoll &&
-            DamageField.getAutomation() === CONFIG.DH.SETTINGS.actionAutomationChoices.never.id &&
-            !force
-        ) {
+
+        const automation = DamageField.getAutomation();
+        if (this.hasRoll && automation === CONFIG.DH.SETTINGS.actionAutomationChoices.never.id && !force) {
             return;
         }
 
@@ -52,8 +51,6 @@ export default class DamageField extends fields.SchemaField {
         });
         damageConfig.isCritical = Boolean(config.evaluated?.isCritical);
 
-        if (DamageField.getAutomation() === CONFIG.DH.SETTINGS.actionAutomationChoices.always.id)
-            damageConfig.dialog.configure = false;
         if (!damageFormula && resourceFormulas.length && resourceFormulas.every(f => f.fullRestore))
             damageConfig.dialog.configure = false;
         if (config.hasSave) config.onSave = damageConfig.onSave = this.save.damageMod;
@@ -71,13 +68,14 @@ export default class DamageField extends fields.SchemaField {
 
     /**
      * Apply Damage/Healing Action Worflow part.
-     * @param {object} config        Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
-     * @param {*[]} targets     Arrays of targets to bypass pre-selected ones.
+     * @param {MoveContext} config        Object that contains workflow datas. Usually made from Action Fields prepareConfig methods.
+     * @param {import('../../chat-message/_types').TargetData[]} targets     Arrays of targets to bypass pre-selected ones.
      * @param {boolean} force   If the method should be executed outside of Action workflow, for ChatMessage button for example.
+     * @this {DHBaseAction}
      */
     static async applyDamage(config, targets = null, force = false) {
-        targets ??= config.targets.filter(target => target.hitResult?.success);
-        if (!config.damage || !targets?.length || (!DamageField.getApplyAutomation() && !force)) return;
+        targets ??= config.targets.filter(target => target.hitResult?.success || config.evaluated?.isHit(target));
+        if (!config.damage || !targets?.length || !force) return;
 
         for (const resourceKey in config.damage.resources) {
             const resource = config.damage.resources[resourceKey];
@@ -242,17 +240,6 @@ export default class DamageField extends fields.SchemaField {
         return (
             (game.user.isGM && game.system.settings.automation.roll.damage.gm) ||
             (!game.user.isGM && game.system.settings.automation.roll.damage.players)
-        );
-    }
-
-    /**
-     * Return the automation setting for applyDamage method for current user role
-     * @returns {boolean} If applyDamage should be triggered automatically
-     */
-    static getApplyAutomation() {
-        return (
-            (game.user.isGM && game.system.settings.automation.roll.damageApply.gm) ||
-            (!game.user.isGM && game.system.settings.automation.roll.damageApply.players)
         );
     }
 
