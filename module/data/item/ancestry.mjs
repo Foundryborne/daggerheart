@@ -61,7 +61,7 @@ export default class DHAncestry extends BaseDataItem {
     }
 
     /** @inheritdoc */
-    async getDescriptionData(config) {
+    async getDescriptionData(config = {}, options = {}) {
         const showReferenceInline = config.type === 'sheet';
         const reference = (CONFIG.DH.lore.ancestry[this.loreReference] ?? this.loreReference ?? '').replace(/\[\]/g, '');
         const label = _loc('DAGGERHEART.ITEMS.Base.viewReference');
@@ -69,7 +69,7 @@ export default class DHAncestry extends BaseDataItem {
             ? `<p>@UUID[${reference}]{${label}}</p>` : '';
 
         const baseDescription = `${this.description}${referenceLink}`;
-        const features = await getFeaturesHTMLData(this.features);
+        const features = await getFeaturesHTMLData(this.features, options);
         if (!features.length) return { prefix: null, value: baseDescription, suffix: null };
         
         const suffix = await foundry.applications.handlebars.renderTemplate(
