@@ -4,6 +4,7 @@ import { fromUuids, getFeaturesHTMLData, resolveNearestDocument } from '../../he
 import { RefreshType, socketEvent } from '../../systemRegistration/socket.mjs';
 import { ItemBrowser } from '../ui/itemBrowser.mjs';
 import { CharacterCreatorData } from './data.mjs';
+import { SelectSubclassDialog } from './select-subclass.mjs';
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
@@ -658,6 +659,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         await this.save({ parts });
     }
 
+    /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.subclass>>} subclass */
     async selectSubclass(subclass) {
         const classItem = await foundry.utils.fromUuid(subclass.system?.linkedClass);
         if (!classItem) {
@@ -979,8 +981,10 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const item = await foundry.utils.fromUuid(data.uuid);
 
         if (item.type === 'class') {
-            // todo: localize/prompt for subclass in choose a subclass dialog
-            return ui.notifications.warn('Dragging a class does not work. Instead drag a subclass, which will automatically add the class.')
+            const select = new SelectSubclassDialog({}, item);
+            const subclass = await select.resolve();
+            if (subclass) this.selectSubclass(subclass);
+            return;
         }
 
         switch (item?.type) {

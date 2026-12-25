@@ -1,0 +1,11 @@
+<div>
+    <h2>Select Subclass</h2>
+    <div class="choices">
+        {{#each choices as |choice|}}
+            <button data-action="select" data-uuid="{{choice.uuid}}" data-tooltip="#item#{{choice.uuid}}" data-rank="specialization">
+                <img src="{{choice.img}}">
+                <span>{{choice.name}}</span>
+            </button>
+        {{/each}}
+    </div>
+</div>
