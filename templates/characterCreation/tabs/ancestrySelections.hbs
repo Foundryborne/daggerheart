@@ -1,10 +1,13 @@
 <div class="step-header">
     <div class="ancestry-header">
-    <h1 class="title-section">2. {{localize tabs.ancestry.label}}</h1>
-    <label>
-        <input type="checkbox" data-action="mixedAncestryToggle" {{checked mixedAncestry}}/>
-        <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.mixedAncestry"}}</span>
-    </label>
+        <h1 class="title-section">2. {{localize tabs.ancestry.label}}</h1>
+        <label>
+            <input type="checkbox" data-action="mixedAncestryToggle" {{checked mixedAncestry}}/>
+            <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.mixedAncestry"}}</span>
+        </label>
+        {{#if mixedAncestry}}
+            <input class="ancestry-name" type="text" name="ancestryName" value="{{ancestryName}}" />
+        {{/if}}
     </div>
 
     {{#if mixedAncestry}}

@@ -188,8 +188,8 @@
                 position: absolute;
                 right: 50%;
                 background: light-dark(@dark, @beige);
-                width: 1px;
-                height: calc(50% - var(--font-size-14));
+                height: 1px;
+                width: calc(50% - var(--font-size-14));
             }
 
             &::before {
@@ -277,8 +277,7 @@
                     .choice-item-list {
                         display: flex;
                         flex-direction: column;
-                        gap: 30px;
-                        margin-left: 10px;
+                        gap: 8px;
                         width: 100%;
                     }
 
@@ -322,7 +321,16 @@
             min-height: 60px;
 
             .ancestry-header {
+                display: flex;
+                flex-direction: column;
                 min-width: 200px;
+                gap: 5px;
+
+                .title-section { margin-bottom: 0; }
+
+                .ancestry-name {
+                    width: 180px;
+                }
             }
 
             .compendium-list {
@@ -336,8 +344,6 @@
                 gap: 10px;
                 margin-left: auto;
                 align-items: baseline;
-                padding-top: 2px;
-                padding-bottom: 12px;
                 flex: 1;
 
                 .subtitle-section {
