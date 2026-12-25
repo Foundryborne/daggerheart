@@ -237,7 +237,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
             if (confirm) {
                 this.setup = CharacterCreatorData.createDefaultData(this.character);
-                this.save();
+                await this.save();
                 this.changeTab('class', 'setup');
             }
         });
@@ -269,15 +269,23 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         for (const d of this._dragDrop) d.bind(htmlElement);
     }
 
-    async _prepareContext(_options) {
+    async _prepareContext(options) {
         this.tabGroups.setup = this.tabGroups.setup ?? 'class';
-        const context = await super._prepareContext(_options);
+        const context = await super._prepareContext(options);
+        const completion = context.completion = this.setup.checkCompletionStatus();
+        context.tabs = this._getTabs(this.constructor.TABS);
+        context.isLastTab = this.tabGroups.setup === 'equipment';
+        context.nextDisabled = !completion.steps[this.tabGroups.setup];
+
+        // Other render parts generally requires everything, but footer can be minimal
+        // Footer only updates happen on tab switch
+        if (foundry.utils.equals(options.parts, ['footer'])) {
+            return context;
+        }
+        
         context.config = CONFIG.DH;
         context.domains = CONFIG.DH.DOMAIN.allDomains();
         await this.setup.initialize();
-
-        const completion = context.completion = this.setup.checkCompletionStatus();
-        context.tabs = this._getTabs(this.constructor.TABS);
 
         const availableTraitModifiers = game.settings
             .get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew)
@@ -326,10 +334,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
         context.formatLabel = this.formatLabel;
 
-        // footer
-        context.isLastTab = this.tabGroups.setup === 'equipment';
-        context.nextDisabled = !completion.steps[this.tabGroups.setup];
-
         // These sub-renders are pretty much always re-rendered because of tabs anyways
         // We also rely on re-initalizing the setup for effectively everything
         await this._prepareClassContext(context);
@@ -342,6 +346,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async _prepareClassContext(context) {
+        // For some reason, despite initializing, class.system can be null when hitting next 
         context.subclassGroups = this.subclassGroups;
         context.class = this.setup.class ? {
             ...this.setup.class,
@@ -662,7 +667,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         this.setup.domainCards = this.setup.domainCards.filter(
             c => classItem.system.domains?.includes(c.system.domain)
         );
-        return this.save();
+        await this.save();
         this.changeTab('class', 'setup');
     }
 
@@ -748,7 +753,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async save(renderOptions) {
         this.setup.updateSource(this.setup.toObject(false));
         await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
-        this.render(renderOptions);
+        await this.render(renderOptions);
     }
 
     /* -------------------------------------------- */
@@ -844,10 +849,8 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const currentTabIdx = this.TAB_INDICES[this.tabGroups.setup];
         const nextTab = Object.entries(this.TAB_INDICES).find(([id, idx]) => idx === currentTabIdx + 1)?.[0];
         if (nextTab) {
-            this.tabGroups.setup = nextTab;
+            this.changeTab(nextTab, 'setup');
         }
-
-        this.render();
     }
 
     /**
