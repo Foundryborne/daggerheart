@@ -16,20 +16,15 @@ export default class DhMeasuredTemplate extends foundry.canvas.placeables.Measur
         }
     }
 
-    static getRangeLabels(distanceValue, settings) {
-        let result = { distance: distanceValue, units: '' };
-        if (!settings.enabled || !canvas.scene) return result;
-
-        const ranges = canvas.scene.rangeSettings;
-        if (!ranges.enabled) {
-            result.distance = distanceValue;
-            result.units = canvas.scene?.grid?.units;
-            return result;
+    static getRangeLabels(distanceValue, settings = canvas.scene?.rangeSettings) {
+        if (!settings?.enabled) {
+            return { distance: distanceValue, units: canvas.scene?.grid?.units }
         }
 
+        const result = { distance: distanceValue, units: '' };
         distanceValue = Math.round(distanceValue / canvas.grid.distance) * canvas.grid.distance; // round down to nearest 5 
-        const distanceKey = ['melee', 'veryClose', 'close', 'far'].find(r => ranges[r] >= distanceValue);
-        result.distance = game.i18n.localize(`DAGGERHEART.CONFIG.Range.${distanceKey ?? 'veryFar'}.name`);
+        const distanceKey = ['melee', 'veryClose', 'close', 'far'].find(r => settings[r] >= distanceValue);
+        result.distance = _loc(CONFIG.DH.GENERAL.range[distanceKey ?? 'veryFar']?.label);
         return result;
     }
 }
