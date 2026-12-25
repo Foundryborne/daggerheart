@@ -1,6 +1,6 @@
 import { abilities } from '../../config/actorConfig.mjs';
 import { burden } from '../../config/generalConfig.mjs';
-import { fromUuids, getFeaturesHTMLData, resolveNearestDocument } from '../../helpers/utils.mjs';
+import { createHtmlElement, fromUuids, getFeaturesHTMLData, resolveNearestDocument } from '../../helpers/utils.mjs';
 import { RefreshType, socketEvent } from '../../systemRegistration/socket.mjs';
 import { ItemBrowser } from '../ui/itemBrowser.mjs';
 import { CharacterCreatorData } from './data.mjs';
@@ -30,31 +30,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             console.error(ex);
         }
 
-        this.setup ??= new CharacterCreatorData({
-            traits: Object.keys(this.character.system.traits).reduce((acc, key) => {
-                acc[key] = { value: null };
-                return acc;
-            }, {}),
-            ancestry: this.character.system.ancestry ?? {},
-            community: this.character.system.community ?? {},
-            class: this.character.system.class?.value ?? {},
-            subclass: this.character.system.class?.subclass ?? {},
-            experiences: {
-                [foundry.utils.randomID()]: { name: '', value: 2, core: true },
-                [foundry.utils.randomID()]: { name: '', value: 2, core: true }
-            },
-            domainCards: [],
-            equipment: {
-                armor: {},
-                primaryWeapon: {},
-                secondaryWeapon: {},
-                inventory: {
-                    choiceA: {},
-                    choiceB: {}
-                }
-            },
-            visibility: 1
-        });
+        this.setup ??= CharacterCreatorData.createDefaultData(character);
 
         this.subclassGroups = [];
         this.ancestries = [];
@@ -243,6 +219,32 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             .filter(({ item }) => availableDomains.includes(item.system.domain) && item.system.level === 1)
     }
 
+    async _renderFrame(options) {
+        const frame = await super._renderFrame(options);
+        const title = 'Reset Setup Data';
+        const element = createHtmlElement('button', { 
+            className: 'header-control icon fa-solid fa-arrow-rotate-right', 
+            attributes: { type: 'button' },
+            dataset: { tooltip: title }
+        });
+        this.window.controls.insertAdjacentElement('beforebegin', element);
+
+        element.addEventListener('click', async () => {
+            const confirm = await foundry.applications.api.Dialog.confirm({
+                window: { title },
+                content: 'Are you sure you want to reset setup data?'
+            });
+
+            if (confirm) {
+                this.setup = CharacterCreatorData.createDefaultData(this.character);
+                this.save();
+                this.changeTab('class', 'setup');
+            }
+        });
+
+        return frame;
+    }
+
     _getTabs(tabs) {
         const completionStatus = this.setup.checkCompletionStatus();
 
@@ -253,8 +255,10 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                     ? v.active
                     : false;
             v.cssClass = v.active ? 'active' : '';
-            v.disabled = this.setup.visibility < this.TAB_INDICES[v.id];
-            v.complete = completionStatus.steps[v.id];
+            if (v.group === 'setup') {
+                v.disabled = v.id !== 'class' && !completionStatus.steps.class;
+                v.complete = completionStatus.steps[v.id];
+            }
         }
 
         return tabs;
@@ -475,19 +479,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             secondaryWeapon: this.equipment.secondaryWeapon,
             choices: this.setup.equipment.inventory
         }
-    }
-
-    /** 
-     * Calculates what tab we should be allowed to view.
-     * Replace to only requiring class to proceed to traits and on. However we will need an end step check to support that
-     */
-    #calculateUpdateVisibility() {
-        if (Object.values(this.setup.domainCards).every(x => x)) return 7;
-        if (this.getNrSelectedTrait() === 6) return 6; // Experiences are allowed to be blank
-        if (this.setup.community) return 4;
-        if (this.setup.ancestry) return 3;
-        if (this.setup.class && this.setup.subclass) return 2;
-        return 1;
     }
 
     async getEquipmentSuggestions() {
@@ -755,7 +746,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
      * @param {import('@client/applications/api/handlebars-application.mjs').HandlebarsRenderOptions} renderOptions
      */
     async save(renderOptions) {
-        this.setup.visibility = Math.max(this.setup.visibility, this.#calculateUpdateVisibility());
         this.setup.updateSource(this.setup.toObject(false));
         await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
         this.render(renderOptions);

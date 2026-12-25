@@ -49,9 +49,35 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                     choiceA: createDocumentField(),
                     choiceB: createDocumentField()
                 })
-            }),
-            visibility: new fields.NumberField({ initial: 1 })
+            })
         }
+    }
+
+    static createDefaultData(character) {
+        return new CharacterCreatorData({
+            traits: Object.keys(character.system.traits).reduce((acc, key) => {
+                acc[key] = { value: null };
+                return acc;
+            }, {}),
+            ancestry: character.system.ancestry ?? null,
+            community: character.system.community ?? null,
+            class: character.system.class?.value ?? null,
+            subclass: character.system.class?.subclass ?? null,
+            experiences: {
+                [foundry.utils.randomID()]: { name: '', value: 2, core: true },
+                [foundry.utils.randomID()]: { name: '', value: 2, core: true }
+            },
+            domainCards: [],
+            equipment: {
+                armor: null,
+                primaryWeapon: null,
+                secondaryWeapon: null,
+                inventory: {
+                    choiceA: null,
+                    choiceB: null
+                }
+            }
+        });
     }
 
     /** @returns {string[]} */
