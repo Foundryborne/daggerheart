@@ -100,7 +100,8 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         classes: ['daggerheart', 'dialog', 'dh-style', 'character-creation'],
         position: { width: '1250', height: '850' },
         window: {
-            icon: 'fa-solid fa-wand-magic-sparkles'
+            icon: 'fa-solid fa-wand-magic-sparkles',
+            resizable: true
         },
         actions: {
             useSuggestedTraits: this.#onUseSuggestedTraits,
