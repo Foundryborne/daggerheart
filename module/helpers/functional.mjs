@@ -73,7 +73,7 @@ export function keyBy(arr, keyFn) {
  * Similar to lodash's sortBy function.
  * @template T
  * @param {T[]} arr
- * @param {(T) => unknown} fn
+ * @param {(item: T) => unknown} fn
  * @returns {T[]}
  */
 export function sortBy(arr, fn) {

@@ -317,6 +317,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
         const content = await foundry.applications.handlebars.renderTemplate(template, context)
         const container = document.createElement('div');
         container.innerHTML = content;
+        container.children[0].dataset.uuid = this.parent.uuid;
         if (['dark', 'light'].includes(config.theme)) {
             container.children[0].classList.add('themed', `theme-${config.theme}`);
         }

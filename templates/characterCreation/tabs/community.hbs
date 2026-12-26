@@ -3,16 +3,28 @@
     data-tab='{{tabs.community.id}}'
     data-group='{{tabs.community.group}}'
 >
-    <div class="main-selections-container">
-        <fieldset class="section-container">
-            <legend>{{localize "TYPES.Item.community"}}</legend>
-            <div class="selections-outer-container">
-                <div class="selections-container community-card">
-                    {{#> "systems/daggerheart/templates/components/card-preview.hbs" community compendium="communities" }}
-                        {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.selectCommunity"}}
-                    {{/"systems/daggerheart/templates/components/card-preview.hbs"}}
-                </div>
-            </div>
-        </fieldset>
+    <div class="main-selections-container flex-col">
+        <div class="step-header">
+            <h1 class="title-section">3. {{localize tabs.community.label}}</h1>
+        </div>
+        <div class="community-list card-list scroll-container {{#if community}}full{{/if}}">
+            {{#if customCommunity}}
+                {{> communityCard community=customCommunity}}
+            {{/if}}
+            {{#each choosableCommunities as |community|}}
+                {{> communityCard community=community}}
+            {{/each}}
+        </div>
     </div>
 </section>
+
+{{#*inline "communityCard"}}    
+    <div class="card-container">
+        <div class="card {{#if (eq @root.community.uuid community.uuid)}}selected{{/if}}" data-uuid="{{community.uuid}}" data-type="community" data-action="selectItem" {{#if custom}}data-custom{{/if}}>
+            {{{community.embedCard}}}
+        </div>
+        {{#if community.loreReferencePath}}
+            <a data-action="viewLore" data-reference="{{community.loreReferencePath}}"><i class="fa-solid fa-book"></i> {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.communityTab.moreInfo"}}</a>
+        {{/if}}
+    </div>
+{{/inline}}

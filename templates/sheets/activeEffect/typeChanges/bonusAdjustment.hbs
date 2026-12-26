@@ -19,7 +19,6 @@
 {{#*inline "typeSelect"}}
     <div class="form-group">
         <label>{{localize "DAGGERHEART.EFFECTS.ChangeTypes.bonusAdjustment.FIELDS.change.type.label"}}</label>
-        {{log fields.change}}
         <select class="bonus-adjustment-type-select" data-index="{{index}}">
             {{selectOptions fields.change.types selected=change.type localize=true}}
         </select>

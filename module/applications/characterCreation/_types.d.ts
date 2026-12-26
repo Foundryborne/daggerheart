@@ -6,13 +6,13 @@ import DHSubclass from '../../data/item/subclass.mjs';
 import { CharacterCreatorData } from './data.mjs';
 
 interface LoadedData {
-    class: DhItem<DHClass>;
-    subclass: DhItem<DHSubclass>;
-    community: DhItem<DHCommunity>;
-    ancestry: DhItem<DHAncestry>;
+    class: DhItem<DHClass> | null;
+    subclass: DhItem<DHSubclass> | null;
+    community: DhItem<DHCommunity> | null;
+    ancestry: DhItem<DHAncestry> | null;
     ancestryName: string | null;
     mixedAncestry: {
-        second: DhItem<DHAncestry>;
+        second: DhItem<DHAncestry> | null;
         selected: string[];
     } | null;
     domainCards: DHItem<DHDomainCard>[];

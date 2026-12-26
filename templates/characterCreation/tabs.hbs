@@ -1,13 +1,67 @@
-<section class='tab-navigation'>
-    <line-div></line-div>
-    <nav class='feature-tab sheet-tabs tabs' data-group='primary'>
-        {{#each tabs as |tab|}}
-            <a class='{{tab.id}} {{tab.cssClass}}' data-action='tab' data-group='{{tab.group}}' data-tab='{{tab.id}}' {{disabled tab.disabled}}>
-                {{localize tab.label}}
-                <div class="finish-marker {{#if (eq tab.cssClass 'active')}}active{{/if}}">{{#if tab.finished}}<i class="fa-solid fa-check"></i>{{/if}}</div>
-                {{#if tab.optional}}<div class="descriptor">{{localize "DAGGERHEART.GENERAL.Tabs.optional"}}</div>{{/if}}
-            </a>
-        {{/each}}
-    </nav>
-    <line-div></line-div>
+<section class="sidebar-navigation">
+    <h2 class="subtitle-section">
+        Steps
+        <side-line-div></side-line-div>
+    </h2>
+    <ol class='sheet-tabs tabs' data-group='primary'>
+        {{#> step tab=tabs.class}}
+            {{#if class}}
+                <div class="selection"><img src="{{class.img}}" /> {{class.name}}</div>
+            {{/if}}
+            {{#if subclass}}
+                <div class="selection"><img src="{{subclass.img}}" /> {{subclass.name}}</div>
+            {{/if}}
+        {{/step}}
+
+        {{#> step tab=tabs.ancestry}}
+            {{#if primaryAncestry.name}}<span class="selection"><img src="{{primaryAncestry.img}}" />{{primaryAncestry.name}}</span>{{/if}}
+            {{#if secondaryAncestry.name}}<span class="selection"><img src="{{secondaryAncestry.img}}" />{{secondaryAncestry.name}}</span>{{/if}}
+        {{/step}}
+
+        {{#> step tab=tabs.community}}        
+            {{#if community}}<span class="selection"><img src="{{community.img}}" >{{community.name}}</span>{{/if}}
+        {{/step}}
+
+        {{#> step tab=tabs.traits}}{{/step}}
+
+        {{#> step tab=tabs.experience}}
+            {{#if (and class.img subclass.img)}}
+                {{#each experience.values as |experience|}}
+                    {{#if experience.name}}
+                        <span class="selection">- {{experience.name}}</span>
+                    {{else}}
+                        <span class="selection placeholder">- {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.experienceTab.experiencePlaceholder"}}</span>
+                    {{/if}}
+                {{/each}}
+            {{/if}}
+        {{/step}}
+
+        {{#> step tab=tabs.domainCards}}
+            {{#each domainCards as |card|}}
+                <span class="selection"><img src="{{card.img}}" >{{card.name}}</span>
+            {{/each}}
+        {{/step}}
+
+        {{#> step tab=tabs.equipment}}
+            {{#with selectedEquipment.primaryWeapon}}<span class="selection" data-tooltip="#item#{{uuid}}"><img src="{{img}}" />{{name}}</span>{{/with}}
+            {{#with selectedEquipment.secondaryWeapon}}<span class="selection" data-tooltip="#item#{{uuid}}"><img src="{{img}}" />{{name}}</span>{{/with}}
+            {{#with selectedEquipment.armor}}<span class="selection" data-tooltip="#item#{{uuid}}"><img src="{{img}}" />{{name}}</span>{{/with}}
+            {{#with selectedEquipment.choices.choiceA}}<span class="selection" data-tooltip="#item#{{img}}"><img src="{{img}}" >{{name}}</span>{{/with}}
+            {{#with selectedEquipment.choices.choiceB}}<span class="selection" data-tooltip="#item#{{img}}"><img src="{{img}}" >{{name}}</span>{{/with}}
+        {{/step}}
+    </ol>
 </section>
+
+{{#*inline "step"}}
+    <li>
+        <div class="step-status {{#if tab.complete}}complete{{/if}}"><i class="fa-solid fa-check"></i></div>
+        <a class='{{tab.id}} {{tab.cssClass}} {{#if tab.complete}}complete{{/if}}' data-action='tab' data-group='{{tab.group}}' data-tab='{{tab.id}}' {{disabled tab.disabled}}>
+            {{localize tab.label}}
+            <div class="finish-marker {{#if (eq tab.cssClass 'active')}}active{{/if}}">{{#if tab.finished}}<i class="fa-solid fa-check"></i>{{/if}}</div>
+            {{#if tab.optional}}<div class="descriptor">{{localize "DAGGERHEART.GENERAL.Tabs.optional"}}</div>{{/if}}
+        </a>
+        <div class="step-selection">
+            {{> @partial-block}}
+        </div>
+    </li>
+{{/inline}}

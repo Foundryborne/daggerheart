@@ -218,6 +218,11 @@ export const typeConfig = {
                 format: trait => CONFIG.DH.ACTOR.traits[trait]?.label ?? '-'
             },
             {
+                key: 'system.burden',
+                label: 'DAGGERHEART.GENERAL.burden',
+                format: burden => CONFIG.DH.GENERAL.burden[burden]?.label
+            },
+            {
                 key: 'system.tier',
                 label: 'DAGGERHEART.GENERAL.Tiers.singular'
             }

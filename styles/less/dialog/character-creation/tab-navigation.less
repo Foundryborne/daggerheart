@@ -15,4 +15,53 @@
             }
         }
     }
+
+    .sidebar-navigation {
+        .step-selection {
+            display: flex;
+            flex-direction: column;
+            margin: 4px 0 8px;
+            gap: 1px;
+
+            .selection {
+                display: flex;
+                gap: 4px;
+
+                &.placeholder {
+                    font-style: italic;
+                }
+
+                img {
+                    width: 16px;
+                    height: 16px;
+                    object-fit: cover;
+                }
+            }
+        }
+
+        ol li {
+            position: relative;
+            list-style: none;
+
+            .step-status {
+                position: absolute;
+                left: -21px;
+                color: transparent;
+                font-size: 10px;
+                background-color: light-dark(@dark-blue-40, @dark-golden-40);
+                border-radius: 999px;
+                box-sizing: border-box;
+                border: 1px solid light-dark(@dark-blue-60, @golden-90);
+
+                &.complete {
+                    color: light-dark(@dark, @beige);
+                    background: light-dark(@dark-blue-60, @dark-golden-80);
+                }
+            }
+
+            a[disabled] {
+                opacity: 0.5;
+            }
+        }
+    }
 }

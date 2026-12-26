@@ -1,0 +1,14 @@
+<div>
+    <h2>Select Subclass</h2>
+    <div class="choices">
+        {{#each choices as |choice|}}
+            <button data-action="select" data-uuid="{{choice.uuid}}" data-tooltip="#item#{{choice.uuid}}" data-rank="specialization">
+                <img src="{{choice.img}}">
+                <span class="name">{{choice.name}}</span>
+                {{#unless choice.pack}}
+                    <i class="fa-solid fa-globe" data-tooltip="This is a world item"></i>
+                {{/unless}}
+            </button>
+        {{/each}}
+    </div>
+</div>

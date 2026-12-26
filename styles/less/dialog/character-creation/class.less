@@ -1,0 +1,127 @@
+.daggerheart.dh-style.dialog.character-creation {
+    .main-selections-container {
+        .class-info,
+        .subclass-info {
+            min-width: 350px;
+            max-width: 700px;
+            flex: 1;
+        }
+
+        .hope-feature,
+        .class-feature {
+            .description {
+                .typography();
+            }
+        }
+        
+        .class-subclass-container {
+            display: flex;
+            gap: 16px;
+            overflow-y: auto;
+            overflow-x: inherit;
+        }
+
+        .class-info {
+            .class-header {
+                display: flex;
+                gap: 8px;
+            }
+            .dh-card-header .domain-card-banner {
+                position: relative;
+                left: 0;
+                --width: 3.5rem;
+            }
+            .domains {
+                .domains-list {
+                    display: flex;
+                    gap: 10px;
+                    
+                    .domain-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 5px 10px;
+                        border-radius: 3px;
+                        color: light-dark(@dark, @beige);
+                        background: light-dark(@dark-15, @beige-15);
+                        border: 1px solid light-dark(@dark, @beige);
+
+                        img {
+                            width: 20px;
+                            height: 20px;
+                            object-fit: cover;
+                            filter: @golden-filter;
+
+                        }
+                    }
+                }
+            }
+
+            .class-items {
+                .class-item-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+
+                    .class-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+
+                        img {
+                            width: 1.75rem;
+                            height: 1.75rem;
+                            border-radius: 3px;
+                            object-fit: cover;
+                        }
+                    }
+                }
+            }
+        }
+
+        .subclass-info {
+            .subclass-img {
+                width: 100%;
+                min-height: 120px;
+                max-height: 250px;
+                aspect-ratio: 1.53;
+                border-radius: 3px;
+                object-fit: cover;
+                object-position: center center;
+            }
+
+            .description {
+                text-align: center;
+                font-family: @font-subtitle;
+                font-weight: bold;
+                font-size: 18px;
+                background: light-dark(@chat-blue-bg, @golden-bg);
+                padding: 10px 5px;
+                border-radius: 3px;
+                border: 1px solid light-dark(@dark-blue-40, @golden-40);
+            }
+        }
+
+        .empty-message {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            height: -webkit-fill-available;
+            width: 100%;
+            margin: 0;
+
+            .title {
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .hint {
+                flex: unset;
+                color: light-dark(@dark-blue-50, @beige-50);
+                font-style: italic;
+            }
+        }
+    }
+}

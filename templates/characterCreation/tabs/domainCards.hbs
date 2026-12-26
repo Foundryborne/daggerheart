@@ -3,25 +3,21 @@
     data-tab='{{tabs.domainCards.id}}'
     data-group='{{tabs.domainCards.group}}'
 >
-    <div class="main-selections-container">
-        <fieldset class="section-container">
-            <legend>{{localize "TYPES.Item.domainCard"}}</legend>
-            <div class="selections-outer-container">
-                {{#each domainCards as |domainCard id|}}
-                    <div class="selections-container domain-card" data-card="{{id}}"> 
-                        {{#> "systems/daggerheart/templates/components/card-preview.hbs" domainCard compendium="domains"}}
-                            {{#each @root.classDomains }}<div>{{this}}</div>{{/each}}
-                        {{/"systems/daggerheart/templates/components/card-preview.hbs"}}
-                    </div>
-                {{/each}}
-                {{#times missingCards}}
-                    <div class="selections-container domain-card"> 
-                        {{#> "systems/daggerheart/templates/components/card-preview.hbs" compendium="domains"}}
-                            {{#each @root.classDomains }}<div>{{this}}</div>{{/each}}
-                        {{/"systems/daggerheart/templates/components/card-preview.hbs"}}
-                    </div>
-                {{/times}}
-            </div>
-        </fieldset>
+    <div class="main-selections-container flex-col">
+        <div class="step-header">
+            <h1 class="title-section">6. {{localize tabs.domainCards.label}}</h1>
+        </div>
+        <div class="domain-card-list card-list scroll-container {{#if (gte selectedDomainCards.length totalDomainCards)}}full{{/if}}">
+            {{#each customDomainCards as |card|}}
+                <a class="card {{#if (includes @root.selectedDomainCards card.uuid)}}selected{{/if}}" data-uuid="{{card.uuid}}" data-type="domainCard" data-action="selectItem">
+                    {{{card.embedCard}}}
+                </a>
+            {{/each}}
+            {{#each choosableDomainCards as |card|}}
+                <a class="card {{#if (includes @root.selectedDomainCards card.uuid)}}selected{{/if}}" data-uuid="{{card.uuid}}" data-type="domainCard" data-action="selectItem">
+                    {{{card.embedCard}}}
+                </a>
+            {{/each}}
+        </div>
     </div>
 </section>

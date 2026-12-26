@@ -1,0 +1,191 @@
+<section
+    class='tab {{tabs.equipment.cssClass}} {{tabs.equipment.id}}'
+    data-tab='{{tabs.equipment.id}}'
+    data-group='{{tabs.equipment.group}}'
+>
+    <div class="main-selections-container">
+        <div class="step-sidebar">
+            <h1 class="title-section">7. {{localize tabs.equipment.label}}</h1>
+
+            <div class="compendium-list equipment">
+                <div class="items item-list">
+                    <h2 class="subtitle-section">
+                        {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.startingEquipment"}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    {{> selectedItem
+                        item=primaryWeapon
+                        type='primaryWeapon'
+                        emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectPrimaryWeapon")
+                    }}
+                    {{> selectedItem
+                        item=secondaryWeapon
+                        type='secondaryWeapon'
+                        emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectSecondaryWeapon")
+                    }}
+                    {{> selectedItem
+                        item=armor
+                        type='armor'
+                        emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectArmor")
+                    }}
+                </div>
+
+                <div class="start-items">
+                    <h2 class="subtitle-section">
+                        {{localize "DAGGERHEART.GENERAL.take"}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    <div class="item-list">
+                        {{#each inventory.take as |item|}}
+                            <span class="equip-items">
+                                <img src="{{item.img}}" alt="{{item.name}}">
+                                <span>{{item.name}}</span>
+                            </span>
+                        {{/each}}
+                    </div>
+                </div>
+
+                <div class="choices">
+                    <h2 class="subtitle-section">
+                        {{localize "DAGGERHEART.ITEMS.Class.guide.inventory.thenChoose"}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    <div class="d-flex m-top-10">
+                        {{> choiceItems
+                            suggestions=inventory.choiceA.suggestions
+                            path='choiceA'
+                        }}
+                    </div>
+                </div>    
+                <div class="choices">
+                    <h2 class="subtitle-section">
+                        {{localize "DAGGERHEART.ITEMS.Class.guide.inventory.andEither"}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    <div class="d-flex m-top-10">
+                        {{> choiceItems
+                            suggestions=inventory.choiceB.suggestions
+                            path='choiceB'
+                        }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <line-div></line-div>
+
+        <div class="floating-container flex-col">
+            <div class="suggested-equipments">
+                <h2 class="subtitle-section">
+                    {{localize "DAGGERHEART.ITEMS.Class.guide.suggestedEquipment"}}
+                    <side-line-div></side-line-div>
+                </h2>
+
+                <div class="flexrow">
+                    <div class="item-list">
+                        {{#if primaryWeapon.suggestion.name}}
+                            <span class="equip-items" data-tooltip="#item#{{primaryWeapon.suggestion.uuid}}">
+                                <img src="{{primaryWeapon.suggestion.img}}" alt="{{primaryWeapon.suggestion.name}}">
+                                <span>{{primaryWeapon.suggestion.name}}</span>
+                            </span>
+                        {{/if}}
+                        {{#if secondaryWeapon.suggestion.name}}
+                            <span class="equip-items" data-tooltip="#item#{{secondaryWeapon.suggestion.uuid}}">
+                                <img src="{{secondaryWeapon.suggestion.img}}" alt="{{secondaryWeapon.suggestion.name}}">
+                                <span>{{secondaryWeapon.suggestion.name}}</span>
+                            </span>
+                        {{/if}}
+                        {{#if armor.suggestion.name}}
+                            <span class="equip-items" data-tooltip="#item#{{armor.suggestion.uuid}}">
+                                <img src="{{armor.suggestion.img}}" alt="{{armor.suggestion.name}}">
+                                <span>{{armor.suggestion.name}}</span>
+                            </span>
+                        {{/if}}
+                    </div>
+
+                    <button data-action="applySuggestedEquips">
+                        <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.applySuggested"}}</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="equipment-list">
+                <h2 class="subtitle-section">
+                    {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.equipmentList"}}
+                    <side-line-div></side-line-div>
+                </h2>
+                <div class="tab-navigation">
+                <nav class="feature-tab sheet-tabs tabs">
+                    <a
+                        class="{{#if (eq selectedTable.label equipmentGroups.primaryWeapon.label)}}active{{/if}}"
+                        data-table="primaryWeapon" data-action="selectTable"
+                    >
+                        {{equipmentGroups.primaryWeapon.label}}
+                    </a>
+                    <a
+                        class="{{#if (eq selectedTable.label equipmentGroups.secondaryWeapon.label)}}active{{/if}}"
+                        data-table="secondaryWeapon" data-action="selectTable"
+                    >
+                        {{equipmentGroups.secondaryWeapon.label}}
+                    </a>
+                    <a
+                        class="{{#if (eq selectedTable.label equipmentGroups.armor.label)}}active{{/if}}"
+                        data-table="armor" data-action="selectTable"
+                    >
+                        {{equipmentGroups.armor.label}}
+                    </a>
+                </nav>
+                </div>
+                {{#if selectedTable}}
+                    <div class="item-list-header item-browser">
+                        <div class="item-list-img"></div>
+                        <div class="item-list-name" data-sort-key="name" data-sort-type="ASC" data-action="sortList">{{localize 'DAGGERHEART.UI.ItemBrowser.columnName'}}</div>
+                            {{#each selectedTable.columns}}
+                                <div data-key="{{key}}" data-sort-key="{{key}}" data-sort-type="" data-action="sortList">{{localize label}}</div>
+                            {{/each}}
+                    </div>
+                    <div class="item-list m-top-10 scroll-container item-browser">
+                        {{#each selectedTable.items as |item|}}
+                            <div class="item-container item-info" data-item-uuid="{{item.uuid}}" {{#if (and uuid (eq documentName "Item"))}}data-tooltip="#item#{{item.uuid}}"{{/if}} data-action="selectItem" data-type="{{item.type}}">
+                                <img src="{{item.img}}" data-item-key="img" class="item-list-img">
+                                <span data-item-key="name" class="item-list-name">{{item.name}}</span>
+                                {{#each ../selectedTable.columns as |table|}}
+                                    <span data-key="{{table.key}}" data-item-key="{{table.key}}">{{#with (@root.formatLabel ../this this) as | label |}}{{{label}}}{{/with}}</span>
+                                {{/each}}
+                            </div>
+                        {{/each}}
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</section>
+
+{{#*inline "selectedItem"}}
+    {{#if item.name}}
+        <div class="equip-items">
+            <img src="{{item.img}}" alt="{{item.name}}">
+            <p>{{item.name}}</p>
+            <a class="delete"><i class="fa-solid fa-xmark" data-id="{{id}}" data-type="{{type}}" data-item-type="armor" data-action="removeSelectedItem"></i></a>
+        </div>
+    {{else}}
+        <div class="empty-slot">
+            {{emptyMessage}}
+        </div>
+    {{/if}}
+{{/inline}}
+
+{{#*inline "choiceItems"}}
+    <ul class="choice-item-list">
+        {{#each suggestions as |item|}}
+            <span class="equip-items selectable {{#if item.selected}}selected{{/if}}" data-action="equipmentChoice" data-path="{{../path}}" data-uuid="{{item.uuid}}">
+                <img src="{{item.img}}" alt="{{item.name}}">
+                <span>{{item.name}}</span>
+
+                <a>
+                    <i class="fa-regular fa-circle{{#if item.selected}}-check{{/if}}"></i>
+                </a>
+            </span>
+        {{/each}}
+    </ul>
+{{/inline}}

@@ -4,21 +4,154 @@
     data-group='{{tabs.class.group}}'
 >
     <div class="main-selections-container">
-        <fieldset class="section-container">
-            <legend>{{localize "TYPES.Item.class"}}</legend>
-            <div class="selections-outer-container">
-                <div class="selections-container class-card">
-                    {{#> "systems/daggerheart/templates/components/card-preview.hbs" class }}
-                        {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.selectClass"}}
-                    {{/"systems/daggerheart/templates/components/card-preview.hbs"}}
+        <div class="step-sidebar">
+            <h1 class="title-section">1. {{localize tabs.class.label}}</h1>
+            <div class="subclass compendium-list scroll-container">
+                {{#each subclassGroups}}
+                <div class="{{label}} compedium-item">
+                    <h1 class="subtitle-section">
+                        {{label}}
+                        <side-line-div></side-line-div>
+                    </h1>
+                    <ul>
+                        {{> "systems/daggerheart/templates/characterCreation/partials/sidebar-item.hbs"
+                            items=items
+                            action="selectItem"
+                            hasTooltip=true    
+                        }}
+                    </ul>
                 </div>
+                {{/each}}
+            </div>
+        </div>
+        <line-div></line-div>
+        <div class="class-subclass-container scroll-container">
+            {{#if class.name}}
+            <div class="class-info">
+                <div class="class-header">
+                    <div class="dh-card-header">
+                        {{#> "systems/daggerheart/templates/components/card-banner.hbs"
+                            domain=(lookup domains class.system.domains.[0])
+                            domain2=(lookup domains class.system.domains.[1])
+                        }}
+                            {{#if domain}}
+                                <img
+                                    class="domain-icon"
+                                    src="{{domain.src}}"
+                                    data-tooltip="{{domain.label}}"
+                                >
+                            {{/if}}
 
-                <div class="selections-container subclass-card">
-                    {{#> "systems/daggerheart/templates/components/card-preview.hbs" subclass disabled=(not class.img) }}
-                        {{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.selectSubclass"}}
-                    {{/"systems/daggerheart/templates/components/card-preview.hbs"}}
+                            {{#if domain2}}
+                                <img
+                                    class="domain-icon"
+                                    src="{{domain2.src}}"
+                                    data-tooltip="{{domain2.label}}"
+                                >
+                            {{/if}}
+                        {{/ "systems/daggerheart/templates/components/card-banner.hbs"}}
+                    </div>
+                    <div>
+                        <h1 class="title-section">{{class.name}}</h1>
+                        <div class="description">
+                            {{{class.system.description}}}
+                        </div>
+                    </div>
+                </div>
+                <div class="starting-stats m-top-20">
+                    <h2 class="subtitle-section">
+                        {{localize 'DAGGERHEART.ITEMS.Class.startingEvasionScore'}}
+                        &
+                        {{localize 'DAGGERHEART.GENERAL.HitPoints.plural'}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    <ul class="tags m-top-10">
+                        <li class="tag">{{localize 'DAGGERHEART.GENERAL.HitPoints.plural'}}: {{class.system.hitPoints}}</li>
+                        <li class="tag">{{localize 'DAGGERHEART.GENERAL.evasion'}}: {{class.system.evasion}}</li>
+                    </ul>
+                </div>
+                <div class="class-items m-top-20">
+                    <h2 class="subtitle-section">
+                        {{localize 'DAGGERHEART.ITEMS.Class.classItems'}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    <div class="d-flex m-top-10">
+                        <ul class="class-item-list">
+                            {{#each class.inventory.choiceB as |item|}}
+                                <span class="class-item">
+                                    <img src="{{item.img}}" alt="{{item.name}}">
+                                    <span>{{item.name}}</span>
+                                </span>
+                            {{/each}}
+                        </ul>
+                    </div>
+                </div>
+                <div class="hope-feature m-top-20">
+                    <h2 class="subtitle-section">
+                        {{localize 'DAGGERHEART.ITEMS.Class.hopeFeatureLabel' class=class.name}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    {{#each class.hopeFeatures as |feature|}}
+                        <div class="m-top-10 description">
+                            {{{feature.description}}}
+                        </div>
+                    {{/each}}
+                </div>
+                <div class="class-feature m-top-20">
+                    <h2 class="subtitle-section">
+                        {{localize 'DAGGERHEART.ITEMS.Class.classFeatures'}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    {{#each class.classFeatures as |feature|}}
+                        <div class="m-top-10">
+                            <strong>{{{feature.name}}}</strong><br>
+                            <div class="description">{{{feature.description}}}</div>
+                        </div>
+                    {{/each}}
                 </div>
             </div>
-        </fieldset>
+            {{/if}}
+            {{#if subclass.name}}
+            <div class="subclass-info">
+                <h1 class="title-section">{{subclass.name}}</h1>
+                <img class="subclass-img" src="{{subclass.img}}" alt="{{subclass.name}}">
+
+                {{#if subclass.system.spellcastingTrait}}
+                <div class="subclass-trait m-top-20">
+                    <h2 class="subtitle-section">
+                        {{localize 'DAGGERHEART.ITEMS.Subclass.spellcastTrait'}}
+                        <side-line-div></side-line-div>
+                    </h2>
+                    <div class="m-top-10">{{localize (concat 'DAGGERHEART.CONFIG.Traits.' subclass.system.spellcastingTrait '.name')}}</div>
+                </div>
+                {{/if}}
+
+                {{> subclassFeatures subtitle='DAGGERHEART.ITEMS.Subclass.foundationFeatures' type='foundation' list=subclass.foundationFeatures}}
+                {{> subclassFeatures subtitle='DAGGERHEART.ITEMS.Subclass.specializationFeature' type='specialization' list=subclass.specializationFeatures}}
+                {{> subclassFeatures subtitle='DAGGERHEART.ITEMS.Subclass.masteryFeature' type='mastery' list=subclass.masteryFeatures}}
+            </div>
+            {{/if}}
+        </div>
+        {{#unless class.name}}
+        <div class="empty-message">
+            <h2 class="title">{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.classTab.startTitle"}}</h2>
+            <p class="hint">{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.classTab.startSubtitle"}}</p>
+        </div>
+        {{/unless}}
     </div>
 </section>
+
+{{#*inline "subclassFeatures"}}
+    <div class="{{type}}-feature m-top-20 features">
+        <h2 class="subtitle-section">
+            {{localize subtitle}}
+            <side-line-div></side-line-div>
+        </h2>
+        {{#each list as |feature|}}
+            <div class="m-top-10 feature">
+                <i><strong>{{{feature.name}}}:</strong></i>
+                {{{feature.description}}}
+            </div>
+        {{/each}}
+    </div>
+{{/inline}}
