@@ -50,6 +50,18 @@ export class BonusEffectCollection extends Collection {
         if (existing) existing.selected = !existing.selected;
     }
 
+    getEffectCosts(effectId) {
+        const effect = this.get(effectId);
+        if (!effect || effect.origEffect.type !== 'ephemeral') return [];
+
+        return effect.origEffect.system.costs.map(c => ({
+            ephKey: effect.id,
+            key: c.type,
+            value: c.value,
+            name: effect.name
+        }));
+    }
+
     /**
      * Grabs all instances of ActiveEffect.change values from the toggleable bonusEffects of the roll 
      * that match a given change.key partial path.

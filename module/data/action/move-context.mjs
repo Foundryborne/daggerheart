@@ -210,7 +210,7 @@ export class MoveContext {
         // Extract effects, and test conditionals
         const rollData = this.getRollData();
         const applicableEffects = this.actor?.allApplicableEffects({ 
-            noTransferArmor: true, noSelfArmor: true 
+            noTransferArmor: true, noSelfArmor: true, includeEphemerals: true
         }) ?? [];
         this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
             const conditionalPassed = effect.system.testConditionals(rollData, { 
@@ -287,6 +287,15 @@ export class MoveContext {
                 !advantage && disadvantage
                     ? D20Roll.ADV_MODE.DISADVANTAGE
                     : D20Roll.ADV_MODE.NORMAL;
+        }
+    }
+
+    toggleEffectCosts(effectId, currentSelectedState) {
+        if (currentSelectedState) {
+            this.costs = this.costs.filter(x => x.ephKey !== effectId);
+        } else {
+            const effectCosts = this.bonusEffects.getEffectCosts(effectId);
+            this.costs.push(...effectCosts);
         }
     }
 
@@ -575,7 +584,7 @@ export class MoveContext {
                     bonuses,
                     origEffect: effect,
                     conditionalsPassed: conditionalsPassed,
-                    selected: conditionalsPassed && !effect.disabled
+                    selected: conditionalsPassed && !effect.disabled && effect.type !== 'ephemeral'
                 });
             }
 
