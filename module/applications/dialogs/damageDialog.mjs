@@ -78,6 +78,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         const context = await super._prepareContext(_options);
         context.config = CONFIG.DH;
         context.title = this.config.title ?? this.title;
+        context.canRoll = true;
 
         const damage = this.config.calculateDamage();
         context.damage = damage;

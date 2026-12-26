@@ -125,7 +125,7 @@
                 {{selectOptions rollModes selected=selectedMessageMode valueAttr="action" labelAttr="label" localize=true}}
             </select>
         {{/if}}
-        <button class="submit-btn" data-action="submitRoll">
+        <button class="submit-btn" data-action="submitRoll" {{#unless canRoll}} disabled{{/unless}}>
             <i class="fa-solid fa-dice"></i>
             <span class="label">{{localize "DAGGERHEART.GENERAL.roll"}}</span>
         </button>
