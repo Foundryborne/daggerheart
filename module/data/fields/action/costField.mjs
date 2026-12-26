@@ -99,9 +99,10 @@ export default class CostField extends fields.ArrayField {
     static getItemIdCostResource(itemResource) {
         switch (itemResource.key) {
             case CONFIG.DH.GENERAL.itemAbilityCosts.resource.id:
+                const resource = this.actor.items.get(itemResource.itemId)?.system.resource;
                 return {
-                    value: this.parent.resource.value ?? 0,
-                    max: CostField.formatMax.call(this, this.parent?.resource?.max)
+                    value: resource?.value ?? 0,
+                    max: CostField.formatMax.call(this, resource?.max)
                 };
             case CONFIG.DH.GENERAL.itemAbilityCosts.quantity.id:
                 return {

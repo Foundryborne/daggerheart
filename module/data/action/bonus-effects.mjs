@@ -50,7 +50,7 @@ export class BonusEffectCollection extends Collection {
         if (existing) existing.selected = !existing.selected;
     }
 
-    getEffectCosts(effectId) {
+    getEffectCosts({ effectId } = {}) {
         const effect = this.get(effectId);
         if (!effect || effect.origEffect.type !== 'ephemeral') return [];
 
@@ -58,7 +58,8 @@ export class BonusEffectCollection extends Collection {
             ephKey: effect.id,
             key: c.type,
             value: c.value,
-            name: effect.name
+            name: effect.name,
+            itemId: c.type === 'resource' ? effect.origEffect.item?.id : null
         }));
     }
 

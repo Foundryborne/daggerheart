@@ -294,7 +294,7 @@ export class MoveContext {
         if (currentSelectedState) {
             this.costs = this.costs.filter(x => x.ephKey !== effectId);
         } else {
-            const effectCosts = this.bonusEffects.getEffectCosts(effectId);
+            const effectCosts = this.bonusEffects.getEffectCosts({ effectId });
             this.costs.push(...effectCosts);
         }
     }
@@ -303,7 +303,7 @@ export class MoveContext {
         if (currentSelectedState) {
             this.costs = this.costs.filter(x => x.ephKey !== effectId);
         } else {
-            const effectCosts = this.damageEffects.getEffectCosts(effectId);
+            const effectCosts = this.damageEffects.getEffectCosts({ effectId });
             this.costs.push(...effectCosts);
         }
     }
@@ -389,7 +389,7 @@ export class MoveContext {
                 if (cost.itemId) {
                     usefulResources[cost.key] = {
                         value: cost.value,
-                        target: item,
+                        target: this.actor.items.get(cost.itemId),
                         itemId: cost.itemId
                     };
                 }
