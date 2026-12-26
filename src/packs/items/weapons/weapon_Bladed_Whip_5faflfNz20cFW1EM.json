@@ -6,7 +6,46 @@
   "img": "icons/weapons/misc/whip-red-yellow.webp",
   "system": {
     "description": "",
-    "actions": {},
+    "actions": {
+      "IIYWYx5bLDjCpx46": {
+        "type": "effect",
+        "chatDisplay": true,
+        "name": "Quick",
+        "description": "When you make an attack, you can mark a Stress to target another creature within range.",
+        "img": "icons/skills/movement/arrow-upward-yellow.webp",
+        "cost": [
+          {
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "isTag": false,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "_id": "IIYWYx5bLDjCpx46",
+        "effects": [],
+        "systemPath": "actions",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "uses": {
+          "value": null,
+          "max": null,
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        }
+      }
+    },
     "tier": 2,
     "equipped": false,
     "secondary": false,
@@ -116,9 +155,8 @@
         "value": "quick",
         "effectIds": [],
         "actionIds": [
-          "ss8Qu3f33HCTMwXB"
-        ],
-        "config": {}
+          "IIYWYx5bLDjCpx46"
+        ]
       }
     }
   },
