@@ -342,9 +342,10 @@
                 display: flex;
                 flex-direction: row;
                 gap: 10px;
-                margin-left: auto;
                 align-items: baseline;
                 flex: 1;
+                max-width: 1000px;
+                overflow-x: auto;
 
                 .subtitle-section {
                     margin-top: 0;
@@ -362,7 +363,8 @@
                 }
 
                 .ancestry-list {
-                    min-width: 230px;
+                    flex: 1;
+                    min-width: 200px;
                     .equip-items { 
                         img {
                             width: 24px;
@@ -376,6 +378,7 @@
                 
                 .ancestry-features {
                     flex: 1;
+                    min-width: 220px;
 
                     .ancestry-feature {
                         display: flex;
@@ -391,12 +394,6 @@
                     }
                 }
             }
-        }
-
-        .class-info,
-        .subclass-info {
-            min-width: 350px;
-            max-width: 700px;
         }
 
         .traits-info,

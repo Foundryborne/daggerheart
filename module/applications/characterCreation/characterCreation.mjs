@@ -24,7 +24,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         try {
             // Load from previous data. If there isn't any or the data errors, this gets handled separately
             this.setup = character.flags.daggerheart.characterSetup
-                ? new CharacterCreatorData(character.flags.daggerheart.characterSetup)
+                ? new CharacterCreatorData(character.flags.daggerheart.characterSetup, character)
                 : null;
         } catch (ex) {
             console.error(ex);

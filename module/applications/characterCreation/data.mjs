@@ -83,6 +83,9 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
     constructor(data, character) {
         super(data);
         this.character = character;
+        if (!this.character) {
+            throw new Error('This data cannot work without a character');
+        }
     }
 
     /** @returns {string[]} */
@@ -186,6 +189,12 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
                 _stats: this.#resolveStatSource(primaryAncestry.uuid)
             })
         }
+    }
+
+    clone(...args) {
+        const clone = super.clone(...args);
+        clone.character = this.character;
+        return clone;
     }
 
     #resolveStatSource(uuid) {
