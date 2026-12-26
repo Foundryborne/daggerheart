@@ -290,11 +290,20 @@ export class MoveContext {
         }
     }
 
-    toggleEffectCosts(effectId, currentSelectedState) {
+    toggleBonusEffectCosts(effectId, currentSelectedState) {
         if (currentSelectedState) {
             this.costs = this.costs.filter(x => x.ephKey !== effectId);
         } else {
             const effectCosts = this.bonusEffects.getEffectCosts(effectId);
+            this.costs.push(...effectCosts);
+        }
+    }
+
+    toggleDamageEffectCosts(effectId, currentSelectedState) {
+        if (currentSelectedState) {
+            this.costs = this.costs.filter(x => x.ephKey !== effectId);
+        } else {
+            const effectCosts = this.damageEffects.getEffectCosts(effectId);
             this.costs.push(...effectCosts);
         }
     }

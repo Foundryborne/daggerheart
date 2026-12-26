@@ -1,3 +1,5 @@
+import { getAllResources } from '../../helpers/utils.mjs';
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /** @import DamageRoll from "../../dice/damageRoll.mjs" */
@@ -65,6 +67,10 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         return _loc(`DAGGERHEART.EFFECTS.ApplyLocations.${this.config.hasHealing ? 'healing' : 'damage'}Roll.name`);
     }
 
+    get actor() {
+        return this.config.actor ?? null;
+    }
+
     async _prepareContext(_options) {
         // Re-initialize if required first, then get the roll data
         await this.config.initialize();
@@ -122,6 +128,19 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             context.selectedDamageTypes = damageTypes;
         }
 
+        if (this.config.costs.length) {
+            // todo: move label construction to config
+            context.costs = this.config.costs.map(x => ({
+                ...x,
+                label: x.itemId 
+                    ? this.config.item.name
+                    : x.isTag 
+                        ? this.config.actor.system.tags[x.key]?.label
+                        : _loc(getAllResources()[x.key].label)
+            }));
+            context.canRoll = this.config.testSufficientResources();
+        }
+
         return context;
     }
 
@@ -140,6 +159,10 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             }
 
             foundry.utils.mergeObject(this.config.damageOptions, data.damageOptions);
+        }
+
+        if (this.config.costs) {
+            this.config.costs = foundry.utils.mergeObject(this.config.costs, data.costs);
         }
 
         this.render();
@@ -171,7 +194,9 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
 
     /** @this DamageDialog */
     static #onToggleSelectedEffect(_event, button) {
-        this.selectedEffects.toggle(button.dataset.key);
+        const { key, selectedState } = button.dataset;
+        this.selectedEffects.toggle(key);
+        this.config.toggleDamageEffectCosts(key, selectedState === 'true');
         this.render();
     }
 

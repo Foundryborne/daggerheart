@@ -62,6 +62,9 @@ export default class DamageField extends fields.SchemaField {
         if (!damageResult) return false;
         if (damageResult.flags.actionChatMessageHandled) config.flags.actionChatMessageHandled = true;
 
+        config.costs.push(...(damageResult.costs ?? []));
+        config.spendResources();
+
         config.damage = damageResult.damage;
         config.message ??= damageConfig.message;
     }
