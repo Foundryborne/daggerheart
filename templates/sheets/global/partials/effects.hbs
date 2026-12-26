@@ -8,7 +8,7 @@
     <fieldset class="glassy drop-section">
         <legend>
             {{localize title}}
-            {{#if @root.editable}}
+            {{#if (and @root.editable (not disabled))}}
                 <a data-action="createDoc" data-document-class="ActiveEffect" data-type="{{type}}" data-tooltip="{{localize 'DOCUMENT.Create' type=''}}">
                     <i class="fa-solid fa-plus icon-button" inert></i>
                 </a>
