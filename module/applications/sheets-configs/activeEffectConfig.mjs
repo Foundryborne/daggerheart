@@ -1,6 +1,7 @@
 import autocomplete from 'autocompleter';
 import { pickBy } from '../../helpers/functional.mjs';
 import { changeTypes } from '../../data/activeEffect/_module.mjs';
+import { getAllResources } from '../../helpers/utils.mjs';
 
 const { FormDataExtended } = foundry.applications.ux;
 export default class DhActiveEffectConfig extends foundry.applications.sheets.ActiveEffectConfig {
@@ -22,6 +23,8 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
         classes: ['daggerheart', 'sheet', 'dh-style'],
         actions: {
             showItem: DhActiveEffectConfig.#onShowItem,
+            addEphemeralCost: DhActiveEffectConfig.#onAddEphemeralCost,
+            removeEphemeralCost: DhActiveEffectConfig.#onRemoveEphemeralCost,
             addConditional: DhActiveEffectConfig.#onAddConditional,
             removeConditional: DhActiveEffectConfig.#onRemoveConditional,
             addCustomChange: DhActiveEffectConfig.#onAddCustomChange,
@@ -263,6 +266,9 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
         const partContext = await super._preparePartContext(partId, context);
         switch (partId) {
             case 'header':
+                const localizationType = this.document.type.capitalize();
+                partContext.effectSubTypeLabel = _loc(`DAGGERHEART.ACTIVEEFFECT.${localizationType}.subtitle`);
+                partContext.effectSubTypeTooltip = _loc(`DAGGERHEART.ACTIVEEFFECT.${localizationType}.subtitleTooltip`);
                 const originItem = this.document?.item ?? await fromUuid(this.document.origin);
                 if (originItem) {
                     partContext.originItem = originItem.item ?? (originItem instanceof Item ? originItem : null);
@@ -291,6 +297,11 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
                     label: _loc(`EFFECT.DURATION.UNITS.${value}`),
                     group: CONST.ACTIVE_EFFECT_TIME_DURATION_UNITS.includes(value) ? groups.time : groups.combat
                 }));
+
+                if (this.document.type === 'ephemeral') {
+                    partContext.ephemeralCostOptions = getAllResources();
+                }
+
                 break;
             case 'conditionals': 
                 partContext.conditionalOptions = CONFIG.DH.EFFECTS.conditionalTypes;
@@ -538,6 +549,27 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
         if (!itemId) return;
         const item = fromUuidSync(itemId);
         if (item.visible) item.sheet?.render({ force: true });
+    }
+
+    static #onAddEphemeralCost() {
+        const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
+        const existingCosts = submitData.system.costs ? Object.values(submitData.system.costs) : [];
+        const updatedCosts = [...existingCosts, { type: 'hope', value: 1 }];
+
+        return this.submit({ updateData: { 
+            'system.costs': updatedCosts
+        }});
+    }
+
+    static #onRemoveEphemeralCost(_event, button) {
+        const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
+        if (!submitData.system.costs) return;
+
+        const updatedCosts = Object.values(submitData.system.costs)
+            .filter((_, index) => index !== Number.parseInt(button.dataset.index))
+        return this.submit({ updateData: { 
+            'system.costs': updatedCosts
+        }});
     }
 
     /**

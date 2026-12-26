@@ -1,4 +1,5 @@
 <div class="effects-sections">
+        {{> "fieldset" title="DAGGERHEART.GENERAL.ephemeralEffects" effects=effects.ephemerals type="ephemeral" hideDisable="true" }}
     {{> "fieldset" title="DAGGERHEART.GENERAL.activeEffects" effects=effects.actives}}
     {{> "fieldset" title="DAGGERHEART.GENERAL.inactiveEffects" effects=effects.inactives disabled=true}}
 </div>
@@ -24,6 +25,7 @@
                     actorType=(ifThen ../actorType ../actorType @root.document.type)
                     hideResources=true
                     disabled=../disabled
+                    hideDisable=../hideDisable
                 }}
             {{/each}}
         </ul>

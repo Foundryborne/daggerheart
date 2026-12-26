@@ -595,12 +595,17 @@ export default function DHApplicationMixin(Base) {
         async _prepareEffectsContext(context, _options) {
             context.effects = {
                 actives: [],
+                ephemerals: [],
                 inactives: []
             };
 
-            const effects = this.document.allApplicableEffects?.({ noTransferArmor: true }) ?? this.document.effects;
+            const effects = 
+                this.document.allApplicableEffects?.({ noTransferArmor: true, includeEphemerals: true })
+                ?? this.document.effects;
             for (const effect of effects) {
-                const list = effect.active ? context.effects.actives : context.effects.inactives;
+                const list = effect.type === 'ephemeral' ?
+                    context.effects.ephemerals : 
+                    (effect.active ? context.effects.actives : context.effects.inactives);
                 const rollData = (effect.item ?? effect.actor ?? this.document).getRollData();
                 const isSuppressed = effect.isSuppressed;
                 const invalid = !effect.system.testConditionals(rollData);
