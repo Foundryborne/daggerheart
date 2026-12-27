@@ -7,7 +7,7 @@ export default class DhAppearance extends foundry.abstract.DataModel {
         const { StringField, BooleanField, SchemaField } = foundry.data.fields;
 
         return {
-            useResourcePips: new BooleanField({ initial: false }),
+            useResourcePips: new BooleanField({ initial: true }),
             displayFear: new StringField({
                 required: true,
                 choices: CONFIG.DH.GENERAL.fearDisplay,
