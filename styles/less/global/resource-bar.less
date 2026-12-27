@@ -27,6 +27,7 @@
     width: fit-content;
     min-height: 22px;
     flex-wrap: wrap;
+    flex: 1;
 
     .slot {
         transition: all 0.3s ease;
@@ -75,6 +76,7 @@
     color: @beige;
 
     .slot-label {
+        --dh-input-color-text: @sidebar-status-color-label;
         display: flex;
         align-items: center;
         color: @sidebar-status-color-label;
@@ -105,23 +107,36 @@
     .slot-label {
         border-radius: 6px 0px 0px 6px;
         padding: 0 4px;
+        .label {
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
         .value {
             font-variant-numeric: tabular-nums;
             border: unset;
             padding: 0;
-            .current {
+
+            display: flex;
+            align-items: center;
+
+            .current:not(:has(input)),
+            .current input,
+            .max {
+                width: calc(2ch + 4px);
                 display: inline-block;
+                padding: 2px;
+                border-radius: 0;
+            }
+            
+            .current:not(:has(input)),
+            .current input {
                 text-align: end;
-                width: 2ch;
+                margin-right: 1px;
             }
             .max {
-                display: inline-block;
                 text-align: start;
-                width: 2ch;
             }
-        }
-        .label {
-            padding: 0;
         }
     }
     
@@ -260,11 +275,4 @@
         border-bottom: none;
         border-radius: 6px 6px 0 0;
     }
-}
-
-// Overrides for sidebar usage.
-aside[data-application-part="sidebar"] .resources-section .slot-bar {
-    display: grid;
-    grid-template-columns: repeat(6, min-content);
-    grid-auto-flow: row;
 }

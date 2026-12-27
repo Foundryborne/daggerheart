@@ -82,8 +82,23 @@
 
         &.pip-display {
             .resources-section {
+                align-items: stretch;
                 justify-content: space-around;
+                flex-direction: column;
                 margin: 8px 2px 0 2px;
+                gap: 3px;
+
+                // Overrides for sidebar usage.
+                .slot-bar {
+                    display: grid;
+                    grid-template-columns: repeat(12, minmax(0, 1fr));
+                    grid-auto-flow: row;
+                    gap: 2px;
+
+                    .slot {
+                        width: 100%;
+                    }
+                }
             }
         }
 
