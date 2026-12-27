@@ -26,17 +26,32 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.damage.dice",
-            "type": "add",
-            "value": "2d6",
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "value": {
+              "multiplier": "flat",
+              "custom": "",
+              "flatMultiplier": "2",
+              "dice": "d6",
+              "bonus": "0"
+            },
+            "damageType": null
           }
         ],
         "duration": {
           "description": ""
         },
-        "conditionals": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          }
+        ],
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": [],

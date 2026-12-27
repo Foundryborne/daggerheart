@@ -65,11 +65,18 @@
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.roll.bonus",
-            "type": "add",
-            "value": 2,
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "roll",
+            "value": {
+              "multiplier": "flat",
+              "custom": "",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "2"
+            },
+            "damageType": null
           }
         ],
         "duration": {
