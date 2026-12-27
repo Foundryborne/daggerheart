@@ -170,13 +170,7 @@ export default class D20Roll extends DHRoll {
             if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
         }
 
-        if (config.skips?.createMessage) {
-            await triggerChatRollFx([roll]);
-        } else if (!config.source?.message) {
-            config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            config.message = await this.toMessage(roll, config);
-        }
-
+        this.buildPostConfigure(config, roll);
         return config;
     }
 

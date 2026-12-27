@@ -86,13 +86,13 @@ export default class DamageRoll extends DHRoll {
             if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
         }
 
-        if (config.skips?.createMessage) {
-            await triggerChatRollFx([roll]);
-        } else if (!config.source?.message) {
-            config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            config.message = await this.toMessage(roll, config);
-        }
+        this.buildPostConfigure(config, roll, chatMessage);
+        return config;
+    }
 
+    static async buildPostConfigure(config, roll, chatMessage) {
+        await super.buildPostConfigure(config, roll);
+        
         if (config.source?.message) {
             chatMessage.update({ 
                 system: {
@@ -101,8 +101,6 @@ export default class DamageRoll extends DHRoll {
                 }
             });
         }
-
-        return config;
     }
 
     static formatGlobal(rolls) {

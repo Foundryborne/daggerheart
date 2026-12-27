@@ -406,27 +406,32 @@ export class MoveContext {
         }
 
         const isSuccess = this.roll?.success; // is this the right property?
-        const resources = CostField.getRealCosts(this.costs)
-            .filter(
-                c =>
+
+        const costsToConsume = this.costs.filter(
+            c =>
+                !c.paid && (
                     alwaysConsume ||
                     (!successCost && (!c.consumeOnSuccess || isSuccess)) ||
                     (successCost && c.consumeOnSuccess)
-            )
-            .reduce((a, c) => {
-                const resource = usefulResources[c.key];
-                if (resource) {
-                    a.push({
-                        key: c.key,
-                        value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
-                        target: resource.target,
-                        itemId: resource.itemId,
-                        isTag: Boolean(resource.isTag)
-                    });
-                }
+                )
+        );
 
-                return a;
-            }, []);
+        for (const cost of costsToConsume) cost.paid = true;
+
+        const resources = CostField.getRealCosts(costsToConsume).reduce((a, c) => {
+            const resource = usefulResources[c.key];
+            if (resource) {
+                a.push({
+                    key: c.key,
+                    value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
+                    target: resource.target,
+                    itemId: resource.itemId,
+                    isTag: Boolean(resource.isTag)
+                });
+            }
+
+            return a;
+        }, []);
 
         this.resourceUpdates.addResources(resources);
         await this.resourceUpdates.updateResources();

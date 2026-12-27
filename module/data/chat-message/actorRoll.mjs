@@ -406,7 +406,6 @@ export default class DhActorRoll extends DhBaseChatData {
     async onRollDamage(event) {
         event.stopPropagation();
         const config = await this.getContext({ event });
-        config.costs = [];
         
         await this.action?.workflow.get('damage')?.execute(config, this._id, true);
     }
