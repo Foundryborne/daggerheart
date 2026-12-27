@@ -11,10 +11,6 @@
         }
 
         .main-selections-container {
-            .ancestry-mixed-controller label {
-                background-image: url(../assets/parchments/dh-parchment-dark.png);
-            }
-
             .selections-container
             .ancestry-preview-info-container
             .ancestry-preview-features
@@ -23,10 +19,6 @@
             }
 
             .traits-container {
-                .suggested-traits-container .suggested-trait-container {
-                    background-image: url('../assets/parchments/dh-parchment-dark.png');
-                }
-
                 .traits-inner-container .trait-container {
                     background: url('../assets/svg/trait-shield-light.svg') no-repeat;
                     
@@ -35,6 +27,10 @@
                         text-shadow: none;
                     }
                 }
+            }
+
+            .class-info .domains .domain-list .domain-item img {
+                filter: brightness(0) saturate(100%);
             }
         }  
     }
@@ -53,44 +49,472 @@
         }
     }
 
+    .subtitle-section {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+        font-family: @font-subtitle;
+        font-weight: bold;
+        text-transform: capitalize;
+        color: light-dark(@dark, @beige);
+        margin-bottom: 5px;
+    }
+
     .main-selections-container {
         display: flex;
-        flex-direction: column;
-        gap: 4px;
+        flex-direction: row;
+        gap: 16px;
+        height: -webkit-fill-available;
+        overflow: hidden;
 
-        .ancestry-mixed-controller {
-            position: relative;
+        &.flex-col { flex-direction: column; gap: 12px; }
+
+        &:has(.card-list) {
+            overflow: visible; // allows the hover to be visible despite going out of bounds
+        }
+
+        line-div {
+            height: auto;
+            width: 1px;
+            border-bottom: none;
+            border-left: 1px solid @color-border;
+            mask-image: linear-gradient(180deg, transparent 0%, black 50%, transparent 100%);
+        }
+
+        side-line-div {
+            width: auto;
+            flex: 1;
+        }
+
+        button {
+            height: 40px;
+            white-space: nowrap;
+            padding: 10px;
+            font-family: @font-body;
+            font-weight: bold;
+            max-width: fit-content;
+            min-width: 150px;
+        }
+
+        .m-top-40 {
+            margin-top: 40px;
+        }
+
+        .m-top-20 {
+            margin-top: 20px;
+        }
+
+        .m-top-10 {
+            margin-top: 10px;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .title-section {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: @font-subtitle;
+            color: light-dark(@dark, @beige);
+            margin-bottom: 10px;
+        }
+
+        .subtitle-section {
             display: flex;
             align-items: center;
-            justify-content: center;
-            width: 100%;
-            gap: 4px;
-            margin-bottom: 8px;
+            gap: 5px;
+            font-size: 14px;
+            font-family: @font-subtitle;
+            font-weight: bold;
+            text-transform: capitalize;
+            color: light-dark(@dark, @beige);
+            margin-bottom: 5px;
+        }
 
-            &.active {
-                label {
-                    opacity: 1;
+        .subtitle-trait {
+            font-family: @font-subtitle;
+            font-weight: bold;
+            font-size: 12px;
+            color: light-dark(@dark, @beige);
+            width: fit-content;
+            margin: 0;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+
+            .tag {
+                display: flex;
+                flex-direction: row;
+                gap: 4px;
+                justify-content: center;
+                align-items: center;
+                padding: 3px 5px;
+                font: var(--font-size-12) @font-body;
+
+                background: light-dark(@dark-15, @beige-15);
+                border: 1px solid light-dark(@dark, @beige);
+                border-radius: 3px;
+            }
+
+            .label {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                font-size: var(--font-size-12);
+            }
+        }
+
+        .choice-side-label {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: var(--font-size-14);
+            font-family: @font-subtitle;
+            font-weight: bold;
+            text-transform: capitalize;
+            color: light-dark(@dark, @beige);
+            height: auto;
+
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                right: 50%;
+                background: light-dark(@dark, @beige);
+                height: 1px;
+                width: calc(50% - var(--font-size-14));
+            }
+
+            &::before {
+                bottom: 0%;
+                mask-image: linear-gradient(0deg, transparent 0%, black 100%);
+            }
+
+            &::after {
+                top: 0%;
+                mask-image: linear-gradient(180deg, transparent 0%, black 100%);
+            }
+
+            side-line-div {
+                rotate: 90deg;
+                color: light-dark(@dark, @beige);
+            }
+        }
+
+        .equip-items {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 3px;
+
+            &.selectable {
+                padding-right: 8px;
+                border: 1px solid transparent;
+
+                &:hover {
+                    background: light-dark(@dark-blue-40, @dark-golden-40);
+                    cursor: pointer;
+                }
+
+                &.selected {
+                    background: light-dark(@dark-blue-60, @dark-golden-80);
+                    border: 1px solid light-dark(@dark-blue-40, @golden-40);
                 }
             }
 
-            label {
-                position: absolute;
-                font-size: var(--font-size-18);
-                font-weight: bold;
-                padding: 0 2px;
-                background-image: url(../assets/parchments/dh-parchment-light.png);
-                border: 1px solid @color-border;
-                border-radius: 6px;
-                color: light-dark(@beige, @dark);
-                opacity: 0.4;
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                gap: 4px;
+            img {
+                width: 40px;
+                height: 40px;
+                object-fit: cover;
+                border-radius: 3px;
             }
 
-            input {
-                width: 50%;
+            a {
+                margin-left: auto;
+            }
+        }
+
+        .step-sidebar,
+        .step-header {
+            width: 250px;
+            min-width: 250px;
+            display: flex;
+            flex-direction: column;
+
+            .compendium-list {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                overflow-y: auto;
+                padding-bottom: 32px;
+                height: -webkit-fill-available;
+
+                &.domains {
+                    .domain-card {
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+
+                        .delete { margin-left: auto; }
+
+                        img {
+                            width: 40px;
+                            height: 40px;
+                            object-fit: cover;
+                            border-radius: 3px;
+                        }
+                    }
+                }
+
+                &.equipment {
+                    .choice-item-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                        width: 100%;
+                    }
+
+                    .item-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--spacer-4);
+                    }
+                }
+
+                .compedium-item {
+                    ul .sidebar-item-container {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+
+                        &:not(:first-child) {
+                            margin-top: 5px;
+                        }
+
+                        &:hover {
+                            background: light-dark(@dark-blue-40, @dark-golden-40);
+                            cursor: pointer;
+                        }
+
+                        img {
+                            width: 40px;
+                            height: 40px;
+                            object-fit: cover;
+                            border-radius: 3px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .step-header {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            min-height: 60px;
+
+            .ancestry-header {
+                display: flex;
+                flex-direction: column;
+                min-width: 200px;
+                gap: 5px;
+
+                .title-section { margin-bottom: 0; }
+
+                .ancestry-name {
+                    width: 180px;
+                }
+            }
+
+            .compendium-list {
+                flex-direction: row;
+                padding: 0;
+            }
+
+            .mixed-ancestry {
+                display: flex;
+                flex-direction: row;
+                gap: 10px;
+                align-items: baseline;
+                flex: 1;
+                max-width: 1000px;
+                overflow-x: auto;
+
+                .subtitle-section {
+                    margin-top: 0;
+                }
+
+                .ancestry-feature-description {
+                    font-size: 14px;
+                }
+
+                .ancestry-list,
+                .ancestry-features {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+
+                .ancestry-list {
+                    flex: 1;
+                    min-width: 200px;
+                    .equip-items { 
+                        img {
+                            width: 24px;
+                            height: 24px;
+                        }
+                    }
+                    .empty-slot {
+                        height: 24px;
+                    }
+                }
+                
+                .ancestry-features {
+                    flex: 1;
+                    min-width: 220px;
+
+                    .ancestry-feature {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        height: 24px;
+                        label {
+                            cursor: pointer;
+                        }
+                        input {
+                            margin-block: 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        .traits-info,
+        .experience-info {
+            min-width: 450px;
+            max-width: 900px;
+        }
+
+        .floating-container {
+            &.flex-col { flex-direction: column; }
+
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            flex: 1;
+        }
+
+        .community-info {
+            max-width: 800px;
+
+            img {
+                height: 100%;
+                min-width: 350px;
+                max-width: 500px;
+                border-radius: 3px;
+                object-fit: cover;
+            }
+
+            .container {
+                display: flex;
+                gap: 10px;
+            }
+        }
+
+        .ancestry-list,
+        .domain-card-list,
+        .community-list {
+            &.card-list {
+                --card-width: 14.75rem;
+                overflow-y: auto;
+                padding: 10px 0 10px 10px;
+                flex: 1;
+                gap: 16px;
+                align-items: start;
+                align-content: start;
+                margin-left: -10px;
+
+                .card-container {
+                    display: flex;
+                    flex-direction: column;
+                    justify-items: center;
+                    align-items: center;
+
+                    a {
+                        opacity: .8;
+                        font-style: italic;
+                        margin-top: 8px;
+                    }
+                }
+
+                .card {
+                    text-shadow: none;
+                    border-radius: 12px;
+                    transition: all 0.3s ease;
+                    position: relative;
+
+                    // Certain things included in order to 
+                    .dh-card {
+                        will-change: opacity;
+                        transition: opacity 0.3s ease;
+                        img {
+                            will-change: transform; // scrolling w/ large images in 1440p is slow in ancestry without
+                            transition: none;
+                        }
+                    }
+
+                    &:not(.selected):hover { 
+                        box-shadow: 0 0 12px rgb(129, 224, 255);
+                    }
+
+                    &.selected {
+                        box-shadow: 0 0 12px rgb(129, 224, 255); // todo: color variable this
+                    }
+
+                    .lore-reference {
+                        --fa-width: auto;
+                        position: absolute;
+                        top: 10px;
+                        right: 10px;
+                        width: 2.5rem;
+                        height: 2.5rem;
+                        border: 3px solid @golden-40;
+                        border-radius: 50%;
+                        text-box-trim: trim-both cap;
+                        background-color: @dark-golden;
+                        font-size: var(--font-size-18);
+
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+                }
+
+                &.full .card {
+                    &:not(.selected) .dh-card {
+                        opacity: 0.7;
+                    }
+                }
+            }
+        }
+
+        .suggested-equipments {
+            .item-list {
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            button {
+                height: 25px;
+                font-size: 14px;
             }
         }
 
@@ -98,12 +522,23 @@
             display: flex;
             justify-content: center;
             width: 100%;
-            margin-bottom: 8px;
 
             input {
                 width: 50%;
                 text-align: center;
             }
+        }
+
+        .empty-slot {
+            text-align: center;
+            place-content: center;
+
+            width: 100%;
+            box-sizing: border-box;
+            height: 40px;
+            border: 1px dashed light-dark(@dark-blue-50, @beige-50);
+            border-radius: 3px;
+            color: light-dark(@dark-blue-50, @beige-50);
         }
 
         .selections-container {
@@ -220,23 +655,6 @@
             display: flex;
             gap: 16px;
 
-            .suggested-traits-container {
-                display: flex;
-                flex-wrap: wrap;
-                width: 176px;
-                gap: 4px;
-                margin-bottom: 8px;
-
-                .suggested-trait-container {
-                    width: 56px;
-                    white-space: nowrap;
-                    border: 1px solid @color-border;
-                    border-radius: 6px;
-                    color: light-dark(@beige, @dark);
-                    background-image: url('../assets/parchments/dh-parchment-light.png');
-                }
-            }
-
             .traits-inner-container {
                 width: 100%;
                 display: flex;
@@ -320,81 +738,6 @@
                     width: 100%;
                     resize: none;
                     border-color: light-dark(@dark-blue, @golden);
-                }
-            }
-        }
-
-        .creation-action-footer {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-
-            .footer-section {
-                display: flex;
-                align-items: center;
-                gap: 32px;
-
-                nav {
-                    flex: 1;
-                    gap: 8px;
-                    border: 0;
-
-                    a {
-                        flex: 1;
-                        text-align: center;
-                        display: flex;
-                        justify-content: center;
-                        position: relative;
-                        border: 1px solid @color-border;
-                        border-radius: 6px;
-
-                        .nav-section-text {
-                            position: relative;
-                            display: flex;
-                            align-items: center;
-                        }
-
-                        .finish-marker {
-                            position: absolute;
-                            align-self: center;
-                            top: -10px;
-                            padding: 4px;
-                            border: 1px solid;
-                            border-radius: 50%;
-                            height: 20px;
-                            width: 20px;
-                            font-size: var(--font-size-14);
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            background-color: var(--color-cool-4);
-                            content: '';
-
-                            &.finished {
-                                background-color: var(--color-warm-2);
-                            }
-                        }
-
-                        .descriptor {
-                            position: absolute;
-                            bottom: -8px;
-                            font-size: var(--font-size-12);
-                            border-radius: 8px;
-                            width: 56px;
-                            text-align: center;
-                            line-height: 1;
-                            border: 1px solid @color-border;
-                            border-radius: 6px;
-                            color: light-dark(@beige, @dark);
-                            background-image: url(../assets/parchments/dh-parchment-light.png);
-                        }
-                    }
-                }
-
-                button {
-                    flex: 1;
-                    height: 100%;
-                    white-space: nowrap;
                 }
             }
         }

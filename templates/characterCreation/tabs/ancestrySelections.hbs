@@ -1,0 +1,93 @@
+<div class="step-header">
+    <div class="ancestry-header">
+        <h1 class="title-section">2. {{localize tabs.ancestry.label}}</h1>
+        <label>
+            <input type="checkbox" data-action="mixedAncestryToggle" {{checked mixedAncestry}}/>
+            <span>{{localize "DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.mixedAncestry"}}</span>
+        </label>
+        {{#if mixedAncestry}}
+            <input class="ancestry-name" type="text" name="ancestryName" value="{{ancestryName}}" />
+        {{/if}}
+    </div>
+
+    {{#if mixedAncestry}}
+    <div class="ancestry mixed-ancestry flex-row">
+        <div class="ancestry-list">
+            <h2 class="subtitle-section">
+                {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.tabs.ancestry'}}
+                <side-line-div></side-line-div>
+            </h2>
+            {{> selectedItem
+                item=primaryAncestry
+                type='primaryAncestry'
+                emptyMessage=(localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectAncestry')
+            }}
+
+                {{> selectedItem
+                    item=secondaryAncestry
+                    type='secondaryAncestry'
+                    emptyMessage=(localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectAncestry')
+                }}
+
+        </div>
+
+        {{#each selections as |group|}}
+            <div class="ancestry-features">
+                <h2 class="subtitle-section m-top-20">
+                    {{#if (eq group.ancestryType "primary")}}
+                        {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectPrimaryAncestry'}}
+                    {{else}}
+                        {{localize 'DAGGERHEART.APPLICATIONS.CharacterCreation.ancestryTab.selectSecondaryAncestry'}}
+                    {{/if}}
+                    <side-line-div></side-line-div>
+                </h2>
+                {{#each group.features as |choice|}}
+                    {{> ancestryFeature
+                        name=(concat group.ancestryType " primary-ancestry")
+                        ancestry=group.ancestry
+                        feature=choice.feature
+                        uuid=choice.feature.uuid
+                        selected=choice.selected 
+                        ancestryType=group.ancestryType
+                        featureType=choice.featureType
+                    }}
+                {{/each}}
+            </div>
+        {{/each}}
+    </div>
+    {{/if}}
+</div>
+
+{{#*inline "ancestryFeature"}}
+    <div class="ancestry-feature">
+        {{#if @root.mixedAncestry}}
+            <input
+                type="radio"
+                id="creator-{{ancestryType}}-{{featureType}}"
+                name="{{name}}"
+                data-action="selectAncestryFeature"
+                data-uuid="{{uuid}}"
+                data-ancestry-type="{{ancestryType}}"
+                data-feature-type="{{featureType}}"
+                {{checked selected}}
+            >
+        {{/if}}
+        <label for="creator-{{ancestryType}}-{{featureType}}" data-tooltip="{{feature.system.description}}">
+            <strong>{{feature.name}}</strong>
+        </label>
+    </div>
+{{/inline}}
+
+{{#*inline "selectedItem"}}
+    {{#if item.name}}
+        <div class="equip-items">
+            <img src="{{item.img}}" alt="{{item.name}}">
+            <span>{{item.name}}</span>
+            <a class="delete"><i class="fa-solid fa-xmark" data-id="{{id}}" data-type="{{type}}" data-item-type="ancestry" data-action="removeSelectedItem"></i></a>
+        </div>
+    {{else}}
+        <div class="empty-slot">
+            {{emptyMessage}}
+        </div>
+    {{/if}}
+{{/inline}}

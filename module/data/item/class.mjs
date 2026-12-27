@@ -95,6 +95,7 @@ export default class DHClass extends BaseDataItem {
         }
     }
 
+    /** @returns {DhItem<InstanceType<typeof CONFIG.Item.dataModels.subclass>>[]} */
     async fetchSubclasses() {
         const sourceUuid = this.parent.sourceUuid;
         const subclasses = game.items.filter(x => x.type === 'subclass' && x.system.linkedClass === sourceUuid);
