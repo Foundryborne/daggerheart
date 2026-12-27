@@ -2,7 +2,7 @@ import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
 import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
 import { BonusEffectCollection } from './bonus-effects.mjs';
-import { getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
+import { getAllResources, getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
 import { getChatTargetData } from '../chat-message/helpers.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
@@ -252,6 +252,14 @@ export class MoveContext {
             // todo: consider deleting calcCosts and handling all sanitization here. A lot of the bind logic is confusing to follow
             const CostField = game.system.api.fields.ActionFields.CostField;
             this.costs = CostField.calcCosts.call(this.action?.actor ? this.action : { actor: this.actor }, this.costs);
+            const resources = getAllResources();
+            for (const cost of this.costs) {
+                cost.label = cost.itemId 
+                    ? (this.actor.items.get(cost.itemId)?.name ?? 'N/A')
+                    : cost.isTag 
+                        ? (this.actor.system.tags?.[cost.key]?.label ?? 'N/A')
+                        : _loc(resources[cost.key].label)
+            }
         }
 
         if (this.uses) {
@@ -314,7 +322,7 @@ export class MoveContext {
      * @returns {boolean}
      */
     testSufficientResources() {
-        if (!this.costs) return true;
+        if (!this.costs?.length) return true;
 
         const actionLike = this.action ?? { actor: this.actor };
 

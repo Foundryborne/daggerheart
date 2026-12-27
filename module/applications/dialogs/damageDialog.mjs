@@ -1,5 +1,3 @@
-import { getAllResources } from '../../helpers/utils.mjs';
-
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /** @import DamageRoll from "../../dice/damageRoll.mjs" */
@@ -129,18 +127,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             context.selectedDamageTypes = damageTypes;
         }
 
-        if (this.config.costs.length) {
-            // todo: move label construction to config
-            context.costs = this.config.costs.map(x => ({
-                ...x,
-                label: x.itemId 
-                    ? this.actor.items.get(x.itemId).name
-                    : x.isTag 
-                        ? this.config.actor.system.tags[x.key]?.label
-                        : _loc(getAllResources()[x.key].label)
-            }));
-            context.canRoll = this.config.testSufficientResources();
-        }
+        context.canRoll = this.config.testSufficientResources();
 
         return context;
     }
