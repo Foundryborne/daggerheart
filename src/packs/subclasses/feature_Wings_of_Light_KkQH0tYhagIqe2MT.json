@@ -83,7 +83,15 @@
         "duration": {
           "description": ""
         },
-        "conditionals": [],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          }
+        ],
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": [],
