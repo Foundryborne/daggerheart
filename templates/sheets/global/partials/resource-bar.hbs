@@ -20,10 +20,6 @@
                 <span class='slot {{#if (gte ../resource.value (add this 1))}}filled{{/if}} {{#if ../largePips}}large{{/if}}' data-action="{{../action}}" data-value="{{add this 1}}">
                 </span>
             {{/times}}
-        
-            {{#times resource.emptyPips}}
-                <span class="empty-slot"></span>
-            {{/times}}
         </div>
     </div>
 {{else}}
