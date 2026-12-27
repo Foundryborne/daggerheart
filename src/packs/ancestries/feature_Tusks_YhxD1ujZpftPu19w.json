@@ -140,7 +140,7 @@
             "value": {
               "multiplier": "flat",
               "custom": "",
-              "flatMultiplier": "0",
+              "flatMultiplier": "1",
               "dice": "d6",
               "bonus": "0"
             },
