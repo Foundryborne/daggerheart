@@ -38,6 +38,19 @@
                 display: block;
                 flex: 1;
 
+                &.small {
+                    flex: none;
+                    width: auto;
+                    height: 49px;
+                    display: flex;
+                    gap: 0;
+                    flex-direction: column;
+
+                    .form-fields {
+                        justify-content: center;
+                    }
+                }
+
                 label {
                     line-height: normal;
                     color: inherit;

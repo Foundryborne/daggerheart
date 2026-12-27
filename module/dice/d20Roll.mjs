@@ -86,7 +86,7 @@ export default class D20Roll extends DHRoll {
                 value: this.data.traits[this.options.roll.trait].value
             } : null,
             ...foundry.utils.deepClone(this.options.roll.baseModifiers ?? []),
-            ...this.bonusEffects.getModifiers(this.data)
+            ...this.bonusEffects.getModifiers(config.getRollData())
         ].filter(Boolean);
 
         const actorExperiences = this.data?.experiences ?? {};

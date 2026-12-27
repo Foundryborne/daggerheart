@@ -743,9 +743,10 @@ export default class DhActor extends Actor {
             ? config
             : await MoveContext.build(config, { actor: this });
         const result = await config.rollClass.build(config);
-        if (!config.skips.resources) {
+        if (result && !config.skips.resources) {
             await config.spendResources();
         }
+
         return result;
     }
 

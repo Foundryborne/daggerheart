@@ -55,6 +55,7 @@ export class BonusEffectCollection extends Collection {
         if (!effect || effect.origEffect.type !== 'ephemeral') return [];
 
         return effect.origEffect.system.costs.map(c => ({
+            ...c,
             ephKey: effect.id,
             key: c.type,
             value: c.value,
@@ -86,7 +87,8 @@ export class BonusEffectCollection extends Collection {
                 const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
                     rollData,
                     change,
-                    effect.origEffect
+                    effect.origEffect,
+                    { useUnmodifiedRolldata: true }
                 );
                 const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
                 modifiers.push({ label: effect.name, value: typedValue });

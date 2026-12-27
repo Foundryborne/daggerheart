@@ -82,6 +82,7 @@ export class MoveContext {
         /** The list of selected experiences for the roll. Changes in the dialog. */
         this.experiences = data.experiences ?? [];
         /** The list of selected costs. Consumed via spendResources() and changes in the dialog */
+        this.baseScale = data.costs?.find(c => c.scalable)?.total ?? 1;
         this.costs = data.costs ?? [];
         /** The uses that will be spent by this context */
         this.uses = data.uses;

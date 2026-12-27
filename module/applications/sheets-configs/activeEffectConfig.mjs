@@ -230,6 +230,10 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             element.addEventListener('change', this.#onBonusAdjustmentTypeChange.bind(this));
         }
 
+        for (const element of htmlElement.querySelectorAll('.ephemeral-scalable-checkbox')) {
+            element.addEventListener('change', this.#onEphemeralScalableChange.bind(this));
+        }
+
         // Handle changes in bonus change types
         for (const bonusEl of htmlElement.querySelectorAll('fieldset[data-type=bonus]')) {
             const affects = bonusEl.querySelector('.affects select');
@@ -398,6 +402,15 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             changes[index].change.type = event.target.value;
         }
         return this.submit({ updateData: { system: { changes } } });
+    }
+
+    #onEphemeralScalableChange(event) {
+        const submitData = this._processFormData(null, this.form, new FormDataExtended(this.form));
+        const costs = Object.values(submitData.system.costs ?? {});
+        costs[event.target.dataset.costKey].scalable = event.target.checked;
+        costs[event.target.dataset.costKey].step ??= 1;
+
+        return this.submit({ updateData: { system: { costs } } });
     }
 
     static #onAddDamageReductionCost(event) {

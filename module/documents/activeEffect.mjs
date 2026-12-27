@@ -82,7 +82,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
             throw new Error('The array of sub-types to restrict to must not be empty.');
         }
 
-        const creatableEffects = types || ['base', 'ephemeral'];
+        const creatableEffects = types || ['base'];
         const documentTypes = this.TYPES.filter(type => creatableEffects.includes(type)).map(type => {
             const labelKey = `TYPES.ActiveEffect.${type}`;
             const label = game.i18n.has(labelKey) ? game.i18n.localize(labelKey) : type;
@@ -176,7 +176,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
         super._applyChangeUnguided(actor, change, changes, options);
     }
 
-    static getChangeValue(model, change, effect) {
+    static getChangeValue(model, change, effect, { useUnmodifiedRolldata } = {}) {
         let value = change.value.toString();
         const useOrigin = value.toLowerCase().includes('origin.@') && effect.origin;
         let origin = null;
@@ -195,7 +195,9 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
         const stackingParsedValue = effect.system.stacking
             ? Roll.replaceFormulaData(value, { stacks: effect.system.stacking.value })
             : value;
-        const evalValue = this.effectSafeEval(itemAbleRollParse(stackingParsedValue, actor, item));
+        const evalValue = this.effectSafeEval(
+            itemAbleRollParse(stackingParsedValue, actor, item, useUnmodifiedRolldata ? model : null)
+        );
         return evalValue ?? value;
     }
 

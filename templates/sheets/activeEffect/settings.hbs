@@ -8,7 +8,12 @@
 
             {{#each source.system.costs as | cost |}}
                 <div class="ephemeral-container">
-                    {{formGroup ../systemFields.costs.element.fields.scalable value=cost.scalable name=(concat "system.costs." @key ".scalable") localize=true }}
+                    <div class="form-group small">
+                        <label>{{localize "DAGGERHEART.GENERAL.scalable"}}</label>
+                        <div class="form-fields">
+                            <input type="checkbox" name="{{concat "system.costs." @key ".scalable"}}" class="ephemeral-scalable-checkbox" data-cost-key="{{@key}}" {{checked cost.scalable}} />
+                        </div>
+                    </div>
                     {{formGroup ../systemFields.costs.element.fields.type value=cost.type name=(concat "system.costs." @key ".type") choices=@root.ephemeralCostOptions blank=false localize=true }}
                     {{formGroup ../systemFields.costs.element.fields.value value=cost.value name=(concat "system.costs." @key ".value") localize=true }}
                     {{#if cost.scalable}}
