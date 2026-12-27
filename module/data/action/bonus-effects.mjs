@@ -11,6 +11,10 @@ export class BonusEffectCollection extends Collection {
         this.update(data);
     }
 
+    get selected() {
+        return this.filter(b => b.selected);
+    }
+
     /**
      * Merge new effects into old effects, removing/adding what exists, while maintaining references
      * @param {Map<string, import("./_types").BonusEffect> | Record<string, import("./_types").BonusEffect> | import("./_types").BonusEffect[]} newEffects 
@@ -23,30 +27,25 @@ export class BonusEffectCollection extends Collection {
             ? newEffects
             : [...newEffects instanceof Map ? newEffects.values() : Object.values(newEffects)];
         const newKeys = list.map(e => e.id);
-        for (const item of list) {
-            const existing = this.get(item.id);
+        for (const effect of list) {
+            const existing = this.get(effect.id);
 
             // If changes have led to a conditional swap, update selection to match
-            if (existing && existing.conditionalsPassed !== item.conditionalsPassed) {
-                existing.selected = item.conditionalsPassed;
+            if (existing && existing.conditionalsPassed !== effect.conditionalsPassed) {
+                existing.selected = effect.conditionalsPassed;
             }
 
             const newItem = foundry.utils.mergeObject(
                 existing ?? {}, 
                 { 
-                    ...item, 
-                    selected: existing?.selected ?? item?.selected,
-                    costs: existing?.costs ?? (item.origEffect.system?.costs ?? []).map(cost => ({
-                        ...cost,
-                        key: cost.type,
-                        effectKey: item.origEffect.id,
-                        itemId: cost.type === 'resource' ? item.origEffect.item?.id : null
-                    })) 
+                    ...effect, 
+                    selected: existing?.selected ?? effect?.selected,
+                    costs: existing?.costs ?? effect?.costs
                 },
                 { recursive: false }
             );
 
-            this.set(item.id, newItem);
+            this.set(effect.id, newItem);
         }
         for (const oldKey of this.keys().filter(k => !newKeys.includes(k))) {
             this.delete(oldKey);

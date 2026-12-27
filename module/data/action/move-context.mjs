@@ -249,6 +249,10 @@ export class MoveContext {
         }
 
         if (this.costs && this.actor) {
+            // Filter out costs from disabled bonus effects
+            const enabledEffectIds = [this.bonusEffects.selected, this.damageEffects.selected].flat().map(b => b.id);
+            this.costs = this.costs.filter(c => !c.effectId || enabledEffectIds.includes(c.effectId));
+
             // todo: consider deleting calcCosts and handling all sanitization here. A lot of the bind logic is confusing to follow
             const CostField = game.system.api.fields.ActionFields.CostField;
             this.costs = CostField.calcCosts.call(this.action?.actor ? this.action : { actor: this.actor }, this.costs);
@@ -260,6 +264,7 @@ export class MoveContext {
                         ? (this.actor.system.tags?.[cost.key]?.label ?? 'N/A')
                         : _loc(resources[cost.key].label)
             }
+
         }
 
         if (this.uses) {
@@ -609,7 +614,13 @@ export class MoveContext {
                     bonuses,
                     origEffect: effect,
                     conditionalsPassed: conditionalsPassed,
-                    selected: conditionalsPassed && !effect.disabled && effect.type !== 'ephemeral'
+                    selected: conditionalsPassed && !effect.disabled && effect.type !== 'ephemeral',
+                    costs: (effect.system?.costs ?? []).map(cost => ({
+                        ...cost,
+                        key: cost.type,
+                        effectKey: effect.id,
+                        itemId: cost.type === 'resource' ? effect.item?.id : null
+                    })) 
                 });
             }
 
