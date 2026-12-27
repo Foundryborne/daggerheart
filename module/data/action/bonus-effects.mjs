@@ -33,7 +33,16 @@ export class BonusEffectCollection extends Collection {
 
             const newItem = foundry.utils.mergeObject(
                 existing ?? {}, 
-                { ...item, selected: existing?.selected ?? item?.selected },
+                { 
+                    ...item, 
+                    selected: existing?.selected ?? item?.selected,
+                    costs: existing?.costs ?? (item.origEffect.system?.costs ?? []).map(cost => ({
+                        ...cost,
+                        key: cost.type,
+                        effectKey: item.origEffect.id,
+                        itemId: cost.type === 'resource' ? item.origEffect.item?.id : null
+                    })) 
+                },
                 { recursive: false }
             );
 
@@ -48,20 +57,6 @@ export class BonusEffectCollection extends Collection {
     toggle(id) {
         const existing = this.get(id);
         if (existing) existing.selected = !existing.selected;
-    }
-
-    getEffectCosts({ effectId } = {}) {
-        const effect = this.get(effectId);
-        if (!effect || effect.origEffect.type !== 'ephemeral') return [];
-
-        return effect.origEffect.system.costs.map(c => ({
-            ...c,
-            effectKey: effect.id,
-            key: c.type,
-            value: c.value,
-            name: effect.name,
-            itemId: c.type === 'resource' ? effect.origEffect.item?.id : null
-        }));
     }
 
     /**
