@@ -11,14 +11,16 @@
                 {{formInput document.system.schema.fields.featureForm value=document.system.featureForm choices=featureFormChoices disabled=featureFormData.disabled localize=true}}
             </div>
         </div>
-        <div class="form-group">
-            <label>{{localize "DAGGERHEART.ITEMS.Feature.actorResources"}}</label>
-            <div class="form-fields">
-                <multi-select name="system.actorResources">
-                    {{selectOptions featureActorResources selected=document.system.actorResources localize=true}}
-                </multi-select>
+        {{#if showActorResources}}
+            <div class="form-group">
+                <label>{{localize "DAGGERHEART.ITEMS.Feature.actorResources"}}</label>
+                <div class="form-fields">
+                    <multi-select name="system.actorResources">
+                        {{selectOptions featureActorResources selected=document.system.actorResources localize=true}}
+                    </multi-select>
+                </div>
             </div>
-        </div>
+        {{/if}}
         {{#if (or (eq document.actor.type "adversary") pools.length)}}
             <div class="form-group">
                 <label>{{localize "DAGGERHEART.ITEMS.Feature.adversaryPools"}}</label>
@@ -29,26 +31,28 @@
     
     {{> "systems/daggerheart/templates/sheets/global/partials/resource-section/resource-section.hbs" }}
 
-    <fieldset>
-        <legend data-tooltip="{{localize "DAGGERHEART.ITEMS.Feature.characterVariablesTooltip"}}">
-            {{localize "DAGGERHEART.ITEMS.Feature.characterVariables"}}
-            <a data-action="addPropertyVariable"><i class="fa-solid fa-plus icon-button"></i></a>
-        </legend>
-        {{#if document.system.variables.length}}
-            <div class="variable-row">
-                <div>{{localize "DAGGERHEART.ITEMS.Feature.variableProperty"}}</div>
-                <div>{{localize "DAGGERHEART.ITEMS.Feature.variableInitialValue"}}</div>
-                <div class="controls"></div>
-            </div>
-        {{/if}}
-        {{#each document.system.variables as |variable idx|}}
-            <div class="variable-row" data-idx="{{idx}}">
-                {{formInput @root.systemFields.variables.element.fields.key value=variable.key name=(concat "system.variables." idx ".key")}}
-                {{formInput @root.systemFields.variables.element.fields.initialValue value=variable.initialValue  name=(concat "system.variables." idx ".initialValue")}}
-                <div class="controls">
-                    <a data-action="removePropertyVariable"><i class="fa-solid fa-trash icon-button"></i></a>
+    {{#if showCharacterVariables}}
+        <fieldset>
+            <legend data-tooltip="{{localize "DAGGERHEART.ITEMS.Feature.characterVariablesTooltip"}}">
+                {{localize "DAGGERHEART.ITEMS.Feature.characterVariables"}}
+                <a data-action="addPropertyVariable"><i class="fa-solid fa-plus icon-button"></i></a>
+            </legend>
+            {{#if document.system.variables.length}}
+                <div class="variable-row">
+                    <div>{{localize "DAGGERHEART.ITEMS.Feature.variableProperty"}}</div>
+                    <div>{{localize "DAGGERHEART.ITEMS.Feature.variableInitialValue"}}</div>
+                    <div class="controls"></div>
                 </div>
-            </div>
-        {{/each}}
-    </fieldset>
+            {{/if}}
+            {{#each document.system.variables as |variable idx|}}
+                <div class="variable-row" data-idx="{{idx}}">
+                    {{formInput @root.systemFields.variables.element.fields.key value=variable.key name=(concat "system.variables." idx ".key")}}
+                    {{formInput @root.systemFields.variables.element.fields.initialValue value=variable.initialValue  name=(concat "system.variables." idx ".initialValue")}}
+                    <div class="controls">
+                        <a data-action="removePropertyVariable"><i class="fa-solid fa-trash icon-button"></i></a>
+                    </div>
+                </div>
+            {{/each}}
+        </fieldset>
+    {{/if}}
 </section>
