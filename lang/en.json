@@ -547,6 +547,7 @@
                 "setupSkipTitle": "Skipping Character Setup",
                 "setupSkipContent": "You are skipping the Character Setup by adding this manually. The character setup is the blinking button in the top-right. Are you sure you want to continue?",
                 "story": "Story",
+                "steps": "Steps",
                 "title": "{actor} - Character Setup",
                 "tabs": {
                     "ancestry": "Ancestry",
@@ -560,7 +561,8 @@
                 },
                 "classTab": {
                     "startTitle": "Character Creator",
-                    "startSubtitle": "Select a Subclass to start"
+                    "startSubtitle": "Select a Subclass to start",
+                    "selectubclass": "Select a Subclass"
                 },
                 "ancestryTab" : {
                     "selectAncestry": "Select a Ancestry",

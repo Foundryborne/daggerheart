@@ -53,6 +53,7 @@
                     </div>
                     <div>
                         <h1 class="title-section">{{class.name}}</h1>
+                        <p class="hint">{{class.system.attribution.source}}</p>
                         <div class="description">
                             {{{class.system.description}}}
                         </div>
@@ -114,6 +115,7 @@
             {{#if subclass.name}}
             <div class="subclass-info">
                 <h1 class="title-section">{{subclass.name}}</h1>
+                <p class="hint">{{subclass.system.attribution.source}}</p>
                 <img class="subclass-img" src="{{subclass.img}}" alt="{{subclass.name}}">
 
                 {{#if subclass.system.spellcastingTrait}}
