@@ -300,6 +300,7 @@ export class MoveContext {
     }
 
     toggleBonusEffectCosts(effectId, currentSelectedState) {
+        this.bonusEffects.toggle(effectId);
         if (currentSelectedState) {
             this.costs = this.costs.filter(x => x.effectKey !== effectId);
         } else {
@@ -309,6 +310,7 @@ export class MoveContext {
     }
 
     toggleDamageEffectCosts(effectId, currentSelectedState) {
+        this.damageEffects.toggle(effectId);
         if (currentSelectedState) {
             this.costs = this.costs.filter(x => x.effectKey !== effectId);
         } else {
