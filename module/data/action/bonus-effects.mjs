@@ -56,7 +56,7 @@ export class BonusEffectCollection extends Collection {
 
         return effect.origEffect.system.costs.map(c => ({
             ...c,
-            ephKey: effect.id,
+            effectKey: effect.id,
             key: c.type,
             value: c.value,
             name: effect.name,

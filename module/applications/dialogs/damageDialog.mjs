@@ -127,6 +127,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             context.selectedDamageTypes = damageTypes;
         }
 
+        context.costs = this.config.costs;
         context.canRoll = this.config.testSufficientResources();
 
         return context;

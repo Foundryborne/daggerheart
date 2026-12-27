@@ -88,6 +88,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
 
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
         context.selectedEffects = this.selectedEffects;
+        context.costs = this.config.costs;
         context.canRoll = this.config.testSufficientResources();
 
         if (this.config.uses?.max) {
