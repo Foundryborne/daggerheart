@@ -1,19 +1,26 @@
 {{#if useResourcePips}}
-    <div class="slot-section">
+    <div class="slot-section horizontal">
+        <div class="slot-label">
+            <span class="label">
+                {{#if (eq key "system.resources.hitPoints.value")}}
+                    <i class="fa-solid fa-heart" inert></i>
+                {{else if (eq key "system.resources.stress.value")}}
+                    <i class="fa-solid fa-bolt" inert></i>
+                {{else}}
+                    {{localize label}}</span>
+                {{/if}}
+            <span class="value">
+                <span class="current"><input type="number" name="{{key}}" value="{{resource.value}}" class="plain" min="0" max="{{resource.max}}"/></span>
+                /
+                <span class="max">{{resource.max}}</span>
+            </span>
+        </div> 
         <div class="slot-bar">
             {{#times resource.max}}
                 <span class='slot {{#if (gte ../resource.value (add this 1))}}filled{{/if}} {{#if ../largePips}}large{{/if}}' data-action="{{../action}}" data-value="{{add this 1}}">
                 </span>
             {{/times}}
-        
-            {{#times resource.emptyPips}}
-                <span class="empty-slot"></span>
-            {{/times}}
         </div>
-        <div class="slot-label">
-            <span class="label">{{localize label}}</span>
-            <span class="value">{{resource.value}} / {{resource.max}}</span>
-        </div> 
     </div>
 {{else}}
     <div class="status-section">

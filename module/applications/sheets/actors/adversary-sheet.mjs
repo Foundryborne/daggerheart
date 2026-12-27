@@ -112,11 +112,6 @@ export default class AdversarySheet extends DHBaseActorSheet {
             acc[key] = this.document.system.resources[key];
             return acc;
         }, {});
-        const maxResource = Math.max(context.resources.hitPoints.max, context.resources.stress.max);
-        context.resources.hitPoints.emptyPips =
-            context.resources.hitPoints.max < maxResource ? maxResource - context.resources.hitPoints.max : 0;
-        context.resources.stress.emptyPips =
-            context.resources.stress.max < maxResource ? maxResource - context.resources.stress.max : 0;
         
         return context;
     }
