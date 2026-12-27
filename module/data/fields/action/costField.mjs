@@ -180,7 +180,7 @@ export default class CostField extends fields.ArrayField {
     static formatMax(max) {
         max ??= 0;
         if (isNaN(max)) {
-            const roll = Roll.replaceFormulaData(max, this.getRollData());
+            const roll = Roll.replaceFormulaData(max, this.getRollData ? this.getRollData() : this.actor.getRollData());
             max = roll.total;
         }
         return Number(max);

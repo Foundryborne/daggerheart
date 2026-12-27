@@ -18,6 +18,14 @@ export default class EphemeralEffect extends BaseEffect {
                     label: 'DAGGERHEART.GENERAL.value',
                     min: 1,
                     initial: 1
+                }),
+                scalable: new fields.BooleanField({
+                    label: 'DAGGERHEART.GENERAL.scalable'
+                }),
+                step: new fields.NumberField({ 
+                    label: 'DAGGERHEART.GENERAL.step',
+                    nullable: true, 
+                    initial: null 
                 })
             }))
         }

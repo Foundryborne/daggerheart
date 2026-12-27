@@ -96,7 +96,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
             context.costs = this.config.costs.map(x => ({
                 ...x,
                 label: x.itemId 
-                    ? this.config.item.name
+                    ? this.actor.items.get(x.itemId).name
                     : x.isTag 
                         ? this.config.actor.system.tags[x.key]?.label
                         : _loc(getAllResources()[x.key].label)

@@ -383,16 +383,16 @@ export class MoveContext {
         };
 
         // Include item costs
-        const item = this.item;
-        if (item) {
-            for (const cost of this.costs) {
-                if (cost.itemId) {
-                    usefulResources[cost.key] = {
-                        value: cost.value,
-                        target: this.actor.items.get(cost.itemId),
-                        itemId: cost.itemId
-                    };
-                }
+        for (const cost of this.costs) {
+            if (cost.itemId) {
+                const item = this.actor.items.get(cost.itemId);
+                if (!item) continue;
+
+                usefulResources[cost.key] = {
+                    value: cost.value,
+                    target: item,
+                    itemId: cost.itemId
+                };
             }
         }
 

@@ -8,8 +8,12 @@
 
             {{#each source.system.costs as | cost |}}
                 <div class="ephemeral-container">
+                    {{formGroup ../systemFields.costs.element.fields.scalable value=cost.scalable name=(concat "system.costs." @key ".scalable") localize=true }}
                     {{formGroup ../systemFields.costs.element.fields.type value=cost.type name=(concat "system.costs." @key ".type") choices=@root.ephemeralCostOptions blank=false localize=true }}
                     {{formGroup ../systemFields.costs.element.fields.value value=cost.value name=(concat "system.costs." @key ".value") localize=true }}
+                    {{#if cost.scalable}}
+                        {{formGroup ../systemFields.costs.element.fields.step value=cost.step name=(concat "system.costs." @key ".step") localize=true }}
+                    {{/if}}
                     <a data-action="removeEphemeralCost" data-index="{{@key}}"><i class="fa-solid fa-trash"></i></a>
                 </div>
             {{/each}}
