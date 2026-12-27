@@ -88,7 +88,7 @@ export class BonusEffectCollection extends Collection {
                     rollData,
                     change,
                     effect.origEffect,
-                    { useUnmodifiedRolldata: true }
+                    rollData
                 );
                 const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
                 modifiers.push({ label: effect.name, value: typedValue });

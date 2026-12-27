@@ -176,7 +176,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
         super._applyChangeUnguided(actor, change, changes, options);
     }
 
-    static getChangeValue(model, change, effect, { useUnmodifiedRolldata } = {}) {
+    static getChangeValue(model, change, effect, rollData) {
         let value = change.value.toString();
         const useOrigin = value.toLowerCase().includes('origin.@') && effect.origin;
         let origin = null;
@@ -196,7 +196,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
             ? Roll.replaceFormulaData(value, { stacks: effect.system.stacking.value })
             : value;
         const evalValue = this.effectSafeEval(
-            itemAbleRollParse(stackingParsedValue, actor, item, useUnmodifiedRolldata ? model : null)
+            itemAbleRollParse(stackingParsedValue, actor, item, rollData)
         );
         return evalValue ?? value;
     }
