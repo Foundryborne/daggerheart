@@ -329,7 +329,7 @@ export class MoveContext {
         const actionLike = this.action ?? { actor: this.actor };
 
         const CostField = game.system.api.fields.ActionFields.CostField;
-        const realCosts = CostField.getRealCosts.call(actionLike, this.costs);
+        const realCosts = CostField.getRealCosts.call(actionLike, this.costs.filter(c => !c.paid));
         const hasFearCost = realCosts.findIndex(c => c.key === 'fear');
 
         if (hasFearCost > -1) {
