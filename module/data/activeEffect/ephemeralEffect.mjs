@@ -7,6 +7,9 @@ export default class EphemeralEffect extends BaseEffect {
 
         return {
             ...super.defineSchema(),
+            availableAtMainRoll: new fields.BooleanField({  
+                label: 'DAGGERHEART.ACTIVEEFFECT.Ephemeral.availableAtMainRoll'
+            }), 
             costs: new fields.ArrayField(new fields.SchemaField({
                 type: new fields.StringField({
                     label: 'DAGGERHEART.ACTIVEEFFECT.Ephemeral.costType',

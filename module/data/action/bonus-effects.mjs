@@ -65,7 +65,7 @@ export class BonusEffectCollection extends Collection {
      * @returns {[{ label: string; value: any; damageType?: "physical" | "magical" | null}]}
      */
     getModifiers(rollData) {
-        const path = `system.bonuses.${this.type}`
+        const path = `system.bonuses.${this.type}`;
 
         const modifiers = [];
         for (const effect of this.contents) {
@@ -87,7 +87,8 @@ export class BonusEffectCollection extends Collection {
                 const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
                 modifiers.push({ label: effect.name, value: typedValue });
             }
-            for (const bonus of effect.bonuses) {
+            // effect.bonuses for type=roll can contain damage bonuses to be selected and carried over to the damage step - filtering to this.type for modifiers.
+            for (const bonus of effect.bonuses.filter(x => x.affects === this.type)) {
                 const adjustments = rollData.rules?.bonusAdjustments?.[bonus.identifier] ?? [];
                 const formula = bonus.getFormula({ adjustments, rollData });
                 modifiers.push({ label: effect.name, value: formula, damageType: bonus.damageType });

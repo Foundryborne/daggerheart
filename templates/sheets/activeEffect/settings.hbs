@@ -1,5 +1,6 @@
 <section class="tab settings {{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
     {{#if (eq source.type 'ephemeral')}}
+        {{formGroup systemFields.availableAtMainRoll value=source.system.availableAtMainRoll name=(concat "system.availableAtMainRoll") localize=true }}
         <fieldset class="one-column">
             <legend>
                 {{localize "DAGGERHEART.ACTIVEEFFECT.Ephemeral.costTitle"}}

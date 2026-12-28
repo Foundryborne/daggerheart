@@ -257,7 +257,8 @@
                 "subtitleTooltip": "Ephemeral Effects are options presented during roll dialogs instead of always being applied. They can have costs associated with using them.",
                 "costTitle": "Ephemeral Costs",
                 "costType": "Cost Type",
-                "multipleCostsLabel": "Multiple"
+                "multipleCostsLabel": "Multiple",
+                "availableAtMainRoll": "Available At Main Roll"
             }
         },
         "ACTORS": {

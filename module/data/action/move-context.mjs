@@ -587,8 +587,9 @@ export class MoveContext {
     #extractBonusEffects(type, { rollData }) {
         if (!this.actor) return {};
 
+        const damageKeys = ['system.bonuses.damage', 'system.rules.attack.damage.hpDamageMultiplier'];
         const changeKeys = [`system.bonuses.${type}`];
-        if (type === 'damage' || type === 'healing') changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
+        if (['damage', 'healing'].includes(type)) changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
 
         return (this.#effects ?? []).reduce((acc, effect) => {
             if (!(effect instanceof ActiveEffect)) return acc;
@@ -598,8 +599,13 @@ export class MoveContext {
             const conditionalsPassed = effect.system?.testConditionals?.(rollData, { phase: 'roll' });
 
             // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
-            const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.affects === type);
-            if (bonuses?.length || effect.system.changes?.some(x => changeKeys.some(key => x.key?.includes(key)))) {
+            const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.getAffectsType(type));
+            if (
+                bonuses?.length || 
+                effect.system.changes?.some(x => 
+                    changeKeys.some(key => x.key?.includes(key)) ||
+                    (type === 'roll' && effect.system?.availableAtMainRoll && damageKeys.some(key => x.key?.includes(key))))
+            ) {
                 acc.push({
                     id: effect.id,
                     name: effect.name,
