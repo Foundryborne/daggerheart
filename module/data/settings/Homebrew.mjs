@@ -330,6 +330,10 @@ export class Resource extends foundry.abstract.DataModel {
             images: new fields.SchemaField({
                 full: imageIconField('fa solid fa-circle'),
                 empty: imageIconField('fa-regular fa-circle')
+            }),
+            global: new fields.BooleanField({  
+                label: 'DAGGERHEART.SETTINGS.Homebrew.FIELDS.resources.resources.global.label',
+                initial: true
             })
         };
     }

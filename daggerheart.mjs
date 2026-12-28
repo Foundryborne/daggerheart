@@ -286,6 +286,22 @@ Hooks.once('init', () => {
         const version = Number(firefoxVersionMatch[1]);
         if (version < 159) document.body.classList.add('dh-old-firefox-cards');
     }
+
+    const resources = 
+        game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew).resources.character.resources;
+    for (const [key, resource] of Object.entries(resources)) {
+        if (resource.global) continue;
+
+        CONFIG.DH.RESOURCE.optionalResources[key] = {
+            id: key,
+            initial: resource.initial,
+            max: resource.max,
+            label: resource.label,
+            images: resource.images,
+            isOptional: true,
+            isExtra: true
+        };   
+    }
 });
 
 Hooks.on('i18nInit', () => {

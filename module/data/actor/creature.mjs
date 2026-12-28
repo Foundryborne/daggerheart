@@ -46,7 +46,7 @@ export default class DhCreature extends BaseDataActor {
         const applicableHomebrewResources = homebrewResources.resources[this.metadata.type]?.resources ?? {};
         
         return {
-            ...applicableHomebrewResources,
+            ...pickBy(applicableHomebrewResources, r => r.global),
             ...pickBy(this.resources, v => v.isExtra)
         };
     }
