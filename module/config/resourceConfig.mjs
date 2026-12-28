@@ -20,20 +20,29 @@ const characterBaseResources = Object.freeze({
         max: 0,
         reverse: true,
         label: 'DAGGERHEART.GENERAL.HitPoints.plural',
-        maxLabel: 'DAGGERHEART.ACTORS.Character.maxHPBonus'
+        maxLabel: 'DAGGERHEART.ACTORS.Character.maxHPBonus',
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
     },
     stress: {
         id: 'stress',
         initial: 0,
         max: 6,
         reverse: true,
-        label: 'DAGGERHEART.GENERAL.stress'
+        label: 'DAGGERHEART.GENERAL.stress',
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
     },
     hope: {
         id: 'hope',
         initial: 2,
         reverse: false,
-        label: 'DAGGERHEART.GENERAL.hope'
+        label: 'DAGGERHEART.GENERAL.hope',
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullGain',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.lose',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.gain'
     }
 });
 
@@ -44,14 +53,20 @@ const adversaryBaseResources = Object.freeze({
         max: 0,
         reverse: true,
         label: 'DAGGERHEART.GENERAL.HitPoints.plural',
-        maxLabel: 'DAGGERHEART.ACTORS.Character.maxHPBonus'
+        maxLabel: 'DAGGERHEART.ACTORS.Character.maxHPBonus',
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
     },
     stress: {
         id: 'stress',
         initial: 0,
         max: 0,
         reverse: true,
-        label: 'DAGGERHEART.GENERAL.stress'
+        label: 'DAGGERHEART.GENERAL.stress',
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
     }
 });
 
@@ -61,7 +76,10 @@ const companionBaseResources = Object.freeze({
         initial: 0,
         max: 3,
         reverse: true,
-        label: 'DAGGERHEART.GENERAL.stress'
+        label: 'DAGGERHEART.GENERAL.stress',
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
     }
 });
 
@@ -76,7 +94,11 @@ export const optionalResources = {
             empty: { value: 'fa-solid fa-spaghetti-monster-flying', isIcon: true, opacity: 0.6 }
         },
         isOptional: true,
-        isExtra: true
+        isExtra: true,
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
+        
     },
     focus: {
         id: 'focus',
@@ -88,7 +110,10 @@ export const optionalResources = {
             empty: { value: 'fa-solid fa-yin-yang', isIcon: true, opacity: 0.6 }
         },
         isOptional: true,
-        isExtra: true
+        isExtra: true,
+        fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+        markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+        clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
     }
 };
 

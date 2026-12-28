@@ -167,6 +167,7 @@ export default class DamageField extends fields.SchemaField {
             );
 
             const cls = getDocumentClass('ChatMessage');
+            const resourceLabelData = getAllResourceLabels();
             const msg = {
                 type: 'systemMessage',
                 user: game.user.id,
@@ -180,10 +181,19 @@ export default class DamageField extends fields.SchemaField {
                     {
                         targets: targetDamage.map(x => ({ 
                             ...x, 
-                            updates: x.updates.map(u => ({ 
-                                ...u, 
-                                value: (u.isReversed || u.value === 0) ? u.value : -u.value 
-                            })) 
+                            updates: x.updates.map(u => { 
+                                const resource = resourceLabelData[u.key];
+                                const value = (u.isReversed || u.value === 0) ? u.value : -u.value;
+                                return {
+                                    ...u, 
+                                    value: value,
+                                    fullClearLabel: _loc(resource.fullClearVerbage, { resource: resource.label }),
+                                    clearLabel: 
+                                        _loc(resource.clear, { resource: resource.label, quantity: Math.abs(value) }),
+                                    markLabel: 
+                                        _loc(resource.mark, { resource: resource.label, quantity: Math.abs(value) })
+                                }
+                            }) 
                         })),
                         allResourceLabels: getAllResourceLabels(),
                         hideObserverPermissionInChat,

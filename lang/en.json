@@ -3226,6 +3226,14 @@
             "Healing": {
                 "healingAmount": "Healing Amount"
             },
+            "MarkVerbage": {
+                "fullClear": "Fully Clear {resource}",
+                "fullGain": "Gain Maximum {resource}",
+                "clear": "Clear {quantity} {resource}",
+                "gain": "Gain {quantity} {resource}",
+                "lose": "Lose {quantity} {resource}",
+                "mark": "Mark {quantity} {resource}"
+            },
             "Modifier": {
                 "single": "Modifier",
                 "plural": "Modifiers"
