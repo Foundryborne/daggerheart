@@ -238,7 +238,7 @@ export class MoveContext {
         }
         // On first time load, auto enable damage effect if it was already enabled as a bonus effect
         if (!this.flags.initialized) {
-            for (const effect of [this.bonusEffects, this.evaluated?.options.bonusEffects ?? []].flat()) {
+            for (const effect of this.evaluated?.options.bonusEffects ?? []) {
                 const damageEffect = this.damageEffects.get(effect.id);
                 if (damageEffect) {
                     damageEffect.selected ||= effect.selected;
