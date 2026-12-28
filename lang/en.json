@@ -1723,6 +1723,7 @@
                 "weaponRestriction": "Weapon Restriction",
                 "actionType": "Action Type",
                 "damageType": "Damage Type",
+                "status": "Status Restriction",
                 "duality": "Duality"
             },
             "ConditionalWeaponRestrictionType": {
@@ -3568,6 +3569,7 @@
             "searchPlaceholder": "Search...",
             "spellcastTrait": "Spellcast Trait",
             "spent": "Spent",
+            "status": "Status",
             "step": "Step",
             "stress": "Stress",
             "subclasses": "Subclasses",

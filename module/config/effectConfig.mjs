@@ -98,6 +98,10 @@ export const conditionalTypes = {
         id: 'damageType',
         label: 'DAGGERHEART.CONFIG.ConditionalType.damageType'
     },
+    status: {
+        id: 'status',
+        label: 'DAGGERHEART.CONFIG.ConditionalType.status'
+    },
     duality: {
         id: 'duality',
         label: 'DAGGERHEART.CONFIG.ConditionalType.duality'
