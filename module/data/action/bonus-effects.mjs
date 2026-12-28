@@ -79,7 +79,7 @@ export class BonusEffectCollection extends Collection {
                 if (!['add', 'subtract'].includes(change.type)) continue;
 
                 const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                    rollData,
+                    rollData, // resolves to an actor in the method, by traveling up from system data
                     change,
                     effect.origEffect,
                     rollData
