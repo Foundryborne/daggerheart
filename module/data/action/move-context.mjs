@@ -197,7 +197,7 @@ export class MoveContext {
      * Perform data sanitation and get data based on current parameters.
      * Can be called after making changes to data in order to re-initialize using new data.
      */
-    async initialize() {
+    initialize() {
         // Preset certain properties before effect and modifier extraction
         if (this.roll) {
             if (this.actor?.system && 'criticalThreshold' in this.actor.system) {
@@ -249,9 +249,14 @@ export class MoveContext {
         }
 
         if (this.costs && this.actor) {
-            // Filter out costs from disabled bonus effects
-            const enabledEffectIds = [this.bonusEffects.selected, this.damageEffects.selected].flat().map(b => b.id);
-            this.costs = this.costs.filter(c => !c.effectId || enabledEffectIds.includes(c.effectId));
+            // Filter out costs from disabled bonus effects, and add any missing ones
+            const enabledEffects = [this.bonusEffects.selected, this.damageEffects.selected].flat();
+            this.costs = this.costs.filter(c => !c.effectId || enabledEffects.some(e => e.id === c.effectId));
+            for (const effect of enabledEffects) {
+                if (!this.costs.some(c => c.effectId === effect.id)) {
+                    this.costs.push(...effect.costs);
+                }
+            }
 
             // todo: consider deleting calcCosts and handling all sanitization here. A lot of the bind logic is confusing to follow
             const CostField = game.system.api.fields.ActionFields.CostField;
@@ -264,7 +269,6 @@ export class MoveContext {
                         ? (this.actor.system.tags?.[cost.key]?.label ?? 'N/A')
                         : _loc(resources[cost.key].label)
             }
-
         }
 
         if (this.uses) {
@@ -301,26 +305,6 @@ export class MoveContext {
                 !advantage && disadvantage
                     ? D20Roll.ADV_MODE.DISADVANTAGE
                     : D20Roll.ADV_MODE.NORMAL;
-        }
-    }
-
-    toggleBonusEffectCosts(effectId, currentSelectedState) {
-        this.bonusEffects.toggle(effectId);
-        if (currentSelectedState) {
-            this.costs = this.costs.filter(x => x.effectKey !== effectId);
-        } else {
-            const effectCosts = this.bonusEffects.get(effectId)?.costs ?? [];
-            this.costs.push(...effectCosts);
-        }
-    }
-
-    toggleDamageEffectCosts(effectId, currentSelectedState) {
-        this.damageEffects.toggle(effectId);
-        if (currentSelectedState) {
-            this.costs = this.costs.filter(x => x.effectKey !== effectId);
-        } else {
-            const effectCosts = this.damageEffects.get(effectId)?.costs ?? [];
-            this.costs.push(...effectCosts);
         }
     }
 
@@ -618,7 +602,7 @@ export class MoveContext {
                     costs: (effect.system?.costs ?? []).map(cost => ({
                         ...cost,
                         key: cost.type,
-                        effectKey: effect.id,
+                        effectId: effect.id,
                         itemId: cost.type === 'resource' ? effect.item?.id : null
                     })) 
                 });

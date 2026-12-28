@@ -183,8 +183,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
 
     /** @this DamageDialog */
     static #onToggleSelectedEffect(_event, button) {
-        const { key, selectedState } = button.dataset;
-        this.config.toggleDamageEffectCosts(key, selectedState === 'true');
+        this.selectedEffects.toggle(button.dataset.key);
         this.render();
     }
 

@@ -228,8 +228,7 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
 
     /** @this D20RollDialog */
     static #onToggleSelectedEffect(_event, button) {
-        const { key, selectedState } = button.dataset;
-        this.config.toggleBonusEffectCosts(key, selectedState === 'true');
+        this.selectedEffects.toggle(button.dataset.key);
         this.render();
     }
 
