@@ -284,7 +284,6 @@
                 "phase": "initial",
                 "priority": 20,
                 "affects": "damage",
-                "identifier": null,
                 "value": {
                   "multiplier": "flat",
                   "custom": "",

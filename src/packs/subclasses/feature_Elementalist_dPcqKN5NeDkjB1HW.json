@@ -7,94 +7,7 @@
   "system": {
     "description": "<p>Choose one of the following elements at character creation: air, earth, fire, lightning, water.</p><p>You can shape this element into harmless effects. Additionally, <strong>spend a Hope</strong> and describe how your control over this element helps an action roll you're about to make, then either gain a +2 bonus to the roll or a +3 bonus to the roll's damage.</p>",
     "resource": null,
-    "actions": {
-      "rxuFLfHP1FILDpds": {
-        "type": "effect",
-        "_id": "rxuFLfHP1FILDpds",
-        "systemPath": "actions",
-        "description": "<p>S<strong>pend a Hope</strong> and describe how your control over this element helps an action roll you're about to make, gain a +2 bonus to the roll.</p>",
-        "chatDisplay": true,
-        "actionType": "action",
-        "cost": [
-          {
-            "key": "hope",
-            "value": 1,
-            "scalable": false,
-            "step": null,
-            "consumeOnSuccess": false,
-            "itemId": null
-          }
-        ],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [
-          {
-            "_id": "EY87mY6ULfIt3XC8",
-            "onSave": false
-          }
-        ],
-        "target": {
-          "type": "self",
-          "amount": null
-        },
-        "name": "Bonus to Roll",
-        "img": "icons/sundries/gaming/dice-runed-tan.webp",
-        "range": "self",
-        "baseAction": false,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "triggers": [],
-        "areas": []
-      },
-      "S7HvFD3qIR3ifJRL": {
-        "type": "effect",
-        "_id": "S7HvFD3qIR3ifJRL",
-        "systemPath": "actions",
-        "description": "<p>S<strong>pend a Hope</strong> and describe how your control over this element helps an action roll you're about to make, gain a +3 bonus to the roll's damage.</p>",
-        "chatDisplay": true,
-        "actionType": "action",
-        "cost": [
-          {
-            "key": "hope",
-            "value": 1,
-            "scalable": false,
-            "step": null,
-            "consumeOnSuccess": false,
-            "itemId": null
-          }
-        ],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [
-          {
-            "_id": "WwibpgaO6Kkks7aZ",
-            "onSave": false
-          }
-        ],
-        "target": {
-          "type": "self",
-          "amount": null
-        },
-        "name": "Bonus to Damage",
-        "img": "icons/sundries/gaming/dice-runed-tan.webp",
-        "range": "self",
-        "baseAction": false,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "triggers": [],
-        "areas": []
-      }
-    },
+    "actions": {},
     "attribution": {
       "source": "Daggerheart Core Rulebook",
       "page": null,
@@ -108,27 +21,29 @@
   },
   "effects": [
     {
-      "name": "Bonus to Roll",
-      "img": "icons/magic/fire/flame-burning-hand-white.webp",
-      "transfer": false,
-      "_id": "EY87mY6ULfIt3XC8",
-      "type": "base",
+      "name": "Elementalist: Roll Bonus",
+      "type": "ephemeral",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.roll.bonus",
-            "type": "add",
-            "value": 2,
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "roll",
+            "identifier": "elementalist-roll-bonus",
+            "value": {
+              "multiplier": "flat",
+              "custom": "",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "2"
+            },
+            "damageType": null
           }
         ],
         "duration": {
           "description": ""
         },
-        "rangeDependence": null,
-        "stacking": null,
-        "targetDispositions": [],
         "conditionals": [
           {
             "type": "actionType",
@@ -137,71 +52,113 @@
             ],
             "traits": []
           }
+        ],
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "availableAtMainRoll": false,
+        "costs": [
+          {
+            "type": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "max": null
+          }
         ]
       },
+      "_id": "Ott7ezvrTZg5JmLu",
+      "img": "icons/magic/fire/flame-burning-hand-white.webp",
       "disabled": false,
+      "start": null,
       "duration": {
         "value": null,
         "units": "seconds",
         "expiry": null,
         "expired": false
       },
-      "description": "<p>+2 to an action roll</p>",
+      "description": "<p><strong>Spend a Hope</strong> and gain a +2 bonus to the roll.</p>",
       "tint": "#ffffff",
+      "transfer": true,
       "statuses": [],
+      "showIcon": 1,
+      "folder": null,
       "sort": 0,
       "flags": {},
       "_stats": {
         "compendiumSource": null
       },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!dPcqKN5NeDkjB1HW.EY87mY6ULfIt3XC8"
+      "_key": "!items.effects!dPcqKN5NeDkjB1HW.Ott7ezvrTZg5JmLu"
     },
     {
-      "name": "Bonus to Damage",
-      "img": "icons/magic/fire/flame-burning-hand-white.webp",
-      "transfer": false,
-      "_id": "WwibpgaO6Kkks7aZ",
-      "type": "base",
+      "name": "Elementalist: Damage Bonus",
+      "type": "ephemeral",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.damage.bonus",
-            "type": "add",
-            "value": 3,
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "identifier": "elementalist-damage-bonus",
+            "value": {
+              "multiplier": "flat",
+              "custom": "",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "3"
+            },
+            "damageType": null
           }
         ],
         "duration": {
           "description": ""
         },
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "action"
+            ],
+            "traits": []
+          }
+        ],
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": [],
-        "conditionals": []
+        "availableAtMainRoll": true,
+        "costs": [
+          {
+            "type": "hope",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "max": null
+          }
+        ]
       },
+      "_id": "HvgLlNWTiMRhtd2Y",
+      "img": "icons/magic/fire/flame-burning-hand-white.webp",
       "disabled": false,
+      "start": null,
       "duration": {
         "value": null,
         "units": "seconds",
         "expiry": null,
         "expired": false
       },
-      "description": "<p>+3 to damage</p>",
+      "description": "<p><strong>Spend a Hope</strong> and gain a +3 bonus to the roll's damage.</p>",
       "tint": "#ffffff",
+      "transfer": true,
       "statuses": [],
+      "showIcon": 1,
+      "folder": null,
       "sort": 0,
       "flags": {},
       "_stats": {
         "compendiumSource": null
       },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!dPcqKN5NeDkjB1HW.WwibpgaO6Kkks7aZ"
+      "_key": "!items.effects!dPcqKN5NeDkjB1HW.HvgLlNWTiMRhtd2Y"
     }
   ],
   "sort": 0,

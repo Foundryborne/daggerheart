@@ -27,19 +27,27 @@
   "effects": [
     {
       "name": "Body Basher",
-      "type": "ephemeral",
+      "type": "base",
       "system": {
         "changes": [
           {
-            "key": "system.bonuses.damage.bonus",
-            "type": "add",
-            "value": "@system.traits.strength.value",
-            "priority": null,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "value": {
+              "multiplier": "custom",
+              "custom": "@system.traits.strength.value",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "0"
+            },
+            "damageType": null
           }
         ],
         "duration": {
-          "description": ""
+          "description": "",
+          "type": ""
         },
         "conditionals": [
           {
@@ -56,13 +64,19 @@
         ],
         "rangeDependence": null,
         "stacking": null,
-        "targetDispositions": [],
-        "costs": []
+        "targetDispositions": []
       },
-      "_id": "YNLomZ9cTpCW6ko6",
+      "_id": "oSVxBaDAW3zm0cV7",
       "img": "icons/skills/melee/hand-grip-staff-teal.webp",
       "disabled": false,
-      "start": null,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
       "duration": {
         "value": null,
         "units": "seconds",
@@ -80,7 +94,7 @@
       "_stats": {
         "compendiumSource": null
       },
-      "_key": "!items.effects!aQz8jKkCd8M9aKMA.YNLomZ9cTpCW6ko6"
+      "_key": "!items.effects!aQz8jKkCd8M9aKMA.oSVxBaDAW3zm0cV7"
     }
   ],
   "_id": "aQz8jKkCd8M9aKMA",

@@ -285,7 +285,7 @@
       },
       "effects": [],
       "folder": null,
-      "sort": 0,
+      "sort": 100000,
       "flags": {},
       "_stats": {
         "compendiumSource": null
@@ -611,17 +611,32 @@
           "system": {
             "changes": [
               {
-                "key": "system.bonuses.damage.bonus",
-                "type": "add",
-                "value": "@system.resources.hitPoints..value",
-                "priority": null,
-                "phase": "initial"
+                "type": "bonus",
+                "phase": "initial",
+                "priority": 20,
+                "affects": "damage",
+                "value": {
+                  "multiplier": "custom",
+                  "custom": "@system.resources.hitPoints.value",
+                  "flatMultiplier": "0",
+                  "dice": "d6",
+                  "bonus": "0"
+                },
+                "damageType": null
               }
             ],
             "duration": {
               "description": ""
             },
-            "conditionals": [],
+            "conditionals": [
+              {
+                "type": "actionType",
+                "actionTypes": [
+                  "attack"
+                ],
+                "traits": []
+              }
+            ],
             "rangeDependence": null,
             "stacking": null,
             "targetDispositions": [],
