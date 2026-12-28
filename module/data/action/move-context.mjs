@@ -147,6 +147,7 @@ export class MoveContext {
          * @type {import('./_types').MoveFlags}
          */
         this.flags = foundry.utils.mergeObject({
+            initialized: false,
             actionChatMessageHandled: false,
             resourcesSpent: false,
             mute: false
@@ -235,6 +236,15 @@ export class MoveContext {
             this.damageEffects.type = damageVariant;
             this.damageEffects.update(extracted);
         }
+        // On first time load, auto enable damage effect if it was already enabled as a bonus effect
+        if (!this.flags.initialized) {
+            for (const effect of [this.bonusEffects, this.evaluated?.options.bonusEffects ?? []].flat()) {
+                const damageEffect = this.damageEffects.get(effect.id);
+                if (damageEffect) {
+                    damageEffect.selected ||= effect.selected;
+                }
+            }
+        }
 
         // Create temporary modifiers, but only once - these don't rely on other configurations
         this.damageOptions.tempModifiers ??= this.#extractTemporaryModifers();
@@ -251,7 +261,7 @@ export class MoveContext {
         if (this.costs && this.actor) {
             // Filter out costs from disabled bonus effects, and add any missing ones
             const enabledEffects = [this.bonusEffects.selected, this.damageEffects.selected].flat();
-            this.costs = this.costs.filter(c => !c.effectId || enabledEffects.some(e => e.id === c.effectId));
+            this.costs = this.costs.filter(c => c.paid || !c.effectId || enabledEffects.some(e => e.id === c.effectId));
             for (const effect of enabledEffects) {
                 if (!this.costs.some(c => c.effectId === effect.id)) {
                     this.costs.push(...effect.costs);
@@ -278,6 +288,7 @@ export class MoveContext {
         }
 
         this.applyKeybindings();
+        this.flags.initialized = true;
     }
 
     /** 
