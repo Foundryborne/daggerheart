@@ -195,7 +195,7 @@
 
         // Because of the progress bar color, these are forced dark mode
         &:has(.progress-bar) {
-            color: @beige;
+            color: light-dark(@beige, var(--color-text-primary));
             background: @dark-blue;
         }
     }
