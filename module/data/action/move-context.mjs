@@ -433,7 +433,7 @@ export class MoveContext {
                 ? data.altFormula?.fear ?? data.formula
                 : data.formula;
             const parts = [baseFormula, data.extraFormula].filter(Boolean);
-            if (isDamage) parts.push(...modifiers.map(m => m.value));
+            if (isDamage) parts.push(...modifiers.map(m => m.value).filter(Boolean));
             let roll = new DamageRoll(parts.join(' + '), rollData);
 
             if (isDamage) {

@@ -11,7 +11,9 @@
  * @returns {import("./_types").TargetData}
  */
 export function getChatTargetData(value, moveOrMessage = null) {
-    const valueIsToken = value instanceof TokenDocument || value instanceof foundry.canvas.placeables.Token;
+    const PrototypeToken = foundry.data.PrototypeToken;
+    const Token = foundry.canvas.placeables.Token;
+    const valueIsToken = value instanceof TokenDocument || value instanceof Token || value instanceof PrototypeToken;
     const token = valueIsToken ? value : canvas.scene.tokens.get(value?.id);
     const existingData = valueIsToken ? null : value;
 
