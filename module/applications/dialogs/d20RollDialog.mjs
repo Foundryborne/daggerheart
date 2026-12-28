@@ -1,5 +1,3 @@
-import { getAllResources } from '../../helpers/utils.mjs';
-
 /** @import DHRoll from '../../dice/dhRoll.mjs'; */
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -89,20 +87,13 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
         }));
 
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
-        context.selectedEffects = this.selectedEffects;
+        context.selectedEffects = this.selectedEffects.map(effect => ({
+            ...effect,
+            costLabelData: effect.origEffect.system.getCostLabelData?.(this.config.costs)
+        }));
+        context.costs = this.config.costs;
+        context.canRoll = this.config.testSufficientResources();
 
-        if (this.config.costs.length) {
-            // todo: move label construction to config
-            context.costs = this.config.costs.map(x => ({
-                ...x,
-                label: x.itemId 
-                    ? this.config.item.name
-                    : x.isTag 
-                        ? this.config.actor.system.tags[x.key]?.label
-                        : _loc(getAllResources()[x.key].label)
-            }));
-            context.canRoll = this.config.testSufficientResources();
-        }
         if (this.config.uses?.max) {
             context.uses = this.config.uses;
             context.canRoll &&= this.config.testSufficientUses();

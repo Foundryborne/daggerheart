@@ -45,49 +45,6 @@
         },
         "triggers": [],
         "areas": []
-      },
-      "1qjnoz5I7NqrWMkp": {
-        "type": "effect",
-        "_id": "1qjnoz5I7NqrWMkp",
-        "systemPath": "actions",
-        "description": "<p>Spend a Hope to deal an extra 1d8 damage on a successful attack.</p>",
-        "chatDisplay": true,
-        "actionType": "action",
-        "cost": [
-          {
-            "key": "hope",
-            "value": 1,
-            "scalable": false,
-            "step": null,
-            "consumeOnSuccess": false,
-            "itemId": null
-          }
-        ],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [
-          {
-            "_id": "PfCwuVbKLxhnrm9X",
-            "onSave": false
-          }
-        ],
-        "target": {
-          "type": "self",
-          "amount": null
-        },
-        "name": "Spend Hope",
-        "img": "icons/magic/light/projectile-beam-yellow.webp",
-        "range": "self",
-        "baseAction": false,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "triggers": [],
-        "areas": []
       }
     },
     "attribution": {
@@ -105,10 +62,7 @@
   "effects": [
     {
       "name": "Wings of Light",
-      "img": "icons/magic/light/projectile-beam-yellow.webp",
-      "transfer": false,
-      "_id": "PfCwuVbKLxhnrm9X",
-      "type": "base",
+      "type": "ephemeral",
       "system": {
         "changes": [
           {
@@ -118,6 +72,7 @@
             "affects": "damage",
             "value": {
               "multiplier": "flat",
+              "custom": "",
               "flatMultiplier": "1",
               "dice": "d8",
               "bonus": "0"
@@ -126,15 +81,31 @@
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "description": ""
         },
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          }
+        ],
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": [],
-        "conditionals": []
+        "costs": [
+          {
+            "type": "hope",
+            "value": 1
+          }
+        ]
       },
+      "_id": "HqWUgtcExKSuwOyT",
+      "img": "icons/magic/light/projectile-beam-yellow.webp",
       "disabled": false,
+      "start": null,
       "duration": {
         "value": null,
         "units": "seconds",
@@ -143,23 +114,16 @@
       },
       "description": "<p>Deal an extra 1d8 damage on a successful attack.</p>",
       "tint": "#ffffff",
+      "transfer": true,
       "statuses": [],
+      "showIcon": 1,
+      "folder": null,
       "sort": 0,
       "flags": {},
       "_stats": {
         "compendiumSource": null
       },
-      "start": {
-        "time": 0,
-        "combat": null,
-        "combatant": null,
-        "initiative": null,
-        "round": null,
-        "turn": null
-      },
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!KkQH0tYhagIqe2MT.PfCwuVbKLxhnrm9X"
+      "_key": "!items.effects!KkQH0tYhagIqe2MT.HqWUgtcExKSuwOyT"
     }
   ],
   "sort": 0,

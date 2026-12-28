@@ -27,6 +27,42 @@
         margin-top: 16px;
     }
 
+    .tab.settings {
+        .ephemeral-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+
+            .form-group {
+                display: block;
+                flex: 1;
+
+                &.small {
+                    flex: none;
+                    width: auto;
+                    height: 49px;
+                    display: flex;
+                    gap: 0;
+                    flex-direction: column;
+
+                    .form-fields {
+                        justify-content: center;
+                    }
+                }
+
+                label {
+                    line-height: normal;
+                    color: inherit;
+                }
+            }
+
+            a {
+                margin-top: 14px;
+            }
+        }
+    }
+
     fieldset.standard-form,
     fieldset .standard-form {
         gap: 10px;

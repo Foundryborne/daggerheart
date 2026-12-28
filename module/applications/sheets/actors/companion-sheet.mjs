@@ -69,7 +69,7 @@ export default class CompanionSheet extends DHBaseActorSheet {
     static async #actionRoll(event) {
         const partner = this.actor.system.partner;
         if (!partner) return ui.notifications.warn('DAGGERHEART.UI.Notifications.partnerRequired', { localize: true });
-        const result = await this.actor.diceRoll({
+        await this.actor.diceRoll({
             event,
             title: `${game.i18n.localize('DAGGERHEART.GENERAL.Roll.action')}: ${this.actor.name}`,
             headerTitle: `Companion ${game.i18n.localize('DAGGERHEART.GENERAL.Roll.action')}`,
@@ -79,33 +79,6 @@ export default class CompanionSheet extends DHBaseActorSheet {
             },
             hasRoll: true
         });
-        this.consumeResource(result?.costs);
-        result?.resourceUpdates.updateResources();
-    }
-
-    // Remove when Action Refactor part #2 done
-    async consumeResource(costs) {
-        if (!costs?.length) return;
-
-        const partner = this.actor.system.partner;
-        const usefulResources = {
-            ...foundry.utils.deepClone(partner.system.resources),
-            fear: {
-                value: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
-                max: game.system.settings.homebrew.maxFear,
-                reversed: false
-            }
-        };
-        const resources = game.system.api.fields.ActionFields.CostField.getRealCosts(costs).map(c => {
-            const resource = usefulResources[c.key];
-            return {
-                key: c.key,
-                value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
-                target: resource.target
-            };
-        });
-
-        await partner.modifyResource(resources);
     }
 
     /**

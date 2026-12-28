@@ -86,7 +86,7 @@ export default class D20Roll extends DHRoll {
                 value: this.data.traits[this.options.roll.trait].value
             } : null,
             ...foundry.utils.deepClone(this.options.roll.baseModifiers ?? []),
-            ...this.bonusEffects.getModifiers(this.data)
+            ...this.bonusEffects.getModifiers(config.getRollData())
         ].filter(Boolean);
 
         const actorExperiences = this.data?.experiences ?? {};
@@ -170,13 +170,7 @@ export default class D20Roll extends DHRoll {
             if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
         }
 
-        if (config.skips?.createMessage) {
-            await triggerChatRollFx([roll]);
-        } else if (!config.source?.message) {
-            config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
-            config.message = await this.toMessage(roll, config);
-        }
-
+        this.buildPostConfigure(config, roll);
         return config;
     }
 

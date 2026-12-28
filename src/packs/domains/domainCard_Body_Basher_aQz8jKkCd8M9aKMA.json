@@ -28,36 +28,55 @@
     {
       "name": "Body Basher",
       "type": "base",
-      "_id": "8uOMyEczlY2OrKau",
-      "img": "icons/skills/melee/hand-grip-staff-teal.webp",
       "system": {
-        "rangeDependence": {
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
         "changes": [
           {
-            "key": "system.bonuses.damage.bonus",
-            "type": "add",
-            "value": "@system.traits.strength.value",
-            "priority": 21,
-            "phase": "initial"
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "value": {
+              "multiplier": "custom",
+              "custom": "@system.traits.strength.value",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "0"
+            },
+            "damageType": null
           }
         ],
         "duration": {
-          "description": ""
+          "description": "",
+          "type": ""
         },
-        "stacking": null,
-        "targetDispositions": [],
         "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          },
           {
             "type": "weaponRestriction",
             "weaponType": "anyWeapon"
           }
-        ]
+        ],
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
       },
+      "_id": "oSVxBaDAW3zm0cV7",
+      "img": "icons/skills/melee/hand-grip-staff-teal.webp",
       "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
       "duration": {
         "value": null,
         "units": "seconds",
@@ -68,15 +87,14 @@
       "tint": "#ffffff",
       "transfer": true,
       "statuses": [],
+      "showIcon": 1,
+      "folder": null,
       "sort": 0,
       "flags": {},
       "_stats": {
         "compendiumSource": null
       },
-      "start": null,
-      "showIcon": 1,
-      "folder": null,
-      "_key": "!items.effects!aQz8jKkCd8M9aKMA.8uOMyEczlY2OrKau"
+      "_key": "!items.effects!aQz8jKkCd8M9aKMA.oSVxBaDAW3zm0cV7"
     }
   ],
   "_id": "aQz8jKkCd8M9aKMA",

@@ -106,6 +106,7 @@ export interface BonusEffect {
     bonuses: BonusChange[];
     conditionalsPassed: boolean;
     selected: boolean;
+    costs: unknown[];
 }
 
 declare module './baseAction.mjs' {

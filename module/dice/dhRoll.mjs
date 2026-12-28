@@ -66,14 +66,21 @@ export default class DHRoll extends BaseRoll {
             if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
         }
 
+        this.buildPostConfigure(config, roll);
+        return config;
+    }
+
+    static async buildPostConfigure(config, roll) {
+        if (!config.skips.resources) {
+            await config.spendResources();
+        }
+
         if (config.skips?.createMessage) {
             await triggerChatRollFx([roll]);
         } else if (!config.source?.message) {
             config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
             config.message = await this.toMessage(roll, config);
         }
-
-        return config;
     }
 
     static createRollInstance(config) {
@@ -232,10 +239,11 @@ export default class DHRoll extends BaseRoll {
                 'systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs',
                 { modifiers: chatData.damage.main.options.breakdown }
             ) : null; 
-
+        const config = await chatData.getContext();
         return {
             roll: this,
             ...chatData,
+            config,
             rollTooltip,
             damageRollTooltip,
             damageTypes: chatData.damage?.main?.options?.damageTypes
