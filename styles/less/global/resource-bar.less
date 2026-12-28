@@ -152,6 +152,9 @@
 /** Main non-pips style */
 .status-section,
 .status-number {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     .status-value {
         position: relative;
         display: flex;
@@ -243,9 +246,6 @@
 }
 
 .status-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     position: relative;
 
     .status-value {
