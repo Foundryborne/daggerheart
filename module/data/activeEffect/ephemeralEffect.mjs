@@ -29,6 +29,11 @@ export default class EphemeralEffect extends BaseEffect {
                     label: 'DAGGERHEART.GENERAL.step',
                     nullable: true, 
                     initial: null 
+                }),
+                max: new fields.NumberField({
+                    label: 'DAGGERHEART.GENERAL.max',
+                    nullable: true,
+                    initial: null
                 })
             }))
         }

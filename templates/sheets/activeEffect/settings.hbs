@@ -1,6 +1,5 @@
 <section class="tab settings {{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
     {{#if (eq source.type 'ephemeral')}}
-        {{formGroup systemFields.availableAtMainRoll value=source.system.availableAtMainRoll name=(concat "system.availableAtMainRoll") localize=true }}
         <fieldset class="one-column">
             <legend>
                 {{localize "DAGGERHEART.ACTIVEEFFECT.Ephemeral.costTitle"}}
@@ -19,11 +18,13 @@
                     {{formGroup ../systemFields.costs.element.fields.value value=cost.value name=(concat "system.costs." @key ".value") localize=true }}
                     {{#if cost.scalable}}
                         {{formGroup ../systemFields.costs.element.fields.step value=cost.step name=(concat "system.costs." @key ".step") localize=true }}
+                        {{formGroup ../systemFields.costs.element.fields.max value=cost.max name=(concat "system.costs." @key ".max") localize=true }}
                     {{/if}}
                     <a data-action="removeEphemeralCost" data-index="{{@key}}"><i class="fa-solid fa-trash"></i></a>
                 </div>
             {{/each}}
         </fieldset>
+        {{formGroup systemFields.availableAtMainRoll value=source.system.availableAtMainRoll name=(concat "system.availableAtMainRoll") localize=true }}
     {{else}}
         <fieldset class="one-column optional {{#if source.system.stacking}}active{{/if}}">
             <legend>

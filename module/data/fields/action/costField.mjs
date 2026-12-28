@@ -19,6 +19,7 @@ export default class CostField extends fields.ArrayField {
             value: new fields.NumberField({ nullable: true, initial: 1, min: 0 }),
             scalable: new fields.BooleanField({ initial: false }),
             step: new fields.NumberField({ nullable: true, initial: null }),
+            max: new fields.NumberField({ nullable: true, initial: null }),
             consumeOnSuccess: new fields.BooleanField({
                 initial: false,
                 label: 'DAGGERHEART.ACTIONS.Settings.consumeOnSuccess.label'
@@ -56,7 +57,7 @@ export default class CostField extends fields.ArrayField {
             c.step = c.step ?? 1;
             c.total = c.value + c.scale * c.step;
             c.enabled = c.hasOwnProperty('enabled') ? c.enabled : true;
-            c.max =
+            c.max ??=
                 c.key === 'fear'
                     ? game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear)
                     : resources[c.key]?.isReversed
