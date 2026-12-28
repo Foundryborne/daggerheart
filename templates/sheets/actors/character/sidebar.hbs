@@ -29,7 +29,6 @@
                         </div>
                     </a> 
                     <div class="slot-bar armor">
-                        {{#unless document.system.armorScore.max}} - {{/unless}}
                         {{#times document.system.armorScore.max}}
                             <a class="slot" data-action="toggleArmor" data-value="{{add this 1}}">
                                 {{#if (gte ../document.system.armorScore.value (add this 1))}}
