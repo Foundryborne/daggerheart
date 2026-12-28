@@ -12,7 +12,7 @@
                     <span><i class="{{ifThen effect.selected "fa-solid" "fa-regular"}} fa-circle"></i></span>
                     <span class="label">{{effect.name}}</span>
                     {{#if (eq effect.origEffect.type 'ephemeral')}}
-                        {{#with effect.origEffect.system.costLabelData}}
+                        {{#with effect.costLabelData}}
                             <span class="header-label" {{#if this.tooltip}}data-tooltip={{this.tooltip}}{{/if}}>{{this.label}}</span>
                         {{/with}}
                     {{/if}}

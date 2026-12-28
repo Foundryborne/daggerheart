@@ -95,7 +95,10 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         }));
         context.tempModifiers = this.config.damageOptions.tempModifiers;
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
-        context.selectedEffects = this.selectedEffects;
+        context.selectedEffects = this.selectedEffects.map(effect => ({
+            ...effect,
+            costLabelData: effect.origEffect.system.getCostLabelData?.(this.config.costs)
+        }));
 
         context.damageOptions = this.config.damageOptions;
         context.rangeOptions = CONFIG.DH.GENERAL.groupAttackRange;

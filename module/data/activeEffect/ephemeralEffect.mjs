@@ -31,13 +31,15 @@ export default class EphemeralEffect extends BaseEffect {
         }
     }
 
-    get costLabelData() {
-        if (!this.costs.length) return null;
+    getCostLabelData(contextCosts) {
+        const contextEffectCosts = contextCosts?.filter(x => x.effectId === this.parent.id); 
+        const nonPaidCosts = (contextEffectCosts?.length ? contextEffectCosts : this.costs).filter(x => !x.paid);
+        if (!nonPaidCosts.length) return null;
 
         const costTypes = getAllResources();
-        if (this.costs.length === 1) {
+        if (nonPaidCosts.length === 1) {
             return {
-                label: `${this.costs[0].value} ${_loc(costTypes[this.costs[0].type].label)}`,
+                label: `${nonPaidCosts[0].value} ${_loc(costTypes[nonPaidCosts[0].type].label)}`,
                 tooltip: null
             }
         }
@@ -45,7 +47,7 @@ export default class EphemeralEffect extends BaseEffect {
         
         return {
             label: _loc('DAGGERHEART.ACTIVEEFFECT.Ephemeral.multipleCostsLabel'),
-            tooltip: this.costs.map(x => _loc(costTypes[x.type].label)).join(', ') 
+            tooltip: nonPaidCosts.map(x => _loc(costTypes[x.type].label)).join(', ') 
         }
     }
 
