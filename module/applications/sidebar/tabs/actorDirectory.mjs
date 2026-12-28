@@ -20,7 +20,8 @@ export default class DhActorDirectory extends foundry.applications.sidebar.tabs.
 
     _prepareDuplicateData(document) {
         const data = super._prepareDuplicateData(document);
-        data.prototypeToken = foundry.utils.mergeObject(data.prototypeToken ?? {}, { name: data.name });
+        if (document.prototypeToken.name === document.name)
+            data.prototypeToken = foundry.utils.mergeObject(data.prototypeToken ?? {}, { name: data.name });
 
         return data;
     }
