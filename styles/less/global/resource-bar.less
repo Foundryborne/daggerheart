@@ -28,6 +28,7 @@
     min-height: 22px;
     flex-wrap: wrap;
     flex: 1;
+    align-items: center;
 
     .slot {
         transition: all 0.3s ease;
@@ -94,6 +95,27 @@
         .value {
             padding-left: 6px;
             border-left: 1px solid light-dark(@beige, @dark-golden);
+
+            display: flex;
+            align-items: center;
+
+            .current:not(:has(input)),
+            .current input,
+            .max {
+                width: calc(2ch + 4px);
+                display: inline-block;
+                padding: 2px;
+                border-radius: 0;
+            }
+            
+            .current:not(:has(input)),
+            .current input {
+                text-align: end;
+                margin-right: 1px;
+            }
+            .max {
+                text-align: start;
+            }
         }
     }
 }
@@ -116,27 +138,6 @@
             font-variant-numeric: tabular-nums;
             border: unset;
             padding: 0;
-
-            display: flex;
-            align-items: center;
-
-            .current:not(:has(input)),
-            .current input,
-            .max {
-                width: calc(2ch + 4px);
-                display: inline-block;
-                padding: 2px;
-                border-radius: 0;
-            }
-            
-            .current:not(:has(input)),
-            .current input {
-                text-align: end;
-                margin-right: 1px;
-            }
-            .max {
-                text-align: start;
-            }
         }
     }
     
@@ -229,8 +230,14 @@
     .status-label {
         background: @sidebar-status-color-bg;
         color: @sidebar-status-color-label;
+        &, h4 {
+            font-weight: bold;
+            text-align: center;
+        }
+        // todo: remove once we've confirmed its gone everywhere
         h4 {
             color: inherit;
+            font-size: inherit;
         }
     }
 }
@@ -258,13 +265,6 @@
         &.pointy {
             clip-path: path('M0 0H79L74 16.5L39 22L4 16.5L0 0Z');
             margin-bottom: -2px; // compensate for pointy bottom so spacing feels more "right"
-        }
-
-        h4 {
-            font-weight: bold;
-            text-align: center;
-            line-height: 18px;
-            color: @sidebar-status-color-label;
         }
     }
 }

@@ -11,12 +11,8 @@
         </div>
         <div class="stat-row {{#if useResourcePips}}pip-display{{/if}}">
             <div class="status-number">
-                <div class='status-value'>
-                    <p>{{document.system.evasion}}</p>
-                </div>
-                <div class="status-label">
-                    <h4>{{localize "DAGGERHEART.GENERAL.evasion"}}</h4>
-                </div>
+                <div class='status-value'>{{document.system.evasion}}</div>
+                <div class="status-label">{{localize "DAGGERHEART.GENERAL.evasion"}}</div>
             </div>
 
             {{#if document.system.armorScore.max}}
@@ -54,7 +50,7 @@
                         <span class="bar-label">{{document.system.armorScore.max}}</span>
                     </div>
                     <a class="status-label" data-action="toggleArmorMangement" {{disabled (not @root.editable)}}>
-                        <h4>{{localize "DAGGERHEART.GENERAL.armorSlots"}}</h4>
+                        <span>{{localize "DAGGERHEART.GENERAL.armorSlots"}}</span>
                         {{#if @root.editable}}<i class="fa-solid fa-gear" inert></i>{{/if}}
                     </a>
                 </div>
@@ -62,22 +58,14 @@
                 {{/if}}
             {{else}}
                 <div class="status-number armor-slots">
-                    <div class='status-value'>
-                        <p>-</p>
-                    </div>
-                    <div class="status-label">
-                        <h4>{{localize "DAGGERHEART.GENERAL.armorSlots"}}</h4>
-                    </div>
+                    <div class="status-value">-</div>
+                    <div class="status-label">{{localize "DAGGERHEART.GENERAL.armorSlots"}}</div>
                 </div>
             {{/if}}
 
             <div class="status-number">
-                <div class='status-value'>
-                    <p>{{document.system.proficiency}}</p>
-                </div>
-                <div class="status-label">
-                    <h4>{{localize "DAGGERHEART.GENERAL.proficiency"}}</h4>
-                </div>
+                <div class='status-value'>{{document.system.proficiency}}</div>
+                <div class="status-label">{{localize "DAGGERHEART.GENERAL.proficiency"}}</div>
             </div>
         </div>
         <div class="threshold-section">
