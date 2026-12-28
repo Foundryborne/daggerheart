@@ -1058,16 +1058,25 @@ export function getAllResources() {
         armor: {
             id: 'armor',
             label: 'DAGGERHEART.CONFIG.HealingType.armor.name',
-            group: 'TYPES.Actor.character'
+            group: 'TYPES.Actor.character',
+            fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+            markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+            clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
         },
         fear: {
             id: 'fear',
             label: 'DAGGERHEART.CONFIG.HealingType.fear.name',
-            group: 'TYPES.Actor.adversary'
+            group: 'TYPES.Actor.adversary',
+            fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullGain',
+            markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.lose',
+            clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.gain'
         },
         resource: {
             id: 'resource',
-            label: 'DAGGERHEART.GENERAL.Resource.single'
+            label: 'DAGGERHEART.GENERAL.Resource.single',
+            fullClearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.fullClear',
+            markVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.mark',
+            clearVerbage: 'DAGGERHEART.GENERAL.MarkVerbage.clear'
         }
     }
 
@@ -1075,6 +1084,10 @@ export function getAllResources() {
     const homebrewResources = Object.values(homebrew.resources).reduce((acc, category) => {
         for (const [key, resource] of Object.entries(category.resources)) {
             acc[key] = resource;
+            // TODO allow homebrew to define what verbage to use
+            acc[key].fullClearVerbage = 'DAGGERHEART.GENERAL.MarkVerbage.fullClear';
+            acc[key].markVerbage = 'DAGGERHEART.GENERAL.MarkVerbage.mark';
+            acc[key].clearVerbage = 'DAGGERHEART.GENERAL.MarkVerbage.clear';
         }
 
         return acc;
@@ -1093,14 +1106,17 @@ export function getAllResourceLabels() {
         const configData = CONFIG.DH.GENERAL.healingTypes[key];
         acc[key] = {
             ...data,
-            inChatRoll: configData ? _loc(`DAGGERHEART.CONFIG.HealingType.${key}.inChatRoll`) : data.label
+            inChatRoll: configData ? _loc(`DAGGERHEART.CONFIG.HealingType.${key}.inChatRoll`) : data.label,
+            label: _loc(configData?.label ?? data.label),
+            clear: data.clearVerbage,
+            mark: data.markVerbage
         };
         return acc;
     }, {});
 }
 
 /** 
- * Performs a replace data that reruns if the new result includes @ strings
+ * Performs a replace data that reruns if the new result includes @ strings.
  * It only repeats once for efficiency, full recursion would need to track previous results.
  * This handles the case where lookup looks up a damage formula that also needs to be resolved.
  * @param {string} formula

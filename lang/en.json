@@ -1064,8 +1064,7 @@
             },
             "ActionAutomationChoices": {
                 "never": "Never",
-                "showDialog": "Show Dialog Only",
-                "always": "Always"
+                "showDialog": "Auto Open Dialog"
             },
             "AdversaryTrait": {
                 "relentless": {
@@ -3227,6 +3226,14 @@
             "Healing": {
                 "healingAmount": "Healing Amount"
             },
+            "MarkVerbage": {
+                "fullClear": "Fully Clear {resource}",
+                "fullGain": "Gain Maximum {resource}",
+                "clear": "Clear {quantity} {resource}",
+                "gain": "Gain {quantity} {resource}",
+                "lose": "Lose {quantity} {resource}",
+                "mark": "Mark {quantity} {resource}"
+            },
             "Modifier": {
                 "single": "Modifier",
                 "plural": "Modifiers"
@@ -4015,14 +4022,6 @@
                         "save": {
                             "label": "Reaction Roll",
                             "hint": "Auto behavior if a Reaction Roll is needed. Targets must be selected before the action is made"
-                        },
-                        "damageApply": {
-                            "label": "Apply Damage/Healing",
-                            "hint": "Automatically apply damages & healings. Targets must be selected before the action is made and Reaction Roll Automation must be different than Never. Bypass users permissions."
-                        },
-                        "effect": {
-                            "label": "Apply Effects",
-                            "hint": "Automatically apply effects. Targets must be selected before the action is made and Reaction Roll Automation must be different than Never. Bypass users permissions."
                         }
                     },
                     "triggers": {

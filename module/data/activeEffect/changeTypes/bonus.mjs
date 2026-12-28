@@ -80,14 +80,14 @@ export default class BonusChange extends foundry.abstract.DataModel {
 
     _initialize(options) {
         super._initialize(options);
-        if (typeof this.value === 'string') {
-            debugger;
-        }
         this.identifier ??= resolveNearestDocument(this, ActiveEffect)?.name?.slugify();
     }
 
     getFormula({ rollData, adjustments = [] } = {}) {
-        if (this.value.multiplier === 'custom') return; // bonus adjustments do not work on custom bonuses
+        // Handle custom, which doesn't support bonus adjustments
+        if (this.value.multiplier === 'custom') {
+            return nestedReplaceFormulaData(this.value.custom, rollData);
+        }
 
         const DhActiveEffect = CONFIG.ActiveEffect.documentClass;
 

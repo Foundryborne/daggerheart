@@ -36,11 +36,13 @@
     <line-div></line-div>
     <div class="environment-info">
         <span class="description">
-            <i>{{{description}}}</i>
+            <em>{{{description}}}</em>
         </span>
-        <span class="impulses">
-            <b>{{localize 'DAGGERHEART.ACTORS.Environment.FIELDS.impulses.label'}}: </b>{{{source.system.impulses}}}
-        </span>
+        {{#if source.system.impulses}}
+            <span class="impulses">
+                <strong>{{localize 'DAGGERHEART.ACTORS.Environment.FIELDS.impulses.label'}}: </strong>{{source.system.impulses}}
+            </span>
+        {{/if}}
     </div>
     <div class="environment-navigation">
         {{#> 'systems/daggerheart/templates/sheets/global/tabs/tab-navigation.hbs'}}

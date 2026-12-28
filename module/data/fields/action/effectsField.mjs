@@ -33,7 +33,7 @@ export default class EffectsField extends fields.ArrayField {
             message = config.message = await CONFIG.Dice.daggerheart.DHRoll.toMessage(roll, config);
             config.flags.actionChatMessageHandled = true;
         }
-        if (EffectsField.getAutomation() || force) {
+        if (force) {
             targets ??= 
                 (config.targets ?? message.system?.targets ?? []).filter(t => !config.hasRoll || t.hitResult?.success);
             EffectsField.applyEffects.call(this, targets);
@@ -122,16 +122,5 @@ export default class EffectsField extends fields.ArrayField {
             origin: effect.uuid
         });
         await ActiveEffect.implementation.create(effectData, { parent: actor });
-    }
-
-    /**
-     * Return the automation setting for execute method for current user role
-     * @returns {boolean} If execute should be triggered automatically
-     */
-    static getAutomation() {
-        return (
-            (game.user.isGM && game.system.settings.automation.roll.effect.gm) ||
-            (!game.user.isGM && game.system.settings.automation.roll.effect.players)
-        );
     }
 }

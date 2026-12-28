@@ -6,7 +6,46 @@
   "img": "icons/weapons/swords/sword-jeweled-red.webp",
   "system": {
     "description": "",
-    "actions": {},
+    "actions": {
+      "yGyaotw7YhHTF5qI": {
+        "type": "effect",
+        "chatDisplay": true,
+        "name": "Quick",
+        "description": "When you make an attack, you can mark a Stress to target another creature within range.",
+        "img": "icons/skills/movement/arrow-upward-yellow.webp",
+        "cost": [
+          {
+            "key": "stress",
+            "value": 1,
+            "itemId": null,
+            "isTag": false,
+            "scalable": false,
+            "step": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "_id": "yGyaotw7YhHTF5qI",
+        "effects": [],
+        "systemPath": "actions",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "actionType": "action",
+        "triggers": [],
+        "areas": [],
+        "uses": {
+          "value": null,
+          "max": null,
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "target": {
+          "type": "any",
+          "amount": null
+        }
+      }
+    },
     "tier": 2,
     "equipped": false,
     "secondary": false,
@@ -116,9 +155,8 @@
         "value": "quick",
         "effectIds": [],
         "actionIds": [
-          "zXJzLttPMezUzh49"
-        ],
-        "config": {}
+          "yGyaotw7YhHTF5qI"
+        ]
       }
     }
   },

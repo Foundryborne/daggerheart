@@ -72,14 +72,12 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
      */
     defineWorkflow() {
         const workflow = new Map();
-        this.constructor.extraSchemas.forEach(s => {
-            let clsField = this.constructor.getActionField(s);
+        for (const s of this.constructor.extraSchemas) {
+            const clsField = this.constructor.getActionField(s);
             if (clsField?.execute) {
                 workflow.set(s, { order: clsField.order, execute: clsField.execute.bind(this) });
-                if (s === 'damage')
-                    workflow.set('applyDamage', { order: 75, execute: clsField.applyDamage.bind(this) });
             }
-        });
+        }
         return new Map([...workflow.entries()].sort(([aKey, aValue], [bKey, bValue]) => aValue.order - bValue.order));
     }
 

@@ -56,6 +56,17 @@ export class ChatDamageData extends foundry.abstract.DataModel {
         }
     }
 
+    /** @inheritdoc */
+    clone(data = {}, context = {}) {
+        // Overriden to return prepared data. Fixes certain roll pipeline issues
+        data = foundry.utils.mergeObject(this.toObject(false), data, {
+            insertKeys: false,
+            applyOperators: true,
+            inplace: true
+        });
+        return new this.constructor(data, { parent: this.parent, ...context, strict: false });
+    }
+
     async rerollDamageDie(isResource, damageType, dice, resultIndex) {
         const reroll = isResource ? this.resources[damageType] : this.main;
         const rerollDice = reroll.dice[dice];

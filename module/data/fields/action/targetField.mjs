@@ -1,3 +1,5 @@
+import { getChatTargetData } from '../../chat-message/helpers.mjs';
+
 const fields = foundry.data.fields;
 
 export default class TargetField extends fields.SchemaField {
@@ -43,7 +45,7 @@ export default class TargetField extends fields.SchemaField {
                 if (this.target.amount && targets.length > this.target.amount) targets = [];
             }
         }
-        config.targets = targets;
+        config.targets = targets.map(t => getChatTargetData(t));
     }
 
     /**

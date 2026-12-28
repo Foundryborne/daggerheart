@@ -10,7 +10,7 @@
       "page": null,
       "srd": true
     },
-    "description": "<p>You can channel your inner resolve to shift into martial stances that grant you special benefits in combat.</p><p>Take the Martial Stances sheet and choose two martial stances from Tier 1. Each time you level up your character, choose an additional stance from your tier or lower.</p><hr><p><em>Currently the implementation for this is to simply grab the stances you want from the compendium <strong>Subclasses —&gt; Subclass Features —&gt; Martial Stances</strong></em></p>",
+    "description": "<p>You can channel your inner resolve to shift into martial stances that grant you special benefits in combat.</p><p>Take the Martial Stances sheet and choose two martial stances from Tier 1. Each time you level up your character, choose an additional stance from your tier or lower.</p><section id=\"secret-At39zoA7iJJ19OjI\" class=\"secret\"><p>Currently the implementation for this is to drag and drop the stances you want from the compendium <strong>Subclasses —&gt; Subclass Features —&gt; Martial Stances</strong></p></section>",
     "gmNotes": "",
     "resource": null,
     "actions": {},

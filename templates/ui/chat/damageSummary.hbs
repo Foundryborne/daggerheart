@@ -25,28 +25,11 @@
                                 {{/if}}
                             </span>
                         {{else if this.clear}}
-                            <span>
-                                {{
-                                    localize "DAGGERHEART.UI.Chat.clearResourceFully"
-                                    resource=(localize (lookup (lookup @root.allResourceLabels this.key) 'label'))
-                                }}
-                            </span>
+                            <span>{{this.fullClearLabel}}</span>
                         {{else if (gte this.value 0)}}
-                            <span>
-                                {{
-                                    localize "DAGGERHEART.UI.Chat.markResource"
-                                    quantity=this.value
-                                    resource=(localize (lookup (lookup @root.allResourceLabels this.key) 'label'))
-                                }}
-                            </span>
+                            <span>{{this.markLabel}}</span>
                         {{else}}
-                            <span>
-                                {{
-                                    localize "DAGGERHEART.UI.Chat.clearResource"
-                                    quantity=(positive this.value)
-                                    resource=(localize (lookup (lookup @root.allResourceLabels this.key) 'label'))
-                                }}
-                            </span>
+                            <span>{{this.clearLabel}}</span>
                         {{/if}}
                     </li>
                 {{/each}}

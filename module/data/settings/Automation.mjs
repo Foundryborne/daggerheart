@@ -153,30 +153,6 @@ export default class DhAutomation extends foundry.abstract.DataModel {
                         choices: CONFIG.DH.SETTINGS.actionAutomationChoices,
                         label: 'DAGGERHEART.GENERAL.player.plural'
                     })
-                }),
-                damageApply: new fields.SchemaField({
-                    gm: new fields.BooleanField({
-                        required: true,
-                        initial: false,
-                        label: 'DAGGERHEART.GENERAL.gm'
-                    }),
-                    players: new fields.BooleanField({
-                        required: true,
-                        initial: false,
-                        label: 'DAGGERHEART.GENERAL.player.plural'
-                    })
-                }),
-                effect: new fields.SchemaField({
-                    gm: new fields.BooleanField({
-                        required: true,
-                        initial: false,
-                        label: 'DAGGERHEART.GENERAL.gm'
-                    }),
-                    players: new fields.BooleanField({
-                        required: true,
-                        initial: false,
-                        label: 'DAGGERHEART.GENERAL.player.plural'
-                    })
                 })
             }),
             reload: new fields.StringField({

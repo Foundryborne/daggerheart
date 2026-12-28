@@ -80,6 +80,26 @@ declare global {
     /** @deprecated */
     const TextEditor: foundry.applications.ux.TextEditor;
     const Roll: dice.BaseRoll;
+
+    interface RollData extends Record<string, unknown> {
+        id?: string;
+        name?: string;
+        system?: DhActor['system'];
+        flags?: object;
+        prof?: number;
+        cast?: number;
+        fear?: number;
+
+        item: DhItem['system'] & {
+            flags: object;
+            name: string;
+        };
+
+        damageOptions?: MoveContext['damageOptions'];
+        action?: BaseDataActor;
+        scale?: number;
+        toJSON(): object;
+    }
 }
 
 // A copy of foundry/client/global.d.mts with dheart specific overrides

@@ -3,6 +3,7 @@ import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
 import { BonusEffectCollection } from './bonus-effects.mjs';
 import { getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
+import { getChatTargetData } from '../chat-message/helpers.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
 
@@ -55,12 +56,16 @@ export class MoveContext {
         this.headerTitle = data.headerTitle;
         this.actionType = data.actionType ?? action?.actionType ?? 'action';
         this.groupAction = data.groupAction;
+        this.isCritical = data.isCritical;
 
         this.selectedMessageMode = data.selectedMessageMode ?? game.settings.get('core', 'messageMode');
         this.tierLimit = data.tierLimit;
         this.modifications = data.modifications;
-        this.targets = data.targets ?? [];
         this.countdowns = data.countdowns;
+
+        /** @type {import('../chat-message/_types').TargetData[]} */
+        this.targets = data.targets?.map(getChatTargetData) ?? [];
+
         /** @type {import('./_types').MoveContextParams['skips']} */
         this.skips = foundry.utils.mergeObject({
             resources: false,
@@ -95,7 +100,7 @@ export class MoveContext {
         this.onSave = action?.save?.damageMod;
         this.isDirect = false;
         this.targetUuid = action?.targetUuid;
-        /** Evaluated main roll @type {InstanceType<typeof game.system.api.dice.DHRoll>} */
+        /** Evaluated main roll @type {InstanceType<typeof game.system.api.dice.D20Roll>} */
         this.evaluated = data.evaluated ?? null;
         this.evaluate = action ? this.hasRoll : null; // todo: determine use and see if action filter is required
 
@@ -161,6 +166,10 @@ export class MoveContext {
         return CONFIG.Dice.daggerheart[rollClass] ?? CONFIG.Dice.daggerheart['DHRoll'];
     }
 
+    /** 
+     * Obtain a data object used to evaluate any dice rolls associated with this particular move
+     * @returns {RollData}
+     */
     getRollData() {
         const data = this.action?.getRollData() ?? this.item?.getRollData() ?? this.actor?.getRollData() ?? {};
         data.damageOptions = this.damageOptions;
@@ -424,7 +433,7 @@ export class MoveContext {
                 ? data.altFormula?.fear ?? data.formula
                 : data.formula;
             const parts = [baseFormula, data.extraFormula].filter(Boolean);
-            if (isDamage) parts.push(...modifiers.map(m => m.value));
+            if (isDamage) parts.push(...modifiers.map(m => m.value).filter(Boolean));
             let roll = new DamageRoll(parts.join(' + '), rollData);
 
             if (isDamage) {
@@ -503,7 +512,7 @@ export class MoveContext {
         return {
             main: calculateRoll(this.damageFormula, true),
             resources: Object.fromEntries(
-                this.resourceFormulas.map(x => ([x.applyTo, calculateRoll(x, false)]))
+                this.resourceFormulas?.map(x => ([x.applyTo, calculateRoll(x, false)])) ?? []
             )
         };
     }
@@ -533,7 +542,7 @@ export class MoveContext {
     toJSON() {
         // MoveContext is pasted to roll.options. We don't want certain properties to get serialized in the roll
         // In theory it should be possible to store target token uuids and restore in build, but we don't need that
-        return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated', 'targets']);
+        return omit(this, ['actor', 'item', 'action', 'effects', 'event', 'evaluated']);
     }
 
     /** 

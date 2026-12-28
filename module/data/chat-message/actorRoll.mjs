@@ -114,6 +114,7 @@ export default class DhActorRoll extends DhBaseChatData {
         return this.reloadCheckValue === 1;
     }
 
+    /** @returns {DHBaseAction | null} */
     get action() {
         const { actionActor, actionItem: itemAction } = this;
         if (!this.source.action) return null;
@@ -224,10 +225,7 @@ export default class DhActorRoll extends DhBaseChatData {
     _getCurrentTargets() {
         if (!this.targeting.usingSelect) {
             return this.targets.map(data => {
-                const toHitNumber = data.difficulty || data.evasion;
-                const hitSuccessful = ((toHitNumber === null || !this.roll) 
-                    ? false
-                    : (this.roll.isCritical || this.roll.total >= toHitNumber));
+                const hitSuccessful = this.roll?.isHit(data) ?? null;
 
                 const saveData = this.targetSaves[data.id];
                 const targetSave = this.action?.save?.difficulty ?? this.action?.actor?.baseSaveDifficulty;
@@ -435,8 +433,10 @@ export default class DhActorRoll extends DhBaseChatData {
         }
 
         this.consumeOnSuccess();
-        if (this.action) this.action.workflow.get('applyDamage')?.execute(config, targets, true);
-        else {
+        if (this.action) {        
+            const DamageField = game.system.api.fields.ActionFields.DamageField;
+            DamageField.applyDamage.call(this.action, config, targets, true);
+        } else {
             for (const target of targets) {
                 const actor = foundry.utils.fromUuidSync(target.actorId);
                 if (!actor) continue;
@@ -482,7 +482,6 @@ export default class DhActorRoll extends DhBaseChatData {
         const config = await this.getContext({ event });
         this.action?.workflow.get('save')?.execute(config, targets, true);
     }
-
 
     async onRollSave(event) {
         event.stopPropagation();
