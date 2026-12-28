@@ -239,10 +239,11 @@ export default class DHRoll extends BaseRoll {
                 'systems/daggerheart/templates/ui/tooltip/rollModifiers.hbs',
                 { modifiers: chatData.damage.main.options.breakdown }
             ) : null; 
-
+        const config = await chatData.getContext();
         return {
             roll: this,
             ...chatData,
+            config,
             rollTooltip,
             damageRollTooltip,
             damageTypes: chatData.damage?.main?.options?.damageTypes
