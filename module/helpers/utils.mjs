@@ -1100,7 +1100,7 @@ export function getAllResourceLabels() {
 }
 
 /** 
- * Performs a replace data that reruns if the new result includes @ strings
+ * Performs a replace data that reruns if the new result includes @ strings.
  * It only repeats once for efficiency, full recursion would need to track previous results.
  * This handles the case where lookup looks up a damage formula that also needs to be resolved.
  * @param {string} formula
