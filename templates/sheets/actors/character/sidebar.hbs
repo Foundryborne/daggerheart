@@ -8,65 +8,85 @@
         <div class="resources-section">
             {{> "systems/daggerheart/templates/sheets/global/partials/resource-bar.hbs" resource=resources.hitPoints label="DAGGERHEART.GENERAL.HitPoints.short" key="system.resources.hitPoints.value" action="toggleHitPoints" }}
             {{> "systems/daggerheart/templates/sheets/global/partials/resource-bar.hbs" resource=resources.stress label="DAGGERHEART.GENERAL.stress" key="system.resources.stress.value" action="toggleStress" }}
-        </div>
-        <div class="stat-row {{#if useResourcePips}}pip-display{{/if}}">
-            <div class="status-number">
-                <div class='status-value'>{{document.system.evasion}}</div>
-                <div class="status-label">{{localize "DAGGERHEART.GENERAL.evasion"}}</div>
-            </div>
-
-            {{#if document.system.armorScore.max}}
-                {{#if useResourcePips}}
-                <div class='slot-section armor-slots'>
-                    <div class="slot-bar armor">
-                    {{#times document.system.armorScore.max}}
-                        <a class="slot" data-action="toggleArmor" data-value="{{add this 1}}">
-                            {{#if (gte ../document.system.armorScore.value (add this 1))}}
-                                <i class="fa-solid fa-shield"></i>
-                            {{else}}
-                                <i class="fa-solid fa-shield-halved"></i>
-                            {{/if}}
-                        </a>
-                    {{/times}}
-                    </div>
+            {{#if useResourcePips}}
+                <div class="slot-section horizontal armor-slots">
                     <a class="slot-label" data-action="toggleArmorMangement" {{disabled (not @root.editable)}}>
-                        <span class="label">{{localize "DAGGERHEART.GENERAL.armorSlots"}}</span>
+                        <span class="label"><i class="fa-solid fa-shield-halved" inert></i></span>
                         <div class="slot-value-container">
-                            <span class="value">{{document.system.armorScore.value}} / {{document.system.armorScore.max}}</span>
-                            {{#if @root.editable}}<i class="fa-solid fa-gear" inert></i>{{/if}}
+                            <span class="value">
+                                <span class="current">
+                                    <input 
+                                        type="number"
+                                        id="{{document.uuid}}-armor-slots"
+                                        class="plain armor-marks-input" 
+                                        min="0" 
+                                        max='{{document.system.armorScore.max}}'
+                                        value="{{document.system.armorScore.value}}">
+                                </span>
+                                /
+                                <span class="max">{{document.system.armorScore.max}}</span>
+                            </span>
                         </div>
                     </a> 
-                </div>
-                {{else}}
-                <div class="status-number armor-slots">
-                    <div class='status-value'>
-                        <progress
-                            class='progress-bar stress-color'
-                            value='{{document.system.armorScore.value}}'
-                            max='{{document.system.armorScore.max}}'
-                        ></progress>
-                        <input class="bar-input armor-marks-input" value="{{document.system.armorScore.value}}" type="number" id="{{document.uuid}}-armor-slots">
-                        <span>/</span>
-                        <span class="bar-label">{{document.system.armorScore.max}}</span>
+                    <div class="slot-bar armor">
+                        {{#unless document.system.armorScore.max}} - {{/unless}}
+                        {{#times document.system.armorScore.max}}
+                            <a class="slot" data-action="toggleArmor" data-value="{{add this 1}}">
+                                {{#if (gte ../document.system.armorScore.value (add this 1))}}
+                                    <i class="fa-solid fa-shield"></i>
+                                {{else}}
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                {{/if}}
+                            </a>
+                        {{/times}}
                     </div>
-                    <a class="status-label" data-action="toggleArmorMangement" {{disabled (not @root.editable)}}>
-                        <span>{{localize "DAGGERHEART.GENERAL.armorSlots"}}</span>
-                        {{#if @root.editable}}<i class="fa-solid fa-gear" inert></i>{{/if}}
-                    </a>
-                </div>
-
-                {{/if}}
-            {{else}}
-                <div class="status-number armor-slots">
-                    <div class="status-value">-</div>
-                    <div class="status-label">{{localize "DAGGERHEART.GENERAL.armorSlots"}}</div>
                 </div>
             {{/if}}
-
-            <div class="status-number">
-                <div class='status-value'>{{document.system.proficiency}}</div>
-                <div class="status-label">{{localize "DAGGERHEART.GENERAL.proficiency"}}</div>
-            </div>
+        </div>
+        <div class="stat-row {{#if useResourcePips}}pip-display{{/if}}">
+            {{#if useResourcePips}}
+                <div class="status-number horizontal">
+                    <div class="status-label">{{localize "DAGGERHEART.GENERAL.evasion"}}</div>
+                    <div class="status-value">{{document.system.evasion}}</div>
+                </div>
+                <div class="status-number horizontal">
+                    <div class="status-label">{{localize "DAGGERHEART.GENERAL.proficiency"}}</div>
+                    <div class="status-value">{{document.system.proficiency}}</div>
+                </div>
+            {{else}}
+                <div class="status-number">
+                    <div class='status-value'>{{document.system.evasion}}</div>
+                    <div class="status-label">{{localize "DAGGERHEART.GENERAL.evasion"}}</div>
+                </div>
+                {{#if document.system.armorScore.max}}
+                    <div class="status-number armor-slots">
+                        <div class='status-value'>
+                            <progress
+                                class='progress-bar stress-color'
+                                value='{{document.system.armorScore.value}}'
+                                max='{{document.system.armorScore.max}}'
+                            ></progress>
+                            <input class="bar-input armor-marks-input" value="{{document.system.armorScore.value}}" type="number" id="{{document.uuid}}-armor-slots">
+                            <span>/</span>
+                            <span class="bar-label">{{document.system.armorScore.max}}</span>
+                        </div>
+                        <a class="status-label" data-action="toggleArmorMangement" {{disabled (not @root.editable)}}>
+                            <span>{{localize "DAGGERHEART.GENERAL.armorSlots"}}</span>
+                            {{#if @root.editable}}<i class="fa-solid fa-gear" inert></i>{{/if}}
+                        </a>
+                    </div>
+                {{else}}
+                    <div class="status-number armor-slots">
+                        <div class='status-value'>-</div>
+                        <div class="status-label">{{localize "DAGGERHEART.GENERAL.armorSlots"}}
+                        </div>
+                    </div>
+                {{/if}}
+                <div class="status-number">
+                    <div class="status-value">{{document.system.proficiency}}</div>
+                    <div class="status-label">{{localize "DAGGERHEART.GENERAL.proficiency"}}</div>
+                </div>
+            {{/if}}
         </div>
         <div class="threshold-section">
             <h4 class="threshold-label">{{localize "DAGGERHEART.GENERAL.DamageThresholds.minor"}}</h4>

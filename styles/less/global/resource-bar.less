@@ -52,10 +52,13 @@
         }
     }
 
-    &.armor .slot {
-        font-size: var(--font-size-12);
-        .fa-shield-halved {
-            color: rgb(from @pip-off-color r g b / max(alpha, 0.25));
+    &.armor {
+        .slot {
+            font-size: 12px;
+            display: flex;
+            .fa-shield-halved {
+                color: rgb(from @pip-off-color r g b / max(alpha, 0.25));
+            }
         }
     }
 
@@ -144,8 +147,11 @@
     .slot-bar {
         align-items: center;
         border-radius: 0 6px 6px 0;
+        padding: 3px 5px;
+        width: fit-content;
+    }
+    .armor.slot-bar {
         padding: 2px 5px;
-        width: fit-content;     
     }
 }
 
@@ -269,10 +275,27 @@
     }
 }
 
-.status-number {
+.status-number:not(.horizontal) {
     .status-value {
         background: light-dark(transparent, @dark-blue);
         border-bottom: none;
         border-radius: 6px 6px 0 0;
+    }
+}
+
+.status-number.horizontal {
+    flex-direction: row;
+    align-items: stretch;
+    .status-label {
+        padding: 0 6px;
+        border-radius: 6px 0 0 6px;
+        display: flex;
+        align-items: center;
+    }
+    .status-value {
+        background: light-dark(transparent, @dark-blue);
+        border-radius: 0 6px 6px 0;
+        padding: 2px 10px;
+        font-weight: 500;
     }
 }
