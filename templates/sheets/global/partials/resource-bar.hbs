@@ -7,8 +7,9 @@
                 {{else if (eq key "system.resources.stress.value")}}
                     <i class="fa-solid fa-bolt" inert></i>
                 {{else}}
-                    {{localize label}}</span>
+                    {{localize label}}
                 {{/if}}
+            </span>
             <span class="value">
                 <span class="current"><input type="number" name="{{key}}" value="{{resource.value}}" class="plain" min="0" max="{{resource.max}}"/></span>
                 /
@@ -41,8 +42,6 @@
             <span>/</span>
             <span class="bar-label">{{resource.max}}</span>
         </div>
-        <div class="status-label pointy">
-            <h4>{{localize label}}</h4>
-        </div>
+        <div class="status-label pointy">{{localize label}}</div>
     </div>
  {{/if}}
