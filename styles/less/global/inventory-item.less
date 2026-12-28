@@ -18,6 +18,7 @@
 });
 
 .application.daggerheart.dh-style {
+    --image-size: 36px;
     .inventory-item {
         width: 100%;
         list-style-type: none;
@@ -70,8 +71,8 @@
         .inventory-item-header,
         &.inventory-item-compact {
             .img-portrait {
-                flex: 0 0 40px;
-                height: 40px;
+                flex: 0 0 var(--image-size);
+                height: var(--image-size);
                 position: relative;
                 &:has(.roll-img) {
                     cursor: pointer;
@@ -81,8 +82,8 @@
                 .roll-img {
                     position: absolute;
                     transition: opacity 300ms ease-in;
-                    height: 40px;
-                    width: 40px;
+                    height: var(--image-size);
+                    width: var(--image-size);
                     object-fit: cover;
                     border-radius: 3px;
 
@@ -117,6 +118,10 @@
                 .inactive {
                     opacity: 0.5;
                 }
+            }
+
+            .tag {
+                padding-block: 1px;
             }
         }
 
@@ -220,7 +225,7 @@
             grid-template:
                 'img name controls' auto
                 'img labels labels' 1fr
-                / 40px 1fr min-content;
+                / var(--image-size) 1fr min-content;
             column-gap: 8px;
 
             > .img-portrait {
@@ -234,7 +239,7 @@
             > .controls {
                 grid-area: controls;
                 align-self: start;
-                padding-top: 0.3125rem;
+                padding-top: 0.1875rem;
                 margin-bottom: -1px;
                 a {
                     width: 18px;
