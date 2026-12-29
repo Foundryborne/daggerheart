@@ -4,7 +4,7 @@
         <a data-action="removeActorResource" data-actor-type="{{actorType}}" data-resource-key="{{key}}"><i class="fa-solid fa-trash"></i></a>
     </legend>
 
-    <div class="nest-inputs">
+    <div class="custom-resource-info-container">
         {{#if fields.initial}}
             {{formField fields.initial value=this.initial name=(concat basePath "initial") classes="vertical" localize=true }}
         {{/if}}
@@ -12,6 +12,7 @@
             {{formField fields.value value=this.value name=(concat basePath "value") classes="vertical" localize=true }}
         {{/if}}
         {{formField fields.max value=this.max name=(concat basePath "max") classes="vertical" localize=true }}
+        {{formGroup fields.global value=this.global name=(concat basePath "global") classes="vertical" localize=true }}
     </div>
 
     <div class="resource-icons-container">

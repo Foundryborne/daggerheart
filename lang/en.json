@@ -4155,7 +4155,8 @@
                             },
                             "noColorFilter": {
                                 "label": "No Filter"
-                            }
+                            },
+                            "global": { "label": "Global Resource" }
                         }
                     },
                     "maxDomains": {

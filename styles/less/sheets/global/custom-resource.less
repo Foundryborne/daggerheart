@@ -1,7 +1,28 @@
-.custom-resource-container {
+.tab.resources .custom-resource-container {
     display: flex;
     flex-direction: column;
     gap: 4px;
+
+    .custom-resource-info-container {
+        display: flex;
+        align-items: end;
+        gap: 5px;
+
+        .form-group.vertical {
+            flex-direction: column;
+
+            label {
+                line-height: normal;
+            }
+            
+            input[type="checkbox"] {
+                height: var(--input-height);
+                line-height: var(--input-height);
+                margin: 0;
+                padding-top: 2px;
+            }
+        }
+    }
 
     .resource-icons-container {
         display: flex;
