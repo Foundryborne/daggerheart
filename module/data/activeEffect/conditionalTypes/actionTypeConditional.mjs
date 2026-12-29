@@ -4,7 +4,7 @@ export default class ActionTypeConditional extends foundry.abstract.DataModel {
     static get metadata() {
         return {
             phase: conditionalPhases.roll.id,
-            failureMode: conditionalFailureModes.hide.id
+            failureMode: conditionalFailureModes.suppress.id
         }
     }
 
