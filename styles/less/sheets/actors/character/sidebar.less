@@ -81,6 +81,7 @@
         margin-bottom: -16px;
 
         &.pip-display {
+            gap: 8px;
             .resources-section {
                 align-items: stretch;
                 justify-content: space-around;
@@ -95,7 +96,8 @@
                     grid-auto-flow: row;
                     gap: 2px;
 
-                    .slot {
+                    .slot,
+                    i {
                         width: 100%;
                     }
                 }
@@ -117,44 +119,9 @@
                 align-items: end;
             }
 
-            // Armor Slot styling of either kind
-            .status-number.armor-slots,
-            .slot-section.armor-slots {
-                display: flex;
-                white-space: nowrap;
-                
-                .status-label,
-                .slot-label {
-                    i {
-                        font-size: var(--font-size-12);
-                    }
-
-                    &:hover {
-                        background: light-dark(@light-black, @dark-blue);
-                        border: 1px solid @sidebar-status-color-bg;
-
-                        h4,
-                        .label,
-                        .value,
-                        i {
-                            color: @color-text-emphatic;
-                        }
-                    }
-                }
-            }
-
-            // Armor slot styling for numerical slots
-            .status-number.armor-slots {
-                width: 95px;
-
+            .status-number {
                 .status-value {
-                    padding: 0 6px;
-                    font-size: 1.2rem;
-                    height: 30px;
-
-                    &:has(.progress-bar) {                    
-                        width: 80px;
-                    }
+                    font-size: var(--font-size-16);
 
                     input[type='number'] {
                         font-size: 1.2rem;
@@ -168,99 +135,94 @@
                 }
 
                 .status-label {
-                    padding: 2px 2px;
-                    position: relative;
-                    height: 22px;
-                    width: 95px;
-                    border-radius: 3px;
-
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 4px;
-                    border: 1px solid transparent;
-                    transition: all 0.3s ease;
-
                     line-height: var(--font-size-18);
                     font-size: var(--font-size-12);
                 }
             }
 
-            // Armor slot styling for pip slots
-            .slot-section.armor-slots {
-                width: 100px;
-                height: auto;
-                font-size: 1.2rem;
-                flex-direction: column;
+            .status-number:not(.horizontal) {
+                .status-label {
+                    padding: 2px 10px;
+                    border-radius: 3px;
+                    width: 100%;
+                }
+                .status-value {
+                    padding: 0 6px;
+                    width: 50px;
+                    height: 30px;
+                    font-size: 1.2rem;
+                }
+            }
 
-                .slot-bar {
-                    border-radius: 6px 6px 0 0;
-                    background: @dark-blue;
-                    justify-content: center;
-                    border-bottom: none;                
+            .status-number.horizontal {
+                .status-value {
+                    min-width: 40px;
+                }
+            }
+        }
+
+        // Armor Slot styling of either kind
+        .status-number.armor-slots,
+        .slot-section.armor-slots {
+            .status-label,
+            .slot-label {
+                &:hover:not(:has(input:hover)) {
+                    position: relative;
+                    background: light-dark(@light-black, @dark-blue);
+                    outline: 1px solid @sidebar-status-color-label;
+                    z-index: 2;
+
+                    .label,
+                    .value,
+                    i {
+                        color: @color-text-emphatic;
+                    }
+                }
+            }
+        }
+
+        // Armor slot styling for numerical slots
+        .status-number.armor-slots {
+            width: 95px;
+            white-space: nowrap;
+
+            .status-value {
+                padding: 0 6px;
+                font-size: 1.2rem;
+                height: 30px;
+
+                &:has(.progress-bar) {                    
                     width: 80px;
                 }
 
-                .slot-label {
-                    display: flex;
-                    align-items: center;
-                    padding: 0 5px;
-                    font-weight: bold;
-                    border-radius: 5px;
-                    font-size: var(--font-size-12);
-                    flex-wrap: wrap;
-                    justify-content: center;
-                    border: 1px solid transparent;
-                    transition: all 0.3s ease;
+                input[type='number'] {
+                    font-size: 1.2rem;
+                    width: 30px;
+                    height: 20px;
+                }
 
-                    .label {
-                        padding-right: 1px;
-                        border-bottom: 1px solid @dark-golden;
-                    }
-
-                    .value {
-                        padding-left: 6px;
-                        border-left: 0;
-                    }
-                    
-                    .slot-value-container {
-                        position: relative;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        width: 100%;
-                    }
-
-                    i {
-                        position: absolute;
-                        right: 0;
-                    }
+                .bar-label {
+                    width: 30px;
                 }
             }
 
-            .status-number {
-                .status-value {
-                    width: 50px;
-                    height: 30px;
-                    padding: 0 6px;
-                    font-size: 1.2rem;
+            .status-label {
+                padding: 2px 2px;
+                position: relative;
+                height: 22px;
+                width: 95px;
+                border-radius: 3px;
 
-                    input[type='number'] {
-                        font-size: 1.2rem;
-                        width: 30px;
-                        height: 20px;
-                    }
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                border: 1px solid transparent;
+                transition: all 0.3s ease;
 
-                    .bar-label {
-                        width: 30px;
-                    }
-                }
-
-                .status-label {
-                    padding: 2px 10px;
-                    width: 100%;
-                    border-radius: 3px;
-                    line-height: var(--font-size-18);
+                line-height: var(--font-size-18);
+                font-size: var(--font-size-12);
+                i {
                     font-size: var(--font-size-12);
                 }
             }

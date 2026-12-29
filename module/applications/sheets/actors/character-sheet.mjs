@@ -173,9 +173,10 @@ export default class CharacterSheet extends DHBaseActorSheet {
         });
 
         // Add listener for armor marks input
-        htmlElement.querySelectorAll('.armor-marks-input').forEach(element => {
+        for (const element of htmlElement.querySelectorAll('.armor-marks-input')) {
             element.addEventListener('change', this.updateArmorMarks.bind(this));
-        });
+            element.addEventListener('click', e => e.stopPropagation());
+        }
 
         htmlElement.querySelectorAll('.item-resource.die').forEach(element => {
             element.addEventListener('contextmenu', this.lowerResourceDie.bind(this));
