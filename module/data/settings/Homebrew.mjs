@@ -3,6 +3,10 @@ import { resetAndRerenderActors } from '../../helpers/utils.mjs';
 import { ActionCollectionField } from '../fields/action-collection-field.mjs';
 
 export default class DhHomebrew extends foundry.abstract.DataModel {
+    /** @type {string[]} */
+    static CORE_OPTIONAL_RESOURCES = null;
+    static PREVIOUS_OPTIONAL_RESOURCES = null;
+
     static defineSchema() {
         const fields = foundry.data.fields;
 
@@ -297,6 +301,28 @@ export default class DhHomebrew extends foundry.abstract.DataModel {
                 ...config.base
             });
         }
+
+        // Add Optional Resources. Store which ones are core on first, then track changes between runs to delete
+        DhHomebrew.CORE_OPTIONAL_RESOURCES ??= Object.keys(CONFIG.DH.RESOURCE.optionalResources);
+        const optionalResourceKeys = Object.keys(this.resources.character.resources);
+        for (const [key, resource] of Object.entries(this.resources.character.resources)) {
+            if (resource.global || DhHomebrew.CORE_OPTIONAL_RESOURCES.includes(key)) continue;
+            CONFIG.DH.RESOURCE.optionalResources[key] = {
+                id: key,
+                initial: resource.initial,
+                max: resource.max,
+                label: resource.label,
+                images: resource.images,
+                isOptional: true,
+                isExtra: true
+            };   
+        }
+        for (const key of DhHomebrew.PREVIOUS_OPTIONAL_RESOURCES ?? []) {
+            const isCore = DhHomebrew.CORE_OPTIONAL_RESOURCES.includes(key);
+            const isAlsoCurrent = optionalResourceKeys.includes(key);
+            if (!isCore && !isAlsoCurrent) delete CONFIG.DH.RESOURCE.optionalResources[key];
+        }
+        DhHomebrew.PREVIOUS_OPTIONAL_RESOURCES = optionalResourceKeys;
 
         for (const type of ['physical', 'magical']) {
             const data = CONFIG.DH.GENERAL.damageTypes[type];
