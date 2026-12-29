@@ -110,6 +110,7 @@
             margin-bottom: -16px;
 
             &.pip-display {
+                gap: 8px;
                 .resources-section {
                     align-items: stretch;
                     justify-content: space-around;
@@ -139,24 +140,34 @@
             .stat-row {
                 display: flex;
                 flex-wrap: wrap;
-                gap: 10px;
+                gap: 6px 10px;
                 justify-content: center;
 
                 .status-number {
                     .status-value {
-                        width: 80px;
-                        height: 30px;
-                        padding: 0 6px;
-                        font-size: 1.2rem;
+                        font-size: var(--font-size-16);
                         white-space: nowrap;
                     }
 
                     .status-label {
                         padding: 2px 10px;
                         width: 100%;
-                        border-radius: 0 0 3px 3px;
                         line-height: var(--font-size-18);
                         font-size: var(--font-size-12);
+                    }
+                }
+
+                .status-number:not(.horizontal) {
+                    .status-label {
+                        padding: 0 6px;
+                        border-radius: 3px;
+                        width: 100%;
+                    }
+                    .status-value {
+                        padding: 0 6px;
+                        width: 80px;
+                        height: 30px;
+                        font-size: 1.2rem;
                     }
                 }
             }
