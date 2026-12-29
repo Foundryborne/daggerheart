@@ -1,5 +1,7 @@
 /** @import DHRoll from '../../dice/dhRoll.mjs'; */
 
+import { sortBy } from '../../helpers/functional.mjs';
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export default class D20RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -87,10 +89,13 @@ export default class D20RollDialog extends HandlebarsApplicationMixin(Applicatio
         }));
 
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
-        context.selectedEffects = this.selectedEffects.map(effect => ({
-            ...effect,
-            costLabelData: effect.origEffect.system.getCostLabelData?.(this.config.costs)
-        }));
+        context.selectedEffects = sortBy(
+            this.selectedEffects.map(effect => ({
+                ...effect,
+                costLabelData: effect.origEffect.system.getCostLabelData?.(this.config.costs)
+            })), 
+            e => e.conditionalsPassed ? 0 : 1 // suppressed to end
+        );
         context.costs = this.config.costs;
         context.canRoll = this.config.testSufficientResources();
 
