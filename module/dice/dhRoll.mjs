@@ -66,7 +66,7 @@ export default class DHRoll extends BaseRoll {
             if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
         }
 
-        this.buildPostConfigure(config, roll);
+        await this.buildPostConfigure(config, roll);
         return config;
     }
 

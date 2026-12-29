@@ -86,7 +86,7 @@ export default class DamageRoll extends DHRoll {
             if (Hooks.call(`${CONFIG.DH.id}.postRoll${hook.capitalize()}`, config, message) === false) return null;
         }
 
-        this.buildPostConfigure(config, roll, chatMessage);
+        await this.buildPostConfigure(config, roll, chatMessage);
         return config;
     }
 
