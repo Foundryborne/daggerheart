@@ -1,3 +1,5 @@
+import { sortBy } from '../../helpers/functional.mjs';
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /** @import DamageRoll from "../../dice/damageRoll.mjs" */
@@ -95,10 +97,13 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         }));
         context.tempModifiers = this.config.damageOptions.tempModifiers;
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
-        context.selectedEffects = this.selectedEffects.map(effect => ({
-            ...effect,
-            costLabelData: effect.origEffect.system.getCostLabelData?.(this.config.costs)
-        }));
+        context.selectedEffects = sortBy(
+            this.selectedEffects.map(effect => ({
+                ...effect,
+                costLabelData: effect.origEffect.system.getCostLabelData?.(this.config.costs)
+            })), 
+            e => e.conditionalsPassed ? 0 : 1 // suppressed to end
+        );
 
         context.damageOptions = this.config.damageOptions;
         context.rangeOptions = CONFIG.DH.GENERAL.groupAttackRange;
