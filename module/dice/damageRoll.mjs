@@ -87,12 +87,7 @@ export default class DamageRoll extends DHRoll {
         }
 
         await this.buildPostConfigure(config, roll, chatMessage);
-        return config;
-    }
 
-    static async buildPostConfigure(config, roll, chatMessage) {
-        await super.buildPostConfigure(config, roll);
-        
         if (config.source?.message) {
             chatMessage.update({ 
                 system: {
@@ -101,6 +96,8 @@ export default class DamageRoll extends DHRoll {
                 }
             });
         }
+
+        return config;
     }
 
     static formatGlobal(rolls) {
