@@ -74,10 +74,13 @@
     .tab.inventory {
         .gold-section {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 10px;
             padding: var(--spacer-8) 16px var(--spacer-8) 16px;
 
+            &:has(.currency:nth-of-type(4)) {
+                grid-template-columns: repeat(4, 1fr);
+            }
             .input {
                 color: light-dark(@dark, @beige);
             }
