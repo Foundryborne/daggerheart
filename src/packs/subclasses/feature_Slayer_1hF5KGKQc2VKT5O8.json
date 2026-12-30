@@ -30,7 +30,7 @@
   },
   "effects": [
     {
-      "name": "Slayer: Roll Bonus",
+      "name": "Slayer",
       "type": "ephemeral",
       "system": {
         "changes": [
@@ -100,7 +100,7 @@
       "_key": "!items.effects!1hF5KGKQc2VKT5O8.tEXXad5QYghG7QcN"
     },
     {
-      "name": "Slayer: Damage Bonus",
+      "name": "Slayer",
       "type": "ephemeral",
       "system": {
         "changes": [
