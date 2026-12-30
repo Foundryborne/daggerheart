@@ -176,10 +176,13 @@ export default class DualityRoll extends D20Roll {
         config = await super.build(config, message);
         if (!config) return null;
 
-        const roll = config.evaluated ?? config.messageRoll;
+        return config;
+    }
+    
+    static async buildPostConfigure(config, roll) {
         await DualityRoll.dualityUpdate(config);
         await DualityRoll.handleTriggers(roll, config);
-        return config;
+        await super.buildPostConfigure(config, roll);
     }
 
     // todo: move to actor or move context

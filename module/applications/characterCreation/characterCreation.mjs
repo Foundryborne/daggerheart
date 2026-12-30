@@ -1037,10 +1037,19 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             case 'community':
                 return this.selectCommunity(item);
             case 'domainCard':
+                if (item.system.level > 1) 
+                    return ui.notifications.error(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.domainCardTooHighLevel'));
+
                 return this.selectDomainCard(item);
             case 'weapon':
+                if (item.system.tier > 1) 
+                    return ui.notifications.error(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.weaponTooHighLevel'));
+
                 return this.selectWeapon(item);
             case 'armor':
+                if (item.system.tier > 1) 
+                    return ui.notifications.error(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.armorTooHighLevel'));
+
                 return this.selectArmor(item);
         }
     }
