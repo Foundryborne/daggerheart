@@ -270,6 +270,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async _prepareContext(options) {
+        // Before anything else, initialize setup. Completion status relies on it
+        await this.setup.initialize();
+
         this.tabGroups.setup = this.tabGroups.setup ?? 'class';
         const context = await super._prepareContext(options);
         const completion = context.completion = this.setup.checkCompletionStatus();
@@ -285,7 +288,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         
         context.config = CONFIG.DH;
         context.domains = CONFIG.DH.DOMAIN.allDomains();
-        await this.setup.initialize();
 
         const availableTraitModifiers = game.settings
             .get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew)
@@ -1025,7 +1027,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     static async #onRemoveSelectedItem(_, target) {
         const type = target.dataset.type;
         const itemType = target.dataset.itemType;
-        const indexID = target.dataset.id;
+        const uuid = target.dataset.uuid;
 
         switch (itemType) {
             case 'armor':
@@ -1040,19 +1042,19 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         
             case 'ancestry':
                 if (type === 'primaryAncestry') {
-                    this.setup.ancestry = { uuid: null }
+                    this.setup.ancestry = null;
                 } else if (type === 'secondaryAncestry') {
-                    this.setup.mixedAncestry.second = { uuid: null };
+                    this.setup.mixedAncestry.second = null;
                     this.setup.mixedAncestry.selected = [];
                 }
                 break;
             
             case 'domainCard':
-                this.setup.domainCards[indexID] = {}
+                this.setup.domainCards = this.setup.domainCards.filter(d => d.uuid !== uuid);
                 break;
 
             case 'community': {
-                this.setup.community = {};
+                this.setup.community = null;
             }
         }
 
