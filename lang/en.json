@@ -621,6 +621,11 @@
                     "startingEquipment": "Starting Equipment",
                     "equipmentList": "Equipment list",
                     "applySuggested": "Apply Suggested"
+                },
+                "Notifications": {
+                    "classMissingSubclass": "This class has no subclasses and cannot be chosen.",
+                    "classMissingDomains": "This class has no domains and cannot be used for character creation.",
+                    "subclassMissingClass": "This subclass doesn't have an associated class."
                 }
             },
             "CharacterReset": {

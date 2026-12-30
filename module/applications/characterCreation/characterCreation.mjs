@@ -660,8 +660,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async selectSubclass(subclass) {
         const classItem = await foundry.utils.fromUuid(subclass.system?.linkedClass);
         if (!classItem) {
-            return ui.notifications.warn('This subclass doesn\'t have an associated class.');
+            return ui.notifications.warn(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.subclassMissingClass'));
+        } else if (!classItem.system.domains.length) {
+            return ui.notifications.warn(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.classMissingDomains'));
         }
+
         this.setup.class = classItem;
         this.setup.subclass = subclass;
         this.setup.domainCards = this.setup.domainCards.filter(

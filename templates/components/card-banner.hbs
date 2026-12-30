@@ -1,4 +1,4 @@
-<div class="domain-card-banner {{#if domain.invertText}}invert-text{{/if}}" style="--domain-color: {{domain.color}}; --domain-color-2: {{coalesce domain2.color domain.color}}">
+<div class="domain-card-banner {{#if domain.invertText}}invert-text{{/if}}" style="--domain-color: {{coalesce domain.color "black"}}; --domain-color-2: {{coalesce domain2.color domain.color}}">
     <div class="visual">
         <div class="lower"></div>
         <div class="upper"></div>
