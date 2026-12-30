@@ -72,7 +72,7 @@ export default class DHRoll extends BaseRoll {
 
     static async buildPostConfigure(config, roll) {
         if (!config.skips.resources) {
-            await config.spendResources();
+            await config.spendResources({ save: false });
         }
 
         if (config.skips?.createMessage) {
@@ -81,6 +81,8 @@ export default class DHRoll extends BaseRoll {
             config.flags.actionChatMessageHandled ||= config.action?.chatDisplay;
             config.message = await this.toMessage(roll, config);
         }
+
+        await config.resourceUpdates.updateResources();
     }
 
     static createRollInstance(config) {
