@@ -350,19 +350,21 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async _prepareClassContext(context) {
         // For some reason, despite initializing, class.system can be null when hitting next 
         context.subclassGroups = this.subclassGroups;
-        context.class = this.setup.class ? {
-            ...this.setup.class,
+        const classItem = this.setup.class;
+        const subclass = this.setup.subclass;
+        context.class = classItem ? {
+            ...classItem,
             compendium: 'classes',
-            inventory: await this.setup.class?.system.fetchInventoryChoices(),
-            hopeFeatures: await getFeaturesHTMLData(this.setup.class?.system.hopeFeatures),
-            classFeatures: await getFeaturesHTMLData(this.setup.class?.system.classFeatures)
+            inventory: await classItem?.system.fetchInventoryChoices(),
+            hopeFeatures: await getFeaturesHTMLData(classItem?.system.hopeFeatures),
+            classFeatures: await getFeaturesHTMLData(classItem?.system.classFeatures)
         } : null;
-        context.subclass = this.setup.subclass ? { 
-            ...this.setup.subclass,
+        context.subclass = subclass ? { 
+            ...subclass,
             compendium: 'subclasses',
-            foundationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.foundationFeatures),
-            specializationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.specializationFeatures),
-            masteryFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.masteryFeatures)
+            foundationFeatures: await getFeaturesHTMLData(subclass?.system.foundationFeatures),
+            specializationFeatures: await getFeaturesHTMLData(subclass?.system.specializationFeatures),
+            masteryFeatures: await getFeaturesHTMLData(subclass?.system.masteryFeatures)
         } : null;
     }
 
@@ -421,14 +423,16 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async _prepareDomainCardContext(context) {
+        const domainCards = this.setup.domainCards;
+
         context.choosableDomainCards = this.choosableDomainCards
-            .map(c => ({ ...c, selected: this.setup.domainCards.some(i => c.uuid === i.uuid) }));
-        context.domainCards = this.setup.domainCards;
-        context.selectedDomainCards = this.setup.domainCards.map(d => d.uuid);
+            .map(c => ({ ...c, selected: domainCards.some(i => c.uuid === i.uuid) }));
+        context.domainCards = domainCards;
+        context.selectedDomainCards = domainCards.map(d => d.uuid);
         context.totalDomainCards = this.setup.totalDomainCards; // todo: support adding more
       
         // Handle cards not pulled from the compendium
-        const extraCards = this.setup.domainCards
+        const extraCards = domainCards
             .filter(s => !context.choosableDomainCards.some(c => s.uuid === c.uuid))
         context.customDomainCards = [];
         for (const item of extraCards) {
@@ -777,6 +781,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async save(renderOptions) {
         this.setup.updateSource(this.setup.toObject(false));
         await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
+
+        // updateSource re-initializes, so we need to bring it back to avoid race conditions
+        // The render will also initialize, but due to cached data, this is cheap, and the extra safety is welcome
+        await this.setup.initialize(); 
+        
         await this.render(renderOptions);
     }
 
