@@ -2,7 +2,7 @@ import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
 import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
 import { BonusEffectCollection } from './bonus-effects.mjs';
-import { getAllResources, getCritDamageBonus, parseRallyDice, simplifyFormula } from '../../helpers/utils.mjs';
+import { addDefaultRollDataProps, getAllResources, getCritDamageBonus, parseRallyDice, simplifyFormula } from '../../helpers/utils.mjs';
 import { getChatTargetData } from '../chat-message/helpers.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
@@ -87,9 +87,9 @@ export class MoveContext {
         /** The uses that will be spent by this context */
         this.uses = data.uses;
         /** Resolved bonus effect data, mostly to restore selected status */
-        this.bonusEffects = new BonusEffectCollection(data.bonusEffects ?? {}, { type: 'roll' });
+        this.bonusEffects = new BonusEffectCollection(data.bonusEffects ?? {}, { type: 'roll', actor });
         /** Resolved bonus effect data for damage, mostly to restore selected status */
-        this.damageEffects = new BonusEffectCollection(data.damageEffects ?? {});
+        this.damageEffects = new BonusEffectCollection(data.damageEffects ?? {}, { actor });
         
         // Initialize props based on the documents and action
         // todo: determine which ones we can kill. hasTarget may need an alternative solution
@@ -173,7 +173,11 @@ export class MoveContext {
      * @returns {RollData}
      */
     getRollData() {
-        const data = this.action?.getRollData() ?? this.item?.getRollData() ?? this.actor?.getRollData() ?? {};
+        const data = 
+            this.action?.getRollData() 
+            ?? this.item?.getRollData() 
+            ?? this.actor?.getRollData() 
+            ?? addDefaultRollDataProps();
         data.damageOptions = this.damageOptions;
         data.experiences = this.companion?.system?.experiences ?? this.actor?.system.experiences ?? {};
         data.traits ??= {};
@@ -186,6 +190,8 @@ export class MoveContext {
         data.scale = this.costs?.length // Right now only return the first scalable cost.
             ? (this.costs.find(c => c.scalable)?.total ?? 1)
             : 1;
+        // Prof is treated as result proficiency, and system.proficiency is treated as just a stat
+        data.prof = data.system.proficiency + this.damageEffects.getTotalBonus('prof', { initial: 0 });
         data.toJSON = () => {
             // In case anyone tries to serialize this roll data, keep to a very minimal set of things
             return pick(data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold'])
@@ -587,8 +593,8 @@ export class MoveContext {
     #extractBonusEffects(type, { rollData }) {
         if (!this.actor) return {};
 
-        const damageKeys = ['system.bonuses.damage', 'system.rules.attack.damage.hpDamageMultiplier'];
-        const changeKeys = [`system.bonuses.${type}`];
+        const damageKeys = ['system.bonuses.damage', 'prof', 'system.rules.attack.damage.hpDamageMultiplier'];
+        const changeKeys = [`system.bonuses.${type}`, 'prof'];
         if (['damage', 'healing'].includes(type)) changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
 
         return (this.#effects ?? []).reduce((acc, effect) => {
