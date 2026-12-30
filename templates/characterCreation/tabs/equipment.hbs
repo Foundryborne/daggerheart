@@ -18,11 +18,13 @@
                         type='primaryWeapon'
                         emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectPrimaryWeapon")
                     }}
-                    {{> selectedItem
-                        item=secondaryWeapon
-                        type='secondaryWeapon'
-                        emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectSecondaryWeapon")
-                    }}
+                    {{#if (or (not secondaryWeapon.disabled) secondaryWeapon.system)}}
+                        {{> selectedItem
+                            item=secondaryWeapon
+                            type='secondaryWeapon'
+                            emptyMessage=(localize "DAGGERHEART.APPLICATIONS.CharacterCreation.equipmentTab.selectSecondaryWeapon")
+                        }}
+                    {{/if}}
                     {{> selectedItem
                         item=armor
                         type='armor'

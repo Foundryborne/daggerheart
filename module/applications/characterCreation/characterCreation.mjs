@@ -739,10 +739,15 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
     /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.weapon>>} weapon */
     selectWeapon(weapon) {
+        // Check if we're not combining a two handed primary and a secondary
+        const isTwoHandedPrimary = !weapon.system.secondary && weapon.system?.burden === burden.twoHanded.value;
+        const hasTwoHandedPrimary = this.equipment.primaryWeapon?.system?.burden === burden.twoHanded.value;
+        const hasSecondary = !!this.equipment.secondaryWeapon;
+        if ((weapon.system.secondary && hasTwoHandedPrimary) || (isTwoHandedPrimary && hasSecondary)) {
+            return ui.notifications.warn(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.primaryIsTwoHanded'));
+        }
+
         if (weapon.system.secondary) {
-            if (this.equipment.primaryWeapon?.system?.burden === burden.twoHanded.value) {
-                return ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.primaryIsTwoHanded'));
-            }
             this.equipment.secondaryWeapon = weapon;
         } else {
             this.equipment.primaryWeapon = weapon;
