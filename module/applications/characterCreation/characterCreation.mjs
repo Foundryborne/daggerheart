@@ -680,13 +680,25 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.ancestry>>} ancestry */
     async selectAncestry(ancestry) {
         const setup = this.setup;
+        
+        const alreadySelected = [setup.ancestry?.uuid, setup.mixedAncestry?.second?.uuid];
+        if (alreadySelected.includes(ancestry.uuid)) {
+            return; // todo: remove instead?
+        }
+
         if (setup.ancestry && setup.mixedAncestry && (ancestry.uuid !== setup.ancestry?.uuid)) {
-            this.setup.mixedAncestry = {
-                second: ancestry,
-                selected: [this.setup.ancestry.system.primaryFeature, ancestry.system.secondaryFeature]
-            }
+            this.setup.mixedAncestry = { second: ancestry, selected: [] };
         } else {
             this.setup.ancestry = ancestry;
+            if (this.setup.mixedAncestry) this.setup.mixedAncestry.selected = [];
+        }
+
+        // If features have been cleared, reset them
+        if (this.setup.ancestry && this.setup.mixedAncestry?.second && !this.setup.mixedAncestry.selected?.length) {
+            this.setup.mixedAncestry.selected = [
+                this.setup.ancestry.system.primaryFeature, 
+                setup.mixedAncestry.second.system.secondaryFeature
+            ];
         }
 
         // Avoid very slow card-rendering.  Re-render optimistically
@@ -1045,6 +1057,8 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
                     this.setup.ancestry = null;
                 } else if (type === 'secondaryAncestry') {
                     this.setup.mixedAncestry.second = null;
+                }
+                if (this.setup.mixedAncestry) {
                     this.setup.mixedAncestry.selected = [];
                 }
                 break;
