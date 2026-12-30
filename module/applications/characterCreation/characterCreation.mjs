@@ -675,9 +675,21 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
         this.setup.class = classItem;
         this.setup.subclass = subclass;
+
+        // Clear invalid domain cards
         this.setup.domainCards = this.setup.domainCards.filter(
             c => classItem.system.domains?.includes(c.system.domain)
         );
+
+        // Clear invalid equipment
+        for (const choice of ['choiceA', 'choiceB']) {
+            const valid = classItem.system.inventory[choice];
+            const test = this.setup.equipment.inventory[choice]?.uuid;
+            if (test && !valid.includes(test)) {
+                this.setup.equipment.inventory[choice] = null;
+            }
+        }
+        
         await this.save();
         this.changeTab('class', 'setup');
     }
@@ -785,7 +797,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         // updateSource re-initializes, so we need to bring it back to avoid race conditions
         // The render will also initialize, but due to cached data, this is cheap, and the extra safety is welcome
         await this.setup.initialize(); 
-        
+
         await this.render(renderOptions);
     }
 
