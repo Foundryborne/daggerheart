@@ -650,12 +650,13 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
     /** Re-renders the selection for a specific card, in a way that isn't slow. Card lists are very slow on chrome otherwise */
     async #renderCardSelection(elementName, { full, selected }) {
-        this.element.querySelector(elementName).classList.toggle('full', full);
-        for (const card of this.element.querySelectorAll(`${elementName} .card[data-uuid]`)) {
+        const element = this.element.querySelector(elementName);
+        element.classList.toggle('full', full);
+        for (const card of element.querySelectorAll(`.card[data-uuid]`)) {
             card.classList.toggle('selected', selected.includes(card.dataset.uuid));
         }
         const parts = ['tabs', 'footer'];
-        if (elementName === '.ancestry-list') parts.push('ancestrySelections');
+        if (element.classList.contains('ancestry-list')) parts.push('ancestrySelections');
         await this.save({ parts });
     }
 
@@ -705,7 +706,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         if (this.ancestries.some(a => a.uuid === ancestry.uuid)) {
             const selected = this.setup.selectedAncestryUuids;
             const full = selected.length >= (this.setup.mixedAncestry ? 2 : 1);
-            await this.#renderCardSelection('.ancestry-list', { full, selected });
+            await this.#renderCardSelection('.card-list.ancestry-list', { full, selected });
         } else {
             this.save(); // new custom ancestries require a re-render
         }
@@ -717,7 +718,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         this.setup.community = community;
         // Avoid very slow card-rerendering. Re-render optimistically
         if (this.communities.some(c => c.uuid === community.uuid)) {
-            await this.#renderCardSelection('.community-list', { 
+            await this.#renderCardSelection('.card-list.community-list', { 
                 full: !!this.setup.community, 
                 selected: [this.setup.community?.uuid]
             });
@@ -745,7 +746,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         if (choosable.some(c => c.uuid === card.uuid)) {
             const selected = this.setup.domainCards.map(d => d.uuid);
             const full = selected.length >= this.setup.totalDomainCards;
-            await this.#renderCardSelection('.domain-card-list', { full, selected });
+            await this.#renderCardSelection('.card-list.domain-card-list', { full, selected });
         } else {
             this.save(); // new custom cards require a re-render
         }
@@ -834,7 +835,10 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const otherAncestry = otherAncestryType === 'primary' ? this.setup.ancestry : this.setup.mixedAncestry.second;
         const otherSelected = await fromUuid(otherAncestry.system[`${otherFeatureType}Feature`]);
 
-        this.setup.mixedAncestry.selected = [selected?.uuid, otherSelected?.uuid].filter(Boolean);
+        // The order must be primary then secondary
+        this.setup.mixedAncestry.selected = featureType === 'primary' 
+            ? [selected?.uuid, otherSelected?.uuid].filter(Boolean)
+            : [otherSelected?.uuid, selected?.uuid].filter(Boolean)
 
         this.save();
     }
