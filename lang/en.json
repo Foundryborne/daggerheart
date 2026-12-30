@@ -626,7 +626,10 @@
                     "classMissingSubclass": "This class has no subclasses and cannot be chosen.",
                     "classMissingDomains": "This class has no domains and cannot be used for character creation.",
                     "subclassMissingClass": "This subclass doesn't have an associated class.",
-                    "primaryIsTwoHanded": "Cannot start with a two-handed primary weapon and a secondary weapon."
+                    "primaryIsTwoHanded": "Cannot start with a two-handed primary weapon and a secondary weapon.",
+                    "domainCardTooHighLevel": "You cannot pick a domain card of above level 1.",
+                    "weaponTooHighLevel": "You cannot pick a weapon of above tier 1.",
+                    "armorTooHighLevel": "You cannot pick an armor of above tier 1."
                 }
             },
             "CharacterReset": {
