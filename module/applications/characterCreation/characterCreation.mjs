@@ -390,8 +390,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             .filter(test => test?.custom)
         if (context.primaryAncestry && context.secondaryAncestry) {
             context.selections = [context.primaryAncestry, context.secondaryAncestry].map((data, idx) => ({
-                ancestry: data.ancestry,
+                ancestry: data,
                 ancestryType: idx === 0 ? 'primary' : 'secondary',
+                disabled: !(this.setup.ancestry && this.setup.mixedAncestry?.second),
                 features: [data.primaryFeature, data.secondaryFeature].map((feature, idx) => ({
                     feature,
                     featureType: idx === 0 ? 'primary' : 'secondary',

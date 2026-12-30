@@ -41,17 +41,20 @@
                     {{/if}}
                     <side-line-div></side-line-div>
                 </h2>
-                {{#each group.features as |choice|}}
-                    {{> ancestryFeature
-                        name=(concat group.ancestryType " primary-ancestry")
-                        ancestry=group.ancestry
-                        feature=choice.feature
-                        uuid=choice.feature.uuid
-                        selected=choice.selected 
-                        ancestryType=group.ancestryType
-                        featureType=choice.featureType
-                    }}
-                {{/each}}
+                {{#if group.ancestry.system}}
+                    {{#each group.features as |choice|}}
+                        {{> ancestryFeature
+                            name=(concat group.ancestryType " primary-ancestry")
+                            ancestry=group.ancestry
+                            feature=choice.feature
+                            uuid=choice.feature.uuid
+                            selected=choice.selected 
+                            ancestryType=group.ancestryType
+                            featureType=choice.featureType
+                            disabled=group.disabled
+                        }}
+                    {{/each}}
+                {{/if}}
             </div>
         {{/each}}
     </div>
@@ -59,7 +62,7 @@
 </div>
 
 {{#*inline "ancestryFeature"}}
-    <div class="ancestry-feature">
+    <div class="ancestry-feature {{#if disabled}}disabled{{/if}}" >
         {{#if @root.mixedAncestry}}
             <input
                 type="radio"
