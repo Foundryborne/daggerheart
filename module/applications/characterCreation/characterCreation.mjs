@@ -270,6 +270,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async _prepareContext(options) {
+        // Before anything else, initialize setup. Completion status relies on it
+        await this.setup.initialize();
+
         this.tabGroups.setup = this.tabGroups.setup ?? 'class';
         const context = await super._prepareContext(options);
         const completion = context.completion = this.setup.checkCompletionStatus();
@@ -285,7 +288,6 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         
         context.config = CONFIG.DH;
         context.domains = CONFIG.DH.DOMAIN.allDomains();
-        await this.setup.initialize();
 
         const availableTraitModifiers = game.settings
             .get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew)
@@ -348,19 +350,21 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async _prepareClassContext(context) {
         // For some reason, despite initializing, class.system can be null when hitting next 
         context.subclassGroups = this.subclassGroups;
-        context.class = this.setup.class ? {
-            ...this.setup.class,
+        const classItem = this.setup.class;
+        const subclass = this.setup.subclass;
+        context.class = classItem ? {
+            ...classItem,
             compendium: 'classes',
-            inventory: await this.setup.class?.system.fetchInventoryChoices(),
-            hopeFeatures: await getFeaturesHTMLData(this.setup.class?.system.hopeFeatures),
-            classFeatures: await getFeaturesHTMLData(this.setup.class?.system.classFeatures)
+            inventory: await classItem?.system.fetchInventoryChoices(),
+            hopeFeatures: await getFeaturesHTMLData(classItem?.system.hopeFeatures),
+            classFeatures: await getFeaturesHTMLData(classItem?.system.classFeatures)
         } : null;
-        context.subclass = this.setup.subclass ? { 
-            ...this.setup.subclass,
+        context.subclass = subclass ? { 
+            ...subclass,
             compendium: 'subclasses',
-            foundationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.foundationFeatures),
-            specializationFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.specializationFeatures),
-            masteryFeatures: await getFeaturesHTMLData(this.setup.subclass?.system.masteryFeatures)
+            foundationFeatures: await getFeaturesHTMLData(subclass?.system.foundationFeatures),
+            specializationFeatures: await getFeaturesHTMLData(subclass?.system.specializationFeatures),
+            masteryFeatures: await getFeaturesHTMLData(subclass?.system.masteryFeatures)
         } : null;
     }
 
@@ -390,8 +394,9 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
             .filter(test => test?.custom)
         if (context.primaryAncestry && context.secondaryAncestry) {
             context.selections = [context.primaryAncestry, context.secondaryAncestry].map((data, idx) => ({
-                ancestry: data.ancestry,
+                ancestry: data,
                 ancestryType: idx === 0 ? 'primary' : 'secondary',
+                disabled: !(this.setup.ancestry && this.setup.mixedAncestry?.second),
                 features: [data.primaryFeature, data.secondaryFeature].map((feature, idx) => ({
                     feature,
                     featureType: idx === 0 ? 'primary' : 'secondary',
@@ -418,14 +423,16 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     }
 
     async _prepareDomainCardContext(context) {
+        const domainCards = this.setup.domainCards;
+
         context.choosableDomainCards = this.choosableDomainCards
-            .map(c => ({ ...c, selected: this.setup.domainCards.some(i => c.uuid === i.uuid) }));
-        context.domainCards = this.setup.domainCards;
-        context.selectedDomainCards = this.setup.domainCards.map(d => d.uuid);
+            .map(c => ({ ...c, selected: domainCards.some(i => c.uuid === i.uuid) }));
+        context.domainCards = domainCards;
+        context.selectedDomainCards = domainCards.map(d => d.uuid);
         context.totalDomainCards = this.setup.totalDomainCards; // todo: support adding more
       
         // Handle cards not pulled from the compendium
-        const extraCards = this.setup.domainCards
+        const extraCards = domainCards
             .filter(s => !context.choosableDomainCards.some(c => s.uuid === c.uuid))
         context.customDomainCards = [];
         for (const item of extraCards) {
@@ -647,12 +654,13 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
     /** Re-renders the selection for a specific card, in a way that isn't slow. Card lists are very slow on chrome otherwise */
     async #renderCardSelection(elementName, { full, selected }) {
-        this.element.querySelector(elementName).classList.toggle('full', full);
-        for (const card of this.element.querySelectorAll(`${elementName} .card[data-uuid]`)) {
+        const element = this.element.querySelector(elementName);
+        element.classList.toggle('full', full);
+        for (const card of element.querySelectorAll(`.card[data-uuid]`)) {
             card.classList.toggle('selected', selected.includes(card.dataset.uuid));
         }
         const parts = ['tabs', 'footer'];
-        if (elementName === '.ancestry-list') parts.push('ancestrySelections');
+        if (element.classList.contains('ancestry-list')) parts.push('ancestrySelections');
         await this.save({ parts });
     }
 
@@ -660,13 +668,28 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async selectSubclass(subclass) {
         const classItem = await foundry.utils.fromUuid(subclass.system?.linkedClass);
         if (!classItem) {
-            return ui.notifications.warn('This subclass doesn\'t have an associated class.');
+            return ui.notifications.warn(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.subclassMissingClass'));
+        } else if (!classItem.system.domains.length) {
+            return ui.notifications.warn(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.classMissingDomains'));
         }
+
         this.setup.class = classItem;
         this.setup.subclass = subclass;
+
+        // Clear invalid domain cards
         this.setup.domainCards = this.setup.domainCards.filter(
             c => classItem.system.domains?.includes(c.system.domain)
         );
+
+        // Clear invalid equipment
+        for (const choice of ['choiceA', 'choiceB']) {
+            const valid = classItem.system.inventory[choice];
+            const test = this.setup.equipment.inventory[choice]?.uuid;
+            if (test && !valid.includes(test)) {
+                this.setup.equipment.inventory[choice] = null;
+            }
+        }
+        
         await this.save();
         this.changeTab('class', 'setup');
     }
@@ -674,20 +697,32 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.ancestry>>} ancestry */
     async selectAncestry(ancestry) {
         const setup = this.setup;
+        
+        const alreadySelected = [setup.ancestry?.uuid, setup.mixedAncestry?.second?.uuid];
+        if (alreadySelected.includes(ancestry.uuid)) {
+            return; // todo: remove instead?
+        }
+
         if (setup.ancestry && setup.mixedAncestry && (ancestry.uuid !== setup.ancestry?.uuid)) {
-            this.setup.mixedAncestry = {
-                second: ancestry,
-                selected: [this.setup.ancestry.system.primaryFeature, ancestry.system.secondaryFeature]
-            }
+            this.setup.mixedAncestry = { second: ancestry, selected: [] };
         } else {
             this.setup.ancestry = ancestry;
+            if (this.setup.mixedAncestry) this.setup.mixedAncestry.selected = [];
+        }
+
+        // If features have been cleared, reset them
+        if (this.setup.ancestry && this.setup.mixedAncestry?.second && !this.setup.mixedAncestry.selected?.length) {
+            this.setup.mixedAncestry.selected = [
+                this.setup.ancestry.system.primaryFeature, 
+                setup.mixedAncestry.second.system.secondaryFeature
+            ];
         }
 
         // Avoid very slow card-rendering.  Re-render optimistically
         if (this.ancestries.some(a => a.uuid === ancestry.uuid)) {
             const selected = this.setup.selectedAncestryUuids;
             const full = selected.length >= (this.setup.mixedAncestry ? 2 : 1);
-            await this.#renderCardSelection('.ancestry-list', { full, selected });
+            await this.#renderCardSelection('.card-list.ancestry-list', { full, selected });
         } else {
             this.save(); // new custom ancestries require a re-render
         }
@@ -699,7 +734,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         this.setup.community = community;
         // Avoid very slow card-rerendering. Re-render optimistically
         if (this.communities.some(c => c.uuid === community.uuid)) {
-            await this.#renderCardSelection('.community-list', { 
+            await this.#renderCardSelection('.card-list.community-list', { 
                 full: !!this.setup.community, 
                 selected: [this.setup.community?.uuid]
             });
@@ -727,7 +762,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         if (choosable.some(c => c.uuid === card.uuid)) {
             const selected = this.setup.domainCards.map(d => d.uuid);
             const full = selected.length >= this.setup.totalDomainCards;
-            await this.#renderCardSelection('.domain-card-list', { full, selected });
+            await this.#renderCardSelection('.card-list.domain-card-list', { full, selected });
         } else {
             this.save(); // new custom cards require a re-render
         }
@@ -736,10 +771,15 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
 
     /** @param {DhItem<InstanceType<typeof CONFIG.Item.dataModels.weapon>>} weapon */
     selectWeapon(weapon) {
+        // Check if we're not combining a two handed primary and a secondary
+        const isTwoHandedPrimary = !weapon.system.secondary && weapon.system?.burden === burden.twoHanded.value;
+        const hasTwoHandedPrimary = this.equipment.primaryWeapon?.system?.burden === burden.twoHanded.value;
+        const hasSecondary = !!this.equipment.secondaryWeapon;
+        if ((weapon.system.secondary && hasTwoHandedPrimary) || (isTwoHandedPrimary && hasSecondary)) {
+            return ui.notifications.warn(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.primaryIsTwoHanded'));
+        }
+
         if (weapon.system.secondary) {
-            if (this.equipment.primaryWeapon?.system?.burden === burden.twoHanded.value) {
-                return ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.primaryIsTwoHanded'));
-            }
             this.equipment.secondaryWeapon = weapon;
         } else {
             this.equipment.primaryWeapon = weapon;
@@ -753,6 +793,11 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     async save(renderOptions) {
         this.setup.updateSource(this.setup.toObject(false));
         await this.character.update({ 'flags.daggerheart.characterSetup': _replace(this.setup.toObject()) });
+
+        // updateSource re-initializes, so we need to bring it back to avoid race conditions
+        // The render will also initialize, but due to cached data, this is cheap, and the extra safety is welcome
+        await this.setup.initialize(); 
+
         await this.render(renderOptions);
     }
 
@@ -811,7 +856,10 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         const otherAncestry = otherAncestryType === 'primary' ? this.setup.ancestry : this.setup.mixedAncestry.second;
         const otherSelected = await fromUuid(otherAncestry.system[`${otherFeatureType}Feature`]);
 
-        this.setup.mixedAncestry.selected = [selected?.uuid, otherSelected?.uuid].filter(Boolean);
+        // The order must be primary then secondary
+        this.setup.mixedAncestry.selected = featureType === 'primary' 
+            ? [selected?.uuid, otherSelected?.uuid].filter(Boolean)
+            : [otherSelected?.uuid, selected?.uuid].filter(Boolean)
 
         this.save();
     }
@@ -1016,7 +1064,7 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
     static async #onRemoveSelectedItem(_, target) {
         const type = target.dataset.type;
         const itemType = target.dataset.itemType;
-        const indexID = target.dataset.id;
+        const uuid = target.dataset.uuid;
 
         switch (itemType) {
             case 'armor':
@@ -1031,19 +1079,21 @@ export default class DhCharacterCreation extends HandlebarsApplicationMixin(Appl
         
             case 'ancestry':
                 if (type === 'primaryAncestry') {
-                    this.setup.ancestry = { uuid: null }
+                    this.setup.ancestry = null;
                 } else if (type === 'secondaryAncestry') {
-                    this.setup.mixedAncestry.second = { uuid: null };
+                    this.setup.mixedAncestry.second = null;
+                }
+                if (this.setup.mixedAncestry) {
                     this.setup.mixedAncestry.selected = [];
                 }
                 break;
             
             case 'domainCard':
-                this.setup.domainCards[indexID] = {}
+                this.setup.domainCards = this.setup.domainCards.filter(d => d.uuid !== uuid);
                 break;
 
             case 'community': {
-                this.setup.community = {};
+                this.setup.community = null;
             }
         }
 

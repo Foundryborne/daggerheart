@@ -37,6 +37,11 @@ export class SelectSubclassDialog extends HandlebarsApplicationMixin(Application
         sortBy(choices.sort(), c => c.pack ? 0 : 1); // sort by name then pack vs no pack
         context.choices = choices;
 
+        if (choices.length === 0) {
+            ui.notifications.warn(_loc('DAGGERHEART.APPLICATIONS.CharacterCreation.Notifications.classMissingSubclass'));
+            await this.close();
+        }
+
         return context;
     }
 

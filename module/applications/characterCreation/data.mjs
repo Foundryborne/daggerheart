@@ -126,7 +126,9 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
 
     checkCompletionStatus() {
         const inventory = this.equipment.inventory;
-        const bothChoicesMade = inventory?.choiceA && inventory?.choiceB;
+        const hasChoiceA = this.class?.system?.inventory.choiceA.length;
+        const hasChoiceB = this.class?.system?.inventory.choiceB.length;
+        const bothChoicesMade = (!hasChoiceA || inventory?.choiceA) && (!hasChoiceB || inventory?.choiceB);
         const steps = {
             class: this.class && this.subclass,
             ancestry: this.ancestry && (!this.mixedAncestry || this.mixedAncestry?.second),
@@ -134,7 +136,7 @@ export class CharacterCreatorData extends foundry.abstract.DataModel {
             traits: this.getNrSelectedTrait() === Object.keys(this.traits).length,
             experience: Object.values(this.experiences).every(e => e.name),
             domainCards: this.domainCards.length >= this.totalDomainCards,
-            equipment: bothChoicesMade && this.equipment?.armor && this.equipment?.primaryWeapon
+            equipment: this.class && bothChoicesMade && this.equipment?.armor && this.equipment?.primaryWeapon
         };
 
         const equipmentCanFinish = this.character.items.some(i => i.metadata?.isInventoryItem) || steps.equipment;

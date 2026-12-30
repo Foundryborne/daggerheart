@@ -20,7 +20,7 @@
             <div class="slot-section">
                 <div class="slot-bar">
                     {{#times resource.max}}
-                        <span class='slot {{#if (gte ../resource.value (add this 1))}}filled{{/if}} large' data-action="{{../action}}" data-value="{{add this 1}}">
+                        <span class='slot {{#if (gte resource.value (add this 1))}}filled{{/if}} large' data-action="toggleStress" data-value="{{add this 1}}">
                         </span>
                     {{/times}}
                 </div>

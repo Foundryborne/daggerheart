@@ -621,6 +621,12 @@
                     "startingEquipment": "Starting Equipment",
                     "equipmentList": "Equipment list",
                     "applySuggested": "Apply Suggested"
+                },
+                "Notifications": {
+                    "classMissingSubclass": "This class has no subclasses and cannot be chosen.",
+                    "classMissingDomains": "This class has no domains and cannot be used for character creation.",
+                    "subclassMissingClass": "This subclass doesn't have an associated class.",
+                    "primaryIsTwoHanded": "Cannot start with a two-handed primary weapon and a secondary weapon."
                 }
             },
             "CharacterReset": {
@@ -4519,7 +4525,6 @@
                 "notPrimary": "The weapon is not a primary weapon!",
                 "notSecondary": "The weapon is not a secondary weapon!",
                 "itemTooHighTier": "The item must be from Tier1",
-                "primaryIsTwoHanded": "Cannot select a secondary weapon with a two-handed primary!",
                 "noMoreMoves": "You cannot select any more downtime moves",
                 "damageAlreadyNone": "The damage has already been reduced to none",
                 "noAvailableArmorMarks": "You have no more available armor marks",

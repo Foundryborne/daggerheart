@@ -6,20 +6,20 @@
     <ol class='sheet-tabs tabs' data-group='primary'>
         {{#> step tab=tabs.class}}
             {{#if class}}
-                <div class="selection" data-tooltip="#item#{{class._uuid}}" data-rank="foundation"><img src="{{class.img}}" /> {{class.name}}</div>
+                <div class="selection" data-tooltip="#item#{{class._uuid}}" data-tooltip-direction-alternate="RIGHT" data-rank="foundation"><img src="{{class.img}}" /> {{class.name}}</div>
             {{/if}}
             {{#if subclass}}
-                <div class="selection" data-tooltip="#item#{{subclass._uuid}}" data-rank="foundation"><img src="{{subclass.img}}" /> {{subclass.name}}</div>
+                <div class="selection" data-tooltip="#item#{{subclass._uuid}}" data-tooltip-direction-alternate="RIGHT"data-rank="foundation"><img src="{{subclass.img}}" /> {{subclass.name}}</div>
             {{/if}}
         {{/step}}
 
         {{#> step tab=tabs.ancestry}}
-            {{#if primaryAncestry.name}}<span class="selection" data-tooltip="#item#{{primaryAncestry.uuid}}"><img src="{{primaryAncestry.img}}" />{{primaryAncestry.name}}</span>{{/if}}
-            {{#if secondaryAncestry.name}}<span class="selection" data-tooltip="#item#{{secondaryAncestry.uuid}}"><img src="{{secondaryAncestry.img}}" />{{secondaryAncestry.name}}</span>{{/if}}
+            {{#if primaryAncestry.name}}<span class="selection" data-tooltip="#item#{{primaryAncestry.uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{primaryAncestry.img}}" />{{primaryAncestry.name}}</span>{{/if}}
+            {{#if secondaryAncestry.name}}<span class="selection" data-tooltip="#item#{{secondaryAncestry.uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{secondaryAncestry.img}}" />{{secondaryAncestry.name}}</span>{{/if}}
         {{/step}}
 
         {{#> step tab=tabs.community}}        
-            {{#if community}}<span class="selection" data-tooltip="#item#{{community.uuid}}"><img src="{{community.img}}" >{{community.name}}</span>{{/if}}
+            {{#if community}}<span class="selection" data-tooltip="#item#{{community.uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{community.img}}" >{{community.name}}</span>{{/if}}
         {{/step}}
 
         {{#> step tab=tabs.traits}}{{/step}}
@@ -38,16 +38,16 @@
 
         {{#> step tab=tabs.domainCards}}
             {{#each domainCards as |card|}}
-                <span class="selection" data-tooltip="#item#{{card.uuid}}"><img src="{{card.img}}">{{card.name}}</span>
+                <span class="selection" data-tooltip="#item#{{card.uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{card.img}}">{{card.name}}</span>
             {{/each}}
         {{/step}}
 
         {{#> step tab=tabs.equipment}}
-            {{#with selectedEquipment.primaryWeapon}}<span class="selection" data-tooltip="#item#{{uuid}}"><img src="{{img}}" />{{name}}</span>{{/with}}
-            {{#with selectedEquipment.secondaryWeapon}}<span class="selection" data-tooltip="#item#{{uuid}}"><img src="{{img}}" />{{name}}</span>{{/with}}
-            {{#with selectedEquipment.armor}}<span class="selection" data-tooltip="#item#{{uuid}}"><img src="{{img}}" />{{name}}</span>{{/with}}
-            {{#with selectedEquipment.choices.choiceA}}<span class="selection" data-tooltip="#item#{{img}}"><img src="{{img}}" >{{name}}</span>{{/with}}
-            {{#with selectedEquipment.choices.choiceB}}<span class="selection" data-tooltip="#item#{{img}}"><img src="{{img}}" >{{name}}</span>{{/with}}
+            {{#with selectedEquipment.primaryWeapon}}<span class="selection" data-tooltip="#item#{{uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{img}}" />{{name}}</span>{{/with}}
+            {{#with selectedEquipment.secondaryWeapon}}<span class="selection" data-tooltip="#item#{{uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{img}}" />{{name}}</span>{{/with}}
+            {{#with selectedEquipment.armor}}<span class="selection" data-tooltip="#item#{{uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{img}}" />{{name}}</span>{{/with}}
+            {{#with selectedEquipment.choices.choiceA}}<span class="selection" data-tooltip="#item#{{uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{img}}" >{{name}}</span>{{/with}}
+            {{#with selectedEquipment.choices.choiceB}}<span class="selection" data-tooltip="#item#{{uuid}}" data-tooltip-direction-alternate="RIGHT"><img src="{{img}}" >{{name}}</span>{{/with}}
         {{/step}}
     </ol>
 </section>
