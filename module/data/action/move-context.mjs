@@ -2,7 +2,7 @@ import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
 import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
 import { BonusEffectCollection } from './bonus-effects.mjs';
-import { getAllResources, getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
+import { getAllResources, getCritDamageBonus, parseRallyDice, simplifyFormula } from '../../helpers/utils.mjs';
 import { getChatTargetData } from '../chat-message/helpers.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
@@ -470,7 +470,7 @@ export class MoveContext {
                 : data.formula;
             const parts = [baseFormula, data.extraFormula].filter(Boolean);
             if (isDamage) parts.push(...modifiers.map(m => m.value).filter(Boolean));
-            let roll = new DamageRoll(parts.join(' + '), rollData);
+            let roll = new DamageRoll(parts.map(p => simplifyFormula(p)).join(' + '), rollData);
 
             if (isDamage) {
                 const tempModifiers = this.damageOptions.tempModifiers;

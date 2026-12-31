@@ -603,25 +603,36 @@ export function parseTermsFromSimpleFormula(formula) {
 
 /** 
  * Given a formula, returns a new formula where adjacent modifiers have been merged.
- * Does not currently merge equivalent dice terms or work on parentheticals
+ * Does not currently merge equivalent dice terms or work on parentheticals.
  * It may also run into issues with negative die terms when attempting sign flips, those cases need testing
  */
 export function simplifyFormula(formula) {
-    const ast = foundry.dice.RollGrammar.parse(formula);
+    // todo: support merging dice terms, but not if they have different modifiers (like h/f/c)
+    if (Number.isNumeric(formula)) return String(formula); // nothing to do
+    
+    const ast = foundry.dice.RollGrammar.parse(String(formula));
     function simplifyNode(node) {
         if (node.class !== 'Node') return node;
 
         node.operands = node.operands.map(n => simplifyNode(n));
         const isAllNumbers = node.operands.length && node.operands.every(o => o.class === 'NumericTerm');
         const isPlusMinus = ['+', '-'].includes(node.operator);
-        if (!isPlusMinus || node.operands.length !== 2) {
-            return node; // Only +/- operator nodes can be simplified
-        }
+        if (node.operands.length !== 2) return node;
 
         // If both sides are numbers, this is simple: merge both
-        if (isAllNumbers) {
+        if (isAllNumbers && (isPlusMinus || ['*', '/'].includes(node.operator))) {
             const number = node.operands.slice(1).reduce((r, o) => {
-                return r + (node.operator === '+' ? 1 : -1) * o.number; 
+                switch (node.operator) {
+                    case '+':
+                        return r + o.number;
+                    case '-':
+                        return r - o.number;
+                    case '*':
+                        return r * o.number;
+                    case '/':
+                        return r / o.number;
+                }
+                return r;
             }, node.operands[0].number);
             return {
                 ...node.operands[0],
@@ -629,6 +640,9 @@ export function simplifyFormula(formula) {
                 formula: String(number)
             }
         }
+
+        // From here on, only +/- operator nodes can be simplified
+        if (!isPlusMinus) return node;
 
         // We want numbers to be on the right side, and non-numbers (like dice) to be on the left
         // This also reduces the amount of edge cases we need to handle
