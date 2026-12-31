@@ -125,6 +125,11 @@ export default class DhCharacter extends DhCreature {
                 roll: bonusField('DAGGERHEART.GENERAL.roll'),
                 damage: bonusField('DAGGERHEART.GENERAL.damage'),
                 healing: bonusField('DAGGERHEART.GENERAL.healing'),
+                proficiency: new fields.NumberField({ 
+                    integer: true, 
+                    initial: 0, 
+                    label: _loc('DAGGERHEART.ACTORS.Base.bonusFieldBonusLabel', { type: _loc('DAGGERHEART.GENERAL.proficiency') })
+                }),
                 range: new fields.SchemaField({
                     weapon: new fields.NumberField({
                         integer: true,

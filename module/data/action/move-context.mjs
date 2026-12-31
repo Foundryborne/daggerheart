@@ -191,7 +191,7 @@ export class MoveContext {
             ? (this.costs.find(c => c.scalable)?.total ?? 1)
             : 1;
         // Prof is treated as result proficiency, and system.proficiency is treated as just a stat
-        data.prof = data.system.proficiency + this.damageEffects.getTotalBonus('prof', { initial: 0 });
+        data.prof = data.system.proficiency + this.damageEffects.getTotalBonus('system.bonuses.proficiency', { initial: 0 });
         data.toJSON = () => {
             // In case anyone tries to serialize this roll data, keep to a very minimal set of things
             return pick(data, ['experiences', 'traits', 'rules', 'action', 'criticalThreshold'])
@@ -593,15 +593,20 @@ export class MoveContext {
     #extractBonusEffects(type, { rollData }) {
         if (!this.actor) return {};
 
-        const damageKeys = ['system.bonuses.damage', 'prof', 'system.rules.attack.damage.hpDamageMultiplier'];
-        const changeKeys = [`system.bonuses.${type}`, 'prof'];
-        if (['damage', 'healing'].includes(type)) changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
+        const getPropsByType = type => (
+            (type === 'damage' || type === 'healing')
+                ? [`system.bonuses.${type}`, 'system.bonuses.proficiency', 'system.rules.attack.damage.hpDamageMultiplier']
+                : [`system.bonuses.${type}`]
+        );
+
+        const damageKeys = getPropsByType('damage');
+        const changeKeys = getPropsByType(type);
 
         return (this.#effects ?? []).reduce((acc, effect) => {
             if (!(effect instanceof ActiveEffect)) return acc;
 
             // Test if this should be disabled by default. 
-            // "hidden" type conditioanls are filtered out earlier during #effects extraction
+            // "hidden" type conditionals are filtered out earlier during #effects extraction
             const conditionalsPassed = effect.system?.testConditionals?.(rollData, { phase: 'roll' });
 
             // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
