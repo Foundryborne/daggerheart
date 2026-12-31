@@ -375,7 +375,7 @@ export class MoveContext {
      * @param {object} [options]
      * @param {boolean} [options.successCost=false]     Consume only resources configured as "On Success only"
      */
-    async spendResources({ successCost = false, alwaysConsume = false } = {}) {
+    async spendResources({ successCost = false, alwaysConsume = false, save = true } = {}) {
         if (!this.actor) return; // nothing to spend resources on
 
         const CostField = game.system.api.fields.ActionFields.CostField;
@@ -436,7 +436,7 @@ export class MoveContext {
         }, []);
 
         this.resourceUpdates.addResources(resources);
-        await this.resourceUpdates.updateResources();
+        if (save) await this.resourceUpdates.updateResources();
 
         if (
             this.action &&
