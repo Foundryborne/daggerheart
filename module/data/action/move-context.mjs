@@ -2,7 +2,7 @@ import { ResourceUpdateMap } from '../actor/resource-update-map.mjs';
 import { omit, pick } from '../../helpers/functional.mjs';
 import D20Roll from '../../dice/d20Roll.mjs';
 import { BonusEffectCollection } from './bonus-effects.mjs';
-import { getCritDamageBonus, parseRallyDice } from '../../helpers/utils.mjs';
+import { getAllResources, getCritDamageBonus, parseRallyDice, simplifyFormula } from '../../helpers/utils.mjs';
 import { getChatTargetData } from '../chat-message/helpers.mjs';
 
 /** @import DHBaseAction from './baseAction.mjs'; */
@@ -82,6 +82,7 @@ export class MoveContext {
         /** The list of selected experiences for the roll. Changes in the dialog. */
         this.experiences = data.experiences ?? [];
         /** The list of selected costs. Consumed via spendResources() and changes in the dialog */
+        this.baseScale = data.costs?.find(c => c.scalable)?.total ?? 1;
         this.costs = data.costs ?? [];
         /** The uses that will be spent by this context */
         this.uses = data.uses;
@@ -146,6 +147,7 @@ export class MoveContext {
          * @type {import('./_types').MoveFlags}
          */
         this.flags = foundry.utils.mergeObject({
+            initialized: false,
             actionChatMessageHandled: false,
             resourcesSpent: false,
             mute: false
@@ -196,7 +198,7 @@ export class MoveContext {
      * Perform data sanitation and get data based on current parameters.
      * Can be called after making changes to data in order to re-initialize using new data.
      */
-    async initialize() {
+    initialize() {
         // Preset certain properties before effect and modifier extraction
         if (this.roll) {
             if (this.actor?.system && 'criticalThreshold' in this.actor.system) {
@@ -209,7 +211,9 @@ export class MoveContext {
 
         // Extract effects, and test conditionals
         const rollData = this.getRollData();
-        const applicableEffects = this.actor?.allApplicableEffects({ noTransferArmor: true, noSelfArmor: true }) ?? [];
+        const applicableEffects = this.actor?.allApplicableEffects({ 
+            noTransferArmor: true, noSelfArmor: true, includeEphemerals: true
+        }) ?? [];
         this.#effects = [...applicableEffects].filter(e => !e.isSuppressed).reduce((acc, effect) => {
             const conditionalPassed = effect.system.testConditionals(rollData, { 
                 phase: CONFIG.DH.EFFECTS.conditionalPhases.roll.id,
@@ -232,6 +236,15 @@ export class MoveContext {
             this.damageEffects.type = damageVariant;
             this.damageEffects.update(extracted);
         }
+        // On first time load, auto enable damage effect if it was already enabled as a bonus effect
+        if (!this.flags.initialized) {
+            for (const effect of this.evaluated?.options.bonusEffects ?? []) {
+                const damageEffect = this.damageEffects.get(effect.id);
+                if (damageEffect) {
+                    damageEffect.selected ||= effect.selected;
+                }
+            }
+        }
 
         // Create temporary modifiers, but only once - these don't rely on other configurations
         this.damageOptions.tempModifiers ??= this.#extractTemporaryModifers();
@@ -246,9 +259,26 @@ export class MoveContext {
         }
 
         if (this.costs && this.actor) {
+            // Filter out costs from disabled bonus effects, and add any missing ones
+            const enabledEffects = [this.bonusEffects.selected, this.damageEffects.selected].flat();
+            this.costs = this.costs.filter(c => c.paid || !c.effectId || enabledEffects.some(e => e.id === c.effectId));
+            for (const effect of enabledEffects) {
+                if (!this.costs.some(c => c.effectId === effect.id)) {
+                    this.costs.push(...effect.costs);
+                }
+            }
+
             // todo: consider deleting calcCosts and handling all sanitization here. A lot of the bind logic is confusing to follow
             const CostField = game.system.api.fields.ActionFields.CostField;
             this.costs = CostField.calcCosts.call(this.action?.actor ? this.action : { actor: this.actor }, this.costs);
+            const resources = getAllResources();
+            for (const cost of this.costs) {
+                cost.label = cost.itemId 
+                    ? (this.actor.items.get(cost.itemId)?.name ?? 'N/A')
+                    : cost.isTag 
+                        ? (this.actor.system.tags?.[cost.key]?.label ?? 'N/A')
+                        : _loc(resources[cost.key].label)
+            }
         }
 
         if (this.uses) {
@@ -258,6 +288,7 @@ export class MoveContext {
         }
 
         this.applyKeybindings();
+        this.flags.initialized = true;
     }
 
     /** 
@@ -293,12 +324,12 @@ export class MoveContext {
      * @returns {boolean}
      */
     testSufficientResources() {
-        if (!this.costs) return true;
+        if (!this.costs?.length) return true;
 
         const actionLike = this.action ?? { actor: this.actor };
 
         const CostField = game.system.api.fields.ActionFields.CostField;
-        const realCosts = CostField.getRealCosts.call(actionLike, this.costs);
+        const realCosts = CostField.getRealCosts.call(actionLike, this.costs.filter(c => !c.paid));
         const hasFearCost = realCosts.findIndex(c => c.key === 'fear');
 
         if (hasFearCost > -1) {
@@ -344,7 +375,7 @@ export class MoveContext {
      * @param {object} [options]
      * @param {boolean} [options.successCost=false]     Consume only resources configured as "On Success only"
      */
-    async spendResources({ successCost = false, alwaysConsume = false } = {}) {
+    async spendResources({ successCost = false, alwaysConsume = false, save = true } = {}) {
         if (!this.actor) return; // nothing to spend resources on
 
         const CostField = game.system.api.fields.ActionFields.CostField;
@@ -363,44 +394,49 @@ export class MoveContext {
         };
 
         // Include item costs
-        const item = this.item;
-        if (item) {
-            for (const cost of this.costs) {
-                if (cost.itemId) {
-                    usefulResources[cost.key] = {
-                        value: cost.value,
-                        target: item,
-                        itemId: cost.itemId
-                    };
-                }
+        for (const cost of this.costs) {
+            if (cost.itemId) {
+                const item = this.actor.items.get(cost.itemId);
+                if (!item) continue;
+
+                usefulResources[cost.key] = {
+                    value: cost.value,
+                    target: item,
+                    itemId: cost.itemId
+                };
             }
         }
 
         const isSuccess = this.roll?.success; // is this the right property?
-        const resources = CostField.getRealCosts(this.costs)
-            .filter(
-                c =>
+
+        const costsToConsume = this.costs.filter(
+            c =>
+                !c.paid && (
                     alwaysConsume ||
                     (!successCost && (!c.consumeOnSuccess || isSuccess)) ||
                     (successCost && c.consumeOnSuccess)
-            )
-            .reduce((a, c) => {
-                const resource = usefulResources[c.key];
-                if (resource) {
-                    a.push({
-                        key: c.key,
-                        value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
-                        target: resource.target,
-                        itemId: resource.itemId,
-                        isTag: Boolean(resource.isTag)
-                    });
-                }
+                )
+        );
 
-                return a;
-            }, []);
+        for (const cost of costsToConsume) cost.paid = true;
+
+        const resources = CostField.getRealCosts(costsToConsume).reduce((a, c) => {
+            const resource = usefulResources[c.key];
+            if (resource) {
+                a.push({
+                    key: c.key,
+                    value: (c.total ?? c.value) * (resource.isReversed ? 1 : -1),
+                    target: resource.target,
+                    itemId: resource.itemId,
+                    isTag: Boolean(resource.isTag)
+                });
+            }
+
+            return a;
+        }, []);
 
         this.resourceUpdates.addResources(resources);
-        await this.resourceUpdates.updateResources();
+        if (save) await this.resourceUpdates.updateResources();
 
         if (
             this.action &&
@@ -434,7 +470,7 @@ export class MoveContext {
                 : data.formula;
             const parts = [baseFormula, data.extraFormula].filter(Boolean);
             if (isDamage) parts.push(...modifiers.map(m => m.value).filter(Boolean));
-            let roll = new DamageRoll(parts.join(' + '), rollData);
+            let roll = new DamageRoll(parts.map(p => simplifyFormula(p)).join(' + '), rollData);
 
             if (isDamage) {
                 const tempModifiers = this.damageOptions.tempModifiers;
@@ -551,8 +587,9 @@ export class MoveContext {
     #extractBonusEffects(type, { rollData }) {
         if (!this.actor) return {};
 
+        const damageKeys = ['system.bonuses.damage', 'system.rules.attack.damage.hpDamageMultiplier'];
         const changeKeys = [`system.bonuses.${type}`];
-        if (type === 'damage' || type === 'healing') changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
+        if (['damage', 'healing'].includes(type)) changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
 
         return (this.#effects ?? []).reduce((acc, effect) => {
             if (!(effect instanceof ActiveEffect)) return acc;
@@ -562,8 +599,13 @@ export class MoveContext {
             const conditionalsPassed = effect.system?.testConditionals?.(rollData, { phase: 'roll' });
 
             // Some old v13 messages don't have system data and will cause errors here during roll construction otherwise. TODO. See if message.roll.options.effects can be saved/instantiated as actual ActiveEffects, then this can be removed.
-            const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.affects === type);
-            if (bonuses?.length || effect.system.changes?.some(x => changeKeys.some(key => x.key?.includes(key)))) {
+            const bonuses = effect.system.changes?.filter(c => c.type === 'bonus' && c.getAffectsType(type));
+            if (
+                bonuses?.length || 
+                effect.system.changes?.some(x => 
+                    changeKeys.some(key => x.key?.includes(key)) ||
+                    (type === 'roll' && effect.system?.availableAtMainRoll && damageKeys.some(key => x.key?.includes(key))))
+            ) {
                 acc.push({
                     id: effect.id,
                     name: effect.name,
@@ -573,7 +615,13 @@ export class MoveContext {
                     bonuses,
                     origEffect: effect,
                     conditionalsPassed: conditionalsPassed,
-                    selected: conditionalsPassed && !effect.disabled
+                    selected: conditionalsPassed && !effect.disabled && effect.type !== 'ephemeral',
+                    costs: (effect.system?.costs ?? []).map(cost => ({
+                        ...cost,
+                        key: cost.type,
+                        effectId: effect.id,
+                        itemId: cost.type === 'resource' ? effect.item?.id : null
+                    })) 
                 });
             }
 

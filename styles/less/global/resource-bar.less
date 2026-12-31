@@ -27,6 +27,8 @@
     width: fit-content;
     min-height: 22px;
     flex-wrap: wrap;
+    flex: 1;
+    align-items: center;
 
     .slot {
         transition: all 0.3s ease;
@@ -50,10 +52,13 @@
         }
     }
 
-    &.armor .slot {
-        font-size: var(--font-size-12);
-        .fa-shield-halved {
-            color: rgb(from @pip-off-color r g b / max(alpha, 0.25));
+    &.armor {
+        .slot {
+            font-size: 12px;
+            display: flex;
+            .fa-shield-halved {
+                color: rgb(from @pip-off-color r g b / max(alpha, 0.25));
+            }
         }
     }
 
@@ -75,6 +80,7 @@
     color: @beige;
 
     .slot-label {
+        --dh-input-color-text: @sidebar-status-color-label;
         display: flex;
         align-items: center;
         color: @sidebar-status-color-label;
@@ -92,6 +98,27 @@
         .value {
             padding-left: 6px;
             border-left: 1px solid light-dark(@beige, @dark-golden);
+
+            display: flex;
+            align-items: center;
+
+            .current:not(:has(input)),
+            .current input,
+            .max {
+                width: calc(2ch + 4px);
+                display: inline-block;
+                padding: 2px;
+                border-radius: 0;
+            }
+            
+            .current:not(:has(input)),
+            .current input {
+                text-align: end;
+                margin-right: 1px;
+            }
+            .max {
+                text-align: start;
+            }
         }
     }
 }
@@ -105,22 +132,14 @@
     .slot-label {
         border-radius: 6px 0px 0px 6px;
         padding: 0 4px;
+        .label {
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
         .value {
             font-variant-numeric: tabular-nums;
             border: unset;
-            padding: 0;
-            .current {
-                display: inline-block;
-                text-align: end;
-                width: 2ch;
-            }
-            .max {
-                display: inline-block;
-                text-align: start;
-                width: 2ch;
-            }
-        }
-        .label {
             padding: 0;
         }
     }
@@ -128,14 +147,20 @@
     .slot-bar {
         align-items: center;
         border-radius: 0 6px 6px 0;
+        padding: 3px 5px;
+        width: fit-content;
+    }
+    .armor.slot-bar {
         padding: 2px 5px;
-        width: fit-content;     
     }
 }
 
 /** Main non-pips style */
 .status-section,
 .status-number {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     .status-value {
         position: relative;
         display: flex;
@@ -180,7 +205,7 @@
 
         // Because of the progress bar color, these are forced dark mode
         &:has(.progress-bar) {
-            color: @beige;
+            color: light-dark(@beige, var(--color-text-primary));
             background: @dark-blue;
         }
     }
@@ -214,16 +239,19 @@
     .status-label {
         background: @sidebar-status-color-bg;
         color: @sidebar-status-color-label;
+        &, h4 {
+            font-weight: bold;
+            text-align: center;
+        }
+        // todo: remove once we've confirmed its gone everywhere
         h4 {
             color: inherit;
+            font-size: inherit;
         }
     }
 }
 
 .status-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     position: relative;
 
     .status-value {
@@ -244,17 +272,10 @@
             clip-path: path('M0 0H79L74 16.5L39 22L4 16.5L0 0Z');
             margin-bottom: -2px; // compensate for pointy bottom so spacing feels more "right"
         }
-
-        h4 {
-            font-weight: bold;
-            text-align: center;
-            line-height: 18px;
-            color: @sidebar-status-color-label;
-        }
     }
 }
 
-.status-number {
+.status-number:not(.horizontal) {
     .status-value {
         background: light-dark(transparent, @dark-blue);
         border-bottom: none;
@@ -262,9 +283,23 @@
     }
 }
 
-// Overrides for sidebar usage.
-aside[data-application-part="sidebar"] .resources-section .slot-bar {
-    display: grid;
-    grid-template-columns: repeat(6, min-content);
-    grid-auto-flow: row;
+.status-number.horizontal {
+    flex-direction: row;
+    align-items: stretch;
+    &.reverse {
+        flex-direction: row-reverse;
+    }
+    .status-label {
+        padding: 0 6px;
+        border-radius: 6px 0 0 6px;
+        display: flex;
+        align-items: center;
+    }
+    .status-value {
+        background: light-dark(transparent, @dark-blue);
+        border-radius: 0 6px 6px 0;
+        padding: 2px 10px;
+        font-weight: 500;
+        min-width: 40px;
+    }
 }

@@ -7,7 +7,8 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
 
     /**@override */
     get isSuppressed() {
-        if (!this.system.testConditionals(this.actor?.getRollData())) return true;
+        const canTest = Boolean(this.system.testConditionals);
+        if (canTest && !this.system.testConditionals(this.actor?.getRollData())) return true;
 
         // If this is a copied effect from an attachment, never suppress it
         // (These effects have attachmentSource metadata)
@@ -175,7 +176,7 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
         super._applyChangeUnguided(actor, change, changes, options);
     }
 
-    static getChangeValue(model, change, effect) {
+    static getChangeValue(model, change, effect, rollData) {
         let value = change.value.toString();
         const useOrigin = value.toLowerCase().includes('origin.@') && effect.origin;
         let origin = null;
@@ -194,7 +195,9 @@ export default class DhActiveEffect extends foundry.documents.ActiveEffect {
         const stackingParsedValue = effect.system.stacking
             ? Roll.replaceFormulaData(value, { stacks: effect.system.stacking.value })
             : value;
-        const evalValue = this.effectSafeEval(itemAbleRollParse(stackingParsedValue, actor, item));
+        const evalValue = this.effectSafeEval(
+            itemAbleRollParse(stackingParsedValue, actor, item, rollData)
+        );
         return evalValue ?? value;
     }
 

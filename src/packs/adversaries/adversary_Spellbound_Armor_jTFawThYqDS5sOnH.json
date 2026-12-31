@@ -357,57 +357,7 @@
     "appendNumber": false,
     "prependAdjective": false
   },
-  "effects": [
-    {
-      "name": "Vulnerable",
-      "description": "While a creature is Vulnerable, all rolls targeting them have advantage.\nA creature who is already Vulnerable can't be made to take the condition again.",
-      "img": "icons/magic/control/silhouette-fall-slip-prone.webp",
-      "statuses": [
-        "vulnerable"
-      ],
-      "flags": {
-        "daggerheart": {
-          "autoApplyFlagId": "auto-vulnerable"
-        }
-      },
-      "_id": "IGcCAL3xlCZpCawM",
-      "type": "base",
-      "system": {
-        "conditionals": [],
-        "changes": [],
-        "duration": {
-          "description": ""
-        },
-        "rangeDependence": null,
-        "stacking": null,
-        "targetDispositions": []
-      },
-      "disabled": false,
-      "start": {
-        "time": 0,
-        "combat": null,
-        "combatant": null,
-        "initiative": null,
-        "round": null,
-        "turn": null
-      },
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "tint": "#ffffff",
-      "transfer": false,
-      "showIcon": 1,
-      "folder": null,
-      "sort": 0,
-      "_stats": {
-        "compendiumSource": null
-      },
-      "_key": "!actors.effects!jTFawThYqDS5sOnH.IGcCAL3xlCZpCawM"
-    }
-  ],
+  "effects": [],
   "sort": 0,
   "flags": {},
   "_key": "!actors!jTFawThYqDS5sOnH"

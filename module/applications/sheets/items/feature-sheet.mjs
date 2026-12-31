@@ -78,6 +78,10 @@ export default class FeatureSheet extends DHBaseItemSheet {
 
         context.featureActorResources = CONFIG.DH.RESOURCE.optionalResources;
         context.pools = this.document.system.pools.map(x => x.tag);
+        
+        const actor = this.item.actor;
+        context.showActorResources = !actor || actor.type === 'character' || this.item.system.actorResources?.size;
+        context.showCharacterVariables = !actor || actor.type === 'character' || this.item.system.variables?.length;
 
         return context;
     }

@@ -121,6 +121,7 @@
     --dh-warning-glow: light-dark(@dark-blue, @golden-90);
     --dh-sidebar-status-color-bg: light-dark(@dark-blue, @golden);
     --dh-sidebar-status-color-label: light-dark(@beige, @dark-blue);
+    --dh-chip-header-text-color: light-dark(@dark, white);
     --dh-pip-on-color: light-dark(@dark-blue, @golden);
     // --dh-pip-on-color-border: ; /* explicitly unset, to allow less var to fallback */
     --dh-pip-off-color: light-dark(@dark-blue-10, @golden-10);
@@ -230,21 +231,21 @@
 @rustic-brown-80: #4c340780;
 @keyframes glow {
     0% {
-        box-shadow: 0 0 1px 1px @golden;
+        box-shadow: 0 0 1px 1px @golden-40;
     }
 
     100% {
-        box-shadow: 0 0 2px 2px @golden;
+        box-shadow: 0 0 4px 4px @golden-40;
     }
 }
 
 @keyframes glow-dark {
     0% {
-        box-shadow: 0 0 1px 1px @dark-blue;
+        box-shadow: 0 0 1px 1px @dark-blue-40;
     }
 
     100% {
-        box-shadow: 0 0 2px 2px @dark-blue;
+        box-shadow: 0 0 4px 4px @dark-blue-40;
     }
 }
 
@@ -281,6 +282,7 @@
 @immunity-color-bg: var(--dh-immunity-color-bg);
 @sidebar-status-color-bg: var(--dh-sidebar-status-color-bg);
 @sidebar-status-color-label: var(--dh-sidebar-status-color-label);
+@chip-header-text-color: var(--dh-chip-header-text-color);
 @pip-on-color: var(--dh-pip-on-color);
 @pip-on-color-border: var(--dh-pip-on-color-border, var(--color-border));
 @pip-off-color: var(--dh-pip-off-color);

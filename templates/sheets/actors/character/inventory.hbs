@@ -24,7 +24,7 @@
                 collection=section.collection
                 isGlassy=true
                 canCreate=section.canCreate
-                showActions=(eq section.type 'loot')
+                showActions=(ne section.type 'consumable')
                 isQuantifiable=section.isQuantifiable
                 isUsable=@root.editable
             }}

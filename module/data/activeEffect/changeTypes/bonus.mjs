@@ -68,6 +68,12 @@ export default class BonusChange extends foundry.abstract.DataModel {
         }
     }
 
+    getAffectsType(type) {
+        if (this.affects === type) return true;
+
+        return type === 'roll' && this.affects === 'damage' && this.parent.availableAtMainRoll;
+    }
+
     static changeEffect = {
         label: 'Bonus',
         defaultPriority: 20,

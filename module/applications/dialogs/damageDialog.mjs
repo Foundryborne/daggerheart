@@ -1,3 +1,5 @@
+import { sortBy } from '../../helpers/functional.mjs';
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /** @import DamageRoll from "../../dice/damageRoll.mjs" */
@@ -65,6 +67,10 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         return _loc(`DAGGERHEART.EFFECTS.ApplyLocations.${this.config.hasHealing ? 'healing' : 'damage'}Roll.name`);
     }
 
+    get actor() {
+        return this.config.actor ?? null;
+    }
+
     async _prepareContext(_options) {
         // Re-initialize if required first, then get the roll data
         await this.config.initialize();
@@ -72,6 +78,7 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         const context = await super._prepareContext(_options);
         context.config = CONFIG.DH;
         context.title = this.config.title ?? this.title;
+        context.canRoll = true;
 
         const damage = this.config.calculateDamage();
         context.damage = damage;
@@ -90,7 +97,13 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
         }));
         context.tempModifiers = this.config.damageOptions.tempModifiers;
         context.hasSelectedEffects = Boolean(this.selectedEffects.size);
-        context.selectedEffects = this.selectedEffects;
+        context.selectedEffects = sortBy(
+            this.selectedEffects.map(effect => ({
+                ...effect,
+                costLabelData: effect.origEffect.system.getCostLabelData?.(this.config.costs)
+            })), 
+            e => e.conditionalsPassed ? 0 : 1 // suppressed to end
+        );
 
         context.damageOptions = this.config.damageOptions;
         context.rangeOptions = CONFIG.DH.GENERAL.groupAttackRange;
@@ -122,6 +135,9 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             context.selectedDamageTypes = damageTypes;
         }
 
+        context.costs = this.config.costs.map(c => ({ ...c, hidden: c.paid }));
+        context.canRoll = this.config.testSufficientResources();
+
         return context;
     }
 
@@ -140,6 +156,10 @@ export default class DamageDialog extends HandlebarsApplicationMixin(Application
             }
 
             foundry.utils.mergeObject(this.config.damageOptions, data.damageOptions);
+        }
+
+        if (this.config.costs) {
+            this.config.costs = foundry.utils.mergeObject(this.config.costs, data.costs);
         }
 
         this.render();

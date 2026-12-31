@@ -11,6 +11,10 @@ export class BonusEffectCollection extends Collection {
         this.update(data);
     }
 
+    get selected() {
+        return this.filter(b => b.selected);
+    }
+
     /**
      * Merge new effects into old effects, removing/adding what exists, while maintaining references
      * @param {Map<string, import("./_types").BonusEffect> | Record<string, import("./_types").BonusEffect> | import("./_types").BonusEffect[]} newEffects 
@@ -23,21 +27,25 @@ export class BonusEffectCollection extends Collection {
             ? newEffects
             : [...newEffects instanceof Map ? newEffects.values() : Object.values(newEffects)];
         const newKeys = list.map(e => e.id);
-        for (const item of list) {
-            const existing = this.get(item.id);
+        for (const effect of list) {
+            const existing = this.get(effect.id);
 
             // If changes have led to a conditional swap, update selection to match
-            if (existing && existing.conditionalsPassed !== item.conditionalsPassed) {
-                existing.selected = item.conditionalsPassed;
+            if (existing && existing.conditionalsPassed !== effect.conditionalsPassed) {
+                existing.selected = effect.conditionalsPassed;
             }
 
             const newItem = foundry.utils.mergeObject(
                 existing ?? {}, 
-                { ...item, selected: existing?.selected ?? item?.selected },
+                { 
+                    ...effect, 
+                    selected: existing?.selected ?? effect?.selected,
+                    costs: existing?.costs ?? effect?.costs
+                },
                 { recursive: false }
             );
 
-            this.set(item.id, newItem);
+            this.set(effect.id, newItem);
         }
         for (const oldKey of this.keys().filter(k => !newKeys.includes(k))) {
             this.delete(oldKey);
@@ -57,7 +65,7 @@ export class BonusEffectCollection extends Collection {
      * @returns {[{ label: string; value: any; damageType?: "physical" | "magical" | null}]}
      */
     getModifiers(rollData) {
-        const path = `system.bonuses.${this.type}`
+        const path = `system.bonuses.${this.type}`;
 
         const modifiers = [];
         for (const effect of this.contents) {
@@ -71,14 +79,16 @@ export class BonusEffectCollection extends Collection {
                 if (!['add', 'subtract'].includes(change.type)) continue;
 
                 const changeValue = game.system.api.documents.DhActiveEffect.getChangeValue(
-                    rollData,
+                    rollData, // resolves to an actor in the method, by traveling up from system data
                     change,
-                    effect.origEffect
+                    effect.origEffect,
+                    rollData
                 );
                 const typedValue = change.type === 'add' ? changeValue : (Number.isNumeric(changeValue) ? -changeValue : `-1 * (${changeValue})`);
                 modifiers.push({ label: effect.name, value: typedValue });
             }
-            for (const bonus of effect.bonuses) {
+            // effect.bonuses for type=roll can contain damage bonuses to be selected and carried over to the damage step - filtering to this.type for modifiers.
+            for (const bonus of effect.bonuses.filter(x => x.affects === this.type)) {
                 const adjustments = rollData.rules?.bonusAdjustments?.[bonus.identifier] ?? [];
                 const formula = bonus.getFormula({ adjustments, rollData });
                 modifiers.push({ label: effect.name, value: formula, damageType: bonus.damageType });

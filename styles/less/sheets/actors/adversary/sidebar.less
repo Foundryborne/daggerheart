@@ -110,10 +110,25 @@
             margin-bottom: -16px;
 
             &.pip-display {
-                top: -15px;
-
+                gap: 8px;
                 .resources-section {
+                    align-items: stretch;
                     justify-content: space-around;
+                    flex-direction: column;
+                    margin: 8px 2px 0 2px;
+                    gap: 3px;
+
+                    // Overrides for sidebar usage.
+                    .slot-bar {
+                        display: grid;
+                        grid-template-columns: repeat(12, minmax(0, 1fr));
+                        grid-auto-flow: row;
+                        gap: 2px;
+
+                        .slot {
+                            width: 100%;
+                        }
+                    }
                 }
             }
 
@@ -125,33 +140,34 @@
             .stat-row {
                 display: flex;
                 flex-wrap: wrap;
-                gap: 10px;
+                gap: 6px 10px;
                 justify-content: center;
 
                 .status-number {
-                    display: flex;
-                    align-items: center;
-                    flex-direction: column;
-
                     .status-value {
-                        width: 80px;
-                        height: 30px;
-                        padding: 0 6px;
-                        font-size: 1.2rem;
+                        font-size: var(--font-size-16);
                         white-space: nowrap;
                     }
 
                     .status-label {
                         padding: 2px 10px;
                         width: 100%;
-                        border-radius: 0 0 3px 3px;
+                        line-height: var(--font-size-18);
+                        font-size: var(--font-size-12);
+                    }
+                }
 
-                        h4 {
-                            font-weight: bold;
-                            text-align: center;
-                            line-height: 18px;
-                            font-size: var(--font-size-12);
-                        }
+                .status-number:not(.horizontal) {
+                    .status-label {
+                        padding: 0 6px;
+                        border-radius: 3px;
+                        width: 100%;
+                    }
+                    .status-value {
+                        padding: 0 6px;
+                        width: 80px;
+                        height: 30px;
+                        font-size: 1.2rem;
                     }
                 }
             }

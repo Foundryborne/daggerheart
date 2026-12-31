@@ -12,17 +12,28 @@
     </h1>
     <div class="stat-row {{#if useResourcePips}}pip-display{{/if}}">
         <div class="status-number">
-            <div class='status-value'>
-                <p>{{document.system.evasion}}</p>
-            </div>
-            <div class="status-label">
-                <h4>{{localize "DAGGERHEART.GENERAL.evasion"}}</h4>
-            </div>
+            <div class='status-value'>{{document.system.evasion}}</div>
+            <div class="status-label">{{localize "DAGGERHEART.GENERAL.evasion"}}</div>
         </div>
         {{#if useResourcePips}}
-            <div class="resource-section">
-                {{> "systems/daggerheart/templates/sheets/global/partials/resource-bar.hbs" resource=document.system.resources.stress label="DAGGERHEART.GENERAL.stress" key="system.resources.stress.value" action="toggleStress" largePips=true }}
+            {{#with document.system.resources.stress as |resource|}}
+            <div class="slot-section">
+                <div class="slot-bar">
+                    {{#times resource.max}}
+                        <span class='slot {{#if (gte resource.value (add this 1))}}filled{{/if}} large' data-action="toggleStress" data-value="{{add this 1}}">
+                        </span>
+                    {{/times}}
+                </div>
+                <div class="slot-label">
+                    <span class="label">{{localize "DAGGERHEART.GENERAL.stress"}}</span>
+                    <span class="value">
+                        <span class="current"><input type="number" name="system.resources.stress.value" value="{{resource.value}}" class="plain" min="0" max="{{resource.max}}"/></span>
+                        /
+                        <span class="max">{{resource.max}}</span>
+                    </span>
+                </div> 
             </div>
+            {{/with}}
         {{else}}
             <div class="resource-section">
                 {{> "systems/daggerheart/templates/sheets/global/partials/resource-bar.hbs" resource=document.system.resources.stress label="DAGGERHEART.GENERAL.stress" key="system.resources.stress.value" action="toggleStress" }}

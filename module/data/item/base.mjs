@@ -155,6 +155,9 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
         if (!this.metadata.hasDescription) return '';
         config.gmNotes ??= true;
         config.type ??= 'sheet';
+        options.secrets ??= this.parent.isOwner;
+        options.rollData ??= this.getRollData();
+        options.relativeTo ??= this.parent;
 
         const { prefix, value, suffix } = await this.getDescriptionData(config, options);
         const separator = config.type === 'embed' ? '\n' : '\n<hr>\n';
@@ -172,12 +175,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
         if (config.type === 'embed') {
             fullDescription = simplifyDescriptionForEmbed(fullDescription);
         }
-        return await foundry.applications.ux.TextEditor.implementation.enrichHTML(fullDescription, {
-            ...options,
-            relativeTo: options.relativeTo ?? this.parent,
-            rollData: this.getRollData(),
-            secrets: options.secrets ?? this.parent.isOwner
-        });
+        return await foundry.applications.ux.TextEditor.implementation.enrichHTML(fullDescription, options);
     }
 
     getLinkedItems() {
@@ -319,6 +317,7 @@ export default class BaseDataItem extends foundry.abstract.TypeDataModel {
         const content = await foundry.applications.handlebars.renderTemplate(template, context)
         const container = document.createElement('div');
         container.innerHTML = content;
+        container.children[0].dataset.uuid = this.parent.uuid;
         if (['dark', 'light'].includes(config.theme)) {
             container.children[0].classList.add('themed', `theme-${config.theme}`);
         }

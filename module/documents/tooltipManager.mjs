@@ -10,6 +10,10 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         this.#wide = false;
         this.#bordered = false;
 
+        options.preferredDirection ??= element.dataset.tooltipDirectionPreferred;
+        options.alternateDirection ??= element.dataset.tooltipDirectionAlternate;
+        options.direction ??= element.dataset.tooltipDirection;
+
         const isMacro = document.getElementById('action-bar').contains(element);
         const macro = isMacro ? game.macros.get(game.user.hotbar[Number(element.dataset.slot)] ?? null) : null;
         const macroItemUuid = macro?.type === 'script' ? macro.command.match(/await game\.system\.api\.applications\.ui\.DhHotbar\.useItem\("([^"]+)"\);/)?.[1] : null;
@@ -68,7 +72,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             } else {
                 this.tooltip.replaceChildren(embed);
             }
-            options.direction ??= this._determineItemTooltipDirection(element);
+            options.direction ??= this._determineItemTooltipDirection(element, options);
             return this.tooltip.innerHTML;
         }
 
@@ -80,7 +84,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         this.#bordered = true;
 
         const html = await this.getBattlepointHTML(element.dataset.combatId);
-        options.direction = this._determineItemTooltipDirection(element);
+        options.direction = this._determineItemTooltipDirection(element, options);
         super.activate(element, { ...options, html: html });
 
         const lockedTooltip = this.lockTooltip();
@@ -146,7 +150,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             }
         );
 
-        options.direction = this._determineItemTooltipDirection(element);
+        options.direction = this._determineItemTooltipDirection(element, options);
 
         return html;
     }
@@ -166,7 +170,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             } else {
                 this.tooltip.replaceChildren(embed);
             }
-            options.direction ??= this._determineItemTooltipDirection(element);
+            options.direction ??= this._determineItemTooltipDirection(element, options);
             return this.tooltip.innerHTML;
         }
 
@@ -184,7 +188,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             );
 
             this.tooltip.innerHTML = html;
-            options.direction ??= this._determineItemTooltipDirection(element);
+            options.direction ??= this._determineItemTooltipDirection(element, options);
             return html;
         }
 
@@ -265,7 +269,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         );
 
         this.tooltip.innerHTML = html;
-        options.direction ??= this._determineItemTooltipDirection(element);
+        options.direction ??= this._determineItemTooltipDirection(element, options);
         return html;
     }
 
@@ -299,7 +303,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
             }
         );
 
-        options.direction ??= this._determineItemTooltipDirection(element);
+        options.direction ??= this._determineItemTooltipDirection(element, options);
         return html;
     }
 
@@ -332,7 +336,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         this.tooltip.innerHTML = html;
         options.direction = this._determineItemTooltipDirection(
             element,
-            this.constructor.TOOLTIP_DIRECTIONS.RIGHT
+            { preferredDirection: this.constructor.TOOLTIP_DIRECTIONS.RIGHT }
         );
         return html;
     }
@@ -354,7 +358,7 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         this.tooltip.innerHTML = html;
         options.direction = this._determineItemTooltipDirection(
             element,
-            this.constructor.TOOLTIP_DIRECTIONS.RIGHT
+            { preferredDirection: this.constructor.TOOLTIP_DIRECTIONS.RIGHT }
         );
         return html;
     }
@@ -400,32 +404,39 @@ export default class DhTooltipManager extends foundry.helpers.interaction.Toolti
         return this._setStyle(style);
     }
 
-    _determineItemTooltipDirection(element, prefered = this.constructor.TOOLTIP_DIRECTIONS.LEFT) {
+    _determineItemTooltipDirection(element, { 
+        preferredDirection = this.constructor.TOOLTIP_DIRECTIONS.LEFT, 
+        alternateDirection } = {}
+    ) {
         const pos = element.getBoundingClientRect();
         const dirs = this.constructor.TOOLTIP_DIRECTIONS;
-        switch (prefered) {
+        switch (preferredDirection) {
             case this.constructor.TOOLTIP_DIRECTIONS.LEFT:
+                alternateDirection ??= this.constructor.TOOLTIP_DIRECTIONS.DOWN;
                 return dirs[
                     pos.x - this.tooltip.offsetWidth < 0
-                        ? this.constructor.TOOLTIP_DIRECTIONS.DOWN
+                        ? alternateDirection
                         : this.constructor.TOOLTIP_DIRECTIONS.LEFT
                 ];
             case this.constructor.TOOLTIP_DIRECTIONS.UP:
+                alternateDirection ??= this.constructor.TOOLTIP_DIRECTIONS.RIGHT;
                 return dirs[
                     pos.y - this.tooltip.offsetHeight < 0
-                        ? this.constructor.TOOLTIP_DIRECTIONS.RIGHT
+                        ? alternateDirection
                         : this.constructor.TOOLTIP_DIRECTIONS.UP
                 ];
             case this.constructor.TOOLTIP_DIRECTIONS.RIGHT:
+                alternateDirection ??= this.constructor.TOOLTIP_DIRECTIONS.DOWN;
                 return dirs[
                     pos.x + this.tooltip.offsetWidth > document.body.clientWidth
-                        ? this.constructor.TOOLTIP_DIRECTIONS.DOWN
+                        ? alternateDirection
                         : this.constructor.TOOLTIP_DIRECTIONS.RIGHT
                 ];
             case this.constructor.TOOLTIP_DIRECTIONS.DOWN:
+                alternateDirection ??= this.constructor.TOOLTIP_DIRECTIONS.LEFT;
                 return dirs[
                     pos.y + this.tooltip.offsetHeight > document.body.clientHeight
-                        ? this.constructor.TOOLTIP_DIRECTIONS.LEFT
+                        ? alternateDirection
                         : this.constructor.TOOLTIP_DIRECTIONS.DOWN
                 ];
         }
