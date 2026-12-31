@@ -608,6 +608,7 @@ export class MoveContext {
             ) {
                 acc.push({
                     id: effect.id,
+                    type: effect.type,
                     name: effect.name,
                     description: effect.description,
                     conditionalTypes: effect.system?.conditionals?.map(c => c.type) ?? [],
