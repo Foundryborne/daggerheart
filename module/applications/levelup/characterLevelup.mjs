@@ -1,5 +1,5 @@
 import LevelUpBase from './levelup.mjs';
-import { DhLevelup } from './data.mjs';
+import { DhLevelupData } from './data.mjs';
 import { abilities, subclassFeatureLabels } from '../../config/actorConfig.mjs';
 
 export default class DhCharacterLevelUp extends LevelUpBase {
@@ -8,7 +8,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
 
         this.levelTiers = this.addBonusChoices(actor.system.levelupTiers);
         const playerLevelupData = actor.system.levelData;
-        this.levelup = new DhLevelup(DhLevelup.initializeData(this.levelTiers, playerLevelupData));
+        this.levelup = new DhLevelupData(DhLevelupData.initializeData(this.levelTiers, playerLevelupData));
     }
 
     async _preparePartContext(partId, context) {

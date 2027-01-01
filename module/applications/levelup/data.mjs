@@ -2,8 +2,10 @@ import { LevelOptionType } from '../../data/levelTier.mjs';
 import { chunkify } from '../../helpers/utils.mjs';
 
 /** Data for an ongoing levelup */
-export class DhLevelup extends foundry.abstract.DataModel {
-    static initializeData(levelTierData, pcLevelData) {
+export class DhLevelupData extends foundry.abstract.DataModel {
+    static initializeData(levelTierData, pcLevelData, origChoicesLeft = null) {
+        let choicesLeft = origChoicesLeft; // only supplied if companion
+
         const startLevel = pcLevelData.level.current + 1;
         const currentLevel = pcLevelData.level.current + 1;
         const endLevel = pcLevelData.level.changed;
@@ -27,13 +29,24 @@ export class DhLevelup extends foundry.abstract.DataModel {
                         }, {})
                         : {};
 
-                    const domainCards = [...Array(tier.domainCardByLevel).keys()].reduce((acc, _) => {
-                        const id = foundry.utils.randomID();
-                        acc[id] = { uuid: null, itemUuid: null, level: i };
-                        return acc;
-                    }, {});
+                    let domainCards = {};
+                    let maxSelections = tier.maxSelections[i]
+                    if (origChoicesLeft === null) {
+                        domainCards = [...Array(tier.domainCardByLevel).keys()].reduce((acc, _) => {
+                            const id = foundry.utils.randomID();
+                            acc[id] = { uuid: null, itemUuid: null, level: i };
+                            return acc;
+                        }, {});
+                    } else {
+                        const currentChoices = pcLevelData.levelups[i]?.selections?.length;
+                        maxSelections =
+                            i === endLevel
+                                ? choicesLeft + (currentChoices ?? 0)
+                                : (currentChoices ?? tier.maxSelections[i]);
+                        if (!pcLevelData.levelups[i]) choicesLeft -= maxSelections;
+                    }
 
-                    levels[i] = DhLevelupLevel.initializeData(pcLevelData.levelups[i], tier.maxSelections[i], {
+                    levels[i] = DhLevelupLevel.initializeData(pcLevelData.levelups[i], maxSelections, {
                         ...initialAchievements,
                         experiences,
                         domainCards

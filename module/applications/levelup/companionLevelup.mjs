@@ -1,6 +1,6 @@
 import BaseLevelUp from './levelup.mjs';
 import { defaultCompanionTier, LevelOptionType } from '../../data/levelTier.mjs';
-import { DhCompanionLevelup as DhLevelup } from '../../data/companionLevelup.mjs';
+import { DhLevelupData } from './data.mjs';
 import { diceTypes, range } from '../../config/generalConfig.mjs';
 
 export default class DhCompanionLevelUp extends BaseLevelUp {
@@ -9,8 +9,8 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
 
         this.levelTiers = this.addBonusChoices(defaultCompanionTier);
         const playerLevelupData = actor.system.levelData;
-        this.levelup = new DhLevelup(
-            DhLevelup.initializeData(this.levelTiers, playerLevelupData, actor.system.levelupChoicesLeft)
+        this.levelup = new DhLevelupData(
+            DhLevelupData.initializeData(this.levelTiers, playerLevelupData, actor.system.levelupChoicesLeft)
         );
     }
 
