@@ -32,7 +32,8 @@ export class BonusEffectCollection extends Collection {
             const existing = this.get(effect.id);
 
             // If changes have led to a conditional swap, update selection to match
-            if (existing && existing.conditionalsPassed !== effect.conditionalsPassed) {
+            const conditionalChanged = existing && existing.conditionalsPassed !== effect.conditionalsPassed;
+            if (conditionalChanged && (!effect.conditionalsPassed || effect.type !== 'ephemeral')) {
                 existing.selected = effect.conditionalsPassed;
             }
 

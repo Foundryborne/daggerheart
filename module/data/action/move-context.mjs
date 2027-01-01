@@ -593,11 +593,14 @@ export class MoveContext {
     #extractBonusEffects(type, { rollData }) {
         if (!this.actor) return {};
 
-        const getPropsByType = type => (
-            (type === 'damage' || type === 'healing')
-                ? [`system.bonuses.${type}`, 'system.bonuses.proficiency', 'system.rules.attack.damage.hpDamageMultiplier']
-                : [`system.bonuses.${type}`]
-        );
+        const getPropsByType = type => {
+            const result = [`system.bonuses.${type}`];
+            if (['damage', 'healing'].includes(type)) {
+                result.push('system.bonuses.proficiency');
+                if (this.damageFormula) result.push('system.rules.attack.damage.hpDamageMultiplier');
+            }
+            return result;
+        };
 
         const damageKeys = getPropsByType('damage');
         const changeKeys = getPropsByType(type);
@@ -619,6 +622,7 @@ export class MoveContext {
             ) {
                 acc.push({
                     id: effect.id,
+                    type: effect.type,
                     name: effect.name,
                     description: effect.description,
                     conditionalTypes: effect.system?.conditionals?.map(c => c.type) ?? [],
