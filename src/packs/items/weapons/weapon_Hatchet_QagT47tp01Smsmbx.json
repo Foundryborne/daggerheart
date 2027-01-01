@@ -15,50 +15,7 @@
     "gmNotes": "",
     "resource": null,
     "quantity": 1,
-    "actions": {
-      "9rorDndpgEXMAnaf": {
-        "type": "effect",
-        "chatDisplay": true,
-        "name": "Follow-Up",
-        "description": "On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.",
-        "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
-        "target": {
-          "type": "self",
-          "amount": null
-        },
-        "cost": [
-          {
-            "key": "stress",
-            "value": 1,
-            "itemId": null,
-            "scalable": false,
-            "step": null,
-            "consumeOnSuccess": false
-          }
-        ],
-        "effects": [
-          {
-            "_id": "cLwG6tOV7LaFZDiF",
-            "onSave": false
-          }
-        ],
-        "_id": "9rorDndpgEXMAnaf",
-        "systemPath": "actions",
-        "baseAction": false,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "uses": {
-          "value": null,
-          "max": null,
-          "recovery": null,
-          "consumeOnSuccess": false
-        }
-      }
-    },
+    "actions": {},
     "tier": 1,
     "equipped": false,
     "secondary": true,
@@ -158,19 +115,17 @@
       "followUp": {
         "value": "followUp",
         "effectIds": [
-          "cLwG6tOV7LaFZDiF"
+          "micYO7SeN5oOExlJ"
         ],
-        "actionIds": [
-          "9rorDndpgEXMAnaf"
-        ],
-        "config": {}
+        "actionIds": []
       }
     }
   },
   "effects": [
     {
+      "type": "ephemeral",
       "name": "Follow-Up",
-      "description": "<p>You have a +1 bonus to your Proficiency for this attack.</p>",
+      "description": "You have a +1 bonus to your Proficiency for this attack.",
       "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
       "system": {
         "conditionals": [
@@ -188,33 +143,32 @@
         ],
         "changes": [
           {
-            "key": "system.proficiency",
+            "key": "system.bonuses.proficiency",
             "type": "add",
             "value": 1,
-            "priority": null,
             "phase": "initial"
           }
         ],
+        "costs": [
+          {
+            "type": "stress",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "max": null
+          }
+        ],
         "duration": {
-          "description": "",
-          "type": ""
+          "description": ""
         },
         "rangeDependence": null,
         "stacking": null,
-        "targetDispositions": []
+        "targetDispositions": [],
+        "availableAtMainRoll": false
       },
-      "transfer": false,
-      "_id": "cLwG6tOV7LaFZDiF",
-      "type": "base",
+      "_id": "micYO7SeN5oOExlJ",
       "disabled": false,
-      "start": {
-        "time": 0,
-        "combat": null,
-        "combatant": null,
-        "initiative": null,
-        "round": null,
-        "turn": null
-      },
+      "start": null,
       "duration": {
         "value": null,
         "units": "seconds",
@@ -222,6 +176,7 @@
         "expired": false
       },
       "tint": "#ffffff",
+      "transfer": true,
       "statuses": [],
       "showIcon": 1,
       "folder": null,
@@ -230,7 +185,7 @@
       "_stats": {
         "compendiumSource": null
       },
-      "_key": "!items.effects!QagT47tp01Smsmbx.cLwG6tOV7LaFZDiF"
+      "_key": "!items.effects!QagT47tp01Smsmbx.micYO7SeN5oOExlJ"
     }
   ],
   "sort": 0,
