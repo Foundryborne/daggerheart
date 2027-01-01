@@ -1,3 +1,5 @@
+// TODO: this uses an embedded data field, so the name is incorrect. Rename or make more general
+// The #elementClass makes it hard to separate though
 export default class IterableTypedObjectField extends foundry.data.fields.TypedObjectField {
     constructor(model, options = { collectionClass: foundry.utils.Collection }, context = {}) {
         super(new foundry.data.fields.EmbeddedDataField(model), options, context);

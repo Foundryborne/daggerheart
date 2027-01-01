@@ -1,8 +1,11 @@
-import { getDeleteKeys, tagifyElement } from '../../helpers/utils.mjs';
+import { getDeleteKeys, pick, tagifyElement } from '../../helpers/utils.mjs';
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
-export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2) {
+/**
+ * @abstract
+ */
+export default class LevelUpBase extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(actor) {
         super({});
 
@@ -13,7 +16,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
     }
 
     get title() {
-        return game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.title', { actor: this.actor.name });
+        return _loc('DAGGERHEART.APPLICATIONS.Levelup.title', { actor: this.actor.name });
     }
 
     static DEFAULT_OPTIONS = {
@@ -25,7 +28,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             icon: 'fa-solid fa-arrow-turn-up'
         },
         actions: {
-            save: this.save,
+            finish: this.#onFinish,
             viewCompendium: this.viewCompendium,
             selectPreview: this.selectPreview,
             selectDomain: this.selectDomain,
@@ -116,14 +119,14 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                     previous: {
                         disabled: !previous,
                         label: previous
-                            ? game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.navigateLevel', { level: previous })
+                            ? _loc('DAGGERHEART.APPLICATIONS.Levelup.navigateLevel', { level: previous })
                             : '',
                         fromSummary: this.tabGroups.primary === 'summary'
                     },
                     next: {
                         disabled: !this.levelup.currentLevelFinished,
                         label: next
-                            ? game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.navigateLevel', { level: next })
+                            ? _loc('DAGGERHEART.APPLICATIONS.Levelup.navigateLevel', { level: next })
                             : '',
                         toSummary: !next,
                         show: this.tabGroups.primary !== 'summary'
@@ -161,7 +164,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         super._attachPartListeners(partId, htmlElement, options);
         htmlElement
             .querySelectorAll('.selection-checkbox')
-            .forEach(element => element.addEventListener('change', this.selectionClick.bind(this)));
+            .forEach(element => element.addEventListener('change', this.onClickSelection.bind(this)));
 
         const traitsTagify = htmlElement.querySelector('.levelup-trait-increases');
         if (traitsTagify) {
@@ -200,16 +203,12 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
     tagifyUpdate = type => async (_, { option, removed }) => {
         const updatePath = Object.keys(this.levelup.levels[this.levelup.currentLevel].choices).reduce(
             (acc, choiceKey) => {
-                const choice = this.levelup.levels[this.levelup.currentLevel].choices[choiceKey];
-                Object.keys(choice).forEach(checkboxNr => {
-                    const checkbox = choice[checkboxNr];
-                    if (
-                        choiceKey === type &&
-                    (removed ? checkbox.data.includes(option) : checkbox.data.length < checkbox.amount)
-                    ) {
-                        acc = `levels.${this.levelup.currentLevel}.choices.${choiceKey}.${checkboxNr}.data`;
-                    }
-                });
+                const checkbox = this.levelup.levels[this.levelup.currentLevel].choices[choiceKey];
+                if (checkbox.optionKey !== type) return acc;
+
+                if (removed ? checkbox.data.includes(option) : checkbox.data.length < checkbox.amount) {
+                    acc = `levels.${this.levelup.currentLevel}.choices.${choiceKey}.data`;
+                }
 
                 return acc;
             },
@@ -217,7 +216,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         );
 
         if (!updatePath) {
-            ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.noSelectionsLeft'));
+            ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.noSelectionsLeft'));
             return;
         }
 
@@ -226,6 +225,10 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         await this.levelup.updateSource({ [updatePath]: updatedData });
         this.render();
     };
+
+    /* -------------------------------------------- */
+    /*  Event Handlers                              */
+    /* -------------------------------------------- */
 
     static async updateForm(event, _, formData) {
         const { levelup } = foundry.utils.expandObject(formData.object);
@@ -245,14 +248,14 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                     !this.actor.system.domains.includes(item.system.domain) &&
                     this.levelup.classUpgradeChoices?.multiclass?.domain !== item.system.domain
                 ) {
-                    ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.domainCardWrongDomain'));
+                    ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.domainCardWrongDomain'));
                     return;
                 }
 
                 const levelBase = isMulticlass ? Math.ceil(this.levelup.currentLevel / 2) : this.levelup.currentLevel;
                 const levelMax = target.dataset.limit ? Math.min(Number(target.dataset.limit), levelBase) : levelBase;
                 if (levelMax < item.system.level) {
-                    ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.domainCardToHighLevel'));
+                    ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.domainCardToHighLevel'));
                     return;
                 }
 
@@ -270,7 +273,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                     return achievementExists || advancementExists;
                 });
                 if (cardExistsInCharacter || cardExistsInLevelup) {
-                    ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.domainCardDuplicate'));
+                    ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.domainCardDuplicate'));
                     return;
                 }
 
@@ -281,7 +284,7 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
             const target = event.target.closest('.multiclass-cards');
             if (item.type === 'class') {
                 if (item.name === this.actor.system.class.value.name) {
-                    ui.notifications.error(game.i18n.localize('DAGGERHEART.UI.Notifications.alreadySelectedClass'));
+                    ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.alreadySelectedClass'));
                     return;
                 }
 
@@ -312,35 +315,38 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         }
     }
 
-    async selectionClick(event) {
+    async onClickSelection(event) {
         event.stopPropagation();
         const button = event.currentTarget;
 
-        const update = {};
-        if (!button.checked) {
-            const basePath = `levels.${this.levelup.currentLevel}.choices`;
-            const current = foundry.utils.getProperty(this.levelup, `${basePath}.${button.dataset.option}`);
-            if (Number(button.dataset.cost) > 1 || Object.keys(current).length === 1) {
-                // Simple handling that doesn't cover potential Custom LevelTiers.
-                update[`${basePath}.${button.dataset.option}`] = _del;
-            } else {
-                update[`${basePath}.${button.dataset.option}.${button.dataset.checkboxNr}`] = _del;
-            }
+        const baseKey = `levels.${this.levelup.currentLevel}.choices`;
+        const updateData = {
+            tier: Number(button.dataset.tier),
+            minCost: Number(button.dataset.cost),
+            amount: button.dataset.amount ? Number(button.dataset.amount) : null,
+            value: button.dataset.value,
+            type: button.dataset.type, // is this the same as button.dataset.option ?
+            subType: button.dataset.subType,
+            optionKey: button.dataset.option,
+            checkboxNr: Number(button.dataset.checkboxNr)
+        };
+
+        const choices = this.levelup.levels[this.levelup.currentLevel].choices;
+        const comparisonProps = ['tier', 'optionKey', 'checkboxNr'];
+        const existingKey = Object.entries(choices).find(
+            ([key, c]) => foundry.utils.equals(pick(c, comparisonProps), pick(updateData, comparisonProps))
+        )?.[0];
+
+        if (existingKey) {
+            await this.levelup.updateSource({ [baseKey]: { [existingKey]: _del }});
+        } else if (!button.checked) {
+            throw new Error('Failed to find existing choice to remove')
         } else {
             if (this.levelup.levels[this.levelup.currentLevel].nrSelections.available < Number(button.dataset.cost)) {
-                ui.notifications.info(game.i18n.localize('DAGGERHEART.UI.Notifications.insufficentAdvancements'));
+                ui.notifications.info(_loc('DAGGERHEART.UI.Notifications.insufficentAdvancements'));
                 this.render();
                 return;
             }
-
-            const updateData = {
-                tier: Number(button.dataset.tier),
-                minCost: Number(button.dataset.cost),
-                amount: button.dataset.amount ? Number(button.dataset.amount) : null,
-                value: button.dataset.value,
-                type: button.dataset.type,
-                subType: button.dataset.subType
-            };
 
             if (button.dataset.type === 'domainCard') {
                 updateData.secondaryData = {
@@ -348,15 +354,16 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
                 };
             }
 
-            update[
-                `levels.${this.levelup.currentLevel}.choices.${button.dataset.option}.${button.dataset.checkboxNr}`
-            ] = updateData;
+            await this.levelup.updateSource({ [baseKey]: { [foundry.utils.randomID()]: updateData } });
         }
 
-        await this.levelup.updateSource(update);
         this.render();
     }
 
+    /**
+     * @type {ApplicationClickAction}
+     * @this {LevelUpBase}
+     */
     static async viewCompendium(event, target) {
         const type = target.dataset.compendium ?? target.dataset.type;
 
@@ -382,6 +389,10 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         ui.compendiumBrowser.open(presets);
     }
 
+    /**
+     * @type {ApplicationClickAction}
+     * @this {LevelUpBase}
+     */
     static async selectPreview(_, button) {
         const remove = button.dataset.selected;
         await this.levelup.updateSource({
@@ -397,6 +408,10 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         this.render();
     }
 
+    /**
+     * @type {ApplicationClickAction}
+     * @this {LevelUpBase}
+     */
     static async selectDomain(_, button) {
         const option = foundry.utils.getProperty(this.levelup, button.dataset.path);
         const domain = option.secondaryData.domain ? null : button.dataset.domain;
@@ -418,6 +433,10 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         this.render();
     }
 
+    /**
+     * @type {ApplicationClickAction}
+     * @this {LevelUpBase}
+     */
     static async selectSubclass(_, button) {
         const option = foundry.utils.getProperty(this.levelup, button.dataset.path);
         const subclass = option.secondaryData.subclass ? null : button.dataset.subclass;
@@ -428,13 +447,17 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         this.render();
     }
 
+    /**
+     * @type {ApplicationClickAction}
+     * @this {LevelUpBase}
+     */
     static async updateCurrentLevel(_, button) {
         if (!button.dataset.forward) {
             const confirmed = await foundry.applications.api.DialogV2.confirm({
                 window: {
-                    title: game.i18n.localize('DAGGERHEART.APPLICATIONS.Levelup.delevel.title')
+                    title: _loc('DAGGERHEART.APPLICATIONS.Levelup.delevel.title')
                 },
-                content: game.i18n.format('DAGGERHEART.APPLICATIONS.Levelup.delevel.content')
+                content: _loc('DAGGERHEART.APPLICATIONS.Levelup.delevel.content')
             });
 
             if (!confirmed) return;
@@ -465,12 +488,20 @@ export default class DhlevelUp extends HandlebarsApplicationMixin(ApplicationV2)
         this.render();
     }
 
+    /**
+     * @type {ApplicationClickAction}
+     * @this {LevelUpBase}
+     */
     static activatePart(_, button) {
         this.tabGroups.primary = button.dataset.part;
         this.render();
     }
 
-    static async save(_, button) {
+    /**
+     * @type {ApplicationClickAction}
+     * @this {LevelUpBase}
+     */
+    static async #onFinish(_, button) {
         button.disabled = true;
 
         const levelupData = Object.keys(this.levelup.levels).reduce((acc, level) => {

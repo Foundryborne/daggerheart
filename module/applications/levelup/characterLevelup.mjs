@@ -1,5 +1,5 @@
 import LevelUpBase from './levelup.mjs';
-import { DhLevelup } from '../../data/levelup.mjs';
+import { DhLevelup } from './data.mjs';
 import { abilities, subclassFeatureLabels } from '../../config/actorConfig.mjs';
 
 export default class DhCharacterLevelUp extends LevelUpBase {
@@ -17,19 +17,16 @@ export default class DhCharacterLevelUp extends LevelUpBase {
         const currentLevel = this.levelup.levels[this.levelup.currentLevel];
         switch (partId) {
             case 'selections':
-                const advancementChoices = Object.keys(currentLevel.choices).reduce((acc, choiceKey) => {
-                    Object.keys(currentLevel.choices[choiceKey]).forEach(checkboxNr => {
-                        const checkbox = currentLevel.choices[choiceKey][checkboxNr];
-                        const data = {
-                            ...checkbox,
-                            path: `levels.${this.levelup.currentLevel}.choices.${choiceKey}.${checkboxNr}`,
-                            level: this.levelup.currentLevel
-                        };
+                const advancementChoices = Object.keys(currentLevel.choices).reduce((acc, choiceIdx) => {
+                    const checkbox = currentLevel.choices[choiceIdx];
+                    const data = {
+                        ...checkbox,
+                        path: `levels.${this.levelup.currentLevel}.choices.${choiceIdx}`,
+                        level: this.levelup.currentLevel
+                    };
 
-                        if (!acc[choiceKey]) acc[choiceKey] = [];
-                        acc[choiceKey].push(data);
-                    });
-
+                    acc[checkbox.optionKey] ??= [];
+                    acc[checkbox.optionKey].push(data);
                     return acc;
                 }, {});
 
@@ -246,80 +243,78 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                     if (Number(levelKey) < this.levelup.startLevel) continue;
 
                     for (const choiceKey of Object.keys(level.choices)) {
-                        const choice = level.choices[choiceKey];
-                        for (const checkbox of Object.values(choice)) {
-                            switch (choiceKey) {
-                                case 'proficiency':
-                                case 'hitPoint':
-                                case 'stress':
-                                case 'evasion':
-                                    advancement[choiceKey] = advancement[choiceKey]
-                                        ? advancement[choiceKey] + Number(checkbox.value)
-                                        : Number(checkbox.value);
-                                    break;
-                                case 'trait':
-                                    if (!advancement[choiceKey]) advancement[choiceKey] = {};
-                                    for (const traitKey of checkbox.data) {
-                                        if (!advancement[choiceKey][traitKey]) advancement[choiceKey][traitKey] = 0;
-                                        advancement[choiceKey][traitKey] += 1;
-                                    }
-                                    break;
-                                case 'domainCard':
-                                    if (!advancement[choiceKey]) advancement[choiceKey] = [];
-                                    if (checkbox.data.length === 1) {
-                                        const choiceItem = await foundry.utils.fromUuid(checkbox.data[0]);
-                                        advancement[choiceKey].push(choiceItem.toObject());
-                                    }
-                                    break;
-                                case 'experience':
-                                    if (!advancement[choiceKey]) advancement[choiceKey] = [];
-                                    const allExperiences = {
-                                        ...this.actor.system.experiences,
-                                        ...Object.values(this.levelup.levels).reduce((acc, level) => {
-                                            for (const key of Object.keys(level.achievements.experiences)) {
-                                                acc[key] = level.achievements.experiences[key];
-                                            }
-
-                                            return acc;
-                                        }, {})
-                                    };
-                                    const data = checkbox.data.map(data => {
-                                        const experience = Object.keys(allExperiences).find(x => x === data);
-                                        return allExperiences[experience]?.name ?? '';
-                                    });
-                                    advancement[choiceKey].push({ data: data, value: checkbox.value });
-                                    break;
-                                case 'subclass':
-                                    if (checkbox.data[0]) {
-                                        const subclassItem = await foundry.utils.fromUuid(checkbox.data[0]);
-                                        if (!advancement[choiceKey]) advancement[choiceKey] = [];
-                                        advancement[choiceKey].push({
-                                            ...subclassItem.toObject(),
-                                            featureLabel: game.i18n.localize(
-                                                subclassFeatureLabels[Number(checkbox.secondaryData.featureState)]
-                                            )
-                                        });
-                                    }
-                                    break;
-                                case 'multiclass':
-                                    const multiclassItem = await foundry.utils.fromUuid(checkbox.data[0]);
-                                    const subclass = multiclassItem
-                                        ? await foundry.utils.fromUuid(checkbox.secondaryData.subclass)
-                                        : null;
-                                    advancement[choiceKey] = multiclassItem
-                                        ? {
-                                            ...multiclassItem.toObject(),
-                                            domain: checkbox.secondaryData.domain
-                                                ? game.i18n.localize(
-                                                    CONFIG.DH.DOMAIN.allDomains()[checkbox.secondaryData.domain]
-                                                        .label
-                                                )
-                                                : null,
-                                            subclass: subclass ? subclass.name : null
+                        const checkbox = level.choices[choiceKey];
+                        switch (choiceKey) {
+                            case 'proficiency':
+                            case 'hitPoint':
+                            case 'stress':
+                            case 'evasion':
+                                advancement[choiceKey] = advancement[choiceKey]
+                                    ? advancement[choiceKey] + Number(checkbox.value)
+                                    : Number(checkbox.value);
+                                break;
+                            case 'trait':
+                                if (!advancement[choiceKey]) advancement[choiceKey] = {};
+                                for (const traitKey of checkbox.data) {
+                                    if (!advancement[choiceKey][traitKey]) advancement[choiceKey][traitKey] = 0;
+                                    advancement[choiceKey][traitKey] += 1;
+                                }
+                                break;
+                            case 'domainCard':
+                                if (!advancement[choiceKey]) advancement[choiceKey] = [];
+                                if (checkbox.data.length === 1) {
+                                    const choiceItem = await foundry.utils.fromUuid(checkbox.data[0]);
+                                    advancement[choiceKey].push(choiceItem.toObject());
+                                }
+                                break;
+                            case 'experience':
+                                if (!advancement[choiceKey]) advancement[choiceKey] = [];
+                                const allExperiences = {
+                                    ...this.actor.system.experiences,
+                                    ...Object.values(this.levelup.levels).reduce((acc, level) => {
+                                        for (const key of Object.keys(level.achievements.experiences)) {
+                                            acc[key] = level.achievements.experiences[key];
                                         }
-                                        : {};
-                                    break;
-                            }
+
+                                        return acc;
+                                    }, {})
+                                };
+                                const data = checkbox.data.map(data => {
+                                    const experience = Object.keys(allExperiences).find(x => x === data);
+                                    return allExperiences[experience]?.name ?? '';
+                                });
+                                advancement[choiceKey].push({ data: data, value: checkbox.value });
+                                break;
+                            case 'subclass':
+                                if (checkbox.data[0]) {
+                                    const subclassItem = await foundry.utils.fromUuid(checkbox.data[0]);
+                                    if (!advancement[choiceKey]) advancement[choiceKey] = [];
+                                    advancement[choiceKey].push({
+                                        ...subclassItem.toObject(),
+                                        featureLabel: game.i18n.localize(
+                                            subclassFeatureLabels[Number(checkbox.secondaryData.featureState)]
+                                        )
+                                    });
+                                }
+                                break;
+                            case 'multiclass':
+                                const multiclassItem = await foundry.utils.fromUuid(checkbox.data[0]);
+                                const subclass = multiclassItem
+                                    ? await foundry.utils.fromUuid(checkbox.secondaryData.subclass)
+                                    : null;
+                                advancement[choiceKey] = multiclassItem
+                                    ? {
+                                        ...multiclassItem.toObject(),
+                                        domain: checkbox.secondaryData.domain
+                                            ? game.i18n.localize(
+                                                CONFIG.DH.DOMAIN.allDomains()[checkbox.secondaryData.domain]
+                                                    .label
+                                            )
+                                            : null,
+                                        subclass: subclass ? subclass.name : null
+                                    }
+                                    : {};
+                                break;
                         }
                     }
                 }
