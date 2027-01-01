@@ -1243,3 +1243,12 @@ export function calculateDepositLocations(tokenDocument, newTokens) {
         })
     );
 }
+
+export function addDefaultRollDataProps(rollData = {}) {
+    for (const entry of Object.keys(CONFIG.DH.GENERAL.multiplierTypes)) {
+        rollData[entry] ??= 1;
+    }
+    rollData.fear ??= game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear);
+    rollData.partySize ??= game.actors?.party?.system.partyMembers.length ?? 0;
+    return rollData;
+}

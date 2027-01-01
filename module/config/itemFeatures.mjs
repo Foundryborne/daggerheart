@@ -1719,46 +1719,35 @@ export const createWeaponFeatures = () => ({
     followUp: {
         label: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.name',
         description: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.description',
-        actions: [
+        effects: [
             {
-                type: 'effect',
-                chatDisplay: true,
-                name: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.actions.followUp.name',
-                description: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.actions.followUp.description',
+                type: 'ephemeral',
+                name: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.effects.followUp.name',
+                description: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.effects.followUp.description',
                 img: 'icons/skills/melee/strike-sword-steel-yellow.webp',
-                target: {
-                    type: 'self'
-                },
-                cost: [{
-                    key: 'stress',
-                    value: 1
-                }],
-                effects: [
-                    {
-                        name: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.effects.followUp.name',
-                        description: 'DAGGERHEART.CONFIG.WeaponFeature.followUp.effects.followUp.description',
-                        img: 'icons/skills/melee/strike-sword-steel-yellow.webp',
-                        system: {
-                            conditionals: [
-                                {
-                                    type: 'weaponRestriction',
-                                    weaponType: 'primary'                            
-                                },
-                                {
-                                    type: 'actionType',
-                                    actionTypes: ['attack']
-                                }
-                            ],
-                            changes: [
-                                {
-                                    key: 'system.proficiency',
-                                    type: 'add',
-                                    value: '1'
-                                }
-                            ]
+                system: {
+                    conditionals: [
+                        {
+                            type: 'weaponRestriction',
+                            weaponType: 'primary'                            
+                        },
+                        {
+                            type: 'actionType',
+                            actionTypes: ['attack']
                         }
-                    }
-                ]
+                    ],
+                    changes: [
+                        {
+                            key: 'system.bonuses.proficiency',
+                            type: 'add',
+                            value: '1'
+                        }
+                    ],
+                    costs: [{
+                        type: 'stress',
+                        value: 1
+                    }]
+                }
             }
         ]
     },
