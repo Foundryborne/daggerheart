@@ -242,31 +242,31 @@ export default class DhCharacterLevelUp extends LevelUpBase {
 
                     for (const choiceKey of Object.keys(level.choices)) {
                         const checkbox = level.choices[choiceKey];
-                        switch (choiceKey) {
+                        switch (checkbox.optionKey) {
                             case 'proficiency':
                             case 'hitPoint':
                             case 'stress':
                             case 'evasion':
-                                advancement[choiceKey] = advancement[choiceKey]
-                                    ? advancement[choiceKey] + Number(checkbox.value)
+                                advancement[checkbox.optionKey] = advancement[checkbox.optionKey]
+                                    ? advancement[checkbox.optionKey] + Number(checkbox.value)
                                     : Number(checkbox.value);
                                 break;
                             case 'trait':
-                                if (!advancement[choiceKey]) advancement[choiceKey] = {};
+                                if (!advancement[checkbox.optionKey]) advancement[checkbox.optionKey] = {};
                                 for (const traitKey of checkbox.data) {
-                                    if (!advancement[choiceKey][traitKey]) advancement[choiceKey][traitKey] = 0;
-                                    advancement[choiceKey][traitKey] += 1;
+                                    advancement[checkbox.optionKey][traitKey] ??= 0;
+                                    advancement[checkbox.optionKey][traitKey] += 1;
                                 }
                                 break;
                             case 'domainCard':
-                                if (!advancement[choiceKey]) advancement[choiceKey] = [];
+                                if (!advancement[checkbox.optionKey]) advancement[checkbox.optionKey] = [];
                                 if (checkbox.data.length === 1) {
                                     const choiceItem = await foundry.utils.fromUuid(checkbox.data[0]);
-                                    advancement[choiceKey].push(choiceItem.toObject());
+                                    advancement[checkbox.optionKey].push(choiceItem.toObject());
                                 }
                                 break;
                             case 'experience':
-                                if (!advancement[choiceKey]) advancement[choiceKey] = [];
+                                if (!advancement[checkbox.optionKey]) advancement[checkbox.optionKey] = [];
                                 const allExperiences = {
                                     ...this.actor.system.experiences,
                                     ...Object.values(this.levelup.levels).reduce((acc, level) => {
@@ -281,13 +281,13 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                                     const experience = Object.keys(allExperiences).find(x => x === data);
                                     return allExperiences[experience]?.name ?? '';
                                 });
-                                advancement[choiceKey].push({ data: data, value: checkbox.value });
+                                advancement[checkbox.optionKey].push({ data: data, value: checkbox.value });
                                 break;
                             case 'subclass':
                                 if (checkbox.data[0]) {
                                     const subclassItem = await foundry.utils.fromUuid(checkbox.data[0]);
-                                    if (!advancement[choiceKey]) advancement[choiceKey] = [];
-                                    advancement[choiceKey].push({
+                                    advancement[checkbox.optionKey] ??= [];
+                                    advancement[checkbox.optionKey].push({
                                         ...subclassItem.toObject(),
                                         featureLabel: game.i18n.localize(
                                             subclassFeatureLabels[Number(checkbox.secondaryData.featureState)]
@@ -300,7 +300,7 @@ export default class DhCharacterLevelUp extends LevelUpBase {
                                 const subclass = multiclassItem
                                     ? await foundry.utils.fromUuid(checkbox.secondaryData.subclass)
                                     : null;
-                                advancement[choiceKey] = multiclassItem
+                                advancement[checkbox.optionKey] = multiclassItem
                                     ? {
                                         ...multiclassItem.toObject(),
                                         domain: checkbox.secondaryData.domain
