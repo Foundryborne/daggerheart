@@ -261,10 +261,12 @@ export class DhLevelupData extends foundry.abstract.DataModel {
                     // Normalize checkbox numbers of those with higher min costs to simplfy matching logic
                     for (let idx = 0; idx < checkboxes.length; idx++) {
                         const checkbox = checkboxes[idx];
-                        if (checkbox.minCost === 1) continue;
-                        for (let j = 1; j < checkbox.minCost; j++) {
-                            const other = checkboxes[idx + j];
-                            if (other) other.checkboxNr = checkbox.checkboxNr;
+                        if (checkbox.minCost > 1) {
+                            for (let j = 1; j < checkbox.minCost; j++) {
+                                const other = checkboxes[idx + j];
+                                if (other) other.checkboxNr = checkbox.checkboxNr;
+                            }
+                            idx += checkbox.minCost - 1;
                         }
                     }
 
