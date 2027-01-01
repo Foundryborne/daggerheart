@@ -34,16 +34,14 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                 }, {});
 
                 const experienceIncreases = Object.values(advancementChoices.experience ?? {});
-                const experienceIncreaseValues = experienceIncreases
-                    .filter(exp => exp.data.length > 0)
-                    .flatMap(exp => exp.data);
                 context.experienceIncreases = {
-                    values: experienceIncreaseValues,
                     active: experienceIncreases.length > 0,
-                    progress: {
-                        selected: experienceIncreaseValues.length,
-                        max: experienceIncreases.reduce((acc, exp) => acc + exp.amount, 0)
-                    }
+                    selections: experienceIncreases.map(e => ({
+                        path: e.path,
+                        values: e.data,
+                        selected: e.data?.length,
+                        max: e.amount
+                    }))
                 };
 
                 context.newExperiences = Object.keys(currentLevel.achievements.experiences).map(key => {
