@@ -171,8 +171,7 @@ export default class LevelUpBase extends HandlebarsApplicationMixin(ApplicationV
             tagifyElement(traitsTagify, this.levelup.unmarkedTraits, this.tagifyUpdate('trait').bind(this));
         }
 
-        const experienceIncreaseTagify = htmlElement.querySelector('.levelup-experience-increases');
-        if (experienceIncreaseTagify) {
+        for (const experienceIncreaseTagify of htmlElement.querySelectorAll('.levelup-experience-increases')) {
             const allExperiences = {
                 ...Object.values(this.levelup.levels).reduce((acc, level) => {
                     for (const key of Object.keys(level.achievements.experiences)) {
@@ -200,29 +199,24 @@ export default class LevelUpBase extends HandlebarsApplicationMixin(ApplicationV
         this._dragDrop.forEach(d => d.bind(htmlElement));
     }
 
-    tagifyUpdate = type => async (_, { option, removed }) => {
-        const updatePath = Object.keys(this.levelup.levels[this.levelup.currentLevel].choices).reduce(
-            (acc, choiceKey) => {
+    tagifyUpdate = type => async (_, { option, removed }, input) => {
+        const basePath = input.dataset?.choicePath
+            ?? Object.keys(this.levelup.levels[this.levelup.currentLevel].choices).reduce((acc, choiceKey) => {
                 const checkbox = this.levelup.levels[this.levelup.currentLevel].choices[choiceKey];
-                if (checkbox.optionKey !== type) return acc;
-
-                if (removed ? checkbox.data.includes(option) : checkbox.data.length < checkbox.amount) {
-                    acc = `levels.${this.levelup.currentLevel}.choices.${choiceKey}.data`;
-                }
-
+                if (checkbox.optionKey === type) return `levels.${this.levelup.currentLevel}.choices.${choiceKey}`;
                 return acc;
-            },
-            null
-        );
+            }, null);
+        const checkbox = foundry.utils.getProperty(this.levelup, basePath);
+        const isValid = removed ? checkbox.data.includes(option) : checkbox.data.length < checkbox.amount;
 
-        if (!updatePath) {
+        if (!isValid) {
             ui.notifications.error(_loc('DAGGERHEART.UI.Notifications.noSelectionsLeft'));
             return;
         }
 
-        const currentData = foundry.utils.getProperty(this.levelup, updatePath);
+        const currentData = checkbox.data;
         const updatedData = removed ? currentData.filter(x => x !== option) : [...currentData, option];
-        await this.levelup.updateSource({ [updatePath]: updatedData });
+        await this.levelup.updateSource({ [`${basePath}.data`]: updatedData });
         this.render();
     };
 

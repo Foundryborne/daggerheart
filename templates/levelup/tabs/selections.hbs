@@ -34,13 +34,15 @@
         {{/if}}
 
         {{#if this.experienceIncreases.active}}
+            {{#each this.experienceIncreases.selections as |group|}}
             <fieldset>
                 <legend class="levelup-selections-title">
-                    <span>{{localize "DAGGERHEART.APPLICATIONS.Levelup.summary.experienceIncreases"}} {{this.experienceIncreases.progress.selected}}/{{this.experienceIncreases.progress.max}}</span>
+                    <span>{{localize "DAGGERHEART.APPLICATIONS.Levelup.summary.experienceIncreases"}} {{group.selected}}/{{group.max}}</span>
                 </legend>
 
-                <input type="text" class="levelup-experience-increases" value="{{this.experienceIncreases.values}}" />
+                <input type="text" class="levelup-experience-increases" value="{{group.values}}" data-choice-path="{{group.path}}" />
             </fieldset>
+            {{/each}}
         {{/if}}
 
         {{#if this.multiclass}}
