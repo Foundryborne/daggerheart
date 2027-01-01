@@ -589,7 +589,9 @@ export class MoveContext {
 
         const damageKeys = ['system.bonuses.damage', 'system.rules.attack.damage.hpDamageMultiplier'];
         const changeKeys = [`system.bonuses.${type}`];
-        if (['damage', 'healing'].includes(type)) changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
+        if (['damage', 'healing'].includes(type) && this.damageFormula) {
+            changeKeys.push('system.rules.attack.damage.hpDamageMultiplier');
+        }
 
         return (this.#effects ?? []).reduce((acc, effect) => {
             if (!(effect instanceof ActiveEffect)) return acc;
