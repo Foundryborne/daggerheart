@@ -15,50 +15,7 @@
     "gmNotes": "",
     "resource": null,
     "quantity": 1,
-    "actions": {
-      "PPMmt3MyqylWoBPQ": {
-        "type": "effect",
-        "chatDisplay": true,
-        "name": "Follow-Up",
-        "description": "On a successful attack with your primary weapon within Melee range, you can mark a Stress to gain a +1 bonus to your Proficiency for this attack.",
-        "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
-        "target": {
-          "type": "self",
-          "amount": null
-        },
-        "cost": [
-          {
-            "key": "stress",
-            "value": 1,
-            "itemId": null,
-            "scalable": false,
-            "step": null,
-            "consumeOnSuccess": false
-          }
-        ],
-        "effects": [
-          {
-            "_id": "bNAAyWfT5h6KTW0b",
-            "onSave": false
-          }
-        ],
-        "_id": "PPMmt3MyqylWoBPQ",
-        "systemPath": "actions",
-        "baseAction": false,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "uses": {
-          "value": null,
-          "max": null,
-          "recovery": null,
-          "consumeOnSuccess": false
-        }
-      }
-    },
+    "actions": {},
     "tier": 2,
     "equipped": false,
     "secondary": true,
@@ -158,17 +115,15 @@
       "followUp": {
         "value": "followUp",
         "effectIds": [
-          "bNAAyWfT5h6KTW0b"
+          "gwvPD7J8v4buVJdP"
         ],
-        "actionIds": [
-          "PPMmt3MyqylWoBPQ"
-        ],
-        "config": {}
+        "actionIds": []
       }
     }
   },
   "effects": [
     {
+      "type": "ephemeral",
       "name": "Follow-Up",
       "description": "You have a +1 bonus to your Proficiency for this attack.",
       "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
@@ -188,10 +143,19 @@
         ],
         "changes": [
           {
-            "key": "system.proficiency",
+            "key": "system.bonuses.proficiency",
             "type": "add",
             "value": 1,
             "phase": "initial"
+          }
+        ],
+        "costs": [
+          {
+            "type": "stress",
+            "value": 1,
+            "scalable": false,
+            "step": null,
+            "max": null
           }
         ],
         "duration": {
@@ -199,11 +163,10 @@
         },
         "rangeDependence": null,
         "stacking": null,
-        "targetDispositions": []
+        "targetDispositions": [],
+        "availableAtMainRoll": false
       },
-      "transfer": false,
-      "_id": "bNAAyWfT5h6KTW0b",
-      "type": "base",
+      "_id": "gwvPD7J8v4buVJdP",
       "disabled": false,
       "start": null,
       "duration": {
@@ -213,6 +176,7 @@
         "expired": false
       },
       "tint": "#ffffff",
+      "transfer": true,
       "statuses": [],
       "showIcon": 1,
       "folder": null,
@@ -221,7 +185,7 @@
       "_stats": {
         "compendiumSource": null
       },
-      "_key": "!items.effects!Lquj9WY3GLEd2gUE.bNAAyWfT5h6KTW0b"
+      "_key": "!items.effects!Lquj9WY3GLEd2gUE.gwvPD7J8v4buVJdP"
     }
   ],
   "sort": 0,

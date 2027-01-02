@@ -244,8 +244,8 @@ export default class DhActiveEffectConfig extends foundry.applications.sheets.Ac
             const damageType = damageTypeArea.querySelector('select');
             if (affects && damageTypeArea && damageType) {
                 affects.addEventListener('change', () => {
-                    damageTypeArea.hidden = affects.value === 'roll';
-                    if (affects.value === 'roll') {
+                    damageTypeArea.hidden = affects.value !== 'damage';
+                    if (affects.value !== 'damage') {
                         damageType.value = '';
                     }
                 })

@@ -35,9 +35,10 @@ export default class DamageField extends fields.SchemaField {
             return;
         }
 
+        // Get formulas. Don't pass config, since we want to defer resolvables till damage construction
         const damageFormula = this.damage.main ?
-            DamageField.formatFormulas.call(this, [this.damage.main], config)[0] : null;
-        const resourceFormulas = DamageField.formatFormulas.call(this, this.damage.resources, config);
+            DamageField.formatFormulas.call(this, [this.damage.main])[0] : null;
+        const resourceFormulas = DamageField.formatFormulas.call(this, this.damage.resources);
 
         if (!damageFormula && !resourceFormulas.length) return false;
 
@@ -228,7 +229,7 @@ export default class DamageField extends fields.SchemaField {
 
         const formattedFormulas = [];
         for (const formula of formulas) {
-            if (isNaN(formula.formula))
+            if (isNaN(formula.formula) && data)
                 formula.formula = Roll.replaceFormulaData(formula.formula, this.getRollData(data));
             const same = formattedFormulas.find(
                 f => setsEqual(f.damageTypes, formula.damageTypes) && f.applyTo === formula.applyTo

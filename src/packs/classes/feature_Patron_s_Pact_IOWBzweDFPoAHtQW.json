@@ -98,7 +98,6 @@
             "phase": "initial",
             "priority": 20,
             "affects": "roll",
-            "identifier": null,
             "value": {
               "multiplier": "custom",
               "custom": "d@system.rules.variables.patronDie",

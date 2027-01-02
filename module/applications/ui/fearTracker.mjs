@@ -180,8 +180,9 @@ export default class FearTracker extends HandlebarsApplicationMixin(ApplicationV
 
     static async setFear(event, target) {
         if (!game.user.isGM) return;
+        // behaves like actor pips and hope, but those are 1 indexed, and this is zero indexed
         const fearCount = Number(target.dataset.index ?? 0);
-        await this.updateFear(this.currentFear === fearCount + 1 ? fearCount : fearCount + 1);
+        await this.updateFear(this.currentFear > fearCount ? fearCount : fearCount + 1);
     }
 
     static async increaseFear(event, target) {

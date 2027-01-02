@@ -15,5 +15,5 @@
         <span class="plus">+</span>
         {{formGroup fields.value.fields.bonus value=value.bonus name=(concat "system.changes." index ".value.bonus") localize=true}}
     </div>
-    {{formGroup fields.damageType name=(concat "system.changes." index ".damageType") value=damageType localize=true classes="damageType" hidden=(eq affects "roll")}}
+    {{formGroup fields.damageType name=(concat "system.changes." index ".damageType") value=damageType localize=true classes="damageType" hidden=(ne affects "damage")}}
 </div>

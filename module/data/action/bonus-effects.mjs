@@ -5,8 +5,9 @@ import { resolveNearestDocument } from '../../helpers/utils.mjs';
  * @extends {Collection<string, import("./_types").BonusEffect>}
  */
 export class BonusEffectCollection extends Collection {
-    constructor(data, { type } = {}) {
+    constructor(data, { type, actor } = {}) {
         super();
+        this.actor = actor;
         this.type = type ?? 'roll';
         this.update(data);
     }
@@ -31,7 +32,8 @@ export class BonusEffectCollection extends Collection {
             const existing = this.get(effect.id);
 
             // If changes have led to a conditional swap, update selection to match
-            if (existing && existing.conditionalsPassed !== effect.conditionalsPassed) {
+            const conditionalChanged = existing && existing.conditionalsPassed !== effect.conditionalsPassed;
+            if (conditionalChanged && (!effect.conditionalsPassed || effect.type !== 'ephemeral')) {
                 existing.selected = effect.conditionalsPassed;
             }
 
@@ -104,7 +106,7 @@ export class BonusEffectCollection extends Collection {
      * @param {string} path The full or partial effect.change key 
      * @returns {number}
      */
-    getTotalBonus(path, { initial = 0 } = {}) {
+    getTotalBonus(path, { initial } = {}) {
         const DhActiveEffect = CONFIG.ActiveEffect.documentClass;
         const changes = this
             .filter(e => e.selected)
@@ -115,6 +117,6 @@ export class BonusEffectCollection extends Collection {
             const effect = change.effect ?? resolveNearestDocument(change, ActiveEffect);
             const changeValue = DhActiveEffect.getChangeValue(this.data, change, effect);
             return field.applyChange(acc, {}, { ...change, value: changeValue });
-        }, initial);
+        }, initial ?? foundry.utils.getProperty(this.actor?._source, path) ?? 0);
     }
 }
