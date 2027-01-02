@@ -1,6 +1,6 @@
 import BaseLevelUp from './levelup.mjs';
 import { defaultCompanionTier, LevelOptionType } from '../../data/levelTier.mjs';
-import { DhCompanionLevelup as DhLevelup } from '../../data/companionLevelup.mjs';
+import { DhLevelupData } from './data.mjs';
 import { diceTypes, range } from '../../config/generalConfig.mjs';
 
 export default class DhCompanionLevelUp extends BaseLevelUp {
@@ -9,8 +9,8 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
 
         this.levelTiers = this.addBonusChoices(defaultCompanionTier);
         const playerLevelupData = actor.system.levelData;
-        this.levelup = new DhLevelup(
-            DhLevelup.initializeData(this.levelTiers, playerLevelupData, actor.system.levelupChoicesLeft)
+        this.levelup = new DhLevelupData(
+            DhLevelupData.initializeData(this.levelTiers, playerLevelupData, actor.system.levelupChoicesLeft)
         );
     }
 
@@ -20,33 +20,28 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
         const currentLevel = this.levelup.levels[this.levelup.currentLevel];
         switch (partId) {
             case 'selections':
-                const advancementChoices = Object.keys(currentLevel.choices).reduce((acc, choiceKey) => {
-                    Object.keys(currentLevel.choices[choiceKey]).forEach(checkboxNr => {
-                        const checkbox = currentLevel.choices[choiceKey][checkboxNr];
-                        const data = {
-                            ...checkbox,
-                            path: `levels.${this.levelup.currentLevel}.choices.${choiceKey}.${checkboxNr}`,
-                            level: this.levelup.currentLevel
-                        };
+                const advancementChoices = Object.keys(currentLevel.choices).reduce((acc, choiceIdx) => {
+                    const checkbox = currentLevel.choices[choiceIdx];
+                    const data = {
+                        ...checkbox,
+                        path: `levels.${this.levelup.currentLevel}.choices.${choiceIdx}`,
+                        level: this.levelup.currentLevel
+                    };
 
-                        if (!acc[choiceKey]) acc[choiceKey] = [];
-                        acc[choiceKey].push(data);
-                    });
-
+                    acc[checkbox.optionKey] ??= [];
+                    acc[checkbox.optionKey].push(data);
                     return acc;
                 }, {});
 
                 const experienceIncreases = Object.values(advancementChoices.experience ?? {});
-                const experienceIncreaseValues = experienceIncreases
-                    .filter(exp => exp.data.length > 0)
-                    .flatMap(exp => exp.data);
                 context.experienceIncreases = {
-                    values: experienceIncreaseValues,
                     active: experienceIncreases.length > 0,
-                    progress: {
-                        selected: experienceIncreaseValues.length,
-                        max: experienceIncreases.reduce((acc, exp) => acc + exp.amount, 0)
-                    }
+                    selections: experienceIncreases.map(e => ({
+                        path: e.path,
+                        values: e.data,
+                        selected: e.data?.length,
+                        max: e.amount
+                    }))
                 };
 
                 context.newExperiences = Object.keys(currentLevel.achievements.experiences).map(key => {
@@ -97,44 +92,42 @@ export default class DhCompanionLevelUp extends BaseLevelUp {
                     if (Number(levelKey) < this.levelup.startLevel) continue;
 
                     for (const choiceKey of Object.keys(level.choices)) {
-                        const choice = level.choices[choiceKey];
-                        for (const checkbox of Object.values(choice)) {
-                            switch (choiceKey) {
-                                case 'stress':
-                                case 'evasion':
-                                    advancement[choiceKey] = advancement[choiceKey]
-                                        ? advancement[choiceKey] + Number(checkbox.value)
-                                        : Number(checkbox.value);
-                                    break;
-                                case 'experience':
-                                    if (!advancement[choiceKey]) advancement[choiceKey] = [];
-                                    const data = checkbox.data.map(data => {
-                                        const experience = Object.keys(this.actor.system.experiences).find(
-                                            x => x === data
-                                        );
-                                        return this.actor.system.experiences[experience]?.name ?? '';
-                                    });
-                                    advancement[choiceKey].push({ data: data, value: checkbox.value });
-                                    break;
-                                case 'vicious':
-                                    if (!advancement[choiceKey]) advancement[choiceKey] = { damage: null, range: null };
-                                    const isDamage = checkbox.data[0] === 'damage';
-                                    const options = isDamage ? diceTypes : range;
-                                    const keys = Object.keys(options);
-                                    const actorKey = keys.indexOf(isDamage ? actorDamageDice : actorRange);
-                                    const currentIndex = advancement[choiceKey][checkbox.data[0]]
-                                        ? keys.indexOf(advancement[choiceKey][checkbox.data[0]])
-                                        : actorKey;
-                                    advancement[choiceKey][checkbox.data[0]] =
-                                        options[keys[Math.min(currentIndex + 1, keys.length - 1)]];
-                                    break;
-                                default:
-                                    if (!advancement.simple) advancement.simple = {};
-                                    advancement.simple[choiceKey] = game.i18n.localize(
-                                        LevelOptionType[checkbox.type].label
+                        const checkbox = level.choices[choiceKey];
+                        switch (choiceKey) {
+                            case 'stress':
+                            case 'evasion':
+                                advancement[choiceKey] = advancement[choiceKey]
+                                    ? advancement[choiceKey] + Number(checkbox.value)
+                                    : Number(checkbox.value);
+                                break;
+                            case 'experience':
+                                if (!advancement[choiceKey]) advancement[choiceKey] = [];
+                                const data = checkbox.data.map(data => {
+                                    const experience = Object.keys(this.actor.system.experiences).find(
+                                        x => x === data
                                     );
-                                    break;
-                            }
+                                    return this.actor.system.experiences[experience]?.name ?? '';
+                                });
+                                advancement[choiceKey].push({ data: data, value: checkbox.value });
+                                break;
+                            case 'vicious':
+                                if (!advancement[choiceKey]) advancement[choiceKey] = { damage: null, range: null };
+                                const isDamage = checkbox.data[0] === 'damage';
+                                const options = isDamage ? diceTypes : range;
+                                const keys = Object.keys(options);
+                                const actorKey = keys.indexOf(isDamage ? actorDamageDice : actorRange);
+                                const currentIndex = advancement[choiceKey][checkbox.data[0]]
+                                    ? keys.indexOf(advancement[choiceKey][checkbox.data[0]])
+                                    : actorKey;
+                                advancement[choiceKey][checkbox.data[0]] =
+                                    options[keys[Math.min(currentIndex + 1, keys.length - 1)]];
+                                break;
+                            default:
+                                if (!advancement.simple) advancement.simple = {};
+                                advancement.simple[choiceKey] = game.i18n.localize(
+                                    LevelOptionType[checkbox.type].label
+                                );
+                                break;
                         }
                     }
                 }

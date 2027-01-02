@@ -1,5 +1,6 @@
 import { LevelOptionType } from './levelTier.mjs';
 
+/** Data for level result data on an actor */
 export default class DhLevelData extends foundry.abstract.DataModel {
     static defineSchema() {
         const fields = foundry.data.fields;

@@ -1,9 +1,11 @@
-import { abilities } from '../config/actorConfig.mjs';
-import { chunkify } from '../helpers/utils.mjs';
-import { LevelOptionType } from './levelTier.mjs';
+import { LevelOptionType } from '../../data/levelTier.mjs';
+import { chunkify } from '../../helpers/utils.mjs';
 
-export class DhLevelup extends foundry.abstract.DataModel {
-    static initializeData(levelTierData, pcLevelData) {
+/** Data for an ongoing levelup */
+export class DhLevelupData extends foundry.abstract.DataModel {
+    static initializeData(levelTierData, pcLevelData, origChoicesLeft = null) {
+        let choicesLeft = origChoicesLeft; // only supplied if companion
+
         const startLevel = pcLevelData.level.current + 1;
         const currentLevel = pcLevelData.level.current + 1;
         const endLevel = pcLevelData.level.changed;
@@ -27,13 +29,24 @@ export class DhLevelup extends foundry.abstract.DataModel {
                         }, {})
                         : {};
 
-                    const domainCards = [...Array(tier.domainCardByLevel).keys()].reduce((acc, _) => {
-                        const id = foundry.utils.randomID();
-                        acc[id] = { uuid: null, itemUuid: null, level: i };
-                        return acc;
-                    }, {});
+                    let domainCards = {};
+                    let maxSelections = tier.maxSelections[i]
+                    if (origChoicesLeft === null) {
+                        domainCards = [...Array(tier.domainCardByLevel).keys()].reduce((acc, _) => {
+                            const id = foundry.utils.randomID();
+                            acc[id] = { uuid: null, itemUuid: null, level: i };
+                            return acc;
+                        }, {});
+                    } else {
+                        const currentChoices = pcLevelData.levelups[i]?.selections?.length;
+                        maxSelections =
+                            i === endLevel
+                                ? choicesLeft + (currentChoices ?? 0)
+                                : (currentChoices ?? tier.maxSelections[i]);
+                        if (!pcLevelData.levelups[i]) choicesLeft -= maxSelections;
+                    }
 
-                    levels[i] = DhLevelupLevel.initializeData(pcLevelData.levelups[i], tier.maxSelections[i], {
+                    levels[i] = DhLevelupLevel.initializeData(pcLevelData.levelups[i], maxSelections, {
                         ...initialAchievements,
                         experiences,
                         domainCards
@@ -106,25 +119,22 @@ export class DhLevelup extends foundry.abstract.DataModel {
 
     #levelFinished(levelKey) {
         const allSelectionsMade = this.levels[levelKey].nrSelections.available === 0;
-        const allChoicesMade = Object.keys(this.levels[levelKey].choices).every(choiceKey => {
-            const choice = this.levels[levelKey].choices[choiceKey];
-            return Object.values(choice).every(checkbox => {
-                switch (choiceKey) {
-                    case 'trait':
-                    case 'experience':
-                    case 'domainCard':
-                    case 'subclass':
-                    case 'vicious':
-                        return checkbox.data.length === (checkbox.amount ?? 1);
-                    case 'multiclass':
-                        const classSelected = checkbox.data.length === 1;
-                        const domainSelected = checkbox.secondaryData.domain;
-                        const subclassSelected = checkbox.secondaryData.subclass;
-                        return classSelected && domainSelected && subclassSelected;
-                    default:
-                        return true;
-                }
-            });
+        const allChoicesMade = Object.entries(this.levels[levelKey].choices).every(([choiceKey, checkbox]) => {
+            switch (choiceKey) {
+                case 'trait':
+                case 'experience':
+                case 'domainCard':
+                case 'subclass':
+                case 'vicious':
+                    return checkbox.data.length === (checkbox.amount ?? 1);
+                case 'multiclass':
+                    const classSelected = checkbox.data.length === 1;
+                    const domainSelected = checkbox.secondaryData.domain;
+                    const subclassSelected = checkbox.secondaryData.subclass;
+                    return classSelected && domainSelected && subclassSelected;
+                default:
+                    return true;
+            }
         });
         const experiencesSelected = !this.levels[levelKey].achievements.experiences
             ? true
@@ -158,49 +168,44 @@ export class DhLevelup extends foundry.abstract.DataModel {
             .reduce(
                 (acc, levelKey) => {
                     const level = this.levels[levelKey];
-                    Object.values(level.choices).forEach(choice =>
-                        Object.values(choice).forEach(checkbox => {
-                            if (
-                                checkbox.type === 'trait' &&
-                                checkbox.data.length > 0 &&
-                                Number(levelKey) !== this.currentLevel
-                            ) {
-                                checkbox.data.forEach(data => delete acc[data]);
-                            }
-                        })
-                    );
+                    for (const checkbox of Object.values(level.choices)) {
+                        if (
+                            checkbox.type === 'trait' &&
+                            checkbox.data.length > 0 &&
+                            Number(levelKey) !== this.currentLevel
+                        ) {
+                            checkbox.data.forEach(data => delete acc[data]);
+                        }
+                    }
 
                     return acc;
                 },
-                { ...abilities }
+                { ...CONFIG.DH.ACTOR.traits }
             );
     }
 
     get classUpgradeChoices() {
         let subclasses = [];
         let multiclass = null;
-        Object.keys(this.levels).forEach(levelKey => {
-            const level = this.levels[levelKey];
-            Object.values(level.choices).forEach(choice => {
-                Object.values(choice).forEach(checkbox => {
-                    if (checkbox.type === 'multiclass') {
-                        multiclass = {
-                            class: checkbox.data.length > 0 ? checkbox.data[0] : null,
-                            domain: checkbox.secondaryData.domain ?? null,
-                            subclass: checkbox.secondaryData.subclass ?? null,
-                            tier: checkbox.tier,
-                            level: levelKey
-                        };
-                    }
-                    if (checkbox.type === 'subclass') {
-                        subclasses.push({
-                            tier: checkbox.tier,
-                            level: levelKey
-                        });
-                    }
-                });
-            });
-        });
+        for (const [levelKey, level] of Object.entries(this.levels)) {
+            for (const choice of Object.values(level.choices)) {
+                if (choice.type === 'multiclass') {
+                    multiclass = {
+                        class: choice.data.length > 0 ? choice.data[0] : null,
+                        domain: choice.secondaryData.domain ?? null,
+                        subclass: choice.secondaryData.subclass ?? null,
+                        tier: choice.tier,
+                        level: Number(levelKey)
+                    };
+                }
+                if (choice.type === 'subclass') {
+                    subclasses.push({
+                        tier: choice.tier,
+                        level: levelKey
+                    });
+                }  
+            }
+        }
         return { subclasses, multiclass };
     }
 
@@ -209,24 +214,13 @@ export class DhLevelup extends foundry.abstract.DataModel {
         const selections = Object.keys(this.levels).reduce(
             (acc, key) => {
                 const level = this.levels[key];
-                Object.keys(level.choices).forEach(optionKey => {
-                    const choice = level.choices[optionKey];
-                    Object.keys(choice).forEach(checkboxNr => {
-                        const checkbox = choice[checkboxNr];
-                        if (!acc[checkbox.tier][optionKey]) acc[checkbox.tier][optionKey] = {};
-                        Object.keys(choice).forEach(checkboxNr => {
-                            acc[checkbox.tier][optionKey][checkboxNr] = { ...checkbox, level: Number(key) };
-                        });
-                    });
-                });
+                for (const choice of Object.values(level.choices)) {
+                    acc[choice.tier] ??= {};
+                    acc[choice.tier][`${choice.optionKey}.${choice.checkboxNr}`] = { ...choice, level: Number(key) };
+                }
 
                 return acc;
-            },
-            tierKeys.reduce((acc, key) => {
-                acc[key] = {};
-                return acc;
-            }, {})
-        );
+            }, {});
 
         const { multiclass, subclasses } = this.classUpgradeChoices;
         return tierKeys.map((tierKey, tierIndex) => {
@@ -235,14 +229,14 @@ export class DhLevelup extends foundry.abstract.DataModel {
             const subclassInTier = subclasses.some(x => x.tier === Number(tierKey));
 
             return {
-                name: game.i18n.localize(tier.name),
+                name: _loc(tier.name),
                 active: this.currentLevel >= Math.min(...tier.belongingLevels),
                 groups: Object.keys(tier.options).map(optionKey => {
                     const option = tier.options[optionKey];
 
                     const checkboxes = [...Array(option.checkboxSelections).keys()].flatMap(index => {
                         const checkboxNr = index + 1;
-                        const checkboxData = selections[tierKey]?.[optionKey]?.[checkboxNr];
+                        const checkboxData = selections[tierKey]?.[`${optionKey}.${checkboxNr}`];
                         const checkbox = { ...option, checkboxNr, tier: tierKey, option: optionKey };
 
                         if (checkboxData) {
@@ -263,6 +257,18 @@ export class DhLevelup extends foundry.abstract.DataModel {
 
                         return checkbox;
                     });
+
+                    // Normalize checkbox numbers of those with higher min costs to simplfy matching logic
+                    for (let idx = 0; idx < checkboxes.length; idx++) {
+                        const checkbox = checkboxes[idx];
+                        if (checkbox.minCost > 1) {
+                            for (let j = 1; j < checkbox.minCost; j++) {
+                                const other = checkboxes[idx + j];
+                                if (other) other.checkboxNr = checkbox.checkboxNr;
+                            }
+                            idx += checkbox.minCost - 1;
+                        }
+                    }
 
                     let label = game.i18n.localize(option.label);
                     if (optionKey === 'domainCard') {
@@ -305,12 +311,7 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
                     : (achievements.domainCards ?? {}),
                 proficiency: levelData.achievements?.proficiency ?? achievements.proficiency ?? null
             },
-            choices: levelData.selections.reduce((acc, data) => {
-                if (!acc[data.optionKey]) acc[data.optionKey] = {};
-                acc[data.optionKey][data.checkboxNr] = { ...data };
-
-                return acc;
-            }, {})
+            choices: Object.fromEntries(levelData.selections?.map((d, idx) => [idx, d]) ?? [])
         };
     }
 
@@ -335,29 +336,27 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
                 ),
                 proficiency: new fields.NumberField({ integer: true })
             }),
+            // key'd by index for easy data updates for secondary data
             choices: new fields.TypedObjectField(
-                new fields.TypedObjectField(
-                    new fields.SchemaField({
-                        tier: new fields.NumberField({ required: true, integer: true }),
-                        minCost: new fields.NumberField({ required: true, integer: true }),
-                        amount: new fields.NumberField({ integer: true }),
-                        value: new fields.StringField(),
-                        data: new fields.ArrayField(new fields.StringField()),
-                        secondaryData: new fields.TypedObjectField(new fields.StringField()),
-                        type: new fields.StringField({ required: true }),
-                        subType: new fields.StringField({ nullable: true })
-                    })
-                )
+                new fields.SchemaField({
+                    tier: new fields.NumberField({ required: true, integer: true }),
+                    optionKey: new fields.StringField({ required: true }),
+                    type: new fields.StringField({ required: true }),
+                    subType: new fields.StringField({ nullable: true }),
+                    checkboxNr: new fields.NumberField({ integer: true }),
+                    value: new fields.StringField(),
+                    minCost: new fields.NumberField({ required: true, integer: true }),
+                    amount: new fields.NumberField({ integer: true }),
+                    data: new fields.ArrayField(new fields.StringField()),
+                    secondaryData: new fields.TypedObjectField(new fields.StringField())
+                })
             )
         };
     }
 
     get nrSelections() {
-        const selections = Object.keys(this.choices).reduce((acc, choiceKey) => {
-            const choice = this.choices[choiceKey];
-            acc += Object.values(choice).reduce((acc, x) => acc + x.minCost, 0);
-
-            return acc;
+        const selections = Object.values(this.choices).reduce((acc, choice) => {
+            return acc + choice.minCost;
         }, 0);
 
         return {

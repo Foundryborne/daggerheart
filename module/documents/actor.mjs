@@ -526,52 +526,48 @@ export default class DhActor extends Actor {
             const domainCards = [];
             const subclassFeatureState = { class: null, multiclass: null };
             const selections = [];
-            for (var optionKey of Object.keys(level.choices)) {
-                const selection = level.choices[optionKey];
-                for (var checkboxNr of Object.keys(selection)) {
-                    const checkbox = selection[checkboxNr];
-
-                    const tierOption = LevelOptionType[checkbox.type];
-                    if (tierOption.features?.length > 0) {
-                        featureAdditions.push({
-                            checkbox: {
-                                ...checkbox,
-                                level: Number(levelKey),
-                                optionKey: optionKey,
-                                checkboxNr: Number(checkboxNr)
-                            },
-                            features: tierOption.features
-                        });
-                    } else if (checkbox.type === 'multiclass') {
-                        multiclass = {
+            for (const checkbox of Object.values(level.choices)) {
+                const { optionKey, checkboxNr } = checkbox;
+                const tierOption = LevelOptionType[checkbox.type];
+                if (tierOption.features?.length > 0) {
+                    featureAdditions.push({
+                        checkbox: {
                             ...checkbox,
                             level: Number(levelKey),
                             optionKey: optionKey,
                             checkboxNr: Number(checkboxNr)
-                        };
-                    } else if (checkbox.type === 'domainCard') {
-                        domainCards.push({
-                            ...checkbox,
-                            level: Number(levelKey),
-                            optionKey: optionKey,
-                            checkboxNr: Number(checkboxNr)
-                        });
-                    } else {
-                        if (checkbox.type === 'subclass') {
-                            const path = checkbox.secondaryData.isMulticlass === 'true' ? 'multiclass' : 'class';
-                            subclassFeatureState[path] = Math.max(
-                                Number(checkbox.secondaryData.featureState),
-                                subclassFeatureState[path]
-                            );
-                        }
-
-                        selections.push({
-                            ...checkbox,
-                            level: Number(levelKey),
-                            optionKey: optionKey,
-                            checkboxNr: Number(checkboxNr)
-                        });
+                        },
+                        features: tierOption.features
+                    });
+                } else if (checkbox.type === 'multiclass') {
+                    multiclass = {
+                        ...checkbox,
+                        level: Number(levelKey),
+                        optionKey: optionKey,
+                        checkboxNr: Number(checkboxNr)
+                    };
+                } else if (checkbox.type === 'domainCard') {
+                    domainCards.push({
+                        ...checkbox,
+                        level: Number(levelKey),
+                        optionKey: optionKey,
+                        checkboxNr: Number(checkboxNr)
+                    });
+                } else {
+                    if (checkbox.type === 'subclass') {
+                        const path = checkbox.secondaryData.isMulticlass === 'true' ? 'multiclass' : 'class';
+                        subclassFeatureState[path] = Math.max(
+                            Number(checkbox.secondaryData.featureState),
+                            subclassFeatureState[path]
+                        );
                     }
+
+                    selections.push({
+                        ...checkbox,
+                        level: Number(levelKey),
+                        optionKey: optionKey,
+                        checkboxNr: Number(checkboxNr)
+                    });
                 }
             }
 
