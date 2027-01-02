@@ -51,40 +51,6 @@
         },
         "name": "Enter Stance",
         "range": "self"
-      },
-      "InclNwt5wzExUNUc": {
-        "type": "effect",
-        "_id": "InclNwt5wzExUNUc",
-        "systemPath": "actions",
-        "baseAction": false,
-        "description": "",
-        "chatDisplay": true,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "actionType": "action",
-        "triggers": [],
-        "areas": [],
-        "cost": [],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "effects": [
-          {
-            "_id": "dyHrEgxlTrZPrV0p",
-            "onSave": false
-          }
-        ],
-        "target": {
-          "type": "self",
-          "amount": null
-        },
-        "name": "Spend Focus",
-        "range": "self",
-        "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp"
       }
     },
     "granter": null,
@@ -138,15 +104,11 @@
     },
     {
       "name": "Honed",
-      "disabled": false,
-      "img": "icons/magic/control/buff-flight-wings-runes-red-yellow.webp",
-      "description": "<p>Gain a +1 bonus to your Proficiency for that attack.</p>",
-      "transfer": false,
-      "statuses": [],
+      "type": "ephemeral",
       "system": {
         "changes": [
           {
-            "key": "system.proficiency",
+            "key": "system.bonuses.proficiency",
             "type": "add",
             "value": 1,
             "priority": null,
@@ -154,31 +116,45 @@
           }
         ],
         "duration": {
-          "description": "",
-          "type": ""
+          "description": ""
         },
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          }
+        ],
         "rangeDependence": null,
         "stacking": null,
         "targetDispositions": [],
-        "conditionals": []
+        "availableAtMainRoll": true,
+        "costs": [
+          {
+            "scalable": false,
+            "type": "focus",
+            "value": 1,
+            "step": null,
+            "max": null
+          }
+        ]
       },
-      "_id": "dyHrEgxlTrZPrV0p",
-      "type": "base",
-      "start": {
-        "time": 0,
-        "combat": null,
-        "combatant": null,
-        "initiative": null,
-        "round": null,
-        "turn": null
-      },
+      "_id": "oiHso9hK6d3wSZMT",
+      "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
+      "disabled": false,
+      "start": null,
       "duration": {
         "value": null,
         "units": "seconds",
         "expiry": null,
         "expired": false
       },
+      "description": "<p><strong>Spend a Focus</strong> before you make an attack roll to gain a +1 bonus to your Proficiency for that attack.</p>",
       "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
       "showIcon": 1,
       "folder": null,
       "sort": 0,
@@ -186,7 +162,7 @@
       "_stats": {
         "compendiumSource": null
       },
-      "_key": "!items.effects!aJKTuq1Ja5o9lB16.dyHrEgxlTrZPrV0p"
+      "_key": "!items.effects!aJKTuq1Ja5o9lB16.oiHso9hK6d3wSZMT"
     }
   ],
   "sort": 0,

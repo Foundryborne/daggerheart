@@ -220,8 +220,9 @@ export default class DHWeapon extends BaseDataItem {
         labels.push(_loc(traitLabel));
         if (range) labels.push(_loc(CONFIG.DH.GENERAL.range[range]?.short) ?? range);
 
+        const rollData = this.getRollData();
         for (const { value, type } of [damage.main, ...damage.resources].filter(d => !!d)) {
-            const str = Roll.replaceFormulaData(value.getFormula(), this.getRollData() ?? {});
+            const str = Roll.replaceFormulaData(value.getFormula(), rollData);
 
             const icons = Array.from(type ?? [])
                 .map(t => CONFIG.DH.GENERAL.damageTypes[t]?.icon)

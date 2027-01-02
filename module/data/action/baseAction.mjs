@@ -3,7 +3,7 @@ import { ActionMixin } from '../fields/actionField.mjs';
 import { originItemField } from '../chat-message/actorRoll.mjs';
 import TriggerField from '../fields/triggerField.mjs';
 import { MoveContext } from './move-context.mjs';
-import { resolveNearestDocument } from '../../helpers/utils.mjs';
+import { addDefaultRollDataProps, resolveNearestDocument } from '../../helpers/utils.mjs';
 
 const fields = foundry.data.fields;
 
@@ -220,7 +220,7 @@ export default class DHBaseAction extends ActionMixin(foundry.abstract.DataModel
      * @returns {object}
      */
     getRollData(data = {}) {
-        const actorData = this.parentDocument?.getRollData() ?? {};
+        const actorData = this.parentDocument?.getRollData() ?? addDefaultRollDataProps();
         actorData.result = data.roll?.total ?? 1;
         // Right now only return the first scalable cost.
         actorData.scale = data.baseScale ?? (data.costs?.find(c => c.scalable)?.total ?? 1);

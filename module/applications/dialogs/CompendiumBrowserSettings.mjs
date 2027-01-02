@@ -207,7 +207,7 @@ export default class CompendiumBrowserSettings extends HandlebarsApplicationMixi
         for (const pack of game.packs.filter(x => ['Actor', 'Item'].includes(x.metadata.type))) {
             const indexes = await pack.getIndex({ fields: ['system.attribution.source', 'system.attribution.campaignFrame'] });
             for (const index of indexes) {
-                const { source, campaignFrame } = index.system.attribution;
+                const { source, campaignFrame } = index.system?.attribution ?? {};
                 if (source && !attributionSourceOptions.includes(source))
                     attributionSourceOptions.push(source);
                 if (campaignFrame && !campaignFrameOptions.includes(campaignFrame))

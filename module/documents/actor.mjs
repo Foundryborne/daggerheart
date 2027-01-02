@@ -1,7 +1,7 @@
 import { emitGMUpdate, GMUpdateEvent, socketEvent } from '../systemRegistration/socket.mjs';
 import { LevelOptionType } from '../data/levelTier.mjs';
 import DHFeature from '../data/item/feature.mjs';
-import { createScrollText, damageKeyToNumber, getDamageKey, createShallowProxy, pick, itemIsIdentical, convertDamageToThreshold } from '../helpers/utils.mjs';
+import { createScrollText, damageKeyToNumber, getDamageKey, createShallowProxy, pick, itemIsIdentical, convertDamageToThreshold, addDefaultRollDataProps } from '../helpers/utils.mjs';
 import DhCompanionLevelUp from '../applications/levelup/companionLevelup.mjs';
 import { ResourceUpdateMap } from '../data/actor/resource-update-map.mjs';
 import { DHDamageData } from '../data/fields/action/damageField.mjs';
@@ -793,13 +793,13 @@ export default class DhActor extends Actor {
     /**@inheritdoc */
     getRollData() {
         const rollData = createShallowProxy(super.getRollData());
+        addDefaultRollDataProps(rollData);
         rollData.id = this.id;
         rollData.name = this.name;
         rollData.system = this.system.getRollData();
         rollData.flags = this.flags;
         rollData.prof = this.system.proficiency ?? 1;
         rollData.cast = this.system.spellcastModifier ?? 1;
-        rollData.fear = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear);
 
         return rollData;
     }
