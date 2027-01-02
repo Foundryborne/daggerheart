@@ -311,7 +311,7 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
                     : (achievements.domainCards ?? {}),
                 proficiency: levelData.achievements?.proficiency ?? achievements.proficiency ?? null
             },
-            choices: levelData.selections
+            choices: Object.fromEntries(levelData.selections?.map((d, idx) => [idx, d]) ?? [])
         };
     }
 
@@ -340,15 +340,15 @@ export class DhLevelupLevel extends foundry.abstract.DataModel {
             choices: new fields.TypedObjectField(
                 new fields.SchemaField({
                     tier: new fields.NumberField({ required: true, integer: true }),
+                    optionKey: new fields.StringField({ required: true }),
+                    type: new fields.StringField({ required: true }),
+                    subType: new fields.StringField({ nullable: true }),
+                    checkboxNr: new fields.NumberField({ integer: true }),
+                    value: new fields.StringField(),
                     minCost: new fields.NumberField({ required: true, integer: true }),
                     amount: new fields.NumberField({ integer: true }),
-                    value: new fields.StringField(),
                     data: new fields.ArrayField(new fields.StringField()),
-                    secondaryData: new fields.TypedObjectField(new fields.StringField()),
-                    type: new fields.StringField({ required: true }),
-                    optionKey: new fields.StringField({ required: true }),
-                    subType: new fields.StringField({ nullable: true }),
-                    checkboxNr: new fields.NumberField({ integer: true })
+                    secondaryData: new fields.TypedObjectField(new fields.StringField())
                 })
             )
         };
